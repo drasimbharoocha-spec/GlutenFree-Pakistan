@@ -87,7 +87,8 @@
       "region_key": "US",
       "delivery": "feed",
       "category": "food_safety",
-      "description": "Official US food-safety alerts and recalls, including allergen issues. These apply to US-market distribution unless a product is also sold locally."
+      "description": "Official US food-safety alerts and recalls, including allergen issues. These apply to US-market distribution unless a product is also sold locally.",
+      "filter_relevant_alerts": true
     },
     {
       "id": "fda_allergies",
@@ -98,7 +99,8 @@
       "region_key": "US",
       "delivery": "feed",
       "category": "food_safety",
-      "description": "Official US food-allergy and undeclared-allergen alerts. Not a Pakistan recall list."
+      "description": "Official US food-allergy and undeclared-allergen alerts. Not a Pakistan recall list.",
+      "filter_relevant_alerts": true
     },
     {
       "id": "pubmed",
