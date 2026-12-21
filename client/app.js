@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -153,7 +153,7 @@ function targetBlock(item, a) {
 }
 
 function detailView(item) {
-  const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id);
+  const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id), inPantry = state.pantry.includes(item.id);
   const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
   const photo = item.image_url
     ? `<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
@@ -314,11 +314,15 @@ function moreView() {
 }
 
 function lifeView() {
+  const pantry = state.pantry.map(id => state.db.items[id]).filter(Boolean);
   const saved = state.saved.map(id => state.db.items[id]).filter(Boolean);
   const shopping = state.shopping.map(id => state.db.items[id]).filter(Boolean);
   const services = state.db.services || [];
   const savedNews = (state.db.news || []).filter((n,i) => state.savedArticles.includes(n.id || n.url || String(i)));
-  return `<h2>${esc(t('lifeTitle'))}</h2><p class="muted">${esc(t('lifeIntro'))}</p><h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
+  return `<h2>${esc(t('lifeTitle'))}</h2><p class="muted">${esc(t('lifeIntro'))}</p>
+    <section class="pantry-section"><h3>${esc(t('pantryTitle'))}</h3><p class="muted">${esc(t('pantryIntro'))}</p>
+    ${pantry.length ? pantry.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-pantry="${esc(i.id)}">${esc(t('removePantry'))}</button></div>`).join('') : `<p class="muted">${esc(t('pantryEmpty'))}</p>`}</section>
+    <h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
     <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
     <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p><p class="muted">${esc(n.source_name || n.source || '')} · ${esc(fmtDate(n.date))}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
     <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
@@ -379,7 +383,8 @@ function renderChrome() {
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
-  $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${esc(t(l))}</button>`).join('');
+  const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
+  $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${primaryTab === k}">${esc(t(l))}</button>`).join('');
   const st = staleness(db);
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;
@@ -420,11 +425,11 @@ async function sync() {
   state.syncing = false; render();
 }
 
-const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, savedArticles: state.savedArticles, ack: state.ack });
+const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack });
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
@@ -432,6 +437,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
   if (el.dataset.list) { const i = state.shopping.indexOf(el.dataset.list); i < 0 ? state.shopping.push(el.dataset.list) : state.shopping.splice(i, 1); render(); return savePrefs(); }
+  if (el.dataset.pantry) { const i = state.pantry.indexOf(el.dataset.pantry); i < 0 ? state.pantry.push(el.dataset.pantry) : state.pantry.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
   if (el.dataset.tab) { state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
@@ -449,7 +455,7 @@ addEventListener('hashchange', renderView);
 // ---------- boot (offline-first: local copy first, network only to refresh) ----------
 (async function boot() {
   idb = await openDb();
-  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], shopping: prefs.shopping || [], savedArticles: prefs.savedArticles || [], ack: !!prefs.ack });
+  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], shopping: prefs.shopping || [], pantry: prefs.pantry || [], savedArticles: prefs.savedArticles || [], ack: !!prefs.ack });
   try { const r = await fetch('config.json'); if (r.ok) state.cfg = await r.json(); } catch {}
   state.db = await kvGet('db');
   if (!state.db) { state.db = await (await fetch('data/bundle.json')).json(); await kvSet('db', state.db); }
