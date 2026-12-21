@@ -81,3 +81,12 @@ bdi{unicode-bidi:isolate}
 @media(min-width:700px){.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-thumb,.image-placeholder{width:88px;height:88px;flex-basis:88px}}
 
 .brand-home{border:0;background:transparent;padding:0;text-align:start;color:inherit;cursor:pointer;font:inherit}.brand-home h1{font-size:1.15rem;margin:0}.brand-home p{margin:0;color:var(--muted);font-size:.85rem}
+
+/* Label photo input and on-device OCR results. */
+.scan-panel{margin:12px 0}
+.scan-photo{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);margin:10px 0}
+.scan-photo input{max-width:100%;font:inherit}
+.scan-text-label{display:flex;flex-direction:column;gap:8px;margin:12px 0;color:var(--muted)}
+.scan-text-label textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;line-height:1.5}
+.scan-hit{margin:8px 0}
+@media(min-width:820px){.scan-panel{padding:18px}}

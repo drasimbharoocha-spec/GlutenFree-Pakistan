@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.gradle/
+**/.gradle/
+local.properties
+**/build/
+*.jks
+*.keystore
+docs/review_records/
+dist/
+build/

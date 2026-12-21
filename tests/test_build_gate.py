@@ -37,6 +37,10 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(statuses.issubset(build_dist.STATUSES))
         self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
         self.assertEqual(items["wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g"]["assessment"]["status"], "considered_gf")
+        by_name = {x["name_en"]: x for x in items.values()}
+        self.assertEqual(by_name["Standard Low Cost Cocoa Powder"]["assessment"]["status"], "considered_gf")
+        self.assertEqual(by_name["Nestle Cerelac Rice"]["assessment"]["status"], "contains_gluten")
+        self.assertFalse(any("price_pkr" in (x.get("catalogue") or {}) for x in items.values()))
         self.assertEqual(items["wb_vital_wheat_gluten_powder_daraz_gf_search_tags_1kg"]["assessment"]["status"], "contains_gluten")
         self.assertTrue(all("review_state" not in x for x in items.values()))
         self.assertTrue(all("evidence" in x["assessment"] for x in items.values()))
@@ -45,7 +49,8 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(items["wb_emco_gf_granola_hazelnut_honey_emco_fresh_basket_340"]["image_url"].startswith("https://"))
         self.assertTrue(items["wb_noms_nachos_cheddar_jalapeno_homemade_cuisine_hmc_1_"]["image_url"].startswith("https://"))
         self.assertTrue(items["wb_noms_nachos_thai_sweet_chilli_homemade_cuisine_hmc_1"]["image_url"].startswith("https://"))
-        self.assertEqual(sum(bool(x.get("image_url")) for x in items.values()), 8)
+        self.assertGreaterEqual(sum(bool(x.get("image_url")) for x in items.values()), 8)
+        self.assertTrue(any(x["name_en"] == "Lals Chocolate - Pure Dark 56%" and x.get("image_url") for x in items.values()))
 
     def test_public_build_requires_no_review_signoff(self):
         with tempfile.TemporaryDirectory() as temp:

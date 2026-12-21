@@ -1,20 +1,18 @@
 [
   {
-    "id":"svc_tcs_next_day_delivery_outside_lahore_up_to_1_kg",
-    "name":"TCS Next Day Delivery (Outside Lahore)",
-    "provider":"Infinite Gluten Free",
-    "type":"delivery",
-    "pack":"Up to 1 kg",
-    "price_pkr":1000,
-    "note":"WhatsApp: 03219833933"
+    "id": "svc_tcs_next_day_delivery_outside_lahore_up_to_1_kg",
+    "name": "TCS Next Day Delivery (Outside Lahore)",
+    "provider": "Infinite Gluten Free",
+    "type": "delivery",
+    "pack": "Up to 1 kg",
+    "note": "WhatsApp: 03219833933"
   },
   {
-    "id":"svc_tcs_next_day_delivery_outside_lahore_up_to_2_kg",
-    "name":"TCS Next Day Delivery (Outside Lahore)",
-    "provider":"Infinite Gluten Free",
-    "type":"delivery",
-    "pack":"Up to 2 kg",
-    "price_pkr":1700,
-    "note":"WhatsApp: 03219833933"
+    "id": "svc_tcs_next_day_delivery_outside_lahore_up_to_2_kg",
+    "name": "TCS Next Day Delivery (Outside Lahore)",
+    "provider": "Infinite Gluten Free",
+    "type": "delivery",
+    "pack": "Up to 2 kg",
+    "note": "WhatsApp: 03219833933"
   }
 ]

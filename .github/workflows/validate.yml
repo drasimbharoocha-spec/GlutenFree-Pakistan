@@ -19,8 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Catalogue importer tests
-        run: python tests/test_build_gate.py
+      - name: Catalogue and Android shell tests
+        run: |
+          python tests/test_build_gate.py
+          python tests/test_android_project.py
       - name: Core tests and JavaScript syntax
         run: |
           node --test tests/core.test.mjs

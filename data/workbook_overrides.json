@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "name": "Daali Bajra Flour GF",
+      "brand": "Daali (Fresh Basket)",
+      "pack": "500g",
+      "sheet_label": "Dedicated GF",
+      "note": "Millet flour"
+    },
+    {
+      "name": "Standard Low Cost Cocoa Powder",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Pouch",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Liquid Chocolate Couverture",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Pouch",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Magnum Chocolate Couverture",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Pouch",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Premium Bitter Chocolate",
+      "brand": "The Chocolate Lab",
+      "pack": "2 kg Block",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Premium Chocolate (Dark, Milky & White)",
+      "brand": "The Chocolate Lab",
+      "pack": "2 kg Block",
+      "sheet_label": "Labeled GF",
+      "note": "Available in 3 flavors; locally manufactured"
+    },
+    {
+      "name": "Choco Paste",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Pouch",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Chocolate Chip (Dark & White)",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Pack",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Bunties",
+      "brand": "The Chocolate Lab",
+      "pack": "500 gm",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Vermicelli Sprinkles",
+      "brand": "The Chocolate Lab",
+      "pack": "500 gm",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured"
+    },
+    {
+      "name": "Topping and Filling (Imported, 2 Flavors)",
+      "brand": "The Chocolate Lab",
+      "pack": "1 kg Bucket",
+      "sheet_label": "Labeled GF",
+      "note": "Locally manufactured / imported range"
+    },
+    {
+      "name": "Nestle Cerelac Rice",
+      "brand": "Nestle",
+      "pack": "175g",
+      "sheet_label": "Not Gluten Free",
+      "note": "Verify wheat cross-contact"
+    }
+  ]
+}

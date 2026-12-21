@@ -5,12 +5,78 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenCheckAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], ack: false, cfg: {}, scan: null, msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['food','sectionFood'],['outlets','sectionOutlets'],['street','sectionStreet'],['meds','sectionMeds'],['scan','sectionScan'],['learn','sectionLearn'],['news','sectionNews'],['life','sectionLife']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
 const mailto = (subject, body) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.cfg.contact_email || '') ? `mailto:${state.cfg.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : null;
-const bdi = s => `<bdi>${esc(s)}</bdi>`;
+const bdi = s => \`<bdi>\${esc(s)}</bdi>\`;
+
+const OCR_SCRIPT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
+const OCR_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js';
+const OCR_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0';
+const OCR_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
+let ocrLibraryPromise = null;
+function loadOcrLibrary() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (ocrLibraryPromise) return ocrLibraryPromise;
+  ocrLibraryPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = OCR_SCRIPT; script.async = true; script.crossOrigin = 'anonymous';
+    script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('OCR library did not initialise.'));
+    script.onerror = () => reject(new Error('Could not load the OCR library.'));
+    document.head.appendChild(script);
+  });
+  return ocrLibraryPromise;
+}
+function normaliseOcrText(value) {
+  return String(value || '').normalize('NFKC').toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function findLabelIngredients(text) {
+  const haystack = \` \${normaliseOcrText(text)} \`;
+  const found = [];
+  for (const ingredient of Object.values(state.db?.ingredients || {})) {
+    const terms = [String(ingredient.canonical_name || '').replace(/_/g, ' '), ...(ingredient.aliases || [])];
+    const matches = [...new Set(terms.filter(term => {
+      const normalised = normaliseOcrText(term);
+      return normalised && haystack.includes(\` \${normalised} \`);
+    }))];
+    if (matches.length) found.push({ ingredient, matches });
+  }
+  return found.sort((a, b) => String(a.ingredient.canonical_name).localeCompare(String(b.ingredient.canonical_name)));
+}
+async function readLabelPhoto() {
+  const file = $('#labelPhoto')?.files?.[0];
+  if (!file) { state.ocrError = t('scanNoPhoto'); return renderView(); }
+  if (!navigator.onLine) { state.ocrError = t('scanNeedsInternet'); return renderView(); }
+  if (file.size > 15 * 1024 * 1024) { state.ocrError = t('scanOcrError'); return renderView(); }
+  state.ocrBusy = true; state.ocrProgress = 0; state.ocrText = ''; state.ocrHits = []; state.ocrError = '';
+  renderView();
+  let worker = null;
+  try {
+    const Tesseract = await loadOcrLibrary();
+    worker = await Tesseract.createWorker('eng', 1, {
+      workerPath: OCR_WORKER, corePath: OCR_CORE, langPath: OCR_LANG,
+      logger: message => {
+        if (message.status === 'recognizing text') {
+          state.ocrProgress = Math.round((message.progress || 0) * 100);
+          const progress = $('#ocrProgress');
+          if (progress) progress.textContent = \`\${state.ocrProgress}%\`;
+        }
+      }
+    });
+    const result = await worker.recognize(file);
+    state.ocrText = String(result?.data?.text || '').trim();
+    state.ocrHits = findLabelIngredients(state.ocrText);
+    if (!state.ocrText) state.ocrError = t('scanOcrError');
+  } catch {
+    state.ocrError = t('scanOcrError');
+  } finally {
+    if (worker) { try { await worker.terminate(); } catch {} }
+    state.ocrBusy = false; renderView();
+  }
+}
 // Pick Urdu text when in Urdu mode; otherwise fall back to English and say so (never silently).
 const loc = (o, f) => { const ur = o?.[f + '_ur']; return (state.lang === 'ur' && ur) ? { text: ur, fb: false } : { text: o?.[f], fb: state.lang === 'ur' && !!o?.[f] }; };
 const nm = o => (state.lang === 'ur' && o.name_ur) ? o.name_ur : o.name_en;
@@ -21,7 +87,7 @@ const mem = new Map();
 function openDb() {
   return new Promise(res => {
     try {
-      const r = indexedDB.open('glutencheck', 1);
+      const r = indexedDB.open('glutenfreepakistan', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
       r.onsuccess = () => res(r.result);
       r.onerror = () => res(null);
@@ -96,8 +162,7 @@ function detailView(item) {
   const med = ['medicine','cosmetic','personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
   const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
   const pack = meta.pack || item.variants?.[0]?.pack_size || '';
-  const price = meta.price_pkr != null ? `PKR ${esc(meta.price_pkr)}` : '';
-  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}${price ? `<dt>${esc(t('price'))}</dt><dd>${price}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
+  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
   const form = item.variants?.[0]?.formulation || item.formulation || {};
   const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
   const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
@@ -111,7 +176,7 @@ function detailView(item) {
     ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
     <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
     <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
-    ${(() => { const m = mailto(`GlutenCheck report: ${item.name_en} (${item.id})`, `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat is wrong:\n`); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('report'))}</a>` : ''; })()}</div>`;
+    ${(() => { const m = mailto(`Gluten Free Pakistan report: ${item.name_en} (${item.id})`, `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat is wrong:\n`); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('report'))}</a>` : ''; })()}</div>`;
 }
 
 function ingGuideCard(ing) {
@@ -129,7 +194,7 @@ function aboutView() {
     ${order.map(status => `<div class="card static"><div class="row">${badge(status)}</div><p>${esc(t('def_' + status))}</p></div>`).join('')}
     <h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p4'))}</li></ul>
     <h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p>
-    ${(() => { const m = mailto('GlutenCheck: report a problem or suggest a product', `Data version: ${state.db.version}\n\n`); return m ? `<p><a href="${esc(m)}">${esc(t('reportGeneral'))}</a></p>` : ''; })()}
+    ${(() => { const m = mailto('Gluten Free Pakistan: report a problem or suggest a product', `Data version: ${state.db.version}\n\n`); return m ? `<p><a href="${esc(m)}">${esc(t('reportGeneral'))}</a></p>` : ''; })()}
     <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p>`;
 }
 
@@ -193,14 +258,32 @@ function lifeView() {
   return `<h2>${esc(t('lifeTitle'))}</h2><h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
     <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
     <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
-    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)} · PKR ${esc(x.price_pkr)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
+    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
 }
 
 function scanView() {
   const sc = state.scan;
-  return `<h2>${esc(t('sectionScan'))}</h2><p class="muted">${esc(t('scanHelp'))}</p><div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
-    ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
-    <div class="banner">${esc(t('scannerRoadmap'))}</div>`;
+  const hits = state.ocrHits.map(hit => {
+    const ing = hit.ingredient;
+    const cls = { contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[ing.gluten_relevance] || 's-unverified';
+    return `<div class="card static scan-hit"><div class="row"><strong>${esc(String(ing.canonical_name || '').replace(/_/g, ' '))}</strong><span class="badge ${cls}">${esc(t('rel_' + ing.gluten_relevance))}</span></div><p class="muted">${esc(hit.matches.join(', '))}</p><p>${esc(state.lang === 'ur' && ing.note_ur ? ing.note_ur : (ing.note || ''))}</p></div>`;
+  }).join('');
+  return `<h2>${esc(t('sectionScan'))}</h2>
+    <section class="card static scan-panel">
+      <h3>${esc(t('scanBarcodeTitle'))}</h3><p class="muted">${esc(t('scanBarcodeHelp'))}</p>
+      <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
+      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
+    </section>
+    <section class="card static scan-panel">
+      <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
+      <label class="scan-photo"><span>${esc(t('scanPhoto'))}</span><input id="labelPhoto" type="file" accept="image/*" capture="environment"></label>
+      <button class="btn" data-ocr ${state.ocrBusy ? 'disabled' : ''}>${esc(state.ocrBusy ? t('scanReading') : t('scanRead'))}</button>
+      ${state.ocrBusy ? `<p id="ocrProgress" class="muted">${esc(t('scanProgress'))}: ${state.ocrProgress}%</p>` : ''}
+      ${state.ocrError ? `<div class="banner danger">${esc(state.ocrError)}</div>` : ''}
+      ${state.ocrText ? `<label class="scan-text-label">${esc(t('scanReview'))}<textarea id="ocrText" rows="7" dir="auto">${esc(state.ocrText)}</textarea></label><button class="btn ghost" data-check-ocr>${esc(t('scanCheckTerms'))}</button>` : ''}
+      ${hits ? `<h3>${esc(t('scanMatchesTitle'))}</h3>${hits}` : (state.ocrText ? `<div class="banner">${esc(t('scanNoMatches'))}</div>` : '')}
+      <div class="banner">${esc(t('scanOnlineOnly'))} ${esc(t('scanSafety'))}</div>
+    </section>`;
 }
 
 function renderView() {
@@ -277,7 +360,7 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-tab],[data-cat],[data-category-home],[data-scan],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
@@ -290,6 +373,8 @@ document.addEventListener('click', async e => {
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
   if (el.hasAttribute('data-scan')) { const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
+  if (el.hasAttribute('data-ocr')) return readLabelPhoto();
+  if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });

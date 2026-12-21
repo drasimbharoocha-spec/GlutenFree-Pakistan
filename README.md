@@ -1,39 +1,37 @@
-# GlutenCheck Pakistan
+# Gluten Free Pakistan
 
-An offline-first English/Urdu reference for gluten-related product information in Pakistan, with eight consumer sections: Food & Grocery Products; Restaurants & Outlets; Street Food & Market Food; Medicines & Personal Care; Product Scanner & Search; Learning & Recipes; News & Updates; and My Gluten-Free Life.
+An offline-first English/Urdu informational reference for gluten-free product and ingredient information in Pakistan. It includes eight consumer sections: Food & Grocery Products; Restaurants & Outlets; Street Food & Market Food; Medicines & Personal Care; Product Scanner & Search; Learning & Recipes; News & Updates; and My Gluten-Free Life.
 
 ## Five information statuses
 
 - `verified_gf` — Verified GF
-- `considered_gf` — Evidence-based
+- `considered_gf` — Evidence-based / Labeled GF
 - `conditional` — Conditional
 - `contains_gluten` — Contains gluten
 - `unverified` — Unverified
 
-The build does not require a physician, translator, or independent reviewer sign-off. Every listing is informational, not medical advice or a guarantee of safety. An exact current package and preparation conditions must still be checked. Unknown or conflicting evidence defaults to Unverified.
+**Labeled GF** means the manufacturer, package label or exact product listing identifies that product as gluten-free. It records the claim; it is not independent certification. A status applies to the exact listed item, not every product from the same brand.
+
+The app is informational, not medical advice or a guarantee of safety. Check the current pack, its allergen statement and cross-contact risk. Never stop prescribed medication because of an app listing.
 
 ## Data sources
 
-- `data/workbook_catalogue_*.json.gz`: the imported 246 catalogue/menu/warning rows from the master workbook.
-- `data/candidate_catalogue_*.json`: additional products, medicines and outlet research leads. Old research leads default to Unverified unless a specific source label supports another status.
-- `data/services.json`: delivery information, not a gluten-safety classification.
-- `scripts/build_dist.py`: merges the source catalogue and builds a deployable site without the old medical/Urdu approval gate.
+- `data/workbook_catalogue_*.json.gz`: the original master workbook plus the additional product rows gathered in the updated workbook.
+- `data/workbook_overrides.json`: status corrections from the user's latest edited workbook.
+- `data/candidate_catalogue_*.json`: earlier medicines and outlet research leads.
+- `data/services.json`: service details only; no prices are displayed.
 
-Workbook source labels are retained separately from the app status. The workbook's "Labeled GF" and "Dedicated GF" labels are mapped to Evidence-based, "Naturally GF" to Conditional, "Unsafe / Avoid" entries to Contains gluten, and unclear labels to Unverified. No workbook entry is labelled Verified GF because the workbook does not contain sufficient exact-pack evidence to meet that threshold.
+The application bundle does not expose retail prices. Exact ingredients, allergens, barcodes and pack photos are displayed only when they are recorded; missing information is not invented.
 
-## Images
+## Scan
 
-The app supports an exact product `image_url` and displays a clear placeholder when a matching package photo has not been sourced. Eight exact product images have been matched to their item/variant and have a linked image source. The master workbook itself does not contain embedded product photographs or usable image URLs. Its `Source Image` cells are text references, not image files; they are not treated as product photos. The remaining products still need exact packaging photos. Do not use generated or generic product pictures as substitutes for exact packaging.
+Barcode-number lookup is available offline when a matching barcode is in the catalogue. Online label scanning lets a user photograph or select an ingredient/allergen panel. A pinned OCR engine reads English text in the browser/on-device; the photo is not uploaded. The extracted text can be corrected and compared with the ingredient glossary. OCR is not a safety verdict. Urdu OCR and camera barcode recognition are not part of this first release.
 
 ## Build
 
 ```bash
-python3 scripts/build_dist.py --channel preview --out dist
-python3 scripts/build_dist.py --channel public --site-url https://OWNER.github.io/REPOSITORY/ --out dist
+python scripts/build_dist.py --channel public --site-url https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/ --out dist
+python scripts/build_apk_assets.py --dist dist
 ```
 
-The public build only needs a valid reports email and an HTTPS site URL. The build outputs `dist/` with a static offline-capable web app. The Android WebView shell remains a separate packaging step.
-
-## Current limitations
-
-Manual barcode-number lookup works; camera barcode capture and package OCR are not implemented. OCR must only extract label text; it must never assign a status. News appears when sourced news records are added. Notifications, account sync, full admin editorial screens, and the research/monitoring engine remain future work. The optional Supabase schema is not currently connected to the consumer app.
+The Pages workflow deploys the website once GitHub Pages is enabled with **Source: GitHub Actions**. The APK workflow produces a TEST APK on pushes to `main`; a signed release requires a private keystore and GitHub Actions secrets. Do not publish a TEST APK.

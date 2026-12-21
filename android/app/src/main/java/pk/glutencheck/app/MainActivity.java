@@ -10,6 +10,8 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -22,6 +24,8 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
 
     private WebView web;
+    private static final int FILE_CHOOSER_REQUEST_CODE = 41;
+    private ValueCallback<Uri[]> fileChooserCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +45,25 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " GlutenCheckAndroid/1");
+        s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
+
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
+                fileChooserCallback = callback;
+                Intent picker = params.createIntent();
+                picker.setType("image/*");
+                try {
+                    startActivityForResult(Intent.createChooser(picker, "Choose label photo"), FILE_CHOOSER_REQUEST_CODE);
+                    return true;
+                } catch (ActivityNotFoundException ignored) {
+                    fileChooserCallback = null;
+                    callback.onReceiveValue(null);
+                    return false;
+                }
+            }
+        });
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -78,6 +100,17 @@ public class MainActivity extends Activity {
             web.restoreState(savedInstanceState);
         } else {
             web.loadUrl(START_URL);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != FILE_CHOOSER_REQUEST_CODE) return;
+        Uri selected = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+        if (fileChooserCallback != null) {
+            fileChooserCallback.onReceiveValue(selected == null ? null : new Uri[]{selected});
+            fileChooserCallback = null;
         }
     }
 

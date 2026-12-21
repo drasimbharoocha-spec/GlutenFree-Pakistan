@@ -121,7 +121,7 @@ def build_catalogue_records(brands):
         photo = image_map.get(rid) or {}
         if photo.get("source_url"):
             catalogue_sources.append(["Product photo source", photo["source_url"]])
-        item["catalogue"] = {"pack":r.get("pack") or "", "price_pkr":r.get("price_pkr"),
+        item["catalogue"] = {"pack":r.get("pack") or "",
             "source_sheet":r.get("sheet") or "", "source_label":label, "note":note,
             "sources":catalogue_sources, "source_image_ref":r.get("source_image_ref") or "",
             "photo_note":photo.get("note") or ""}
@@ -142,6 +142,37 @@ def build_catalogue_records(brands):
         natural_keys.add(key)
         imported += 1
 
+    # Apply exact status corrections from the user's latest edited workbook.
+    overrides_path = ROOT / "data/workbook_overrides.json"
+    if overrides_path.exists():
+        overrides = json.loads(overrides_path.read_text(encoding="utf-8")).get("records", [])
+        applied = 0
+        for override in overrides:
+            matches = []
+            for item in items.values():
+                brand_name = (brands.get(item.get("brand_id")) or {}).get("name", "")
+                if (norm(item.get("name_en")) == norm(override.get("name"))
+                    and norm((item.get("catalogue") or {}).get("pack")) == norm(override.get("pack"))
+                    and norm(brand_name) == norm(override.get("brand"))):
+                    matches.append(item)
+            if len(matches) != 1:
+                print(f"WARN : workbook override matched {len(matches)} items: {override.get('name')} / {override.get('pack')}")
+                continue
+            item = matches[0]
+            label = override.get("sheet_label") or ""
+            status = status_from_label(label)
+            assessment = item.get("assessment") or {}
+            assessment["status"] = status
+            assessment["rationale"] = override.get("note") or assessment.get("rationale")
+            assessment["conditions"] = override.get("note") if status == "conditional" else None
+            assessment["evidence"] = ([{"type":"other",
+                "title":f"Latest master workbook label: {label}. This records the source claim; it is not independent certification.",
+                "url":None}] if status != "unverified" else [])
+            item["assessment"] = assessment
+            item["catalogue"]["source_label"] = label
+            item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")
+            applied += 1
+        print(f"Applied {applied} latest-workbook status corrections.")
     print(f"Loaded {imported} source catalogue records; skipped {skipped} duplicates; total items {len(items)}.")
     return items
 
@@ -183,6 +214,8 @@ def main(argv=None):
         {"medical":False, "urdu":False, "statement":{}}, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
     services_path = ROOT / "data/services.json"
     bundle["services"] = json.loads(services_path.read_text(encoding="utf-8")) if services_path.exists() else []
+    for service in bundle["services"]:
+        service.pop("price_pkr", None)
 
     out = Path(a.out)
     if out.exists():

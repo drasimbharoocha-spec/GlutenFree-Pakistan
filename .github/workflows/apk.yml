@@ -1,0 +1,67 @@
+name: Build Gluten Free Pakistan APK
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KIND: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' && 'release' || 'test' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build public catalogue
+        run: python scripts/build_dist.py --channel public --site-url 'https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/' --out dist
+      - name: Package offline web app into Android assets
+        run: python scripts/build_apk_assets.py --dist dist
+      - name: Prepare release signing key
+        if: startsWith(github.ref, 'refs/tags/v') && env.KIND == 'release'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/gf-pakistan-release.jks"
+          echo "GC_KEYSTORE_FILE=$RUNNER_TEMP/gf-pakistan-release.jks" >> "$GITHUB_ENV"
+          echo "GC_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "GC_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "GC_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+      - name: Build signed release APK
+        if: startsWith(github.ref, 'refs/tags/v') && env.KIND == 'release'
+        run: gradle -p android --no-daemon app:assembleRelease
+      - name: Build TEST APK
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') || env.KIND != 'release' }}
+        run: gradle -p android --no-daemon app:assembleDebug
+      - name: Prepare APK and checksum
+        shell: bash
+        run: |
+          mkdir -p artifact
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$KIND" == "release" ]]; then
+            cp android/app/build/outputs/apk/release/app-release.apk artifact/GlutenFreePakistan.apk
+          else
+            cp android/app/build/outputs/apk/debug/app-debug.apk artifact/GlutenFreePakistan-TEST.apk
+            echo 'TEST APK — not for public release' > artifact/TEST-APK.txt
+          fi
+          sha256sum artifact/*.apk > artifact/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gluten-free-pakistan-apk
+          path: artifact/
+          if-no-files-found: error

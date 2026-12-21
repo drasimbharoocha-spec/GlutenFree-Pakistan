@@ -28,7 +28,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual([a.get(ANDROID + "name") for a in acts[0].find("intent-filter").findall("action")], ["android.intent.action.MAIN"])
         self.assertEqual(len(self.app.findall("service") + self.app.findall("receiver") + self.app.findall("provider")), 0)
     def test_label_uses_placeholder_so_test_builds_are_distinguishable(self):
-        self.assertEqual(self.app.get(ANDROID + "label"), "${appLabel}"); self.assertIn("'GlutenFree Pakistan TEST'", GRADLE)
+        self.assertEqual(self.app.get(ANDROID + "label"), "${appLabel}"); self.assertIn("'Gluten Free Pakistan TEST'", GRADLE)
     def test_icons_exist_at_every_density(self):
         from PIL import Image
         for d, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
@@ -42,6 +42,10 @@ class Security(unittest.TestCase):
             self.assertNotIn(never, JAVA, never)
     def test_other_sites_never_load_inside_the_app(self):
         self.assertIn("HOST.equals(uri.getHost())", JAVA); self.assertRegex(JAVA, r"return true;\s+// everything else is blocked")
+    def test_webview_can_select_an_ingredient_label_photo(self):
+        self.assertIn("setWebChromeClient", JAVA)
+        self.assertIn("onShowFileChooser", JAVA)
+        self.assertIn("FILE_CHOOSER_REQUEST_CODE", JAVA)
     def test_gradle_has_no_secrets_and_sane_levels(self):
         self.assertNotRegex(GRADLE, r"(storePassword|keyPassword)\s+['\"]"); self.assertIn("System.getenv('GC_KEYSTORE_PASSWORD')", GRADLE)
         self.assertGreaterEqual(int(re.search(r"minSdk (\d+)", GRADLE).group(1)), 24); self.assertGreaterEqual(int(re.search(r"targetSdk (\d+)", GRADLE).group(1)), 35)
@@ -60,18 +64,20 @@ JAVAC = subprocess.run(["java", "--list-modules"], capture_output=True, text=Tru
 class Compile(unittest.TestCase):
     STUBS = {
      "android/content/Context.java": "package android.content; public class Context {}",
-     "android/content/Intent.java": "package android.content; public class Intent { public static final String ACTION_VIEW=\"v\"; public Intent(String a, android.net.Uri u){} }",
+     "android/content/Intent.java": "package android.content; public class Intent { public static final String ACTION_VIEW=\"v\"; public Intent(String a, android.net.Uri u){} public Intent setType(String t){return this;} public static Intent createChooser(Intent i, CharSequence t){return i;} public android.net.Uri getData(){return null;} }",
      "android/content/ActivityNotFoundException.java": "package android.content; public class ActivityNotFoundException extends RuntimeException {}",
      "android/net/Uri.java": "package android.net; public class Uri { public String getHost(){return null;} public String getScheme(){return null;} }",
      "android/os/Bundle.java": "package android.os; public class Bundle {}",
-     "android/app/Activity.java": "package android.app; public class Activity extends android.content.Context { protected void onCreate(android.os.Bundle b){} protected void onSaveInstanceState(android.os.Bundle b){} public void onBackPressed(){} public void setContentView(android.view.View v){} public void startActivity(android.content.Intent i){} }",
+     "android/app/Activity.java": "package android.app; public class Activity extends android.content.Context { public static final int RESULT_OK=-1; protected void onCreate(android.os.Bundle b){} protected void onSaveInstanceState(android.os.Bundle b){} protected void onActivityResult(int r,int c,android.content.Intent i){} public void onBackPressed(){} public void setContentView(android.view.View v){} public void startActivity(android.content.Intent i){} public void startActivityForResult(android.content.Intent i,int r){} }",
      "android/view/WindowInsets.java": "package android.view; public class WindowInsets { public int getSystemWindowInsetLeft(){return 0;} public int getSystemWindowInsetTop(){return 0;} public int getSystemWindowInsetRight(){return 0;} public int getSystemWindowInsetBottom(){return 0;} }",
      "android/view/View.java": "package android.view; public class View { public interface OnApplyWindowInsetsListener { WindowInsets onApplyWindowInsets(View v, WindowInsets i); } public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l){} public void setPadding(int a,int b,int c,int d){} }",
      "android/webkit/WebResourceRequest.java": "package android.webkit; public interface WebResourceRequest { android.net.Uri getUrl(); }",
+     "android/webkit/ValueCallback.java": "package android.webkit; public interface ValueCallback<T> { void onReceiveValue(T value); }",
+     "android/webkit/WebChromeClient.java": "package android.webkit; public class WebChromeClient { public static class FileChooserParams { public android.content.Intent createIntent(){return new android.content.Intent(\"GET_CONTENT\", null);} } public boolean onShowFileChooser(WebView v, ValueCallback<android.net.Uri[]> c, FileChooserParams p){return false;} }",
      "android/webkit/WebResourceResponse.java": "package android.webkit; public class WebResourceResponse {}",
      "android/webkit/WebSettings.java": "package android.webkit; public abstract class WebSettings { public static final int MIXED_CONTENT_NEVER_ALLOW=1; public abstract void setJavaScriptEnabled(boolean b); public abstract void setDomStorageEnabled(boolean b); public abstract void setAllowFileAccess(boolean b); public abstract void setAllowContentAccess(boolean b); public abstract void setMixedContentMode(int m); public abstract String getUserAgentString(); public abstract void setUserAgentString(String s); }",
      "android/webkit/WebViewClient.java": "package android.webkit; public class WebViewClient { public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r){return null;} public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){return false;} }",
-     "android/webkit/WebView.java": "package android.webkit; public class WebView extends android.view.View { public WebView(android.content.Context c){} public WebSettings getSettings(){return null;} public void setWebViewClient(WebViewClient c){} public void loadUrl(String u){} public void restoreState(android.os.Bundle b){} public void saveState(android.os.Bundle b){} public boolean canGoBack(){return false;} public void goBack(){} }",
+     "android/webkit/WebView.java": "package android.webkit; public class WebView extends android.view.View { public WebView(android.content.Context c){} public WebSettings getSettings(){return null;} public void setWebViewClient(WebViewClient c){} public void setWebChromeClient(WebChromeClient c){} public void loadUrl(String u){} public void restoreState(android.os.Bundle b){} public void saveState(android.os.Bundle b){} public boolean canGoBack(){return false;} public void goBack(){} }",
      "androidx/webkit/WebViewAssetLoader.java": "package androidx.webkit; public final class WebViewAssetLoader { public interface PathHandler {} public static final class AssetsPathHandler implements PathHandler { public AssetsPathHandler(android.content.Context c){} } public static final class Builder { public Builder setDomain(String d){return this;} public Builder addPathHandler(String p, PathHandler h){return this;} public WebViewAssetLoader build(){return null;} } public android.webkit.WebResourceResponse shouldInterceptRequest(android.net.Uri u){return null;} }",
     }
     def compile(self, java_source):
