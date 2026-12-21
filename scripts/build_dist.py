@@ -29,6 +29,59 @@ def gate(channel, site, review):
             blockers.append("config/review.json: public_statement_en/ur are empty. Users must be told, in both languages, who reviewed the content (or that the reviewer asked not to be named).")
     return blockers
 
+def load_candidate_items(brands):
+    """Load research/workbook records as explicit pending-review candidates.
+    Candidate records never receive a safety verdict and remain visible as pending.
+    """
+    cols = ["id","name","type","category","brand","pack","group","sheet","sheet_label","sheet_type","note","sources","aliases","cities","outlet"]
+    items = {}
+    for path in sorted((ROOT / "data").glob("candidate_catalogue_*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("schema_version") != 1:
+            raise ValueError(f"{path}: unsupported candidate schema")
+        for raw in payload.get("records", []):
+            r = dict(zip(payload.get("columns", cols), raw)) if isinstance(raw, list) else raw
+            rid, name = r.get("id"), r.get("name")
+            if not rid or not name:
+                raise ValueError(f"{path}: candidate requires id and name")
+            brand_name = (r.get("brand") or "").strip()
+            brand_id = None
+            if brand_name:
+                brand_id = "b_" + re.sub(r"[^a-z0-9]+", "_", brand_name.lower()).strip("_")[:48]
+                brands.setdefault(brand_id, {"id": brand_id, "name": brand_name, "name_ur": None})
+            item = {
+                "id": rid, "item_type": r.get("type") or "food_product",
+                "category": r.get("category") or "food", "version": 1,
+                "name_en": name, "name_ur": None,
+                "aliases": r.get("aliases") or [], "description": "",
+                "review_state": "pending",
+                "candidate": {
+                    "group": r.get("group") or "product",
+                    "pack": r.get("pack") or "",
+                    "source_sheet": r.get("sheet") or "",
+                    "source_label": r.get("sheet_label") or "",
+                    "source_type": r.get("sheet_type") or "",
+                    "note": r.get("note") or "",
+                    "sources": r.get("sources") or []
+                },
+                "variants": []
+            }
+            if brand_id: item["brand_id"] = brand_id
+            if r.get("cities"): item["cities"] = r["cities"]
+            outlet = r.get("outlet")
+            if outlet:
+                if isinstance(outlet, list):
+                    business, branch, address, shared = (outlet + [None] * 4)[:4]
+                    item["outlet"] = {"business": business or brand_name, "branch": branch or "",
+                                      "address": address or "", "shared_equipment": True if shared == "yes" else False if shared == "no" else None}
+                elif isinstance(outlet, dict):
+                    item["outlet"] = outlet
+            if rid in items:
+                raise ValueError(f"duplicate candidate id: {rid}")
+            items[rid] = item
+    return items
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", choices=["dev", "preview", "public"], required=True)
@@ -53,6 +106,10 @@ def main(argv=None):
         items, brands, errors, warnings, audit = import_records.run(a.reviewed_dir, a.policy, today)
         for e in errors: blockers.append("record error: " + e)
         sample, cursor = False, 0
+    if a.channel != "dev":
+        candidate_items = load_candidate_items(brands)
+        items.update(candidate_items)
+        print(f"Loaded {len(candidate_items)} pending-review candidate records (no safety verdicts).")
     for w in warnings: print("WARN :", w)
     if blockers:
         for b in blockers: print("BLOCKED:", b)
