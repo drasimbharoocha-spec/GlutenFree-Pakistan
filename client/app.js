@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -17,6 +17,10 @@ const OCR_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.
 const OCR_CORE = 'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0';
 const OCR_LANG = 'https://tessdata.projectnaptha.com/4.0.0';
 let ocrLibraryPromise = null;
+const BARCODE_SCRIPT = 'https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/umd/zxing-browser.min.js';
+let barcodeLibraryPromise = null;
+let barcodeReader = null;
+let barcodeControls = null;
 function loadOcrLibrary() {
   if (window.Tesseract) return Promise.resolve(window.Tesseract);
   if (ocrLibraryPromise) return ocrLibraryPromise;
@@ -28,6 +32,67 @@ function loadOcrLibrary() {
     document.head.appendChild(script);
   });
   return ocrLibraryPromise;
+}
+function loadBarcodeLibrary() {
+  if (window.ZXingBrowser) return Promise.resolve(window.ZXingBrowser);
+  if (barcodeLibraryPromise) return barcodeLibraryPromise;
+  barcodeLibraryPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = BARCODE_SCRIPT; script.async = true; script.crossOrigin = 'anonymous';
+    script.onload = () => window.ZXingBrowser ? resolve(window.ZXingBrowser) : reject(new Error('Barcode scanner did not initialise.'));
+    script.onerror = () => reject(new Error('Could not load the barcode scanner.'));
+    document.head.appendChild(script);
+  });
+  return barcodeLibraryPromise;
+}
+function stopBarcodeScan(render = true) {
+  try { barcodeControls?.stop?.(); } catch {}
+  try { barcodeReader?.reset?.(); } catch {}
+  barcodeControls = null;
+  barcodeReader = null;
+  if (state.barcodeScanning) state.barcodeScanning = false;
+  if (render && state.tab === 'scan') renderView();
+}
+async function startBarcodeScan() {
+  if (state.barcodeBusy || state.barcodeScanning) return;
+  state.barcodeBusy = true; state.barcodeError = ''; renderView();
+  try {
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Camera access is not available in this browser context.');
+    const ZXing = await loadBarcodeLibrary();
+    const Reader = ZXing.BrowserMultiFormatReader;
+    if (!Reader) throw new Error('Barcode reader is unavailable.');
+    state.barcodeScanning = true;
+    state.barcodeBusy = false;
+    renderView();
+    const video = $('#barcodeVideo');
+    if (!video) throw new Error('Camera preview could not be opened.');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('autoplay', '');
+    video.muted = true;
+    barcodeReader = new Reader();
+    barcodeControls = await barcodeReader.decodeFromVideoDevice(undefined, video, result => {
+      if (!result || !state.barcodeScanning) return;
+      const raw = String(result.getText?.() || result.text || '');
+      const digits = raw.replace(/\D/g, '');
+      if (!/^\d{8,14}$/.test(digits)) {
+        state.barcodeError = t('scanNotProductBarcode');
+        const message = $('#barcodeCameraMessage');
+        if (message) message.textContent = state.barcodeError;
+        return;
+      }
+      stopBarcodeScan(false);
+      state.scan = { code: digits, hit: lookupBarcode(state.db, digits) };
+      state.barcodeError = '';
+      renderView();
+    });
+  } catch (error) {
+    state.barcodeBusy = false;
+    state.barcodeScanning = false;
+    const message = String(error?.message || '');
+    state.barcodeError = /denied|permission|notallowed/i.test(message) ? t('scanCameraDenied')
+      : /notfound|notavailable|device/i.test(message) ? t('scanCameraUnavailable') : t('scanCameraError');
+    renderView();
+  }
 }
 function normaliseOcrText(value) {
   return String(value || '').normalize('NFKC').toLocaleLowerCase()
@@ -336,9 +401,18 @@ function scanView() {
     const cls = { contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[ing.gluten_relevance] || 's-unverified';
     return `<div class="card static scan-hit"><div class="row"><strong>${esc(String(ing.canonical_name || '').replace(/_/g, ' '))}</strong><span class="badge ${cls}">${esc(t('rel_' + ing.gluten_relevance))}</span></div><p class="muted">${esc(hit.matches.join(', '))}</p><p>${esc(state.lang === 'ur' && ing.note_ur ? ing.note_ur : (ing.note || ''))}</p></div>`;
   }).join('');
-  return `<h2>${esc(t('sectionScan'))}</h2>
-    <section class="card static scan-panel">
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('scanEyebrow'))}</p><h2>${esc(t('sectionScan'))}</h2><p>${esc(t('scanIntro'))}</p></section>
+    <section class="card static scan-panel barcode-panel">
       <h3>${esc(t('scanBarcodeTitle'))}</h3><p class="muted">${esc(t('scanBarcodeHelp'))}</p>
+      <div class="barcode-camera">
+        <video id="barcodeVideo" ${state.barcodeScanning ? '' : 'hidden'} muted playsinline></video>
+        ${state.barcodeScanning ? `<div class="camera-guide" aria-hidden="true"></div>` : ''}
+      </div>
+      <div class="row camera-actions">
+        <button class="btn" data-start-barcode ${state.barcodeScanning || state.barcodeBusy ? 'disabled' : ''}>${esc(state.barcodeBusy ? t('scanCameraStarting') : t('scanCameraStart'))}</button>
+        ${state.barcodeScanning ? `<button class="btn ghost" data-stop-barcode>${esc(t('scanCameraStop'))}</button>` : ''}
+      </div>
+      <p id="barcodeCameraMessage" class="muted" role="status">${esc(state.barcodeError || (state.barcodeScanning ? t('scanCameraAim') : t('scanCameraPrivacy')))}</p>
       <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
       ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
     </section>
@@ -430,10 +504,10 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
-  if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
+  if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
   if (el.dataset.open) { location.hash = '#/item/' + encodeURIComponent(el.dataset.open); return; }
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
@@ -441,10 +515,12 @@ document.addEventListener('click', async e => {
   if (el.dataset.pantry) { const i = state.pantry.indexOf(el.dataset.pantry); i < 0 ? state.pantry.push(el.dataset.pantry) : state.pantry.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
-  if (el.dataset.tab) { state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
+  if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
+  if (el.hasAttribute('data-stop-barcode')) return stopBarcodeScan();
+  if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
