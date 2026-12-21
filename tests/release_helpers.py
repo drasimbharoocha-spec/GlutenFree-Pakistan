@@ -25,5 +25,5 @@ def make_release(tmp, records, version, channel="preview", review=None, site=Non
     (tmp / "review.json").write_text(json.dumps(review or {"medical_review_complete": False, "urdu_review_complete": False, "medical_reviewers": [], "urdu_reviewers": [], "reviewed_on": None}))
     out = out or tmp / "dist"
     code = build_dist.main(["--channel", channel, "--out", str(out), "--site", str(tmp / "site.json"), "--review", str(tmp / "review.json"),
-                            "--reviewed-dir", str(tmp / "reviewed"), "--version", str(version), "--today", "2026-12-15"])
+                            "--version", str(version)])
     return code, Path(out)

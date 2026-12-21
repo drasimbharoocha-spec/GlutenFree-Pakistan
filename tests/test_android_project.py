@@ -1,7 +1,7 @@
 """Checks for the Android shell that need no Android SDK.
 LIMIT (stated plainly): nothing here builds or runs an APK. The Java is compile-checked against hand-written stand-ins for the Android API
 (my belief about the real signatures), which catches typos and logic slips, NOT API mismatches. The first real build happens in GitHub Actions."""
-import json, re, shutil, subprocess, tempfile, unittest, io, contextlib
+import json, re, shutil, subprocess, tempfile, unittest, io, contextlib, struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from release_helpers import *
@@ -30,9 +30,12 @@ class Manifest(unittest.TestCase):
     def test_label_uses_placeholder_so_test_builds_are_distinguishable(self):
         self.assertEqual(self.app.get(ANDROID + "label"), "${appLabel}"); self.assertIn("'Gluten Free Pakistan TEST'", GRADLE)
     def test_icons_exist_at_every_density(self):
-        from PIL import Image
+        png_signature = b"\\x89PNG\\r\\n\\x1a\\n"
         for d, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
-            self.assertEqual(Image.open(SRC / f"res/mipmap-{d}/ic_launcher.png").size, (px, px), d)
+            data = (SRC / f"res/mipmap-{d}/ic_launcher.png").read_bytes()
+            self.assertTrue(data.startswith(png_signature), d)
+            width, height = struct.unpack(">II", data[16:24])
+            self.assertEqual((width, height), (px, px), d)
 
 class Security(unittest.TestCase):
     def test_webview_is_locked_down(self):
