@@ -25,7 +25,13 @@ The application bundle does not expose retail prices. Exact ingredients, allerge
 
 ## Scan
 
-Barcode-number lookup is available offline when a matching barcode is in the catalogue. Online label scanning lets a user photograph or select an ingredient/allergen panel. A pinned OCR engine reads English text in the browser/on-device; the photo is not uploaded. The extracted text can be corrected and compared with the ingredient glossary. OCR is not a safety verdict. Urdu OCR and camera barcode recognition are not part of this first release.
+The scanner supports both manual barcode entry and live camera barcode reading. Camera access is requested only after the user taps **Scan barcode with camera**. On Android, the WebView permission handler accepts only the app's own HTTPS asset origin and only the video-capture permission; it does not grant microphone access. Scanning stops when the user leaves the scan screen or backgrounds the app.
+
+The camera is analysed locally. A recognised EAN/UPC-style product number is checked against the local catalogue for an exact variant. A match opens the corresponding catalogue record and its existing evidence status; an unknown number remains unknown. It does not automatically query a third-party product database or infer safety from the barcode.
+
+Online label scanning lets a user photograph or select an ingredient/allergen panel. A pinned OCR engine reads English text in the browser/on-device; the photo is not uploaded. The extracted text can be corrected and compared with the ingredient glossary. OCR is not a safety verdict. Urdu OCR is not included.
+
+The camera barcode reader uses the MIT-licensed `@zxing/browser` 0.2.1 package, loaded only when the user starts camera scanning. The app otherwise does not initialise the camera.
 
 ## News and source policy
 
