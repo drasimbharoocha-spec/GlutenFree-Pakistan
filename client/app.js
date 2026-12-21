@@ -317,6 +317,43 @@ function learnView() {
       <a class="learn-card" href="https://www.beyondceliac.org/celiac-disease/newly-diagnosed/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('livingGlutenFree'))}</strong><span>${esc(t('livingGlutenFreeDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
       <a class="learn-card" href="https://www.coeliac.org.uk/information-and-support/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('coeliacGuidance'))}</strong><span>${esc(t('coeliacGuidanceDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
     </div>
+    <section class="guide-library">
+      <h3>${esc(t('quickGuidesTitle'))}</h3><p class="muted">${esc(t('quickGuidesIntro'))}</p>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideGrainsTitle'))}</strong><span>${esc(t('guideGrainsIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideGrainsBody'))}</p><p class="muted">${esc(t('guideNaturallyBody'))}</p>
+          <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">${esc(t('sourceNiddk'))} ↗</a>
+          <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
+        </div>
+      </details>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideLabelsTitle'))}</strong><span>${esc(t('guideLabelsIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideLabelsBody'))}</p><p class="muted">${esc(t('guideCountryCaution'))}</p>
+          <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
+          <a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/food-and-drink-information/how-to-read-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCoeliacUK'))} ↗</a>
+        </div>
+      </details>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideCrossTitle'))}</strong><span>${esc(t('guideCrossIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideCrossBody'))}</p>
+          <a href="https://celiac.org/what-is-gluten/sources-of-gluten/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
+        </div>
+      </details>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideEatingOutTitle'))}</strong><span>${esc(t('guideEatingOutIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideEatingOutBody'))}</p><p class="muted">${esc(t('guideMealIdeas'))}</p></div>
+      </details>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideOatsTitle'))}</strong><span>${esc(t('guideOatsIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideOatsBody'))}</p>
+          <a href="https://celiac.org/gluten-free-living/gluten-free-foods/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
+        </div>
+      </details>
+      <details class="guide-accordion">
+        <summary><strong>${esc(t('guideSubstitutionsTitle'))}</strong><span>${esc(t('guideSubstitutionsIntro'))}</span></summary>
+        <div class="guide-body"><p>${esc(t('guideSubstitutionsBody'))}</p><p class="muted">${esc(t('guideCornFlourCaution'))}</p></div>
+      </details>
+    </section>
     <section class="card static learning-map">
       <h3>${esc(t('pakistanKitchen'))}</h3><p class="muted">${esc(t('pakistanKitchenIntro'))}</p>
       <ul class="plain"><li>${esc(t('kitchenFlours'))}</li><li>${esc(t('kitchenBreads'))}</li><li>${esc(t('kitchenDesserts'))}</li><li>${esc(t('kitchenSpices'))}</li><li>${esc(t('kitchenStreetFood'))}</li><li>${esc(t('kitchenEatingOut'))}</li></ul>
