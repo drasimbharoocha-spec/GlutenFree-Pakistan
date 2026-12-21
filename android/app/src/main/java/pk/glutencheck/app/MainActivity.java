@@ -1,8 +1,10 @@
 package pk.glutencheck.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebResourceRequest;
@@ -11,6 +13,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 
 import androidx.webkit.WebViewAssetLoader;
@@ -25,7 +28,9 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private static final int FILE_CHOOSER_REQUEST_CODE = 41;
+    private static final int CAMERA_PERMISSION_REQUEST_CODE = 42;
     private ValueCallback<Uri[]> fileChooserCallback;
+    private PermissionRequest pendingCameraRequest;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +53,40 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
 
         web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                // Only our bundled app origin may request camera access, and only for video capture.
+                Uri origin = request.getOrigin();
+                String[] resources = request.getResources();
+                if (origin == null
+                        || !"https".equals(origin.getScheme())
+                        || !HOST.equals(origin.getHost())
+                        || resources == null
+                        || resources.length != 1
+                        || !PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(resources[0])) {
+                    request.deny();
+                    return;
+                }
+
+                if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                    return;
+                }
+
+                if (pendingCameraRequest != null) {
+                    pendingCameraRequest.deny();
+                }
+                pendingCameraRequest = request;
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST_CODE);
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingCameraRequest == request) {
+                    pendingCameraRequest = null;
+                }
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
@@ -101,6 +140,39 @@ public class MainActivity extends Activity {
         } else {
             web.loadUrl(START_URL);
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != CAMERA_PERMISSION_REQUEST_CODE) return;
+
+        PermissionRequest pending = pendingCameraRequest;
+        pendingCameraRequest = null;
+        if (pending == null) return;
+
+        Uri origin = pending.getOrigin();
+        boolean trustedOrigin = origin != null
+                && "https".equals(origin.getScheme())
+                && HOST.equals(origin.getHost());
+        boolean granted = grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED
+                && checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+
+        if (trustedOrigin && granted) {
+            pending.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        } else {
+            pending.deny();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (pendingCameraRequest != null) {
+            pendingCameraRequest.deny();
+            pendingCameraRequest = null;
+        }
+        super.onDestroy();
     }
 
     @Override
