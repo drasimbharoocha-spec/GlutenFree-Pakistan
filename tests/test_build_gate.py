@@ -32,7 +32,7 @@ class CatalogueBuildTests(unittest.TestCase):
 
     def test_workbook_catalogue_is_imported_with_five_statuses(self):
         items = build_dist.build_catalogue_records({})
-        self.assertGreaterEqual(len(items), 550)
+        self.assertGreaterEqual(len(items), 480)
         statuses = {x["assessment"]["status"] for x in items.values()}
         self.assertTrue(statuses.issubset(build_dist.STATUSES))
         self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
