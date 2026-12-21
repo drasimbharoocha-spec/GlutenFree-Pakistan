@@ -40,7 +40,8 @@ const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidd
 function card(item) {
   const s = summarize(item);
   let badges;
-  if (s.kind === 'withdrawn') badges = wBadge();
+  if (item.review_state === 'pending') badges = `<span class="badge s-unverified"><span class="ic" aria-hidden="true">⌛</span>${esc(t('reviewPending'))}</span>`;
+  else if (s.kind === 'withdrawn') badges = wBadge();
   else if (s.kind === 'varies') {
     badges = `<span class="badge s-unverified"><span class="ic" aria-hidden="true">≠</span>${esc(t('varies'))}</span>` +
       allAssessed(item).map(a => `<span class="muted">${esc(country(a.variant?.manufacturing_country))}</span>${badge(displayStatus(item, a.variant).status, true)}`).join('');
@@ -90,9 +91,17 @@ function detailView(item) {
      <dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
   const itemWarn = item.withdrawn ? `<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>` : '';
   const med = ['medicine', 'cosmetic', 'personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
+  const candidate = item.review_state === 'pending' ? item.candidate || {} : null;
+  const candidatePanel = candidate ? `<div class="banner"><strong>${esc(t('reviewPending'))}</strong><p>${esc(t('candidateNoVerdict'))}</p>
+    ${candidate.pack ? `<p><strong>${esc(t('pack'))}:</strong> ${esc(candidate.pack)}</p>` : ''}
+    ${candidate.source_sheet ? `<p class="muted">${esc(t('candidateSource'))}: ${esc(candidate.source_sheet)}</p>` : ''}
+    ${candidate.source_label ? `<p class="muted">${esc(t('candidateOriginalLabel'))}: ${esc(candidate.source_label)} (${esc(t('notAssessment'))})</p>` : ''}
+    ${candidate.note ? `<p>${esc(candidate.note)}</p>` : ''}
+    ${candidate.sources?.length ? `<p><strong>${esc(t('evidence'))}:</strong></p><ul class="plain">${candidate.sources.map(u => `<li><a href="${esc(Array.isArray(u) ? u[1] : u)}" target="_blank" rel="noopener noreferrer">${esc(Array.isArray(u) ? u[0] : u)}</a></li>`).join('')}</ul>` : ''}
+  </div>` : '';
   return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
     <h2>${esc(nm(item))}</h2><p class="muted">${esc(t('type_' + item.item_type))}${brand ? ' · ' + esc(state.lang === 'ur' ? brand.name_ur || brand.name : brand.name) : ''}</p>
-    ${itemWarn}${med}${out}${allAssessed(item).map(a => targetBlock(item, a)).join('')}
+    ${itemWarn}${med}${out}${candidatePanel}${candidate ? '' : allAssessed(item).map(a => targetBlock(item, a)).join('')}
     <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
     ${(() => { const m = mailto(`GlutenCheck report: ${item.name_en} (${item.id})`, `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat is wrong:\n`); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('report'))}</a>` : ''; })()}</div>`;
 }
