@@ -27,6 +27,25 @@ The application bundle does not expose retail prices. Exact ingredients, allerge
 
 Barcode-number lookup is available offline when a matching barcode is in the catalogue. Online label scanning lets a user photograph or select an ingredient/allergen panel. A pinned OCR engine reads English text in the browser/on-device; the photo is not uploaded. The extracted text can be corrected and compared with the ingredient glossary. OCR is not a safety verdict. Urdu OCR and camera barcode recognition are not part of this first release.
 
+## News and source policy
+
+The News & Updates section is built from a source registry in `data/news_sources.json`.
+The Pages workflow refreshes selected public feeds daily and on each deployment:
+
+- Pakistan: DRAP medicine recalls and rapid alerts; Punjab Food Authority alerts; Sindh Food Authority press releases; NIH Pakistan Public Health Bulletin.
+- Celiac organisations and research: Celiac Disease Foundation and PubMed search results; Beyond Celiac research news; Coeliac UK food alerts.
+- International product and food safety notices: US FDA food-safety and food-allergy feeds; Gluten-Free Certification Organization safety alerts.
+
+Only concise headlines, short summaries, dates and links are included. Full articles are not republished.
+US and UK alerts are clearly marked by market and must not be interpreted as Pakistani recall notices. DRAP notices concern medicines, not food. Community reports are reserved for separately identified, source-checked submissions; they are not mixed into official alerts.
+
+## User functions and current boundaries
+
+The mobile navigation prioritises Home, Products, Eat, Scan and More. The More area retains street-food/market guidance, medicines and personal care, ingredient guidance, learning, news, saved products and the household pantry.
+Users can keep an on-device pantry and shopping list, save products and articles, search exact catalogue entries, use manual barcode-number lookup, and read English ingredient-label text from a selected photo. The OCR image is processed on-device and is not uploaded.
+The product-change link opens an email draft and asks the reporter to attach the current label or menu evidence. It is not yet a server-side moderation queue.
+The ingredient substitution calculator and full image-based product/variant recognition remain roadmap items: substitutions must be tested per recipe, and a product photograph must not be mistaken for exact pack identity.
+
 ## Build
 
 ```bash
