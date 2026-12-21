@@ -176,7 +176,8 @@ function detailView(item) {
     ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
     <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
     <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
-    ${(() => { const m = mailto(`Gluten Free Pakistan report: ${item.name_en} (${item.id})`, `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat is wrong:\n`); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('report'))}</a>` : ''; })()}</div>`;
+    <button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button>
+    ${(() => { const body = `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`; const m = mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`, body); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>` : ''; })()}</div>`;
 }
 
 function ingGuideCard(ing) {
