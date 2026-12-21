@@ -19,7 +19,12 @@ def quiet(fn, *a, **k):
 
 class Manifest(unittest.TestCase):
     def setUp(self): self.m = ET.parse(SRC / "AndroidManifest.xml").getroot(); self.app = self.m.find("application")
-    def test_only_internet_permission(self): self.assertEqual([p.get(ANDROID + "name") for p in self.m.findall("uses-permission")], ["android.permission.INTERNET"])
+    def test_network_and_on_demand_camera_permissions_only(self): self.assertEqual([p.get(ANDROID + "name") for p in self.m.findall("uses-permission")], ["android.permission.INTERNET", "android.permission.CAMERA"])
+    def test_camera_is_optional_for_devices_without_camera(self):
+        features = self.m.findall("uses-feature")
+        self.assertEqual(len(features), 1)
+        self.assertEqual(features[0].get(ANDROID + "name"), "android.hardware.camera.any")
+        self.assertEqual(features[0].get(ANDROID + "required"), "false")
     def test_privacy_and_transport_flags(self):
         self.assertEqual(self.app.get(ANDROID + "allowBackup"), "false"); self.assertEqual(self.app.get(ANDROID + "usesCleartextTraffic"), "false")
         self.assertIsNone(self.app.get(ANDROID + "debuggable"))
@@ -43,6 +48,15 @@ class Security(unittest.TestCase):
             self.assertNotIn(never, JAVA, never)
     def test_other_sites_never_load_inside_the_app(self):
         self.assertIn("HOST.equals(uri.getHost())", JAVA); self.assertRegex(JAVA, r"return true;\s+// everything else is blocked")
+    def test_camera_permission_is_narrowly_scoped(self):
+        self.assertIn("onPermissionRequest", JAVA)
+        self.assertIn("onPermissionRequestCanceled", JAVA)
+        self.assertIn('!"https".equals(origin.getScheme())', JAVA)
+        self.assertIn("HOST.equals(origin.getHost())", JAVA)
+        self.assertIn("resources.length != 1", JAVA)
+        self.assertIn("PermissionRequest.RESOURCE_VIDEO_CAPTURE", JAVA)
+        self.assertIn("pending.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE})", JAVA)
+        self.assertIn("pending.deny()", JAVA)
     def test_webview_can_select_an_ingredient_label_photo(self):
         self.assertIn("setWebChromeClient", JAVA)
         self.assertIn("onShowFileChooser", JAVA)
@@ -64,17 +78,20 @@ JAVAC = subprocess.run(["java", "--list-modules"], capture_output=True, text=Tru
 @unittest.skipUnless("jdk.compiler" in JAVAC, "no Java compiler module")
 class Compile(unittest.TestCase):
     STUBS = {
+     "android/Manifest.java": "package android; public final class Manifest { public static final class permission { public static final String CAMERA = \"android.permission.CAMERA\"; } }",
      "android/content/Context.java": "package android.content; public class Context {}",
+     "android/content/pm/PackageManager.java": "package android.content.pm; public final class PackageManager { public static final int PERMISSION_GRANTED = 0; }",
      "android/content/Intent.java": "package android.content; public class Intent { public static final String ACTION_VIEW=\"v\"; public Intent(String a, android.net.Uri u){} public Intent setType(String t){return this;} public static Intent createChooser(Intent i, CharSequence t){return i;} public android.net.Uri getData(){return null;} }",
      "android/content/ActivityNotFoundException.java": "package android.content; public class ActivityNotFoundException extends RuntimeException {}",
      "android/net/Uri.java": "package android.net; public class Uri { public String getHost(){return null;} public String getScheme(){return null;} }",
+     "android/webkit/PermissionRequest.java": "package android.webkit; public abstract class PermissionRequest { public static final String RESOURCE_VIDEO_CAPTURE = \"android.webkit.resource.VIDEO_CAPTURE\"; public abstract android.net.Uri getOrigin(); public abstract String[] getResources(); public abstract void grant(String[] r); public abstract void deny(); }",
      "android/os/Bundle.java": "package android.os; public class Bundle {}",
-     "android/app/Activity.java": "package android.app; public class Activity extends android.content.Context { public static final int RESULT_OK=-1; protected void onCreate(android.os.Bundle b){} protected void onSaveInstanceState(android.os.Bundle b){} protected void onActivityResult(int r,int c,android.content.Intent i){} public void onBackPressed(){} public void setContentView(android.view.View v){} public void startActivity(android.content.Intent i){} public void startActivityForResult(android.content.Intent i,int r){} }",
+     "android/app/Activity.java": "package android.app; public class Activity extends android.content.Context { public static final int RESULT_OK=-1; protected void onCreate(android.os.Bundle b){} protected void onSaveInstanceState(android.os.Bundle b){} protected void onActivityResult(int r,int c,android.content.Intent i){} protected void onDestroy(){} public void onRequestPermissionsResult(int r,String[] p,int[] g){} public int checkSelfPermission(String p){return 0;} public void requestPermissions(String[] p,int r){} public void onBackPressed(){} public void setContentView(android.view.View v){} public void startActivity(android.content.Intent i){} public void startActivityForResult(android.content.Intent i,int r){} }",
      "android/view/WindowInsets.java": "package android.view; public class WindowInsets { public int getSystemWindowInsetLeft(){return 0;} public int getSystemWindowInsetTop(){return 0;} public int getSystemWindowInsetRight(){return 0;} public int getSystemWindowInsetBottom(){return 0;} }",
      "android/view/View.java": "package android.view; public class View { public interface OnApplyWindowInsetsListener { WindowInsets onApplyWindowInsets(View v, WindowInsets i); } public void setOnApplyWindowInsetsListener(OnApplyWindowInsetsListener l){} public void setPadding(int a,int b,int c,int d){} }",
      "android/webkit/WebResourceRequest.java": "package android.webkit; public interface WebResourceRequest { android.net.Uri getUrl(); }",
      "android/webkit/ValueCallback.java": "package android.webkit; public interface ValueCallback<T> { void onReceiveValue(T value); }",
-     "android/webkit/WebChromeClient.java": "package android.webkit; public class WebChromeClient { public static class FileChooserParams { public android.content.Intent createIntent(){return new android.content.Intent(\"GET_CONTENT\", null);} } public boolean onShowFileChooser(WebView v, ValueCallback<android.net.Uri[]> c, FileChooserParams p){return false;} }",
+     "android/webkit/WebChromeClient.java": "package android.webkit; public class WebChromeClient { public void onPermissionRequest(PermissionRequest r){} public void onPermissionRequestCanceled(PermissionRequest r){} public static class FileChooserParams { public android.content.Intent createIntent(){return new android.content.Intent(\"GET_CONTENT\", null);} } public boolean onShowFileChooser(WebView v, ValueCallback<android.net.Uri[]> c, FileChooserParams p){return false;} }",
      "android/webkit/WebResourceResponse.java": "package android.webkit; public class WebResourceResponse {}",
      "android/webkit/WebSettings.java": "package android.webkit; public abstract class WebSettings { public static final int MIXED_CONTENT_NEVER_ALLOW=1; public abstract void setJavaScriptEnabled(boolean b); public abstract void setDomStorageEnabled(boolean b); public abstract void setAllowFileAccess(boolean b); public abstract void setAllowContentAccess(boolean b); public abstract void setMixedContentMode(int m); public abstract String getUserAgentString(); public abstract void setUserAgentString(String s); }",
      "android/webkit/WebViewClient.java": "package android.webkit; public class WebViewClient { public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r){return null;} public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){return false;} }",
