@@ -71,6 +71,11 @@ class CatalogueBuildTests(unittest.TestCase):
             self.assertEqual(bundle["version"],4242)
             self.assertGreaterEqual(len(bundle["items"]),246)
             self.assertEqual(len(bundle["services"]),2)
+            self.assertIsInstance(bundle.get("news"), list)
+            self.assertIsInstance(bundle.get("news_sources"), list)
+            self.assertGreaterEqual(len(bundle["news_sources"]), 10)
+            config = json.loads((out / "config.json").read_text(encoding="utf-8"))
+            self.assertEqual(config["remote_base"], "https://example.org/gf/")
             self.assertFalse(bundle["review"]["medical"])
             self.assertTrue((out / "index.html").exists())
 
