@@ -208,3 +208,14 @@ footer p{font-size:.8rem;line-height:1.55}
  .news-region{background:#26332c;color:var(--muted)}
  .empty{background:#17231d}
 }
+
+
+/* Live barcode camera preview. The video element exists only on the scanner screen. */
+.barcode-camera{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:300px;margin:10px 0;border-radius:16px;background:#111c17;border:1px solid var(--line)}
+.barcode-camera video{display:block;width:100%;height:100%;object-fit:cover}
+.barcode-camera video[hidden]{display:none!important}
+.camera-guide{position:absolute;inset:26% 9%;border:2px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,.22);pointer-events:none}
+.camera-actions{margin:8px 0}
+.barcode-panel .searchrow{grid-template-columns:minmax(0,1fr) auto}
+.barcode-panel .searchrow .btn{white-space:nowrap}
+@media(max-width:390px){.barcode-panel .searchrow{grid-template-columns:minmax(0,1fr) auto}.barcode-panel .searchrow .btn{padding-inline:12px}}
