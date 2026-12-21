@@ -10,7 +10,7 @@ const SECTION_TABS = [['food','sectionFood'],['outlets','sectionOutlets'],['stre
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
 const mailto = (subject, body) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.cfg.contact_email || '') ? `mailto:${state.cfg.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : null;
-const bdi = s => \`<bdi>\${esc(s)}</bdi>\`;
+const bdi = s => `<bdi>${esc(s)}</bdi>`;
 
 const OCR_SCRIPT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
 const OCR_WORKER = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js';
@@ -34,13 +34,13 @@ function normaliseOcrText(value) {
     .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 function findLabelIngredients(text) {
-  const haystack = \` \${normaliseOcrText(text)} \`;
+  const haystack = ` ${normaliseOcrText(text)} `;
   const found = [];
   for (const ingredient of Object.values(state.db?.ingredients || {})) {
     const terms = [String(ingredient.canonical_name || '').replace(/_/g, ' '), ...(ingredient.aliases || [])];
     const matches = [...new Set(terms.filter(term => {
       const normalised = normaliseOcrText(term);
-      return normalised && haystack.includes(\` \${normalised} \`);
+      return normalised && haystack.includes(` ${normalised} `);
     }))];
     if (matches.length) found.push({ ingredient, matches });
   }
@@ -62,7 +62,7 @@ async function readLabelPhoto() {
         if (message.status === 'recognizing text') {
           state.ocrProgress = Math.round((message.progress || 0) * 100);
           const progress = $('#ocrProgress');
-          if (progress) progress.textContent = \`\${state.ocrProgress}%\`;
+          if (progress) progress.textContent = `${state.ocrProgress}%`;
         }
       }
     });
