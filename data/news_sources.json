@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "drap",
+      "name": "Drug Regulatory Authority of Pakistan (DRAP)",
+      "url": "https://www.dra.gov.pk/safety-information/product-recalls/rapid-alert-system/",
+      "region": "Pakistan",
+      "delivery": "manual",
+      "category": "regulatory_alert",
+      "description": "Official medicine recalls and rapid alerts from Pakistan. These notices concern therapeutic goods, not food products."
+    },
+    {
+      "id": "pfa",
+      "name": "Punjab Food Authority — Alerts",
+      "url": "https://pfa.gop.pk/category/alerts/",
+      "region": "Pakistan · Punjab",
+      "delivery": "manual",
+      "category": "food_safety",
+      "description": "Official food-safety enforcement and public alerts for Punjab. Not a celiac-specific feed."
+    },
+    {
+      "id": "sfa",
+      "name": "Sindh Food Authority — Press Releases",
+      "url": "https://sfa.gos.pk/press-release.php",
+      "region": "Pakistan · Sindh",
+      "delivery": "manual",
+      "category": "food_safety",
+      "description": "Official public updates from the Sindh Food Authority, relevant to Karachi and Sindh food businesses."
+    },
+    {
+      "id": "nih_phb",
+      "name": "National Institutes of Health Pakistan — Public Health Bulletin",
+      "url": "https://www.nih.org.pk/phb/weekly-bulletin",
+      "region": "Pakistan",
+      "delivery": "manual",
+      "category": "general",
+      "description": "Weekly public-health surveillance and outbreak bulletin; useful health context, not specifically about gluten or celiac disease."
+    },
+    {
+      "id": "cdf",
+      "name": "Celiac Disease Foundation — News",
+      "url": "https://celiac.org/news/",
+      "feed_url": "https://celiac.org/?format=feed&type=rss",
+      "region": "International",
+      "region_key": "INTL",
+      "delivery": "feed",
+      "category": "research",
+      "description": "Celiac-focused research, education and advocacy. Overseas developments need local context."
+    },
+    {
+      "id": "beyond_celiac",
+      "name": "Beyond Celiac — Research News",
+      "url": "https://www.beyondceliac.org/research/research-news/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Research news reviewed by its science team; source site also provides a free monthly newsletter."
+    },
+    {
+      "id": "coeliac_uk",
+      "name": "Coeliac UK — Food Alerts",
+      "url": "https://www.coeliac.org.uk/food-alerts/",
+      "region": "International · United Kingdom",
+      "region_key": "UK",
+      "delivery": "manual",
+      "category": "recalls",
+      "description": "Food and allergy alerts, including gluten-related recalls, compiled for the UK market. UK stock notices do not automatically apply in Pakistan."
+    },
+    {
+      "id": "gfco",
+      "name": "Gluten-Free Certification Organization — Safety Alerts",
+      "url": "https://gfco.org/safety-alerts/",
+      "region": "International",
+      "region_key": "INTL",
+      "delivery": "manual",
+      "category": "food_safety",
+      "description": "Certification-program safety notices. Country, certification and exact product variant must be checked."
+    },
+    {
+      "id": "fda_food_safety",
+      "name": "US FDA — Food Safety",
+      "url": "https://www.fda.gov/food/recalls-outbreaks-emergencies",
+      "feed_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/FoodSafety/rss.xml",
+      "region": "United States",
+      "region_key": "US",
+      "delivery": "feed",
+      "category": "food_safety",
+      "description": "Official US food-safety alerts and recalls, including allergen issues. These apply to US-market distribution unless a product is also sold locally."
+    },
+    {
+      "id": "fda_allergies",
+      "name": "US FDA — Food Allergies",
+      "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
+      "feed_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/food-allergies/rss.xml",
+      "region": "United States",
+      "region_key": "US",
+      "delivery": "feed",
+      "category": "food_safety",
+      "description": "Official US food-allergy and undeclared-allergen alerts. Not a Pakistan recall list."
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed — Celiac and Gluten-Free Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28celiac+disease%29+OR+%28coeliac+disease%29",
+      "region": "International",
+      "region_key": "INTL",
+      "delivery": "feed",
+      "category": "research",
+      "description": "Searches the US National Library of Medicine research index for recent celiac and gluten-free diet literature."
+    }
+  ]
+}
