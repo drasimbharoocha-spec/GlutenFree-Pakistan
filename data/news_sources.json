@@ -110,6 +110,26 @@
       "delivery": "feed",
       "category": "research",
       "description": "Searches the US National Library of Medicine research index for recent celiac and gluten-free diet literature."
+    },
+    {
+      "id": "karachi_celiac_society",
+      "name": "Karachi Celiac Society",
+      "url": "https://www.karachiceliacsociety.org/",
+      "region": "Pakistan · Karachi",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Karachi-based patient community focused on celiac awareness, education and practical support. Community information is not product-level safety verification."
+    },
+    {
+      "id": "pakistani_celiac_society",
+      "name": "Pakistani Celiac Society",
+      "url": "https://celiac.com.pk/en/main-page/",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Pakistan-based volunteer society with English and Urdu educational resources and patient/family support."
     }
   ]
 }
