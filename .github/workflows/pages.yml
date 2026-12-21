@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *' # 08:17 Asia/Karachi
 
 permissions:
   contents: read
@@ -21,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Refresh selected news sources
+        run: python scripts/update_news.py
       - name: Build public site
         run: python scripts/build_dist.py --channel public --site-url 'https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/' --out dist
       - uses: actions/upload-pages-artifact@v3
