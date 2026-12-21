@@ -79,6 +79,14 @@ class CatalogueBuildTests(unittest.TestCase):
             self.assertFalse(bundle["review"]["medical"])
             self.assertTrue((out / "index.html").exists())
 
+    def test_scanner_camera_is_explicit_and_exact_variant_only(self):
+        app = (ROOT / "client/app.js").read_text(encoding="utf-8")
+        self.assertIn("@zxing/browser@0.2.1", app)
+        self.assertIn("data-start-barcode", app)
+        self.assertIn("lookupBarcode(state.db, digits)", app)
+        self.assertIn("stopBarcodeScan(false)", app)
+        self.assertIn("document.hidden", app)
+        self.assertIn("scanNotProductBarcode", app)
     def test_preview_contact_email_is_the_only_preview_gate(self):
         self.assertTrue(any("contact_email" in x for x in build_dist.gate("preview", {"contact_email":""})))
         self.assertEqual(build_dist.gate("preview", {"contact_email":"test@example.org"}), [])
