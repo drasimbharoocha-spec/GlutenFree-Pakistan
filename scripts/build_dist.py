@@ -61,6 +61,7 @@ def build_catalogue_records(brands):
                      "medicine":"medicine", "cosmetic":"cosmetics", "personal_care":"personal_care", "ingredient":"spices"}
     items = {}
     natural_keys = set()
+    natural_index = {}
     image_path = ROOT / "data/product_images.json"
     image_map = json.loads(image_path.read_text(encoding="utf-8")) if image_path.exists() else {}
     merged = [(r, True) for r in load_source_records()] + [(r, False) for r in load_legacy_records()]
@@ -77,8 +78,20 @@ def build_catalogue_records(brands):
         if category not in categories or itype not in categories[category]["applies_to"]:
             category = type_fallback[itype]
         pack_value = r.get("pack") or ""
-        key = (norm(name), norm(itype), norm(category), norm(r.get("brand")), norm(pack_value))
+        # Product identity is exact name + type + brand + pack; category is taxonomy,
+        # not identity. Keep the first workbook placement and merge an exact photo from duplicate leads.
+        key = (norm(name), norm(itype), norm(r.get("brand")), norm(pack_value))
         if rid in items or key in natural_keys:
+            existing = items.get(rid) or items.get(natural_index.get(key))
+            duplicate_photo = image_map.get(rid) or {}
+            if existing and duplicate_photo.get("image_url") and not existing.get("image_url"):
+                existing["image_url"] = duplicate_photo["image_url"]
+            if existing and duplicate_photo.get("source_url"):
+                sources = existing.get("catalogue", {}).setdefault("sources", [])
+                entry = ["Product photo source", duplicate_photo["source_url"]]
+                if entry not in sources: sources.append(entry)
+                if duplicate_photo.get("note"):
+                    existing["catalogue"]["photo_note"] = duplicate_photo["note"]
             skipped += 1
             continue
 
@@ -140,6 +153,7 @@ def build_catalogue_records(brands):
                 item["outlet"] = outlet
         items[rid] = item
         natural_keys.add(key)
+        natural_index[key] = rid
         imported += 1
 
     # Apply exact status corrections from the user's latest edited workbook.
@@ -155,22 +169,22 @@ def build_catalogue_records(brands):
                     and norm((item.get("catalogue") or {}).get("pack")) == norm(override.get("pack"))
                     and norm(brand_name) == norm(override.get("brand"))):
                     matches.append(item)
-            if len(matches) != 1:
-                print(f"WARN : workbook override matched {len(matches)} items: {override.get('name')} / {override.get('pack')}")
+            if not matches:
+                print(f"WARN : workbook override matched 0 items: {override.get('name')} / {override.get('pack')}")
                 continue
-            item = matches[0]
             label = override.get("sheet_label") or ""
             status = status_from_label(label)
-            assessment = item.get("assessment") or {}
-            assessment["status"] = status
-            assessment["rationale"] = override.get("note") or assessment.get("rationale")
-            assessment["conditions"] = override.get("note") if status == "conditional" else None
-            assessment["evidence"] = ([{"type":"other",
-                "title":f"Latest master workbook label: {label}. This records the source claim; it is not independent certification.",
-                "url":None}] if status != "unverified" else [])
-            item["assessment"] = assessment
-            item["catalogue"]["source_label"] = label
-            item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")
+            for item in matches:
+                assessment = item.get("assessment") or {}
+                assessment["status"] = status
+                assessment["rationale"] = override.get("note") or assessment.get("rationale")
+                assessment["conditions"] = override.get("note") if status == "conditional" else None
+                assessment["evidence"] = ([{"type":"other",
+                    "title":f"Latest master workbook label: {label}. This records the source claim; it is not independent certification.",
+                    "url":None}] if status != "unverified" else [])
+                item["assessment"] = assessment
+                item["catalogue"]["source_label"] = label
+                item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")
             applied += 1
         print(f"Applied {applied} latest-workbook status corrections.")
     print(f"Loaded {imported} source catalogue records; skipped {skipped} duplicates; total items {len(items)}.")
