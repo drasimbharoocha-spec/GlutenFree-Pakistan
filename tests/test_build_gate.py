@@ -43,7 +43,9 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(items["wb_organic_gluten_free_flour_organic_reana_foods_daraz_"]["image_url"].startswith("https://"))
         self.assertTrue(items["wb_cake_rusk_original_nutri_gluten_naheed_165g_8_pk"]["image_url"].startswith("https://"))
         self.assertTrue(items["wb_emco_gf_granola_hazelnut_honey_emco_fresh_basket_340"]["image_url"].startswith("https://"))
-        self.assertEqual(sum(bool(x.get("image_url")) for x in items.values()), 6)
+        self.assertTrue(items["wb_noms_nachos_cheddar_jalapeno_homemade_cuisine_hmc_1_"]["image_url"].startswith("https://"))
+        self.assertTrue(items["wb_noms_nachos_thai_sweet_chilli_homemade_cuisine_hmc_1"]["image_url"].startswith("https://"))
+        self.assertEqual(sum(bool(x.get("image_url")) for x in items.values()), 8)
 
     def test_public_build_requires_no_review_signoff(self):
         with tempfile.TemporaryDirectory() as temp:

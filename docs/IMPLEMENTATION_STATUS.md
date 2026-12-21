@@ -30,7 +30,7 @@ Workbook status mapping: 152 Evidence-based, 20 Conditional, 6 Contains gluten, 
 
 ## Product image status
 
-Six product photos are currently linked to matching item/variant records (Reana Organic+ flour 1 kg, Nutri Gluten Plain Cake Rusk 165 g, Emco GF Nuts & Honey Granola 340 g, Lals Pure Dark 56% 85 g, Lals Orange Dark 56%, and Prospan Cough Syrup 120 ml). The uploaded workbook has no embedded images; most products therefore still show a clear placeholder until the exact package photo is sourced and matched. The app does not use generic or AI-generated packages.
+Eight product photos are currently linked to matching item/variant records (Reana Organic+ flour 1 kg, Nutri Gluten Plain Cake Rusk 165 g, Emco GF Nuts & Honey Granola 340 g, Noms Nachos Cheddar Jalapeño 64 g, Noms Nachos Thai Sweet Chilli 64 g, Lals Pure Dark 56% 85 g, Lals Orange Dark 56%, and Prospan Cough Syrup 120 ml). The uploaded workbook has no embedded images; most products therefore still show a clear placeholder until the exact package photo is sourced and matched. The app does not use generic or AI-generated packages.
 
 ## Validation
 

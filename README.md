@@ -23,7 +23,7 @@ Workbook source labels are retained separately from the app status. The workbook
 
 ## Images
 
-The app supports an exact product `image_url` and displays a clear placeholder when a matching package photo has not been sourced. Six exact product images have been matched to their item/variant and have a linked image source. The master workbook itself does not contain embedded product photographs or usable image URLs. Its `Source Image` cells are text references, not image files; they are not treated as product photos. The remaining products still need exact packaging photos. Do not use generated or generic product pictures as substitutes for exact packaging.
+The app supports an exact product `image_url` and displays a clear placeholder when a matching package photo has not been sourced. Eight exact product images have been matched to their item/variant and have a linked image source. The master workbook itself does not contain embedded product photographs or usable image URLs. Its `Source Image` cells are text references, not image files; they are not treated as product photos. The remaining products still need exact packaging photos. Do not use generated or generic product pictures as substitutes for exact packaging.
 
 ## Build
 
