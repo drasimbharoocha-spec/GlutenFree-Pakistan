@@ -5,8 +5,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
-const SECTION_TABS = [['food','sectionFood'],['outlets','sectionOutlets'],['street','sectionStreet'],['meds','sectionMeds'],['scan','sectionScan'],['learn','sectionLearn'],['news','sectionNews'],['life','sectionLife']];
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
 const mailto = (subject, body) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.cfg.contact_email || '') ? `mailto:${state.cfg.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : null;
@@ -210,11 +210,17 @@ function homeView() {
   const cats = Object.values(state.db.categories).filter(c => Object.values(state.db.items).some(i => i.category === c.id));
   const recent = Object.values(state.db.items).filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
     .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
-  return `<section class="hero"><p class="eyebrow">PAKISTAN · ${esc(t('heroCountry'))}</p><h2>${esc(t('tagline'))}</h2><p>${esc(t('heroIntro'))}</p></section>
-    <div class="quick-grid">${quick.map(([tab,key]) => `<button class="quick-card" data-tab="${tab}"><strong>${esc(t(key))}</strong><span>${esc(t(key + 'Desc'))}</span></button>`).join('')}</div>
-    <h2>${esc(t('browseCategories'))}</h2><div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}">${esc(nm(c))}</button>`).join('')}</div>
-    <div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(recent.length ? t('datedUpdates') : t('noDatedUpdates'))}</span></div>
-    ${recent.length ? recent.map(card).join('') : `<div class="empty">${esc(t('noDatedUpdates'))}</div>`}
+  return `<section class="hero">
+      <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
+      <h2>${esc(t('homeLead'))}</h2>
+      <p>${esc(t('homeDesc'))}</p>
+    </section>
+    <h2 class="section-title">${esc(t('startWith'))}</h2>
+    <div class="quick-grid">${quick.map(([tab,key]) => `<button class="quick-card" data-tab="${tab}"><strong>${esc(t(key))}</strong><span>${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
+    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}">${esc(nm(c))}</button>`).join('')}</div>
+    ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
+    <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
 }
 
@@ -237,17 +243,74 @@ function categoryChips(tab) {
 }
 
 function learnView() {
-  return `<h2>${esc(t('learnTitle'))}</h2><p>${esc(t('learnIntro'))}</p>
-    <button class="card" data-tab="ing"><strong>${esc(t('ingredientGuide'))}</strong><p class="muted">${esc(t('ingredientGuideDesc'))}</p></button>
-    <div class="card static"><strong>${esc(t('recipeGuide'))}</strong><p>${esc(t('recipeGuideDesc'))}</p></div>
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('learnEyebrow'))}</p>
+    <h2>${esc(t('learnTitle'))}</h2><p>${esc(t('learnIntro'))}</p></section>
+    <div class="learn-grid">
+      <button class="learn-card" data-tab="ing"><strong>${esc(t('ingredientGuide'))}</strong><span>${esc(t('ingredientGuideDesc'))}</span><span class="linkbtn">${esc(t('openGuide'))} →</span></button>
+      <a class="learn-card" href="https://celiac.org/about-celiac-disease/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('celiacBasics'))}</strong><span>${esc(t('celiacBasicsDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
+      <a class="learn-card" href="https://www.beyondceliac.org/celiac-disease/newly-diagnosed/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('livingGlutenFree'))}</strong><span>${esc(t('livingGlutenFreeDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
+      <a class="learn-card" href="https://www.coeliac.org.uk/information-and-support/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('coeliacGuidance'))}</strong><span>${esc(t('coeliacGuidanceDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
+    </div>
+    <section class="card static learning-map">
+      <h3>${esc(t('pakistanKitchen'))}</h3><p class="muted">${esc(t('pakistanKitchenIntro'))}</p>
+      <ul class="plain"><li>${esc(t('kitchenFlours'))}</li><li>${esc(t('kitchenBreads'))}</li><li>${esc(t('kitchenDesserts'))}</li><li>${esc(t('kitchenSpices'))}</li><li>${esc(t('kitchenStreetFood'))}</li><li>${esc(t('kitchenEatingOut'))}</li></ul>
+    </section>
+    <section class="card static learning-map">
+      <h3>${esc(t('everydayLiving'))}</h3><p class="muted">${esc(t('everydayLivingIntro'))}</p>
+      <ul class="plain"><li>${esc(t('livingLabels'))}</li><li>${esc(t('livingCrossContact'))}</li><li>${esc(t('livingKitchen'))}</li><li>${esc(t('livingSchoolTravel'))}</li><li>${esc(t('livingExposure'))}</li><li>${esc(t('livingFollowUp'))}</li></ul>
+    </section>
+    <div class="banner">${esc(t('substitutionNote'))}</div>
     <div class="banner">${esc(t('ocrRule'))}</div>
-    <h2>${esc(t('emergencyInfo'))}</h2><p>${esc(t('emergencyInfoText'))}</p>`;
+    <h3>${esc(t('emergencyInfo'))}</h3><p>${esc(t('emergencyInfoText'))}</p>`;
 }
 
 function newsView() {
   const news = state.db.news || [];
-  return `<h2>${esc(t('newsTitle'))}</h2><p class="muted">${esc(t('newsIntro'))}</p>` +
-    (news.length ? news.map((n,i) => { const id=n.id || n.url || String(i); const saved=state.savedArticles.includes(id); return `<article class="card static"><h3>${esc(n.title_en || n.title || '')}</h3><p>${esc(n.summary_en || n.summary || '')}</p><p class="muted">${esc(n.source || '')} · ${esc(n.date || '')}</p>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))}</a>` : ''}<p><button class="linkbtn" data-save-article="${esc(id)}">${esc(saved ? t('removeArticle') : t('saveArticle'))}</button></p></article>`; }).join('') : `<div class="empty">${esc(t('noNewsYet'))}</div>`);
+  const sources = state.db.news_sources || [];
+  const filters = [['all','newsAll'],['pakistan','newsPakistan'],['research','newsResearch'],['recalls','newsRecalls'],['community','newsCommunity']];
+  const matches = n => {
+    if (state.newsFilter === 'all') return true;
+    if (state.newsFilter === 'pakistan') return n.region_key === 'PK' || n.region === 'Pakistan';
+    if (state.newsFilter === 'research') return n.category === 'research';
+    if (state.newsFilter === 'recalls') return ['recalls','food_safety','regulatory_alert'].includes(n.category);
+    return n.category === 'community';
+  };
+  const filtered = news.filter(matches).sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const articleCards = filtered.map((n,i) => {
+    const id = n.id || n.url || String(i);
+    const saved = state.savedArticles.includes(id);
+    const kind = t('newsType_' + (n.category || 'general'));
+    return `<article class="news-card">
+      <div class="news-meta"><span class="news-kind">${esc(kind)}</span><span class="news-region">${esc(n.region || t('newsRegionInternational'))}</span></div>
+      <h3>${esc(n.title_en || n.title || '')}</h3>
+      ${n.summary_en || n.summary ? `<p>${esc(n.summary_en || n.summary)}</p>` : ''}
+      <div class="news-byline"><span>${esc(n.source_name || n.source || '')}</span><span>${esc(fmtDate(n.date))}</span></div>
+      <div class="news-actions">${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>` : ''}
+      <button class="linkbtn" data-save-article="${esc(id)}">${esc(saved ? t('removeArticle') : t('saveArticle'))}</button></div>
+    </article>`;
+  }).join('');
+  const sourceCards = sources.map(src => `<a class="source-card" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">
+    <span class="source-region">${esc(src.region || t('newsRegionInternational'))} · ${esc(src.delivery === 'feed' ? t('newsAutoSource') : t('newsManualSource'))}</span>
+    <strong>${esc(src.name)}</strong><span>${esc(src.description || '')}</span><span class="source-open">${esc(t('openSource'))} ↗</span>
+  </a>`).join('');
+  const updated = state.db.news_updated_at ? `<p class="muted">${esc(t('newsUpdated'))}: ${esc(fmtDate(state.db.news_updated_at))}</p>` : '';
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('newsEyebrow'))}</p><h2>${esc(t('newsTitle'))}</h2>
+    <p>${esc(t('newsIntro'))}</p><div class="banner">${esc(t('newsScopeNote'))}</div>${updated}</section>
+    <div class="chips news-filters">${filters.map(([id,key]) => `<button class="chip" data-news-filter="${id}" aria-pressed="${state.newsFilter === id}">${esc(t(key))}</button>`).join('')}</div>
+    ${articleCards || `<div class="empty">${esc(news.length ? t('newsNoFilter') : t('noNewsYet'))}</div>`}
+    <section class="sources-section"><div class="section-heading"><h2>${esc(t('newsSourcesTitle'))}</h2><span class="muted">${sources.length} ${esc(t('sourcesTracked'))}</span></div>
+      <p class="muted">${esc(t('newsSourcesIntro'))}</p><div class="source-grid">${sourceCards}</div>
+    </section>`;
+}
+
+function moreView() {
+  const groups = [
+    { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']] },
+    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']] },
+    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['about','moreAboutTitle','moreAboutDesc']] }
+  ];
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
+    ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-grid">${g.items.map(([tab,title,desc]) => `<button class="more-card" data-tab="${tab}"><strong>${esc(t(title))}</strong><span>${esc(t(desc))}</span><span class="linkbtn">${esc(t('openSection'))} →</span></button>`).join('')}</div></section>`).join('')}`;
 }
 
 function lifeView() {
@@ -255,9 +318,9 @@ function lifeView() {
   const shopping = state.shopping.map(id => state.db.items[id]).filter(Boolean);
   const services = state.db.services || [];
   const savedNews = (state.db.news || []).filter((n,i) => state.savedArticles.includes(n.id || n.url || String(i)));
-  return `<h2>${esc(t('lifeTitle'))}</h2><h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
+  return `<h2>${esc(t('lifeTitle'))}</h2><p class="muted">${esc(t('lifeIntro'))}</p><h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
     <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
-    <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
+    <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p><p class="muted">${esc(n.source_name || n.source || '')} · ${esc(fmtDate(n.date))}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
     <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
 }
 
@@ -292,6 +355,7 @@ function renderView() {
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
+  if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
@@ -360,7 +424,7 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
@@ -369,6 +433,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
   if (el.dataset.list) { const i = state.shopping.indexOf(el.dataset.list); i < 0 ? state.shopping.push(el.dataset.list) : state.shopping.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
+  if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
   if (el.dataset.tab) { state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
