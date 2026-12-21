@@ -39,6 +39,10 @@ export const STR = {
     sourcesTracked:'sources', newsSourcesIntro:'Official alerts, celiac organisations and research indexes are kept separate from independent community writing.',
     newsAutoSource:'Auto-updated feed', newsManualSource:'Source website',
     lifeIntro:'Your saved products and reading list stay on this device. Use the shopping list before going to the store.',
+    pantryTitle:'Household pantry', pantryIntro:'A practical list of the exact products your household currently keeps. It stays on this device.',
+    pantryEmpty:'Your household pantry is empty. Open a product and add the exact item here.',
+    addPantry:'Add to pantry', removePantry:'Remove from pantry',
+    moreLifeDesc:'Household pantry, saved products, shopping list and saved articles on this device.',
     reportChange:'Report a product change', reportChangeHelp:'Tell us if the ingredients, allergen statement, package, country or formulation has changed. Attach a clear photo of the current label in your email.',
 
     quickScan:'Scan product', quickScanDesc:'Look up a barcode or label', quickFood:'Food & products', quickFoodDesc:'Browse the product database',
@@ -154,6 +158,10 @@ export const STR = {
     sourcesTracked:'ذرائع', newsSourcesIntro:'سرکاری الرٹس، سیلیک تنظیموں اور تحقیقی اشاریوں کو آزاد کمیونٹی تحریروں سے الگ رکھا گیا ہے۔',
     newsAutoSource:'خودکار فیڈ', newsManualSource:'اصل ویب سائٹ',
     lifeIntro:'آپ کی محفوظ پراڈکٹس اور پڑھنے کی فہرست اسی ڈیوائس پر رہتی ہے۔ دکان جانے سے پہلے خریداری کی فہرست دیکھیں۔',
+    pantryTitle:'گھر کی پینٹری', pantryIntro:'آپ کے گھر میں موجود مخصوص پراڈکٹس کی عملی فہرست۔ یہ اسی ڈیوائس پر محفوظ رہتی ہے۔',
+    pantryEmpty:'آپ کی پینٹری ابھی خالی ہے۔ کسی پراڈکٹ کو کھول کر یہاں شامل کریں۔',
+    addPantry:'پینٹری میں شامل کریں', removePantry:'پینٹری سے ہٹائیں',
+    moreLifeDesc:'گھر کی پینٹری، محفوظ پراڈکٹس، خریداری کی فہرست اور محفوظ خبریں۔',
     reportChange:'پراڈکٹ میں تبدیلی کی اطلاع دیں', reportChangeHelp:'اجزاء، الرجی کے بیان، پیک، ملک یا فارمولے میں تبدیلی کی اطلاع دیں۔ ای میل میں موجودہ لیبل کی واضح تصویر بھی منسلک کریں۔',
 
     quickScan:'پراڈکٹ اسکین کریں', quickScanDesc:'بارکوڈ یا لیبل تلاش کریں', quickFood:'خوراک اور پراڈکٹس', quickFoodDesc:'پراڈکٹ ڈیٹابیس دیکھیں',
