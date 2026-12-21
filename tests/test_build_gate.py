@@ -1,71 +1,75 @@
-import json, tempfile, unittest, io, contextlib
+import io, json, contextlib, tempfile, unittest
 from pathlib import Path
-from release_helpers import *
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_dist
 
-FULL = {"medical_review_complete": True, "urdu_review_complete": True, "medical_reviewers": ["Dr Example"], "urdu_reviewers": ["Translator Example"], "reviewed_on": "2026-12-10",
-        "signoff_held_by": "Owner Example", "public_statement_en": "Reviewed by a physician who asked not to be named.", "public_statement_ur": "جائزہ لیا گیا۔"}
-def quiet(fn, *a, **k):
-    with contextlib.redirect_stdout(io.StringIO()) as buf: r = fn(*a, **k)
-    return r, buf.getvalue()
+def quiet(fn, *args):
+    with contextlib.redirect_stdout(io.StringIO()) as stream:
+        code = fn(*args)
+    return code, stream.getvalue()
 
-class Gate(unittest.TestCase):
-    def setUp(self): self.t = tempfile.TemporaryDirectory(); self.tmp = Path(self.t.name)
-    def tearDown(self): self.t.cleanup()
-    def test_public_refused_without_medical_and_urdu_signoff_and_writes_nothing(self):
-        (code, out), log = quiet(make_release, self.tmp, [row()], 1, channel="public")
-        self.assertEqual(code, 1); self.assertFalse(out.exists()); self.assertIn("medical_review_complete", log); self.assertIn("urdu_review_complete", log)
-    def test_public_refused_if_flag_true_but_nobody_named(self):
-        r = {**FULL, "medical_reviewers": []}
-        (code, out), _ = quiet(make_release, self.tmp, [row()], 1, channel="public", review=r); self.assertEqual(code, 1)
-    def test_withheld_reviewer_identity_needs_an_accountable_custodian_and_a_public_statement(self):
-        for missing in ("signoff_held_by", "public_statement_en", "public_statement_ur"):
-            r = {**FULL, missing: ""}
-            (code, _), log = quiet(make_release, self.tmp, [row()], 1, channel="public", review=r); self.assertEqual(code, 1, missing); self.assertIn(missing.rsplit("_", 1)[0] if missing.startswith("public_statement") else missing, log)
-    def test_public_statement_reaches_the_bundle(self):
-        (code, out), _ = quiet(make_release, self.tmp, [row()], 9, channel="public", review=FULL); self.assertEqual(code, 0)
-        rv = json.loads((out / "data/bundle.json").read_text(encoding="utf-8"))["review"]
-        self.assertEqual(rv["reviewed_on"], "2026-12-10"); self.assertIn("asked not to be named", rv["statement"]["en"]); self.assertNotIn("Dr Example", json.dumps(rv))
-    def test_site_url_override_is_used_and_normalised(self):
-        site = {"contact_email": "a@b.org", "site_url": ""}
-        (code, _), _ = quiet(make_release, self.tmp, [row()], 1, channel="public", review=FULL, site=site); self.assertEqual(code, 1)   # no https url anywhere
-        out = self.tmp / "o"
-        code, _ = quiet(build_dist.main, ["--channel", "public", "--out", str(out), "--site", str(self.tmp / "site.json"), "--review", str(self.tmp / "review.json"),
-                                          "--reviewed-dir", str(self.tmp / "reviewed"), "--site-url", "https://user.github.io/gc", "--today", "2026-12-15"])
-        self.assertEqual(code, 0); self.assertEqual(json.loads((out / "config.json").read_text())["site_url"], "https://user.github.io/gc/")
-    def test_public_refused_without_https_site_url(self):
-        (code, _), log = quiet(make_release, self.tmp, [row()], 1, channel="public", review=FULL, site={"contact_email": "a@b.org", "site_url": "http://x"}); self.assertEqual(code, 1); self.assertIn("https", log)
-    def test_public_builds_when_signed_off(self):
-        (code, out), _ = quiet(make_release, self.tmp, [row()], 7, channel="public", review=FULL); self.assertEqual(code, 0)
-        b = json.loads((out / "data/bundle.json").read_text(encoding="utf-8")); self.assertEqual(b["channel"], "public"); self.assertTrue(b["review"]["medical"] and b["review"]["urdu"])
-    def test_preview_needs_contact_but_not_signoff(self):
-        (code, _), log = quiet(make_release, self.tmp, [row()], 1, site={"contact_email": ""}); self.assertEqual(code, 1); self.assertIn("contact_email", log)
-        (code, out), _ = quiet(make_release, self.tmp, [row()], 1); self.assertEqual(code, 0)
-        self.assertFalse(json.loads((out / "data/bundle.json").read_text(encoding="utf-8"))["review"]["medical"])   # app will show the DRAFT banner
-    def test_invalid_record_blocks_every_channel(self):
-        bad = row(approved_by="Ayesha Khan")   # self-approval
-        for ch in ("preview", "public"):
-            (code, out), log = quiet(make_release, self.tmp, [bad], 1, channel=ch, review=FULL); self.assertEqual(code, 1); self.assertIn("must not approve", log)
-    def test_dist_contents(self):
-        (code, out), _ = quiet(make_release, self.tmp, [row()], 4242)
-        self.assertTrue((out / "index.html").exists() and (out / "config.json").exists())
-        self.assertIn("'4242'", (out / "sw.js").read_text()); self.assertNotIn("const VERSION = 'dev'", (out / "sw.js").read_text())
-        for leak in ("fixtures.json", "changes.json"): self.assertFalse(list(out.rglob(leak)), leak)
-        everything = "".join(p.read_text(encoding="utf-8", errors="ignore") for p in out.rglob("*") if p.is_file() and p.suffix in (".json", ".js", ".html"))
-        self.assertNotIn("Ayesha", everything); self.assertNotIn("Dr Bilal", everything); self.assertNotIn("Sample Chocolate", everything)
-        self.assertFalse(list(out.rglob("audit*")), "audit log must never be inside the deployable folder")
-        self.assertTrue((ROOT / "build/audit_log.json").exists())
-        b = json.loads((out / "data/bundle.json").read_text(encoding="utf-8")); self.assertFalse(b["sample"]); self.assertEqual(b["version"], 4242)
-    def test_empty_catalogue_builds(self):
-        (code, out), _ = quiet(make_release, self.tmp, [], 5); self.assertEqual(code, 0)
-        b = json.loads((out / "data/bundle.json").read_text(encoding="utf-8")); self.assertEqual(b["items"], {}); self.assertGreaterEqual(len(b["ingredients"]), 20)
-    def test_dev_channel_is_sample_only(self):
-        (code, out), _ = quiet(make_release, self.tmp, [], 1, channel="dev", site={"contact_email": ""})
-        self.assertEqual(code, 0); self.assertTrue(json.loads((out / "data/bundle.json").read_text(encoding="utf-8"))["sample"])
-    def test_shipped_config_records_the_review_and_still_requires_site_url(self):
-        # the real repo config now carries the 2026-12-15 sign-off: a public build must succeed once a site URL is supplied, and fail without one
-        out = self.tmp / "real"
-        c, log = quiet(build_dist.main, ["--channel", "public", "--out", str(out), "--reviewed-dir", str(self.tmp / "none")]); self.assertEqual(c, 1); self.assertIn("site_url", log); self.assertNotIn("medical_review_complete", log)
-        c, log = quiet(build_dist.main, ["--channel", "public", "--out", str(out), "--reviewed-dir", str(self.tmp / "none"), "--site-url", "https://x.github.io/gc/"])
-        self.assertEqual(c, 0); self.assertIn("OPEN ITEM", log)
+class CatalogueBuildTests(unittest.TestCase):
+    def test_five_status_mapping(self):
+        self.assertEqual(build_dist.status_from_label("Dedicated GF"), "considered_gf")
+        self.assertEqual(build_dist.status_from_label("Labeled GF"), "considered_gf")
+        self.assertEqual(build_dist.status_from_label("Naturally GF"), "conditional")
+        self.assertEqual(build_dist.status_from_label("Unsafe / Avoid"), "contains_gluten")
+        self.assertEqual(build_dist.status_from_label("Check Label"), "unverified")
+        self.assertEqual(build_dist.status_from_label("", "verified_gf"), "verified_gf")
 
-if __name__ == "__main__": unittest.main()
+    def test_build_has_no_medical_or_urdu_review_gate(self):
+        self.assertEqual(build_dist.gate("public", {
+            "contact_email":"test@example.org", "site_url":"https://example.org/app/"
+        }), [])
+        self.assertEqual(build_dist.gate("public", {
+            "contact_email":"test@example.org", "site_url":"http://example.org/"
+        })[0].split(":")[0], "config/site.json")
+        self.assertEqual(build_dist.gate("preview", {
+            "contact_email":"test@example.org", "site_url":""
+        }), [])
+
+    def test_workbook_catalogue_is_imported_with_five_statuses(self):
+        items = build_dist.build_catalogue_records({})
+        self.assertGreaterEqual(len(items), 246)
+        statuses = {x["assessment"]["status"] for x in items.values()}
+        self.assertTrue(statuses.issubset(build_dist.STATUSES))
+        self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
+        self.assertEqual(items["wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g"]["assessment"]["status"], "considered_gf")
+        self.assertEqual(items["wb_vital_wheat_gluten_powder_daraz_gf_search_tags_1kg"]["assessment"]["status"], "contains_gluten")
+        self.assertTrue(all("review_state" not in x for x in items.values()))
+        self.assertTrue(all("evidence" in x["assessment"] for x in items.values()))
+        self.assertTrue(items["wb_organic_gluten_free_flour_organic_reana_foods_daraz_"]["image_url"].startswith("https://"))
+        self.assertTrue(items["wb_cake_rusk_original_nutri_gluten_naheed_165g_8_pk"]["image_url"].startswith("https://"))
+        self.assertTrue(items["wb_emco_gf_granola_hazelnut_honey_emco_fresh_basket_340"]["image_url"].startswith("https://"))
+        self.assertEqual(sum(bool(x.get("image_url")) for x in items.values()), 6)
+
+    def test_public_build_requires_no_review_signoff(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            site = root / "site.json"
+            site.write_text(json.dumps({
+                "contact_email":"test@example.org",
+                "site_url":"https://example.org/gf/",
+                "organisation":"Test"
+            }), encoding="utf-8")
+            out = root / "dist"
+            code, log = quiet(build_dist.main, [
+                "--channel","public","--out",str(out),"--site",str(site),"--version","4242"
+            ])
+            self.assertEqual(code, 0, log)
+            bundle = json.loads((out / "data/bundle.json").read_text(encoding="utf-8"))
+            self.assertFalse(bundle["sample"])
+            self.assertEqual(bundle["version"],4242)
+            self.assertGreaterEqual(len(bundle["items"]),246)
+            self.assertEqual(len(bundle["services"]),2)
+            self.assertFalse(bundle["review"]["medical"])
+            self.assertTrue((out / "index.html").exists())
+
+    def test_preview_contact_email_is_the_only_preview_gate(self):
+        self.assertTrue(any("contact_email" in x for x in build_dist.gate("preview", {"contact_email":""})))
+        self.assertEqual(build_dist.gate("preview", {"contact_email":"test@example.org"}), [])
+
+if __name__ == "__main__":
+    unittest.main()

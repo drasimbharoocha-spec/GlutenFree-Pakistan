@@ -225,7 +225,7 @@ test('snapshots from the network are validated and can never weaken what the use
   assert.equal(checkSnapshot(null, ok).ok, true);
   assert.equal(checkSnapshot(ok, { ...ok, version: 4 }).ok, true);
   assert.equal(checkSnapshot(ok, { ...ok, version: 4, channel: 'preview' }).reason, 'channel downgrade');
-  assert.equal(checkSnapshot(ok, { ...ok, version: 4, review: { medical: false } }).reason, 'review status downgrade');
+  assert.equal(checkSnapshot(ok, { ...ok, version: 4, review: { medical: false } }).ok, true);
   assert.equal(checkSnapshot(ok, { ...ok, schema_version: 2 }).reason, 'unknown schema_version');
   assert.equal(checkSnapshot(ok, { ...ok, version: 'x' }).reason, 'missing version');
   assert.equal(checkSnapshot(ok, { ...ok, items: null }).reason, 'missing items');

@@ -1,33 +1,31 @@
-# Master database import assessment
+# Master catalogue import and status mapping
 
-The uploaded workbook contains **262 rows** across 14 catalogue/warning sheets. This is a source inventory only; no row has been promoted into the live catalogue.
+The uploaded master workbook contains **248 actual data rows**. A previous 262 figure counted 14 summary rows as data. The 248 rows reconcile as follows:
 
-## Why it is not imported directly
-
-- The workbook has product/store names, pack sizes, prices, notes and coarse labels, but generally does not provide the exact package evidence, dated evidence references, exact manufacturing-country/variant proof, or two-person review record required by the catalogue importer.
-- Labels such as “Labeled GF”, “Dedicated GF”, “Naturally GF”, “Verify Label” and “Unsafe / Avoid” are not automatically equivalent to the app’s five assessment states.
-- Automatically converting those labels into app verdicts would create unsupported safety claims.
-- Blank-status rows and shipping/custom-order rows need separate treatment from packaged products.
-
-## Workbook inventory
-
-| Sheet | Rows | Existing labels |
+| Record type | Count | Treatment |
 |---|---:|---|
-| Bakery & Cookies | 30 | Dedicated GF: 18; Labeled GF: 10; Verify Label: 1; (blank): 1 |
-| Cakes & Desserts | 37 | Dedicated GF: 25; Labeled GF: 11; (blank): 1 |
-| Breads & Pizzas | 19 | Dedicated GF: 17; Labeled GF: 1; (blank): 1 |
-| Premixes & Baking | 13 | Dedicated GF: 9; Verify Label: 2; Labeled GF: 1; (blank): 1 |
-| Flours & Grains | 34 | Labeled GF: 13; Verify Label: 8; Dedicated GF: 5; Naturally GF: 4; Certified GF: 3; (blank): 1 |
-| Frozen & Savories | 22 | Dedicated GF: 20; Labeled GF: 1; (blank): 1 |
-| Chocolates & Conf | 34 | Verify Label: 20; Check Label: 5; Labeled GF: 3; Dedicated GF: 3; Explicitly GF: 2; (blank): 1 |
-| Dairy & Cheese | 28 | Naturally GF: 13; Verify Label: 11; Check Label: 2; Dedicated GF: 1; (blank): 1 |
-| Jams & Spreads | 11 | Verify Label: 8; Labeled GF: 2; (blank): 1 |
-| Drinks & Juices | 9 | Verify Label: 5; Naturally GF: 3; (blank): 1 |
-| Baby Food | 6 | Verify Label: 3; Check Label: 2; (blank): 1 |
-| Sauces & Granola | 6 | Dedicated GF: 2; Labeled GF: 2; Verify Label: 1; (blank): 1 |
-| Shipping & Custom | 6 | (blank): 3; Dedicated GF: 3 |
-| Avoid - Warnings | 7 | Unsafe / Avoid: 6; (blank): 1 |
+| Packaged-product rows in the 12 main catalogue sheets | 237 | Imported as food/product records |
+| Custom / made-to-order items in Shipping & Custom | 3 | Imported as outlet/menu-item records |
+| Avoid - Warnings records | 6 | Imported with Contains gluten where the workbook explicitly says Unsafe / Avoid and names the gluten source |
+| Delivery-service rows | 2 | Kept in a separate services list; not assigned a food-safety status |
+| **Total** | **248** | |
 
-## Next safe step
+## Five-status mapping
 
-Treat every workbook row as a **candidate for review**, not a published verdict. Convert each candidate into the project CSV schema only after checking its exact variant, country of manufacture, current package label/manufacturer evidence, and independent submitter/approver. Keep the original workbook out of the public repository unless its business contact details are intentionally approved for publication.
+| Original workbook label | App status | Rationale |
+|---|---|---|
+| Dedicated GF / Labeled GF / Labelled GF / Explicitly GF / Certified GF | `considered_gf` (Evidence-based) | Retains the source claim as evidence, but does not claim independent exact-package verification. |
+| Naturally GF | `conditional` (Conditional) | Plain ingredients may be gluten-free; processing, packaging and preparation conditions still matter. |
+| Unsafe / Avoid | `contains_gluten` (Contains gluten) | The six rows name wheat, barley malt, wheat biscuit/flour, or similar gluten sources. |
+| Verify Label / Check Label / blank / unclear | `unverified` (Unverified) | The exact formulation or package evidence is insufficient or uncertain. |
+| No rows | `verified_gf` (Verified GF) | No row in the workbook meets the product-specific evidence threshold for this status. |
+
+The app preserves the original source sheet, source label, notes, pack size, listed price, and textual image reference separately from the five public statuses. It does not convert a textual image reference into a photo URL.
+
+## Additional research leads
+
+The earlier research candidate files remain in the repository and are merged with the workbook at build time. They include packaged food, medicines, and outlet/menu leads. Entries without a recorded exact-variant claim and useful evidence default to Unverified. Medicine records are not treatment recommendations; they do not instruct users to start, stop, or change medication.
+
+## Scope boundary
+
+The public/preview consumer build no longer requires physician review, Urdu reviewer sign-off, or two-person product approvals. The app is an informational reference and displays a conspicuous disclaimer. The optional backend governance schema and any future editorial workflows are separate from this static consumer build.

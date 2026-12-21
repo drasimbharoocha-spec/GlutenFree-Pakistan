@@ -283,12 +283,13 @@ export function checkSnapshot(local, remote) {
   for (const k of ['items', 'ingredients', 'categories', 'cities'])
     if (!remote[k] || typeof remote[k] !== 'object' || Array.isArray(remote[k])) return { ok: false, reason: 'missing ' + k };
   if (local?.channel === 'public' && remote.channel !== 'public') return { ok: false, reason: 'channel downgrade' };
-  if (local?.review?.medical && !remote.review?.medical) return { ok: false, reason: 'review status downgrade' };
   if (remote.channel !== 'dev' && remote.sample) return { ok: false, reason: 'sample data in a real channel' };
-  for (const [id, item] of Object.entries(remote.items))
-    for (const v of item.variants || []) {
-      const a = v.assessment;
-      if (a && a.status !== 'unverified' && !(a.evidence && a.evidence.length)) return { ok: false, reason: `claim without evidence: ${id}` };
+  for (const [id, item] of Object.entries(remote.items)) {
+    const assessments = [item.assessment, ...(item.variants || []).map(v => v.assessment)].filter(Boolean);
+    for (const a of assessments) {
+      if (!STATUSES.includes(a.status)) return { ok:false, reason:`unknown status: ${id}` };
+      if (a.status !== 'unverified' && !(a.evidence && a.evidence.length)) return { ok:false, reason:`claim without evidence: ${id}` };
     }
+  }
   return { ok: true };
 }

@@ -1,138 +1,208 @@
-"""Build a deployable static site (dist/) and enforce the launch gate.
+"""Build a static GlutenFree Pakistan catalogue with five public statuses.
 
-Channels
-  dev      fictional sample data + sample sync feed (for developers only; never deploy)
-  preview  real reviewed records; allowed WITHOUT clinical sign-off, but the app shows 'DRAFT / PREVIEW' banners. For reviewers and testers.
-  public   real reviewed records; REFUSES to build unless named medical + Urdu reviewers have signed off, a contact address and site URL are set.
+No clinician/language sign-off is required to build. Source workbook claims are
+kept distinguishable from exact-package evidence; missing or uncertain data defaults
+to unverified. This tool does not turn a source label into a verified GF claim.
 """
-import argparse, datetime, json, re, shutil, sys
+import argparse, datetime, gzip, json, re, shutil, sys, unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import gc_build, import_records
+import gc_build
 
 ROOT = gc_build.ROOT
+STATUSES = {"verified_gf", "considered_gf", "conditional", "contains_gluten", "unverified"}
 
-def gate(channel, site, review):
+def gate(channel, site):
     blockers = []
-    if channel in ("preview", "public"):
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", site.get("contact_email", "")):
-            blockers.append("config/site.json: contact_email is empty or invalid. Users must be able to report errors.")
-    if channel == "public":
-        if not str(site.get("site_url", "")).startswith("https://"): blockers.append("config/site.json: site_url must be an https:// address.")
-        if not review.get("medical_review_complete") or not review.get("medical_reviewers"):
-            blockers.append("config/review.json: medical_review_complete is false or no medical_reviewers are named. The Data Pack requires qualified medical review of medical/educational content.")
-        if not review.get("urdu_review_complete") or not review.get("urdu_reviewers"):
-            blockers.append("config/review.json: urdu_review_complete is false or no urdu_reviewers are named.")
-        if not review.get("reviewed_on"): blockers.append("config/review.json: reviewed_on date is missing.")
-        if not review.get("signoff_held_by"): blockers.append("config/review.json: signoff_held_by is empty. Someone accountable must hold the signed approvals (essential when a reviewer's identity is withheld).")
-        if not (review.get("public_statement_en") and review.get("public_statement_ur")):
-            blockers.append("config/review.json: public_statement_en/ur are empty. Users must be told, in both languages, who reviewed the content (or that the reviewer asked not to be named).")
+    if channel in ("preview", "public") and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", site.get("contact_email", "")):
+        blockers.append("config/site.json: contact_email is empty or invalid.")
+    if channel == "public" and not str(site.get("site_url", "")).startswith("https://"):
+        blockers.append("config/site.json: site_url must be an https:// address.")
     return blockers
 
-def load_candidate_items(brands):
-    """Load research/workbook records as explicit pending-review candidates.
-    Candidate records never receive a safety verdict and remain visible as pending.
-    """
-    cols = ["id","name","type","category","brand","pack","group","sheet","sheet_label","sheet_type","note","sources","aliases","cities","outlet"]
-    items = {}
+def norm(value):
+    return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
+
+def status_from_label(label, explicit=None):
+    if explicit in STATUSES:
+        return explicit
+    s = norm(label)
+    if s in {"unsafe / avoid", "unsafe", "contains gluten", "contains wheat", "not gluten free"}:
+        return "contains_gluten"
+    if s in {"dedicated gf", "labeled gf", "labelled gf", "explicitly gf", "certified gf", "gluten free"}:
+        return "considered_gf"
+    if s in {"naturally gf", "naturally gluten free", "conditional"}:
+        return "conditional"
+    return "unverified"
+
+def load_source_records():
+    records = []
+    for path in sorted((ROOT / "data").glob("workbook_catalogue_*.json.gz")):
+        payload = json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
+        if payload.get("schema_version") != 1:
+            raise ValueError(f"{path}: unsupported workbook catalogue schema")
+        records.extend(dict(zip(payload["columns"], row)) for row in payload.get("records", []))
+    return records
+
+def load_legacy_records():
+    records = []
+    default_cols = ["id","name","type","category","brand","pack","group","sheet","sheet_label","sheet_type","note","sources","aliases","cities","outlet"]
     for path in sorted((ROOT / "data").glob("candidate_catalogue_*.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
         if payload.get("schema_version") != 1:
-            raise ValueError(f"{path}: unsupported candidate schema")
+            raise ValueError(f"{path}: unsupported legacy catalogue schema")
         for raw in payload.get("records", []):
-            r = dict(zip(payload.get("columns", cols), raw)) if isinstance(raw, list) else raw
-            rid, name = r.get("id"), r.get("name")
-            if not rid or not name:
-                raise ValueError(f"{path}: candidate requires id and name")
-            brand_name = (r.get("brand") or "").strip()
-            brand_id = None
-            if brand_name:
-                brand_id = "b_" + re.sub(r"[^a-z0-9]+", "_", brand_name.lower()).strip("_")[:48]
-                brands.setdefault(brand_id, {"id": brand_id, "name": brand_name, "name_ur": None})
-            item = {
-                "id": rid, "item_type": r.get("type") or "food_product",
-                "category": r.get("category") or "food", "version": 1,
-                "name_en": name, "name_ur": None,
-                "aliases": r.get("aliases") or [], "description": "",
-                "review_state": "pending",
-                "candidate": {
-                    "group": r.get("group") or "product",
-                    "pack": r.get("pack") or "",
-                    "source_sheet": r.get("sheet") or "",
-                    "source_label": r.get("sheet_label") or "",
-                    "source_type": r.get("sheet_type") or "",
-                    "note": r.get("note") or "",
-                    "sources": r.get("sources") or []
-                },
-                "variants": []
-            }
-            if brand_id: item["brand_id"] = brand_id
-            if r.get("cities"): item["cities"] = r["cities"]
-            outlet = r.get("outlet")
-            if outlet:
-                if isinstance(outlet, list):
-                    business, branch, address, shared = (outlet + [None] * 4)[:4]
-                    item["outlet"] = {"business": business or brand_name, "branch": branch or "",
-                                      "address": address or "", "shared_equipment": True if shared == "yes" else False if shared == "no" else None}
-                elif isinstance(outlet, dict):
-                    item["outlet"] = outlet
-            if rid in items:
-                raise ValueError(f"duplicate candidate id: {rid}")
-            items[rid] = item
-    return items
+            records.append(dict(zip(payload.get("columns", default_cols), raw)) if isinstance(raw, list) else raw)
+    return records
 
+def build_catalogue_records(brands):
+    categories, _, _ = gc_build.taxonomy()
+    type_fallback = {"food_product":"food", "menu_item":"restaurant", "street_food":"street_food",
+                     "medicine":"medicine", "cosmetic":"cosmetics", "personal_care":"personal_care", "ingredient":"spices"}
+    items = {}
+    natural_keys = set()
+    image_path = ROOT / "data/product_images.json"
+    image_map = json.loads(image_path.read_text(encoding="utf-8")) if image_path.exists() else {}
+    merged = [(r, True) for r in load_source_records()] + [(r, False) for r in load_legacy_records()]
+    imported = skipped = 0
+
+    for r, is_workbook in merged:
+        rid, name = r.get("id"), r.get("name")
+        if not rid or not name:
+            raise ValueError("catalogue record requires id and name")
+        itype = r.get("type") or "food_product"
+        if itype not in type_fallback:
+            itype = "food_product"
+        category = r.get("category") or type_fallback[itype]
+        if category not in categories or itype not in categories[category]["applies_to"]:
+            category = type_fallback[itype]
+        pack_value = r.get("pack") or ""
+        key = (norm(name), norm(itype), norm(category), norm(r.get("brand")), norm(pack_value))
+        if rid in items or key in natural_keys:
+            skipped += 1
+            continue
+
+        brand_name = (r.get("brand") or "").strip()
+        brand_id = None
+        if brand_name:
+            brand_id = "b_" + re.sub(r"[^a-z0-9]+", "_", brand_name.lower()).strip("_")[:48]
+            brands.setdefault(brand_id, {"id":brand_id, "name":brand_name, "name_ur":None})
+
+        label = r.get("sheet_label") or r.get("source_label") or ""
+        status = status_from_label(label, r.get("status"))
+        note = r.get("note") or ""
+        evidence = []
+        for src in (r.get("sources") or []):
+            if isinstance(src, (list, tuple)) and len(src) >= 2:
+                evidence.append({"type":"other", "title":str(src[0]), "url":str(src[1])})
+            elif isinstance(src, str) and src.startswith("https://"):
+                evidence.append({"type":"other", "title":src, "url":src})
+        if is_workbook and status != "unverified":
+            evidence.insert(0, {"type":"other",
+                "title":f"Master workbook label: {label}. This is a source claim; the exact current package has not been independently checked.",
+                "url":None})
+        if status != "unverified" and not evidence:
+            status = "unverified"
+
+        assessment = {"id":"a_" + rid, "version":1, "status":status,
+                      "rationale":r.get("rationale") or note or None,
+                      "conditions":r.get("conditions") or (note if status == "conditional" else None),
+                      "limitations":r.get("limitations") or None,
+                      "reviewed_at":r.get("reviewed_at") or None,
+                      "next_review_at":r.get("next_review_at") or None,
+                      "evidence":evidence if status != "unverified" else []}
+        item = {"id":rid, "item_type":itype, "category":category, "version":1,
+                "name_en":name, "name_ur":r.get("name_ur") or None,
+                "aliases":r.get("aliases") or [], "description":r.get("description") or "",
+                "assessment":assessment, "variants":[]}
+        if brand_id:
+            item["brand_id"] = brand_id
+        catalogue_sources = list(r.get("sources") or [])
+        photo = image_map.get(rid) or {}
+        if photo.get("source_url"):
+            catalogue_sources.append(["Product photo source", photo["source_url"]])
+        item["catalogue"] = {"pack":r.get("pack") or "", "price_pkr":r.get("price_pkr"),
+            "source_sheet":r.get("sheet") or "", "source_label":label, "note":note,
+            "sources":catalogue_sources, "source_image_ref":r.get("source_image_ref") or "",
+            "photo_note":photo.get("note") or ""}
+        image = photo.get("image_url") or r.get("image_url")
+        if isinstance(image, str) and image.startswith("https://"):
+            item["image_url"] = image
+        if r.get("cities"):
+            item["cities"] = r["cities"]
+        outlet = r.get("outlet")
+        if outlet:
+            if isinstance(outlet, list):
+                business, branch, address, shared = (outlet + [None] * 4)[:4]
+                item["outlet"] = {"business":business or brand_name, "branch":branch or "",
+                    "address":address or "", "shared_equipment":True if shared == "yes" else False if shared == "no" else None}
+            elif isinstance(outlet, dict):
+                item["outlet"] = outlet
+        items[rid] = item
+        natural_keys.add(key)
+        imported += 1
+
+    print(f"Loaded {imported} source catalogue records; skipped {skipped} duplicates; total items {len(items)}.")
+    return items
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", choices=["dev", "preview", "public"], required=True)
     ap.add_argument("--out", default=str(ROOT / "dist"))
-    ap.add_argument("--site", default=str(ROOT / "config/site.json")); ap.add_argument("--review", default=str(ROOT / "config/review.json"))
-    ap.add_argument("--reviewed-dir", default=str(ROOT / "data/reviewed")); ap.add_argument("--policy", default=None)
-    ap.add_argument("--site-url", default="", help="overrides config/site.json (the CI derives it from the GitHub Pages address)")
-    ap.add_argument("--version", type=int, default=None); ap.add_argument("--today", default=None)
+    ap.add_argument("--site", default=str(ROOT / "config/site.json"))
+    ap.add_argument("--review", default=str(ROOT / "config/review.json"), help="retained for compatibility; no longer a build gate")
+    ap.add_argument("--site-url", default="")
+    ap.add_argument("--version", type=int, default=None)
     a = ap.parse_args(argv)
-    today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
     now = datetime.datetime.now(datetime.timezone.utc)
-    site = json.loads(Path(a.site).read_text(encoding="utf-8")); review = json.loads(Path(a.review).read_text(encoding="utf-8"))
+    site = json.loads(Path(a.site).read_text(encoding="utf-8"))
+    if a.site_url:
+        site["site_url"] = a.site_url if a.site_url.endswith("/") else a.site_url + "/"
+    blockers = gate(a.channel, site)
 
-    if a.site_url: site["site_url"] = a.site_url if a.site_url.endswith("/") else a.site_url + "/"
-    blockers = gate(a.channel, site, review)
-    for item in review.get("open_items", []):
-        if a.channel != "dev": print("OPEN ITEM (does not block):", item)
     if a.channel == "dev":
-        fx = json.loads((ROOT / "client/data/fixtures.json").read_text(encoding="utf-8")); items, brands, audit, warnings = fx["items"], fx["brands"], [], []
+        fx = json.loads((ROOT / "client/data/fixtures.json").read_text(encoding="utf-8"))
+        items, brands, audit, warnings = fx["items"], fx["brands"], [], []
         sample, cursor = True, 10
     else:
-        items, brands, errors, warnings, audit = import_records.run(a.reviewed_dir, a.policy, today)
-        for e in errors: blockers.append("record error: " + e)
+        brands = {}
+        items = build_catalogue_records(brands)
+        warnings, audit = [], []
         sample, cursor = False, 0
-    if a.channel != "dev":
-        candidate_items = load_candidate_items(brands)
-        items.update(candidate_items)
-        print(f"Loaded {len(candidate_items)} pending-review candidate records (no safety verdicts).")
-    for w in warnings: print("WARN :", w)
+
+    for w in warnings:
+        print("WARN :", w)
     if blockers:
-        for b in blockers: print("BLOCKED:", b)
-        print(f"\nBuild refused ({len(blockers)} blocker(s)). Nothing was written."); return 1
+        for b in blockers:
+            print("BLOCKED:", b)
+        print(f"\nBuild refused ({len(blockers)} blocker(s)). Nothing was written.")
+        return 1
 
     version = a.version or int(now.strftime("%Y%m%d%H%M"))
     bundle = gc_build.make_bundle(items, brands, a.channel, sample, version, cursor,
-                                  {"medical": bool(review.get("medical_review_complete")), "urdu": bool(review.get("urdu_review_complete")), "reviewed_on": review.get("reviewed_on"),
-                                   "statement": {"en": review.get("public_statement_en", ""), "ur": review.get("public_statement_ur", "")}}, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        {"medical":False, "urdu":False, "statement":{}}, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    services_path = ROOT / "data/services.json"
+    bundle["services"] = json.loads(services_path.read_text(encoding="utf-8")) if services_path.exists() else []
+
     out = Path(a.out)
-    if out.exists(): shutil.rmtree(out)
+    if out.exists():
+        shutil.rmtree(out)
     shutil.copytree(ROOT / "client", out, ignore=shutil.ignore_patterns("data", "README.md", "__pycache__"))
     (out / "data").mkdir()
     (out / "data/bundle.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if a.channel == "dev": shutil.copy(ROOT / "client/data/changes.json", out / "data/changes.json")
-    cfg = {k: site.get(k, "") for k in ("contact_email", "site_url", "organisation")}; cfg["channel"] = a.channel
+    if a.channel == "dev":
+        shutil.copy(ROOT / "client/data/changes.json", out / "data/changes.json")
+    cfg = {k:site.get(k, "") for k in ("contact_email", "site_url", "organisation")}
+    cfg["channel"] = a.channel
     (out / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
-    sw = (out / "sw.js").read_text(encoding="utf-8"); assert "const VERSION = 'dev';" in sw
-    (out / "sw.js").write_text(sw.replace("const VERSION = 'dev';", f"const VERSION = '{version}';"), encoding="utf-8")
+    sw = (out / "sw.js").read_text(encoding="utf-8")
+    sw = re.sub(r"const VERSION = '[^']+';", f"const VERSION = '{version}';", sw)
+    (out / "sw.js").write_text(sw, encoding="utf-8")
     if audit:
-        Path(ROOT / "build").mkdir(exist_ok=True)
-        (ROOT / "build/audit_log.json").write_text(json.dumps({"version": version, "records": audit}, ensure_ascii=False, indent=1), encoding="utf-8")
+        (ROOT / "build").mkdir(exist_ok=True)
+        (ROOT / "build/audit_log.json").write_text(json.dumps({"version":version,"records":audit}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"built {a.channel} v{version}: {len(items)} item(s), {len(bundle['ingredients'])} ingredients -> {out}")
     return 0
 
-if __name__ == "__main__": sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

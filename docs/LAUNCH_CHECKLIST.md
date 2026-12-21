@@ -1,32 +1,32 @@
-# Launch checklist (updated 2026-12-16)
+# Launch checklist
 
-**Free route chosen:** website on **GitHub Pages** (public repository, free) + **APK** built free by GitHub Actions + data updates delivered through the website. Fallback host if traffic ever outgrows GitHub's soft limits: **Cloudflare Pages** (free plan, unlimited bandwidth). Full walk-through: `docs/APK_GUIDE.md`.
+This is an informational reference, not medical advice and not a guarantee of product safety. The consumer build does not require physician review, translator sign-off or an approval workflow.
 
-| # | Who | What | Status |
-|---|---|---|---|
-| 1 | You | Reports address in `config/site.json` | **Done**: dr.asimbharoocha@gmail.com (public) |
-| 2 | Physician | Medical review of the review pack | **Done 15 Dec 2026** (identity withheld; signed approval held by you), with **open items** below |
-| 3 | Urdu reviewer | Urdu review | **Done 15 Dec 2026** (Dr. Asim Bharoocha) |
-| 4 | Reviewers | Confirm the open items in `config/review.json` (see `docs/CHANGES_AFTER_REVIEW_2026-12-15.md`) | **To do** (about 10 minutes) |
-| 5 | You | Create public GitHub repository, enable Pages (Actions), upload project **without** `docs/review_records/` | To do |
-| 6 | You | Run **build-and-deploy**; open the site on a phone | To do |
-| 7 | You | Make the signing key (`scripts/make_keystore.sh`), add the 4 secrets | To do |
-| 8 | You | Run **build-apk**; test on a real phone, airplane mode first | To do |
-| 9 | You | Decide on Android developer registration (APK_GUIDE step 8) | To do before wide sharing |
-| 10 | Reviewer pairs | Add first products (`templates/…CSV`, reviewer **codes** not names); the importer enforces the rules | To do: the app launches with **no products** until this is done |
-| 11 | You | GitHub Release `v1`; share link + `docs/PATIENT_INSTALL_GUIDE.md` | To do |
+| # | Task | Current state |
+|---|---|---|
+| 1 | Confirm reports email in `config/site.json` | Set |
+| 2 | Populate exact package photos and match each photo to its variant / market | Outstanding |
+| 3 | Review item names, pack sizes, source notes and five-status mappings against current packaging | Ongoing content maintenance |
+| 4 | Run unit tests and build a preview site | To run after the current changes are merged |
+| 5 | Enable GitHub Pages and publish the static site | Not verified for this revision |
+| 6 | Build a fresh Android APK and test offline on a physical device | Not done for this revision |
+| 7 | Add dated product/news update records and withdrawal notices | Future content work |
 
-## Open items (do not block the build, but should be confirmed)
-Listed in `config/review.json` → `open_items`: review intervals and disclaimer wording had no comment; the renamed status and its Urdu label; new sentences added after review; the "Content review" statement; the Urdu term for rye.
+## Build commands
 
-## After launch
-* Monthly re-review of items (the app shows "Review date has passed" on overdue ones).
-* **Withdraw something urgently:** set `withdrawn_reason` and `withdrawn_on` on its CSV row, push. Withdrawals are never blocked by the build. Installed apps show a red warning the next time they are online. Anything *deleted* from the sheet is kept on phones, marked withdrawn.
-* Treat any "this is not gluten-free" email as urgent.
-* The record of who submitted/approved each entry is written to `build/audit_log.json` on the machine that runs the build (not by GitHub). Keep a copy, or run the importer locally before pushing.
+```bash
+python3 -m unittest discover -s tests -p "test_*.py"
+node --test tests/core.test.mjs
+python3 scripts/build_dist.py --channel preview --out dist
+python3 scripts/build_dist.py --channel public --site-url https://OWNER.github.io/REPOSITORY/ --out dist
+```
 
-## How to announce
-"A free reference for people with celiac disease in Pakistan. Every entry shows its evidence and review date. Always check the pack. Not medical advice." Never say "safe", "approved" or "certified"; never list a brand, only exact products and countries of manufacture.
+## Known product limitations
 
-## Limits of v1
-No products until reviewers add them; no camera barcode scanning (type the number); no accounts, community or news; English and Urdu; Pakistan only; iPhone users can use the website but there is no iOS app.
+- A product image must show the exact brand, variant and market. A generic photo, AI-generated package, or image of a similar flavour is not acceptable.
+- Blank ingredient, allergen, manufacturer-claim, barcode, country or last-checked fields are displayed as Not recorded rather than guessed.
+- Manual barcode number lookup exists. Camera barcode scanning and OCR are not implemented yet. OCR may extract label text but must never decide or modify a product status.
+- Restaurant assessment remains branch/menu-item specific. Preparation and shared-equipment details are shown only when supplied.
+- Medicine entries are informational formulation leads, never directions to change treatment.
+- News and community opinions must remain clearly attributed; no news feed is currently populated.
+- Notifications, accounts, a full Admin dashboard and the Intelligence monitoring engine remain future work.

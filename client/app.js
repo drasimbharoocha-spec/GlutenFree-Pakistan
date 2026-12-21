@@ -5,7 +5,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenCheckAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'browse', query: '', category: '', saved: [], ack: false, cfg: {}, scan: null, msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenCheckAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], savedArticles: [], ack: false, cfg: {}, scan: null, msg: null, syncing: false, storageOk: true };
+const SECTION_TABS = [['food','sectionFood'],['outlets','sectionOutlets'],['street','sectionStreet'],['meds','sectionMeds'],['scan','sectionScan'],['learn','sectionLearn'],['news','sectionNews'],['life','sectionLife']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
 const mailto = (subject, body) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.cfg.contact_email || '') ? `mailto:${state.cfg.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` : null;
@@ -38,17 +39,18 @@ const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidd
 
 // ---------- views ----------
 function card(item) {
-  const s = summarize(item);
+  const summary = summarize(item);
   let badges;
-  if (item.review_state === 'pending') badges = `<span class="badge s-unverified"><span class="ic" aria-hidden="true">⌛</span>${esc(t('reviewPending'))}</span>`;
-  else if (s.kind === 'withdrawn') badges = wBadge();
-  else if (s.kind === 'varies') {
-    badges = `<span class="badge s-unverified"><span class="ic" aria-hidden="true">≠</span>${esc(t('varies'))}</span>` +
-      allAssessed(item).map(a => `<span class="muted">${esc(country(a.variant?.manufacturing_country))}</span>${badge(displayStatus(item, a.variant).status, true)}`).join('');
-  } else badges = badge(s.status);
-  if (s.anyWithdrawn && s.kind !== 'withdrawn') badges += wBadge();
-  const sub = item.outlet ? `${bdi(item.outlet.business + ' · ' + item.outlet.branch)}` : esc(state.db.brands[item.brand_id]?.[state.lang === 'ur' ? 'name_ur' : 'name'] || state.db.brands[item.brand_id]?.name || '');
-  return `<button class="card" data-open="${esc(item.id)}"><h3>${esc(nm(item))}</h3><div class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + sub : ''}</div><div class="row">${badges}</div></button>`;
+  if (summary.kind === 'withdrawn') badges = wBadge();
+  else if (summary.kind === 'varies') badges = `<span class="badge s-unverified">≠ ${esc(t('varies'))}</span>` +
+    allAssessed(item).map(a => badge(displayStatus(item, a.variant).status, true)).join('');
+  else badges = badge(summary.status);
+  const brand = state.db.brands[item.brand_id];
+  const sub = item.outlet ? item.outlet.business + (item.outlet.branch ? ' · ' + item.outlet.branch : '') : (brand?.name || '');
+  const photo = item.image_url
+    ? `<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
+    : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
+  return `<button class="card product-card" data-open="${esc(item.id)}">${photo}<span class="product-copy"><strong class="product-name">${esc(nm(item))}</strong><span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></button>`;
 }
 
 function ingredientCard(hit) {
@@ -79,30 +81,36 @@ function targetBlock(item, a) {
      <dt>${esc(t('claim'))}</dt><dd>${f.manufacturer_claim ? bdi(f.manufacturer_claim) : esc(t('noneDeclared'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${f.cross_contact ? bdi(f.cross_contact) : esc(t('unknown'))}</dd></dl>` : '';
   const ev = showDetail && asm.evidence?.length ? `<h3>${esc(t('evidence'))}</h3><ul class="plain">${sortEvidence(asm.evidence).map(e =>
     `<li><strong>${esc(t('ev_' + e.type))}</strong>${e.date ? ' · ' + esc(fmtDate(e.date)) : ''}<br>${e.url ? `<a href="${esc(e.url)}" rel="noopener noreferrer">${bdi(e.title)}</a>` : bdi(e.title)}</li>`).join('')}</ul>` : '';
-  const dates = asm && !d.withdrawn ? `<p class="muted">${esc(t('reviewed'))}: ${esc(fmtDate(asm.reviewed_at))} · ${esc(t('nextReview'))}: ${esc(fmtDate(asm.next_review_at))}</p>` : '';
+  const dates = asm && !d.withdrawn ? `<p class="muted">${esc(t('lastChecked'))}: ${esc(asm.reviewed_at ? fmtDate(asm.reviewed_at) : t('notRecorded'))}</p>` : '';
   return `<section class="target t-${d.withdrawn ? 'unverified' : d.status}">${head}${facts}<div class="row">${d.withdrawn ? wBadge() : badge(shown)}${disc}</div>
     ${!d.withdrawn ? `<p class="muted">${esc(t('def_' + d.status))}</p>` : ''}${warn}${reason}${overdue}${detail}${form}${ev}${dates}</section>`;
 }
 
 function detailView(item) {
-  const saved = state.saved.includes(item.id);
-  const brand = state.db.brands[item.brand_id];
-  const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd>
-     <dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
+  const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id);
+  const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
+  const photo = item.image_url
+    ? `<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
+    : `<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
   const itemWarn = item.withdrawn ? `<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>` : '';
-  const med = ['medicine', 'cosmetic', 'personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
-  const candidate = item.review_state === 'pending' ? item.candidate || {} : null;
-  const candidatePanel = candidate ? `<div class="banner"><strong>${esc(t('reviewPending'))}</strong><p>${esc(t('candidateNoVerdict'))}</p>
-    ${candidate.pack ? `<p><strong>${esc(t('pack'))}:</strong> ${esc(candidate.pack)}</p>` : ''}
-    ${candidate.source_sheet ? `<p class="muted">${esc(t('candidateSource'))}: ${esc(candidate.source_sheet)}</p>` : ''}
-    ${candidate.source_label ? `<p class="muted">${esc(t('candidateOriginalLabel'))}: ${esc(candidate.source_label)} (${esc(t('notAssessment'))})</p>` : ''}
-    ${candidate.note ? `<p>${esc(candidate.note)}</p>` : ''}
-    ${candidate.sources?.length ? `<p><strong>${esc(t('evidence'))}:</strong></p><ul class="plain">${candidate.sources.map(u => `<li><a href="${esc(Array.isArray(u) ? u[1] : u)}" target="_blank" rel="noopener noreferrer">${esc(Array.isArray(u) ? u[0] : u)}</a></li>`).join('')}</ul>` : ''}
-  </div>` : '';
-  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
+  const med = ['medicine','cosmetic','personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
+  const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
+  const pack = meta.pack || item.variants?.[0]?.pack_size || '';
+  const price = meta.price_pkr != null ? `PKR ${esc(meta.price_pkr)}` : '';
+  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}${price ? `<dt>${esc(t('price'))}</dt><dd>${price}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
+  const form = item.variants?.[0]?.formulation || item.formulation || {};
+  const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
+  const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
+  const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
+  const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => {
+    const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u;
+    return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;
+  }).join('')}</ul>` : '';
+  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>${photo}
     <h2>${esc(nm(item))}</h2><p class="muted">${esc(t('type_' + item.item_type))}${brand ? ' · ' + esc(state.lang === 'ur' ? brand.name_ur || brand.name : brand.name) : ''}</p>
-    ${itemWarn}${med}${out}${candidatePanel}${candidate ? '' : allAssessed(item).map(a => targetBlock(item, a)).join('')}
+    ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
     <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
+    <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
     ${(() => { const m = mailto(`GlutenCheck report: ${item.name_en} (${item.id})`, `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat is wrong:\n`); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('report'))}</a>` : ''; })()}</div>`;
 }
 
@@ -116,13 +124,13 @@ function ingredientsView() {
   return `<p class="muted">${esc(t('ingGuideIntro'))}</p>` + groupIngredients(state.db).map(g => `<h3><span class="badge ${{ contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[g.relevance] || 's-unverified'}">${esc(t('rel_' + g.relevance))}</span></h3>${g.list.map(ingGuideCard).join('')}`).join('');
 }
 function aboutView() {
-  const order = ['verified_gf', 'considered_gf', 'conditional', 'contains_gluten', 'unverified'];
-  return `<h2>${esc(t('aboutTitle'))}</h2>${order.map(s => `<div class="card static"><div class="row">${badge(s)}</div><p>${esc(t('def_' + s))}</p></div>`).join('')}
-    <h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p3'))}</li><li>${esc(t('p4'))}</li></ul>
-    ${(() => { const s = state.db.review?.statement?.[state.lang]; return s ? `<h2>${esc(t('contentReviewTitle'))}</h2><p>${bdi(s)}</p>` : ''; })()}
+  const order = ['verified_gf','considered_gf','conditional','contains_gluten','unverified'];
+  return `<h2>${esc(t('aboutTitle'))}</h2><p>${esc(t('aboutIntro'))}</p>
+    ${order.map(status => `<div class="card static"><div class="row">${badge(status)}</div><p>${esc(t('def_' + status))}</p></div>`).join('')}
+    <h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p4'))}</li></ul>
     <h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p>
     ${(() => { const m = mailto('GlutenCheck: report a problem or suggest a product', `Data version: ${state.db.version}\n\n`); return m ? `<p><a href="${esc(m)}">${esc(t('reportGeneral'))}</a></p>` : ''; })()}
-    <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0, 10))}</p>`;
+    <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p>`;
 }
 
 function resultsList(r) {
@@ -131,51 +139,114 @@ function resultsList(r) {
   return parts.length ? `<p class="muted">${parts.length} ${esc(t('itemsFound'))}</p>${parts.join('')}` : `<div class="empty">${esc(t('noResults'))}</div>`;
 }
 
+
+function homeView() {
+  const quick = [['scan','quickScan'],['food','quickFood'],['outlets','quickEat'],['learn','quickLearn']];
+  const cats = Object.values(state.db.categories).filter(c => Object.values(state.db.items).some(i => i.category === c.id));
+  const recent = Object.values(state.db.items).filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
+    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
+  return `<section class="hero"><p class="eyebrow">PAKISTAN · ${esc(t('heroCountry'))}</p><h2>${esc(t('tagline'))}</h2><p>${esc(t('heroIntro'))}</p></section>
+    <div class="quick-grid">${quick.map(([tab,key]) => `<button class="quick-card" data-tab="${tab}"><strong>${esc(t(key))}</strong><span>${esc(t(key + 'Desc'))}</span></button>`).join('')}</div>
+    <h2>${esc(t('browseCategories'))}</h2><div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}">${esc(nm(c))}</button>`).join('')}</div>
+    <div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(recent.length ? t('datedUpdates') : t('noDatedUpdates'))}</span></div>
+    ${recent.length ? recent.map(card).join('') : `<div class="empty">${esc(t('noDatedUpdates'))}</div>`}
+    <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
+}
+
+function sectionItems(tab) {
+  return Object.values(state.db.items).filter(item => {
+    if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
+    if (tab === 'food') return item.item_type === 'food_product';
+    if (tab === 'outlets') return item.item_type === 'menu_item' && item.category !== 'street_food';
+    if (tab === 'street') return item.item_type === 'street_food' || item.category === 'street_food';
+    if (tab === 'meds') return ['medicine','cosmetic','personal_care'].includes(item.item_type);
+    return false;
+  }).filter(item => !state.category || item.category === state.category)
+    .sort((a,b) => a.name_en.localeCompare(b.name_en));
+}
+
+function categoryChips(tab) {
+  const items = sectionItems(tab), ids = [...new Set(items.map(i => i.category))];
+  const cats = ids.map(id => state.db.categories[id]).filter(Boolean);
+  return `<div class="chips"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category === c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
+}
+
+function learnView() {
+  return `<h2>${esc(t('learnTitle'))}</h2><p>${esc(t('learnIntro'))}</p>
+    <button class="card" data-tab="ing"><strong>${esc(t('ingredientGuide'))}</strong><p class="muted">${esc(t('ingredientGuideDesc'))}</p></button>
+    <div class="card static"><strong>${esc(t('recipeGuide'))}</strong><p>${esc(t('recipeGuideDesc'))}</p></div>
+    <div class="banner">${esc(t('ocrRule'))}</div>
+    <h2>${esc(t('emergencyInfo'))}</h2><p>${esc(t('emergencyInfoText'))}</p>`;
+}
+
+function newsView() {
+  const news = state.db.news || [];
+  return `<h2>${esc(t('newsTitle'))}</h2><p class="muted">${esc(t('newsIntro'))}</p>` +
+    (news.length ? news.map((n,i) => { const id=n.id || n.url || String(i); const saved=state.savedArticles.includes(id); return `<article class="card static"><h3>${esc(n.title_en || n.title || '')}</h3><p>${esc(n.summary_en || n.summary || '')}</p><p class="muted">${esc(n.source || '')} · ${esc(n.date || '')}</p>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))}</a>` : ''}<p><button class="linkbtn" data-save-article="${esc(id)}">${esc(saved ? t('removeArticle') : t('saveArticle'))}</button></p></article>`; }).join('') : `<div class="empty">${esc(t('noNewsYet'))}</div>`);
+}
+
+function lifeView() {
+  const saved = state.saved.map(id => state.db.items[id]).filter(Boolean);
+  const shopping = state.shopping.map(id => state.db.items[id]).filter(Boolean);
+  const services = state.db.services || [];
+  const savedNews = (state.db.news || []).filter((n,i) => state.savedArticles.includes(n.id || n.url || String(i)));
+  return `<h2>${esc(t('lifeTitle'))}</h2><h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
+    <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
+    <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
+    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)} · PKR ${esc(x.price_pkr)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
+}
+
+function scanView() {
+  const sc = state.scan;
+  return `<h2>${esc(t('sectionScan'))}</h2><p class="muted">${esc(t('scanHelp'))}</p><div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
+    ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
+    <div class="banner">${esc(t('scannerRoadmap'))}</div>`;
+}
+
 function renderView() {
   const db = state.db, v = $('#view');
-  const id = (location.hash.match(/^#\/item\/(.+)$/) || [])[1];
+  const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
+  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
-  if (state.tab === 'saved') {
-    const items = state.saved.map(i => db.items[i]).filter(Boolean);
-    v.innerHTML = items.length ? items.map(card).join('') : `<div class="empty">${esc(t('savedEmpty'))}</div>`; return;
-  }
-  if (state.tab === 'scan') {
-    const sc = state.scan;
-    v.innerHTML = `<p class="muted">${esc(t('scanHelp'))}</p><div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
-      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}`;
+  if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
+  if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
+  if (state.tab === 'news') { v.innerHTML = newsView(); return; }
+  if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
+  if (['food','outlets','street','meds'].includes(state.tab)) {
+    const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
+    const items = sectionItems(state.tab);
+    v.innerHTML = `<h2>${esc(t(labels[state.tab]))}</h2>${categoryChips(state.tab)}${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}`;
     return;
   }
-  if (!Object.keys(db.items).length) { v.innerHTML = `<div class="empty">${esc(t('emptyCatalogue'))}</div><div class="row" style="justify-content:center"><button class="btn" data-tab="ing">${esc(t('tabIngredients'))}</button></div>`; return; }
-  const cats = Object.values(db.categories).filter(c => Object.values(db.items).some(i => i.category === c.id));
-  const items = Object.values(db.items).filter(i => (!state.category || i.category === state.category) && !(state.city && i.cities?.length && !i.cities.includes(state.city)))
-    .sort((a, b) => a.name_en.localeCompare(b.name_en));
-  v.innerHTML = `<div class="chips"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category === c.id}">${esc(nm(c))}</button>`).join('')}</div>${items.map(card).join('')}`;
+  v.innerHTML = homeView();
 }
+
 
 function renderChrome() {
   const db = state.db, S = STR[state.lang];
   document.documentElement.lang = state.lang; document.documentElement.dir = S.dir; document.body.dir = S.dir;
-  $('#appName').innerHTML = esc(t('app')) + (db.channel === 'preview' ? `<span class="pillmark">${esc(t('previewPill'))}</span>` : db.channel === 'dev' ? `<span class="pillmark">${esc(t('devPill'))}</span>` : '');
+  $('#appName').textContent = t('app');
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
-  $('#tabs').innerHTML = [['browse', 'tabBrowse'], ['ing', 'tabIngredients'], ['scan', 'tabScan'], ['saved', 'tabSaved'], ['about', 'tabAbout']].map(([k, l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${esc(t(l))}</button>`).join('');
+  $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${esc(t(l))}</button>`).join('');
   const st = staleness(db);
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
-  if (db.review && !db.review.medical) b += `<div class="banner danger">${esc(t('reviewMedical'))}</div>`;
-  if (db.review && !db.review.urdu && state.lang === 'ur') b += `<div class="banner">${esc(t('reviewUrdu'))}</div>`;
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;
   if (st.level === 'stale') b += `<div class="banner danger">${esc(t('staleWarn'))}</div>`; else if (st.level === 'aging') b += `<div class="banner">${esc(t('agingWarn'))}</div>`;
   if (state.msg) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
   $('#banners').innerHTML = b;
   $('#disclaimer').textContent = t('disclaimer');
   const ack = $('#ack'); ack.hidden = state.ack;
-  if (!state.ack) { ack.innerHTML = `<div class="sheet"><h2 id="ackT">${esc(t('ackTitle'))}</h2><p>${esc(t('disclaimer'))}</p><p class="muted">${esc(t('privacyText'))}</p><div class="row"><button class="btn" data-ack>${esc(t('ackBtn'))}</button><button class="pill" type="button" data-lang>${esc(STR[state.lang].otherLang)}</button></div></div>`; ack.querySelector('[data-ack]')?.focus(); }
+  if (!state.ack) {
+    ack.innerHTML = `<div class="sheet"><h2 id="ackT">${esc(t('ackTitle'))}</h2><p>${esc(t('disclaimer'))}</p><p class="muted">${esc(t('privacyText'))}</p><div class="row"><button class="btn" data-ack>${esc(t('ackBtn'))}</button><button class="pill" type="button" data-lang>${esc(STR[state.lang].otherLang)}</button></div></div>`;
+    ack.querySelector('[data-ack]')?.focus();
+  }
   const ago = st.level === 'never' ? t('neverSynced') : `${t('updatedAgo')}: ${st.days === 0 ? t('today') : st.days + ' ' + t('daysAgo')}`;
-  $('#syncline').innerHTML = `${esc(ago)} · #${esc(db.cursor)} · ✓ ${esc(t('offlineReady'))} · <button class="linkbtn" data-sync ${state.syncing ? 'disabled' : ''}>${esc(state.syncing ? t('syncing') : t('syncNow'))}</button>`;
+  $('#syncline').innerHTML = `${esc(ago)} · #${esc(db.cursor)} · ✓ ${esc(t('offlineReady'))} · <button class="linkbtn" data-sync ${state.syncing ? 'disabled' : ''}>${esc(state.syncing ? t('syncing') : t('syncNow'))}</button> · <button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button>`;
 }
 const render = () => { renderChrome(); renderView(); };
 
@@ -202,17 +273,21 @@ async function sync() {
   state.syncing = false; render();
 }
 
-const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, ack: state.ack });
+const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, savedArticles: state.savedArticles, ack: state.ack });
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-tab],[data-cat],[data-scan],[data-sync],[data-ack],[data-lang],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-save-article],[data-tab],[data-cat],[data-category-home],[data-scan],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
+  if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
   if (el.dataset.open) { location.hash = '#/item/' + encodeURIComponent(el.dataset.open); return; }
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
-  if (el.dataset.tab) { state.tab = el.dataset.tab; state.query = ''; location.hash = ''; return render(); }
+  if (el.dataset.list) { const i = state.shopping.indexOf(el.dataset.list); i < 0 ? state.shopping.push(el.dataset.list) : state.shopping.splice(i, 1); render(); return savePrefs(); }
+  if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
+  if (el.dataset.tab) { state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
+  if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
   if (el.hasAttribute('data-scan')) { const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
@@ -224,7 +299,7 @@ addEventListener('hashchange', renderView);
 // ---------- boot (offline-first: local copy first, network only to refresh) ----------
 (async function boot() {
   idb = await openDb();
-  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], ack: !!prefs.ack });
+  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], shopping: prefs.shopping || [], savedArticles: prefs.savedArticles || [], ack: !!prefs.ack });
   try { const r = await fetch('config.json'); if (r.ok) state.cfg = await r.json(); } catch {}
   state.db = await kvGet('db');
   if (!state.db) { state.db = await (await fetch('data/bundle.json')).json(); await kvSet('db', state.db); }
