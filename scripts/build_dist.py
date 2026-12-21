@@ -226,6 +226,18 @@ def main(argv=None):
     version = a.version or int(now.strftime("%Y%m%d%H%M"))
     bundle = gc_build.make_bundle(items, brands, a.channel, sample, version, cursor,
         {"medical":False, "urdu":False, "statement":{}}, now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    # News is refreshed separately during the scheduled Pages build. The bundle
+    # receives concise summaries and source links, never full article text.
+    news_path = ROOT / "data/news.json"
+    news_doc = json.loads(news_path.read_text(encoding="utf-8")) if news_path.exists() else {"items": [], "updated_at": None}
+    sources_path = ROOT / "data/news_sources.json"
+    sources_doc = json.loads(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else {"sources": []}
+    bundle["news"] = news_doc.get("items", [])
+    bundle["news_updated_at"] = news_doc.get("updated_at")
+    bundle["news_sources"] = [
+        {k: source.get(k) for k in ("id", "name", "url", "region", "region_key", "delivery", "category", "description")}
+        for source in sources_doc.get("sources", [])
+    ]
     services_path = ROOT / "data/services.json"
     bundle["services"] = json.loads(services_path.read_text(encoding="utf-8")) if services_path.exists() else []
     for service in bundle["services"]:
@@ -240,6 +252,8 @@ def main(argv=None):
     if a.channel == "dev":
         shutil.copy(ROOT / "client/data/changes.json", out / "data/changes.json")
     cfg = {k:site.get(k, "") for k in ("contact_email", "site_url", "organisation")}
+    # Native APKs use this same hosted site as the remote update endpoint.
+    cfg["remote_base"] = cfg["site_url"]
     cfg["channel"] = a.channel
     (out / "config.json").write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
     sw = (out / "sw.js").read_text(encoding="utf-8")
