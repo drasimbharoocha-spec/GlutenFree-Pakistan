@@ -1,0 +1,6 @@
+{
+  "_note": "This address is shown publicly inside the app, in the APK and in the repository. site_url is normally derived by the CI from the GitHub Pages address.",
+  "contact_email": "dr.asimbharoocha@gmail.com",
+  "site_url": "",
+  "organisation": ""
+}

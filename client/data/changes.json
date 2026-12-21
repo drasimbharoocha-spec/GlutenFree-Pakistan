@@ -1,0 +1,16 @@
+[
+  {"change_id":14,"entity_type":"product_assessment","entity_id":"a_masala","operation":"upsert","entity_version":2,"published_at":"2026-12-10T09:00:00Z",
+   "payload":{"catalog_item_id":"i_masala","product_variant_id":"v_masala","formulation_id":"f_masala","assessment":{"status":"verified_gf","rationale":"STALE REPLAY: older version, must be ignored.","evidence":[{"type":"consumer_report","title":"x","url":null,"date":"2026-01-01"}]}}},
+  {"change_id":11,"entity_type":"product_assessment","entity_id":"a_masala","operation":"upsert","entity_version":4,"published_at":"2026-12-12T09:00:00Z",
+   "payload":{"catalog_item_id":"i_masala","product_variant_id":"v_masala","formulation_id":"f_masala","assessment":{"status":"conditional","rationale":"Sample update: manufacturer reports a shared grinding line.",
+     "conditions":"Only acceptable if a gluten-free batch is confirmed with the manufacturer.","limitations":"Shared-line controls reported by the manufacturer.","reviewed_at":"2026-12-12","next_review_at":"2027-01-12",
+     "evidence":[{"type":"manufacturer_document","title":"Sample manufacturer reply (fictional)","url":null,"date":"2026-12-11"}]}}},
+  {"change_id":12,"entity_type":"catalog_item","entity_id":"i_choc","operation":"withdraw","entity_version":3,"published_at":"2026-12-12T10:00:00Z",
+   "payload":{"reason":"Sample recall notice: formulation under review.","withdrawn_at":"2026-12-12T10:00:00Z"}},
+  {"change_id":13,"entity_type":"catalog_item","entity_id":"i_flour_blend","operation":"upsert","entity_version":1,"published_at":"2026-12-12T11:00:00Z",
+   "payload":{"item_type":"food_product","category":"flours_baking","brand_id":"b_sample_foods","name_en":"Sample Gluten-Free Flour Blend","name_ur":"نمونہ گلوٹن فری آٹا مکس","aliases":["gf atta"],"description":"FICTIONAL SAMPLE: added through the sync feed.",
+     "variants":[{"id":"v_flour","name":"1 kg","pack_size":"1 kg","barcode":"9990000000073","market_country":"PK","manufacturing_country":"PK","is_active":true,
+       "formulation":{"id":"f_flour","ingredients_text":"rice flour, maize starch, tapioca starch","allergen_text":"No allergens declared.","manufacturer_claim":"Gluten free (sample)","cross_contact":null},
+       "assessment":{"id":"a_flour","version":1,"status":"verified_gf","formulation_id":"f_flour","rationale":"Sample.","limitations":null,"conditions":null,"reviewed_at":"2026-12-11","next_review_at":"2027-03-11",
+         "evidence":[{"type":"manufacturer_document","title":"Sample manufacturer letter (fictional)","url":null,"date":"2026-12-10"}]}}]}}
+]

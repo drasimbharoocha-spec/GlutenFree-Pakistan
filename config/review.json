@@ -1,0 +1,22 @@
+{
+  "_note": "Recorded from the signed review pack dated 2026-12-15. The medical reviewer's identity is withheld at their request; the signed approval is held offline by signoff_held_by. Do not flip a flag again after content changes without re-confirmation.",
+  "medical_review_complete": true,
+  "urdu_review_complete": true,
+  "medical_reviewers": [
+    "Confidential medical reviewer (identity withheld)"
+  ],
+  "urdu_reviewers": [
+    "Dr. Asim Bharoocha (writer, author, translator)"
+  ],
+  "reviewed_on": "2026-12-15",
+  "signoff_held_by": "Dr. Asim Bharoocha (project owner); signed approval held offline",
+  "public_statement_en": "The medical content was reviewed on 15 December 2026 by a qualified physician who asked not to be named. The signed approval is held offline by the project owner.",
+  "public_statement_ur": "طبی مواد کا جائزہ 15 دسمبر 2026 کو ایک مستند معالج نے لیا جنہوں نے اپنا نام ظاہر نہ کرنے کی درخواست کی ہے۔ دستخط شدہ منظوری منصوبے کے مالک کے پاس آف لائن محفوظ ہے۔",
+  "open_items": [
+    "Review-pack questions A1.5 (review intervals: 120/45/120 days) and A1.7 (disclaimer wording) had no reviewer comment. Defaults kept; please confirm.",
+    "The status 'conditional' is now DISPLAYED as 'Cross-contamination risk' (reviewer request). Its definition text was left unchanged: please confirm the label and definition read well together.",
+    "New wording added after review, to confirm with the reviewers: the ingredient-note sentence 'unless the manufacturer label or a recognised food authority confirms otherwise', the Urdu label for the renamed status, the 'Content review' statement, and the verified_gf importer rule (manufacturer claim or certified label suffices).",
+    "The comment 'Sufficient as per Pakistani law' on the privacy/terms text is recorded, but it is not a lawyer's review.",
+    "Rekhta's dictionary glosses دیو گندم as 'Ergot of Rye' (the fungus-infected grain), and رئی differs from رائی (mustard seed) by one letter: confirm both are the best everyday terms for rye."
+  ]
+}

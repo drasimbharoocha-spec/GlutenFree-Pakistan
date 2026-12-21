@@ -1,0 +1,6 @@
+{
+  "_note": "Defaults chosen by engineering from the Data Pack's monthly-check cadence. The Medical Reviewer must confirm or change these numbers.",
+  "max_days_between_reviews": {"packaged": 120, "outlet": 45, "medicine": 120},
+  "strong_evidence_types_for_verified": ["lab_report", "manufacturer_document", "package_label"],
+  "weak_only_evidence_types": ["public_social_media", "retailer_listing", "consumer_report"]
+}

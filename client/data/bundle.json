@@ -1,0 +1,899 @@
+{
+ "schema_version": 1,
+ "version": 1,
+ "channel": "dev",
+ "sample": true,
+ "generated_at": "2026-12-13T09:00:00Z",
+ "synced_at": null,
+ "cursor": 10,
+ "review": {
+  "medical": false,
+  "urdu": false
+ },
+ "cities": {
+  "c_karachi": {
+   "id": "c_karachi",
+   "name_en": "Karachi",
+   "name_ur": "کراچی",
+   "province": "Sindh"
+  },
+  "c_lahore": {
+   "id": "c_lahore",
+   "name_en": "Lahore",
+   "name_ur": "لاہور",
+   "province": "Punjab"
+  },
+  "c_islamabad": {
+   "id": "c_islamabad",
+   "name_en": "Islamabad",
+   "name_ur": "اسلام آباد",
+   "province": "ICT"
+  },
+  "c_rawalpindi": {
+   "id": "c_rawalpindi",
+   "name_en": "Rawalpindi",
+   "name_ur": "راولپنڈی",
+   "province": "Punjab"
+  },
+  "c_faisalabad": {
+   "id": "c_faisalabad",
+   "name_en": "Faisalabad",
+   "name_ur": "فیصل آباد",
+   "province": "Punjab"
+  },
+  "c_multan": {
+   "id": "c_multan",
+   "name_en": "Multan",
+   "name_ur": "ملتان",
+   "province": "Punjab"
+  },
+  "c_peshawar": {
+   "id": "c_peshawar",
+   "name_en": "Peshawar",
+   "name_ur": "پشاور",
+   "province": "Khyber Pakhtunkhwa"
+  },
+  "c_hyderabad": {
+   "id": "c_hyderabad",
+   "name_en": "Hyderabad",
+   "name_ur": "حیدرآباد",
+   "province": "Sindh"
+  },
+  "c_quetta": {
+   "id": "c_quetta",
+   "name_en": "Quetta",
+   "name_ur": "کوئٹہ",
+   "province": "Balochistan"
+  }
+ },
+ "categories": {
+  "food": {
+   "id": "food",
+   "name_en": "Food & Grocery",
+   "name_ur": "خوراک اور گروسری",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "snacks": {
+   "id": "snacks",
+   "name_en": "Snacks",
+   "name_ur": "نمکو اور اسنیکس",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "chocolate_sweets": {
+   "id": "chocolate_sweets",
+   "name_en": "Chocolate & Sweets",
+   "name_ur": "چاکلیٹ اور مٹھائیاں",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "dairy": {
+   "id": "dairy",
+   "name_en": "Dairy",
+   "name_ur": "دودھ اور ڈیری",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "beverages": {
+   "id": "beverages",
+   "name_en": "Beverages",
+   "name_ur": "مشروبات",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "sauces_condiments": {
+   "id": "sauces_condiments",
+   "name_en": "Sauces & Condiments",
+   "name_ur": "ساسز اور مصالحہ جات",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "spices": {
+   "id": "spices",
+   "name_en": "Spices",
+   "name_ur": "مصالحے",
+   "applies_to": [
+    "food_product",
+    "ingredient"
+   ]
+  },
+  "flours_baking": {
+   "id": "flours_baking",
+   "name_en": "Flours & Baking",
+   "name_ur": "آٹا اور بیکنگ",
+   "applies_to": [
+    "food_product",
+    "ingredient"
+   ]
+  },
+  "grains_pulses": {
+   "id": "grains_pulses",
+   "name_en": "Grains & Pulses",
+   "name_ur": "اناج اور دالیں",
+   "applies_to": [
+    "food_product",
+    "ingredient"
+   ]
+  },
+  "frozen_food": {
+   "id": "frozen_food",
+   "name_en": "Frozen Food",
+   "name_ur": "منجمد خوراک",
+   "applies_to": [
+    "food_product"
+   ]
+  },
+  "restaurant": {
+   "id": "restaurant",
+   "name_en": "Restaurants",
+   "name_ur": "ریستوران",
+   "applies_to": [
+    "menu_item"
+   ]
+  },
+  "bakery": {
+   "id": "bakery",
+   "name_en": "Bakeries",
+   "name_ur": "بیکریاں",
+   "applies_to": [
+    "menu_item"
+   ]
+  },
+  "desserts_icecream": {
+   "id": "desserts_icecream",
+   "name_en": "Desserts & Ice Cream",
+   "name_ur": "میٹھے اور آئس کریم",
+   "applies_to": [
+    "menu_item",
+    "food_product"
+   ]
+  },
+  "street_food": {
+   "id": "street_food",
+   "name_en": "Street Food",
+   "name_ur": "اسٹریٹ فوڈ",
+   "applies_to": [
+    "street_food",
+    "menu_item"
+   ]
+  },
+  "medicine": {
+   "id": "medicine",
+   "name_en": "Medicines",
+   "name_ur": "ادویات",
+   "applies_to": [
+    "medicine"
+   ]
+  },
+  "oral_care": {
+   "id": "oral_care",
+   "name_en": "Oral Care",
+   "name_ur": "منہ اور دانتوں کی نگہداشت",
+   "applies_to": [
+    "personal_care"
+   ]
+  },
+  "cosmetics": {
+   "id": "cosmetics",
+   "name_en": "Cosmetics",
+   "name_ur": "کاسمیٹکس",
+   "applies_to": [
+    "cosmetic"
+   ]
+  },
+  "personal_care": {
+   "id": "personal_care",
+   "name_en": "Personal Care",
+   "name_ur": "ذاتی نگہداشت",
+   "applies_to": [
+    "personal_care"
+   ]
+  }
+ },
+ "ingredients": {
+  "wheat": {
+   "id": "wheat",
+   "canonical_name": "wheat",
+   "name_ur": "گندم",
+   "gluten_relevance": "contains_gluten",
+   "note": "Wheat and wheat-derived gluten proteins are incompatible with a strict gluten-free diet.",
+   "note_ur": "گندم اور گندم سے حاصل ہونے والے گلوٹن پروٹین سخت گلوٹن فری خوراک کے لیے موزوں نہیں۔",
+   "aliases": [
+    "gehun",
+    "گندم"
+   ]
+  },
+  "barley": {
+   "id": "barley",
+   "canonical_name": "barley",
+   "name_ur": "جو",
+   "gluten_relevance": "contains_gluten",
+   "note": "Barley contains gluten.",
+   "note_ur": "جو میں گلوٹن ہوتا ہے۔",
+   "aliases": [
+    "jau",
+    "جو"
+   ]
+  },
+  "rye": {
+   "id": "rye",
+   "canonical_name": "rye",
+   "name_ur": "رئی / دیو گندم",
+   "gluten_relevance": "contains_gluten",
+   "note": "Rye contains gluten. Do NOT confuse it with rai (رائی), which in Pakistani kitchens means mustard seed.",
+   "note_ur": "رئی / دیو گندم (rye) میں گلوٹن ہوتا ہے۔ خبردار: پاکستانی باورچی خانوں میں \"رائی\" (rai) کا مطلب سرسوں جیسا بیج (mustard seed) ہے، rye نہیں۔",
+   "aliases": [
+    "رئی",
+    "دیو گندم"
+   ]
+  },
+  "malt": {
+   "id": "malt",
+   "canonical_name": "malt",
+   "name_ur": "مالٹ",
+   "gluten_relevance": "potential_source",
+   "note": "Often barley-derived; source must be established. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "اکثر جو (barley) سے بنتا ہے؛ ماخذ معلوم کرنا ضروری ہے۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "malt"
+   ]
+  },
+  "oats": {
+   "id": "oats",
+   "canonical_name": "oats",
+   "name_ur": "جئی",
+   "gluten_relevance": "potential_source",
+   "note": "Requires specific sourcing and contamination controls; do not assume ordinary oats are safe unless the manufacturer label or a recognised food authority confirms they are gluten-free.",
+   "note_ur": "خاص ذریعے اور ملاوٹ سے بچاؤ کے انتظامات ضروری ہیں؛ عام جئی کو محفوظ نہ سمجھیں، جب تک مینوفیکچرر کا لیبل یا کوئی تسلیم شدہ فوڈ اتھارٹی اس کے گلوٹن فری ہونے کی تصدیق نہ کرے۔",
+   "aliases": []
+  },
+  "rice": {
+   "id": "rice",
+   "canonical_name": "rice",
+   "name_ur": "چاول",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain rice is naturally gluten-free; verify processing and product-specific contamination.",
+   "note_ur": "سادہ چاول قدرتی طور پر گلوٹن فری ہیں؛ پراسیسنگ اور پراڈکٹ میں ملاوٹ کا امکان دیکھیں۔",
+   "aliases": [
+    "chawal",
+    "چاول"
+   ]
+  },
+  "maize": {
+   "id": "maize",
+   "canonical_name": "maize",
+   "name_ur": "مکئی",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain maize is naturally gluten-free; verify processing and product-specific contamination.",
+   "note_ur": "سادہ مکئی قدرتی طور پر گلوٹن فری ہے؛ پراسیسنگ اور پراڈکٹ میں ملاوٹ کا امکان دیکھیں۔",
+   "aliases": [
+    "makai",
+    "مکئی"
+   ]
+  },
+  "chickpea": {
+   "id": "chickpea",
+   "canonical_name": "chickpea",
+   "name_ur": "چنا",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain chickpea is naturally gluten-free; verify milling and cross-contact. Loose or open-sack stock carries a higher cross-contact risk than sealed packs.",
+   "note_ur": "سادہ چنا قدرتی طور پر گلوٹن فری ہے؛ پسائی اور ملاوٹ کا امکان دیکھیں۔ کھلا یا بوری سے تولا ہوا مال سیل بند پیک کے مقابلے میں زیادہ خطرناک ہے۔",
+   "aliases": [
+    "chana",
+    "چنا"
+   ]
+  },
+  "lentil": {
+   "id": "lentil",
+   "canonical_name": "lentil",
+   "name_ur": "دال",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain lentils are naturally gluten-free; verify sorting, processing and preparation. Loose or open-sack stock carries a higher cross-contact risk than sealed packs.",
+   "note_ur": "سادہ دالیں قدرتی طور پر گلوٹن فری ہیں؛ چھانٹی، پراسیسنگ اور تیاری دیکھیں۔ کھلی دال میں ملاوٹ کا خطرہ سیل بند پیک سے زیادہ ہو سکتا ہے۔",
+   "aliases": [
+    "daal",
+    "دال"
+   ]
+  },
+  "potato": {
+   "id": "potato",
+   "canonical_name": "potato",
+   "name_ur": "آلو",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain potato is naturally gluten-free; prepared products need separate assessment.",
+   "note_ur": "سادہ آلو قدرتی طور پر گلوٹن فری ہے؛ تیار شدہ پراڈکٹس کا الگ جائزہ ضروری ہے۔",
+   "aliases": [
+    "aloo",
+    "آلو"
+   ]
+  },
+  "corn_starch": {
+   "id": "corn_starch",
+   "canonical_name": "corn_starch",
+   "name_ur": "مکئی کا نشاستہ",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain corn starch is naturally gluten-free; source and processing remain relevant.",
+   "note_ur": "سادہ مکئی کا نشاستہ قدرتی طور پر گلوٹن فری ہے؛ ماخذ اور پراسیسنگ پھر بھی اہم ہیں۔",
+   "aliases": []
+  },
+  "modified_starch": {
+   "id": "modified_starch",
+   "canonical_name": "modified_starch",
+   "name_ur": "ترمیم شدہ نشاستہ",
+   "gluten_relevance": "unknown",
+   "note": "Botanical source and market-specific labelling must be checked. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "نباتاتی ماخذ اور مارکیٹ کے لیبل کی وضاحت دیکھنا ضروری ہے۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "modified starch"
+   ]
+  },
+  "flavouring": {
+   "id": "flavouring",
+   "canonical_name": "flavouring",
+   "name_ur": "فلیورنگ",
+   "gluten_relevance": "unknown",
+   "note": "Compound flavourings require manufacturer/source clarification where relevant. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "مرکب فلیورنگ کے لیے مینوفیکچرر سے ماخذ کی وضاحت لینا ضروری ہو سکتا ہے۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "flavouring"
+   ]
+  },
+  "seasoning": {
+   "id": "seasoning",
+   "canonical_name": "seasoning",
+   "name_ur": "مصالحہ مکس",
+   "gluten_relevance": "unknown",
+   "note": "A blend must be assessed from its exact ingredient and allergen declaration. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "مصالحہ مکس کا جائزہ اس کے اصل اجزاء اور الرجن کے بیان سے ہونا چاہیے۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "masala",
+    "مصالحہ"
+   ]
+  },
+  "vinegar": {
+   "id": "vinegar",
+   "canonical_name": "vinegar",
+   "name_ur": "سرکہ",
+   "gluten_relevance": "unknown",
+   "note": "Source and processing differ; assess the exact product and local labelling. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "ماخذ اور تیاری مختلف ہوتی ہے؛ اس خاص پراڈکٹ اور مقامی لیبل کو دیکھیں۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": []
+  },
+  "atta": {
+   "id": "atta",
+   "canonical_name": "atta",
+   "name_ur": "آٹا",
+   "gluten_relevance": "contains_gluten",
+   "note": "Unqualified atta/aata on a Pakistani label means wheat flour. Qualified flours (e.g. chawal ka atta = rice flour, makai ka atta = maize flour) need their own entries.",
+   "note_ur": "لیبل پر صرف \"آٹا\" لکھا ہو تو مراد گندم کا آٹا ہے۔ دوسرے آٹے (مثلاً چاول کا آٹا، مکئی کا آٹا) کا الگ ذکر ہونا چاہیے۔",
+   "aliases": [
+    "atta",
+    "aata",
+    "آٹا"
+   ]
+  },
+  "maida": {
+   "id": "maida",
+   "canonical_name": "maida",
+   "name_ur": "میدہ",
+   "gluten_relevance": "contains_gluten",
+   "note": "Maida is refined wheat flour.",
+   "note_ur": "میدہ گندم کا باریک آٹا ہے۔",
+   "aliases": [
+    "maida",
+    "میدہ"
+   ]
+  },
+  "semolina": {
+   "id": "semolina",
+   "canonical_name": "semolina",
+   "name_ur": "سوجی",
+   "gluten_relevance": "contains_gluten",
+   "note": "Semolina (suji/sooji) is milled from wheat.",
+   "note_ur": "سوجی گندم سے بنتی ہے۔",
+   "aliases": [
+    "soojhi",
+    "sujhi",
+    "suji",
+    "sooji",
+    "سوجی"
+   ]
+  },
+  "dalia": {
+   "id": "dalia",
+   "canonical_name": "dalia",
+   "name_ur": "دلیہ",
+   "gluten_relevance": "potential_source",
+   "note": "Dalia usually means cracked wheat but can describe porridge from other grains; establish the grain. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "دلیہ عموماً ٹوٹے ہوئے گندم کو کہتے ہیں مگر دوسرے اناج کا دلیہ بھی ہو سکتا ہے؛ اناج معلوم کریں۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "daliya",
+    "dalia",
+    "دلیہ"
+   ]
+  },
+  "seviyan": {
+   "id": "seviyan",
+   "canonical_name": "seviyan",
+   "name_ur": "سویاں",
+   "gluten_relevance": "potential_source",
+   "note": "Seviyan/sewaiyan are usually wheat vermicelli; rice vermicelli exists, so check the exact product. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "سویاں عموماً گندم کی ہوتی ہیں؛ چاول کی سویاں بھی ملتی ہیں، اس لیے خاص پراڈکٹ دیکھیں۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "saviyan",
+    "sewaiyan",
+    "seviyan",
+    "سویاں"
+   ]
+  },
+  "gram_flour": {
+   "id": "gram_flour",
+   "canonical_name": "gram_flour",
+   "name_ur": "بیسن",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain besan (chickpea flour) is naturally gluten-free; verify milling and that it is not blended with wheat flour. Loose or open-sack stock carries a higher cross-contact risk than sealed packs.",
+   "note_ur": "سادہ بیسن (چنے کا آٹا) قدرتی طور پر گلوٹن فری ہے؛ پسائی دیکھیں اور یہ کہ اس میں گندم کا آٹا نہ ملا ہو۔ کھلا بیسن سیل بند پیک سے زیادہ خطرناک ہو سکتا ہے۔",
+   "aliases": [
+    "besan",
+    "بیسن"
+   ]
+  },
+  "soy_sauce": {
+   "id": "soy_sauce",
+   "canonical_name": "soy_sauce",
+   "name_ur": "سویا ساس",
+   "gluten_relevance": "potential_source",
+   "note": "Soy sauce is commonly brewed with wheat; require a specific gluten-free declaration. Unless the manufacturer label or a recognised food authority confirms otherwise, treat it as unconfirmed.",
+   "note_ur": "سویا ساس عموماً گندم سے تیار ہوتی ہے؛ واضح گلوٹن فری بیان کا مطالبہ کریں۔ جب تک مینوفیکچرر کے لیبل یا کسی تسلیم شدہ فوڈ اتھارٹی سے تصدیق نہ ہو، اسے غیر تصدیق شدہ سمجھیں۔",
+   "aliases": [
+    "soy sauce",
+    "soya sauce"
+   ]
+  },
+  "mustard_seed": {
+   "id": "mustard_seed",
+   "canonical_name": "mustard_seed",
+   "name_ur": "رائی",
+   "gluten_relevance": "naturally_gf_ingredient",
+   "note": "Plain mustard seed (rai) is naturally gluten-free; prepared mustards and pastes need separate assessment.",
+   "note_ur": "سادہ رائی (سرسوں جیسا بیج) قدرتی طور پر گلوٹن فری ہے؛ تیار شدہ رائی کے پیسٹ اور ساسز کا الگ جائزہ ضروری ہے۔",
+   "aliases": [
+    "rai",
+    "رائی"
+   ]
+  }
+ },
+ "brands": {
+  "b_sample_foods": {
+   "id": "b_sample_foods",
+   "name": "Sample Foods",
+   "name_ur": "سیمپل فوڈز"
+  },
+  "b_example_spices": {
+   "id": "b_example_spices",
+   "name": "Example Spices",
+   "name_ur": "ایگزیمپل سپائسز"
+  },
+  "b_example_sweets": {
+   "id": "b_example_sweets",
+   "name": "Example Sweets",
+   "name_ur": "ایگزیمپل سویٹس"
+  }
+ },
+ "items": {
+  "i_rice_crackers": {
+   "id": "i_rice_crackers",
+   "item_type": "food_product",
+   "category": "snacks",
+   "brand_id": "b_sample_foods",
+   "version": 3,
+   "name_en": "Sample Rice Crackers",
+   "name_ur": "نمونہ رائس کریکرز",
+   "aliases": [
+    "chawal ke crackers"
+   ],
+   "description": "FICTIONAL SAMPLE: two variants of one product, made in different countries.",
+   "variants": [
+    {
+     "id": "v_rc_pk",
+     "name": "Original 100g",
+     "flavour": "Original",
+     "pack_size": "100 g",
+     "barcode": "9990000000011",
+     "market_country": "PK",
+     "manufacturing_country": "PK",
+     "is_active": true,
+     "formulation": {
+      "id": "f_rc_pk",
+      "ingredients_text": "rice flour, sunflower oil, salt",
+      "allergen_text": "Contains: no allergens declared.",
+      "manufacturer_claim": "Gluten free (sample manufacturer claim)",
+      "cross_contact": "Dedicated gluten-free line (sample)"
+     },
+     "assessment": {
+      "id": "a_rc_pk",
+      "version": 3,
+      "status": "verified_gf",
+      "formulation_id": "f_rc_pk",
+      "rationale": "Sample: ingredients contain no gluten source, the manufacturer states gluten-free, and a lab report is on file for this exact pack.",
+      "limitations": "Applies to Pakistan-made packs only. Check the country of manufacture on the pack.",
+      "conditions": null,
+      "reviewed_at": "2026-11-20",
+      "next_review_at": "2027-02-20",
+      "evidence": [
+       {
+        "type": "manufacturer_document",
+        "title": "Sample manufacturer letter (fictional)",
+        "url": null,
+        "date": "2026-11-10"
+       },
+       {
+        "type": "lab_report",
+        "title": "Sample lab report <20 mg/kg (fictional)",
+        "url": null,
+        "date": "2026-10-30"
+       }
+      ],
+      "rationale_ur": "نمونہ: اجزاء میں گلوٹن کا کوئی ذریعہ نہیں، مینوفیکچرر گلوٹن فری ہونے کا بیان دیتا ہے اور اس خاص پیک کی لیب رپورٹ موجود ہے۔",
+      "limitations_ur": "صرف پاکستان میں بنے پیک پر لاگو ہوتا ہے۔ پیک پر ساخت کا ملک ضرور دیکھیں۔"
+     }
+    },
+    {
+     "id": "v_rc_my",
+     "name": "Original 100g",
+     "flavour": "Original",
+     "pack_size": "100 g",
+     "barcode": "9990000000028",
+     "market_country": "PK",
+     "manufacturing_country": "MY",
+     "is_active": true,
+     "formulation": {
+      "id": "f_rc_my",
+      "ingredients_text": "rice flour, barley malt extract, salt",
+      "allergen_text": "Contains: barley.",
+      "manufacturer_claim": null,
+      "cross_contact": null
+     },
+     "assessment": {
+      "id": "a_rc_my",
+      "version": 1,
+      "status": "contains_gluten",
+      "formulation_id": "f_rc_my",
+      "rationale": "Sample: ingredient list includes barley malt extract.",
+      "limitations": "Same brand and name as the Pakistan-made pack, different formulation.",
+      "conditions": null,
+      "reviewed_at": "2026-11-20",
+      "next_review_at": "2027-05-20",
+      "evidence": [
+       {
+        "type": "package_label",
+        "title": "Sample ingredient panel photo (fictional)",
+        "url": null,
+        "date": "2026-11-18"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "i_masala": {
+   "id": "i_masala",
+   "item_type": "food_product",
+   "category": "spices",
+   "brand_id": "b_example_spices",
+   "version": 3,
+   "name_en": "Sample Biryani Masala",
+   "name_ur": "نمونہ بریانی مصالحہ",
+   "aliases": [
+    "biryani masala",
+    "biryani ka masala"
+   ],
+   "description": "FICTIONAL SAMPLE: evidence-based but no manufacturer gluten-free claim.",
+   "variants": [
+    {
+     "id": "v_masala",
+     "name": "50g sachet",
+     "pack_size": "50 g",
+     "barcode": "9990000000035",
+     "market_country": "PK",
+     "manufacturing_country": "PK",
+     "is_active": true,
+     "formulation": {
+      "id": "f_masala",
+      "ingredients_text": "coriander, cumin, red chilli, turmeric, salt",
+      "allergen_text": "No allergen statement.",
+      "manufacturer_claim": null,
+      "cross_contact": null
+     },
+     "assessment": {
+      "id": "a_masala",
+      "version": 3,
+      "status": "considered_gf",
+      "formulation_id": "f_masala",
+      "rationale": "Sample: ingredients are single spices; an established celiac community list records it as suitable.",
+      "limitations": "The manufacturer has not made a gluten-free claim and shared-line controls are unknown.",
+      "conditions": null,
+      "reviewed_at": "2026-11-05",
+      "next_review_at": "2027-01-05",
+      "evidence": [
+       {
+        "type": "community_resource",
+        "title": "Sample community product list (fictional)",
+        "url": null,
+        "date": "2026-10-28"
+       },
+       {
+        "type": "package_label",
+        "title": "Sample ingredient panel photo (fictional)",
+        "url": null,
+        "date": "2026-11-02"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "i_pakora_mix": {
+   "id": "i_pakora_mix",
+   "item_type": "food_product",
+   "category": "flours_baking",
+   "brand_id": "b_example_spices",
+   "version": 1,
+   "name_en": "Sample Pakora Mix",
+   "name_ur": "نمونہ پکوڑا مکس",
+   "aliases": [
+    "pakora mix"
+   ],
+   "description": "FICTIONAL SAMPLE: contains maida.",
+   "variants": [
+    {
+     "id": "v_pakora",
+     "name": "200g",
+     "pack_size": "200 g",
+     "barcode": "9990000000042",
+     "market_country": "PK",
+     "manufacturing_country": "PK",
+     "is_active": true,
+     "formulation": {
+      "id": "f_pakora",
+      "ingredients_text": "gram flour (besan), maida, spices, salt",
+      "allergen_text": "Contains: wheat.",
+      "manufacturer_claim": null,
+      "cross_contact": null
+     },
+     "assessment": {
+      "id": "a_pakora",
+      "version": 1,
+      "status": "contains_gluten",
+      "formulation_id": "f_pakora",
+      "rationale": "Sample: maida (refined wheat flour) is listed.",
+      "limitations": null,
+      "conditions": null,
+      "reviewed_at": "2026-11-05",
+      "next_review_at": "2027-05-05",
+      "evidence": [
+       {
+        "type": "package_label",
+        "title": "Sample ingredient panel photo (fictional)",
+        "url": null,
+        "date": "2026-11-02"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "i_choc": {
+   "id": "i_choc",
+   "item_type": "food_product",
+   "category": "chocolate_sweets",
+   "brand_id": "b_example_sweets",
+   "version": 2,
+   "name_en": "Sample Chocolate Bar",
+   "name_ur": "نمونہ چاکلیٹ بار",
+   "aliases": [
+    "chocolate"
+   ],
+   "description": "FICTIONAL SAMPLE: later withdrawn through the sync feed.",
+   "variants": [
+    {
+     "id": "v_choc",
+     "name": "40g",
+     "pack_size": "40 g",
+     "barcode": "9990000000059",
+     "market_country": "PK",
+     "manufacturing_country": "PK",
+     "is_active": true,
+     "formulation": {
+      "id": "f_choc",
+      "ingredients_text": "sugar, cocoa butter, cocoa mass, milk powder",
+      "allergen_text": "Contains: milk.",
+      "manufacturer_claim": null,
+      "cross_contact": null
+     },
+     "assessment": {
+      "id": "a_choc",
+      "version": 2,
+      "status": "considered_gf",
+      "formulation_id": "f_choc",
+      "rationale": "Sample.",
+      "limitations": "No manufacturer claim.",
+      "conditions": null,
+      "reviewed_at": "2026-10-01",
+      "next_review_at": "2027-01-01",
+      "evidence": [
+       {
+        "type": "package_label",
+        "title": "Sample ingredient panel photo (fictional)",
+        "url": null,
+        "date": "2026-09-28"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "i_unassessed": {
+   "id": "i_unassessed",
+   "item_type": "food_product",
+   "category": "snacks",
+   "brand_id": "b_sample_foods",
+   "version": 1,
+   "name_en": "Sample Salted Biscuits",
+   "name_ur": "نمونہ نمکین بسکٹ",
+   "aliases": [],
+   "description": "FICTIONAL SAMPLE: catalogued but never assessed.",
+   "variants": [
+    {
+     "id": "v_unassessed",
+     "name": "Family pack",
+     "pack_size": "300 g",
+     "barcode": "9990000000066",
+     "market_country": "PK",
+     "manufacturing_country": "PK",
+     "is_active": true,
+     "formulation": {
+      "id": "f_unassessed",
+      "ingredients_text": "",
+      "allergen_text": "",
+      "manufacturer_claim": null,
+      "cross_contact": null
+     },
+     "assessment": null
+    }
+   ]
+  },
+  "i_juice": {
+   "id": "i_juice",
+   "item_type": "menu_item",
+   "category": "restaurant",
+   "cities": [
+    "c_karachi"
+   ],
+   "version": 1,
+   "name_en": "Fresh Orange Juice (Sample Juice Bar)",
+   "name_ur": "تازہ سنگترے کا جوس (سیمپل جوس بار)",
+   "aliases": [
+    "orange juice",
+    "santra juice"
+   ],
+   "outlet": {
+    "business": "Sample Juice Bar",
+    "branch": "Sample branch, Karachi",
+    "address": "Sample address (fictional)",
+    "shared_equipment": true
+   },
+   "description": "FICTIONAL SAMPLE: ordinary outlet, one item assessed conditionally.",
+   "variants": [],
+   "assessment": {
+    "id": "a_juice",
+    "version": 1,
+    "status": "conditional",
+    "rationale": "Sample: fresh fruit only, but the blender is shared with a biscuit-topped shake.",
+    "conditions": "Ask for no biscuit or malt toppings and for the blender to be rinsed first.",
+    "limitations": "Applies to this branch only. Verified on the date shown; menus change.",
+    "reviewed_at": "2026-11-25",
+    "next_review_at": "2026-12-25",
+    "evidence": [
+     {
+      "type": "other",
+      "title": "Sample branch visit note (fictional)",
+      "url": null,
+      "date": "2026-11-24"
+     }
+    ],
+    "conditions_ur": "بسکٹ یا مالٹ والی ٹاپنگ نہ ڈلوائیں اور کہیں کہ بلینڈر پہلے اچھی طرح دھو لیا جائے۔"
+   }
+  },
+  "i_corn": {
+   "id": "i_corn",
+   "item_type": "street_food",
+   "category": "street_food",
+   "cities": [
+    "c_lahore"
+   ],
+   "version": 1,
+   "name_en": "Roasted corn with salt and lemon (sample vendor)",
+   "name_ur": "نمک اور لیموں والی بھنی مکئی (نمونہ ٹھیلہ)",
+   "aliases": [
+    "bhutta",
+    "roasted corn"
+   ],
+   "outlet": {
+    "business": "Sample vendor",
+    "branch": "Sample market, Lahore",
+    "address": "Sample address (fictional)",
+    "shared_equipment": null
+   },
+   "description": "FICTIONAL SAMPLE: naturally gluten-free food, preparation-dependent.",
+   "variants": [],
+   "assessment": {
+    "id": "a_corn",
+    "version": 1,
+    "status": "conditional",
+    "rationale": "Sample: plain corn is naturally gluten-free, but vendors may use shared masala or butter mixtures.",
+    "conditions": "Order with only salt and lemon; watch that no pre-mixed masala is used.",
+    "limitations": "Preparation varies between vendors and days.",
+    "reviewed_at": "2026-11-25",
+    "next_review_at": "2026-12-25",
+    "evidence": [
+     {
+      "type": "other",
+      "title": "Sample vendor visit note (fictional)",
+      "url": null,
+      "date": "2026-11-24"
+     }
+    ]
+   }
+  },
+  "i_tablet": {
+   "id": "i_tablet",
+   "item_type": "medicine",
+   "category": "medicine",
+   "version": 1,
+   "name_en": "Sample Tablet 500 mg",
+   "name_ur": "نمونہ ٹیبلیٹ 500 ملی گرام",
+   "aliases": [],
+   "description": "FICTIONAL SAMPLE: excipient information unavailable.",
+   "variants": [],
+   "assessment": {
+    "id": "a_tablet",
+    "version": 1,
+    "status": "unverified",
+    "rationale": "Sample: the manufacturer's excipient list has not been obtained.",
+    "limitations": "Unknown is not the same as unsafe. Do not stop a prescribed medicine; ask your pharmacist or the manufacturer for this exact product.",
+    "conditions": null,
+    "reviewed_at": "2026-11-25",
+    "next_review_at": "2027-02-25",
+    "evidence": []
+   }
+  }
+ }
+}

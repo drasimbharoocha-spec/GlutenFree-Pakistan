@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+def gcVersionCode = (project.findProperty('gcVersionCode') ?: '1').toString().toInteger()
+def gcVersionName = (project.findProperty('gcVersionName') ?: '0.1').toString()
+
+android {
+    namespace 'pk.glutencheck.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'pk.glutencheck.app'
+        minSdk 24
+        targetSdk 35
+        versionCode gcVersionCode
+        versionName gcVersionName
+        manifestPlaceholders = [appLabel: 'GlutenFree Pakistan']
+    }
+
+    signingConfigs {
+        release {
+            // Supplied by the CI from encrypted secrets. Never put keystore passwords in this file.
+            def ks = System.getenv('GC_KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('GC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('GC_KEY_ALIAS')
+                keyPassword System.getenv('GC_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            if (System.getenv('GC_KEYSTORE_FILE')) { signingConfig signingConfigs.release }
+        }
+        debug {
+            // Test builds are visibly different and can sit beside the real app: they must never be mistaken for it.
+            applicationIdSuffix '.test'
+            manifestPlaceholders = [appLabel: 'GlutenFree Pakistan TEST']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
