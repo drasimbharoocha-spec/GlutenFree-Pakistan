@@ -506,7 +506,7 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 document.addEventListener('click', async e => {
   const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
-  if (el.hasAttribute('data-home')) { state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
+  if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
   if (el.dataset.open) { location.hash = '#/item/' + encodeURIComponent(el.dataset.open); return; }
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
@@ -528,6 +528,8 @@ document.addEventListener('click', async e => {
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
 addEventListener('hashchange', renderView);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
+addEventListener('pagehide', () => stopBarcodeScan(false));
 
 // ---------- boot (offline-first: local copy first, network only to refresh) ----------
 (async function boot() {
