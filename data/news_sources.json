@@ -40,13 +40,12 @@
     {
       "id": "cdf",
       "name": "Celiac Disease Foundation — News",
-      "url": "https://celiac.org/news/",
-      "feed_url": "https://celiac.org/?format=feed&type=rss",
+      "url": "https://celiac.org/",
       "region": "International",
       "region_key": "INTL",
-      "delivery": "feed",
+      "delivery": "manual",
       "category": "research",
-      "description": "Celiac-focused research, education and advocacy. Overseas developments need local context."
+      "description": "Celiac-focused research, education and advocacy. Use its featured news and research pages; international developments need local context."
     },
     {
       "id": "beyond_celiac",
