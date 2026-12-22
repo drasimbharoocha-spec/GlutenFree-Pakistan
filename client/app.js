@@ -294,7 +294,7 @@ function homeView() {
   ];
   return `<section class="approved-home-hero">
     <div class="approved-home-brand"><span class="wheat-mark" aria-hidden="true">🌾</span><span><strong>Gluten Free Pakistan</strong><small>Safe food · Trusted information · Local choices</small></span><span class="hero-bell" aria-hidden="true">♧</span></div>
-    <div class="approved-home-greeting"><div><h2>Assalamu Alaikum</h2><p>Your gluten-free companion in Pakistan</p></div><img src="https://images.unsplash.com/photo- strawberries" alt="" onerror="this.style.display='none'"></div>
+    <div class="approved-home-greeting"><div><h2>Assalamu Alaikum</h2><p>Your gluten-free companion in Pakistan</p></div><img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=420&auto=format&fit=crop&q=82" alt="" onerror="this.style.display='none'"></div>
     <label class="home-search-wrap"><span aria-hidden="true">⌕</span><input type="search" value="" placeholder="Search food, brand or ingredient..." data-home-search></label>
     <div class="approved-home-actions">${actions.map(([tab,key,icon,cls,title,desc])=>`<button class="approved-home-tile ${cls}" data-tab="${tab}"><span class="approved-tile-icon" aria-hidden="true">${icon}</span><strong>${esc(title || t(key))}</strong><small>${esc(desc || t(key+'Desc'))}</small></button>`).join('')}</div>
     <div class="approved-home-shortcuts">${shortcuts.map(([tab,key,icon])=>`<button class="approved-home-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
@@ -614,6 +614,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
+document.addEventListener('input', e => { if (e.target.matches('[data-home-search]')) { state.query = e.target.value; $('#q').value = state.query; renderView(); return; } });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
 addEventListener('hashchange', renderView);
