@@ -496,7 +496,7 @@ function moreView() {
   const groups = [
     { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']] },
     { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']] },
-    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['about','moreAboutTitle','moreAboutDesc']] }
+    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['calculator','Kitchen Converter','Replace gluten ingredients and scale recipes'],['about','moreAboutTitle','moreAboutDesc']] }
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
     ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-grid">${g.items.map(([tab,title,desc]) => `<button class="more-card" data-tab="${tab}"><strong>${esc(t(title))}</strong><span>${esc(t(desc))}</span><span class="linkbtn">${esc(t('openSection'))} →</span></button>`).join('')}</div></section>`).join('')}`;
@@ -557,6 +557,7 @@ function renderView() {
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
+  if (state.tab === 'calculator') { v.innerHTML = '<section class="page-intro"><p class="eyebrow">Kitchen tools</p><h2>GF Kitchen Converter</h2><p>Convert ingredients and save a scaled recipe.</p></section><iframe title="GF Kitchen Converter" src="calculator.html" style="width:100%;height:calc(100dvh - 190px);min-height:760px;border:0;border-radius:16px;background:#faf7f2"></iframe>'; return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
