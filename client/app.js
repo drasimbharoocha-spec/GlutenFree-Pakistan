@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, barcodeLookupBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -45,6 +45,21 @@ function loadBarcodeLibrary() {
   });
   return barcodeLibraryPromise;
 }
+async function lookupBarcodeOnline(code) {
+  const local = lookupBarcode(state.db, code);
+  if (local) { state.scan = { code, hit: local, source: 'local' }; renderView(); return; }
+  state.barcodeLookupBusy = true; state.scan = { code, hit: null, lookupState: 'loading' }; renderView();
+  try {
+    const fields = 'code,product_name,product_name_en,brands,quantity,ingredients_text,ingredients_text_en,allergens,traces,labels,labels_tags,countries,last_modified_t';
+    const response = await fetch('https://world.openfoodfacts.org/api/v3.6/product/' + encodeURIComponent(code) + '.json?fields=' + fields, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const payload = await response.json();
+    if (payload.status !== 1 || !payload.product) state.scan = { code, hit: null, lookupState: 'not_found' };
+    else { const p = payload.product; state.scan = { code, hit: null, lookupState: 'found', remote: { name: p.product_name || p.product_name_en || 'Unnamed product', brands: p.brands || '', quantity: p.quantity || '', ingredients: p.ingredients_text_en || p.ingredients_text || '', allergens: p.allergens || '', traces: p.traces || '', labels: p.labels || '', url: 'https://world.openfoodfacts.org/product/' + encodeURIComponent(code) } }; }
+  } catch (error) { state.scan = { code, hit: null, lookupState: 'error' }; }
+  finally { state.barcodeLookupBusy = false; renderView(); }
+}
+function remoteBarcodeCard(sc) { const p = sc.remote || {}; return '<div class="card static"><div class="row"><strong>' + esc(p.name) + '</strong><span class="badge s-unverified">External listing · unverified</span></div><p>' + esc(p.brands) + ' ' + esc(p.quantity) + '</p><p><b>Ingredients:</b> ' + esc(p.ingredients || 'Not supplied') + '</p><p><b>Allergens:</b> ' + esc(p.allergens || 'Not supplied') + '</p><p><b>Traces:</b> ' + esc(p.traces || 'Not supplied') + '</p><p class="muted">Crowdsourced product information is not gluten-free verification. Check the exact pack and manufacturer.</p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">View Open Food Facts record ↗</a></div>'; }
 function stopBarcodeScan(render = true) {
   try { barcodeControls?.stop?.(); } catch {}
   try { barcodeReader?.reset?.(); } catch {}
@@ -81,7 +96,7 @@ async function startBarcodeScan() {
         return;
       }
       stopBarcodeScan(false);
-      state.scan = { code: digits, hit: lookupBarcode(state.db, digits) };
+      lookupBarcodeOnline(digits);
       state.barcodeError = '';
       renderView();
     });
@@ -537,7 +552,7 @@ function scanView() {
       </div>
       <p id="barcodeCameraMessage" class="muted" role="status">${esc(state.barcodeError || (state.barcodeScanning ? t('scanCameraAim') : t('scanCameraPrivacy')))}</p>
       <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
-      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
+      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : (sc.lookupState === 'loading' ? `<div class="banner">Checking online product database…</div>` : sc.lookupState === 'found' ? remoteBarcodeCard(sc) : sc.lookupState === 'error' ? `<div class="banner danger">Online lookup failed. The product has not been assessed.</div>` : `<div class="banner">Not found. Unknown does not mean gluten-free.</div>`)) : ''}
     </section>
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
@@ -644,7 +659,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; if (!/^\\d{8,14}$/.test(String(code).replace(/\\D/g, ''))) { state.barcodeError = t('scanNotProductBarcode'); return renderView(); } lookupBarcodeOnline(String(code).replace(/\\D/g, '')); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
