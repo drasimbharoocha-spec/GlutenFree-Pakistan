@@ -723,3 +723,75 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 [dir=rtl] .news-byline,[dir=rtl] .news-actions{direction:rtl}
 @media(max-width:420px){.page-intro{padding:16px}.source-grid{grid-template-columns:1fr}.product-card{grid-template-columns:68px minmax(0,1fr)}.product-thumb,.image-placeholder{width:68px;height:68px}.more-card{min-height:125px;padding:11px}.health-section{padding:13px}}
 @media(min-width:700px){#view{gap:18px}.source-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* Approved showcase direction: editorial Pakistani food app, warm cream, deep botanical green,
+   distinct pastel task tiles, food-led visual hierarchy and compact bottom navigation. */
+:root{--show-cream:#fffaf0;--show-paper:#fffdf7;--show-green:#075b3b;--show-deep:#06452f;--show-ink:#14251b;--show-muted:#687267;--show-line:#e8e0d0;--show-lime:#e8f4df;--show-gold:#e4a62c;--show-shadow:0 5px 18px rgba(40,55,35,.075)}
+html,body{background:var(--show-cream)!important;color:var(--show-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{line-height:1.42}
+#app{max-width:760px;margin:0 auto;background:var(--show-cream)}
+header,.app-header,.topbar{background:var(--show-cream)!important;border-color:var(--show-line)!important;box-shadow:none!important}
+#appName{font-weight:850;letter-spacing:-.045em;color:var(--show-deep)}
+#tagline{color:var(--show-muted)}
+#view{gap:15px;padding-bottom:18px}
+.welcome-panel{position:relative;display:flex;align-items:center;min-height:160px;overflow:hidden;padding:20px;border:1px solid #dce8d2;border-radius:22px;background:linear-gradient(112deg,#edf5e7 0%,#fff8e9 75%,#f8e6c6 100%);box-shadow:var(--show-shadow)}
+.welcome-copy{position:relative;z-index:1;max-width:72%}
+.welcome-eyebrow{margin:0 0 9px;color:var(--show-green);font-size:.64rem;font-weight:850;letter-spacing:.12em}
+.welcome-copy h2{margin:0 0 5px;font-size:1.55rem;line-height:1.08;letter-spacing:-.045em;font-weight:900}
+.welcome-copy p:last-child{margin:0;color:#59685a;font-size:.83rem}
+.welcome-art{position:absolute;right:4px;bottom:5px;width:115px;height:125px;border-radius:58% 42% 55% 45%;background:radial-gradient(circle at 55% 55%,#e6f0d5 0 35%,transparent 36%),linear-gradient(145deg,transparent,#dbe9c9)}
+.art-leaf{position:absolute;right:30px;top:23px;color:#42834e;font-size:4rem;transform:rotate(-20deg)}
+.art-fruit{position:absolute;right:4px;top:7px;color:#e8a52e;font-size:2.3rem;text-shadow:-10px 13px #d94c3f}
+.art-fruit.second{right:37px;top:52px;color:#d94c3f;font-size:1.6rem}
+.home-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-action-tile{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:9px;min-height:104px;padding:13px;border:1px solid rgba(0,0,0,.035);border-radius:18px;text-align:left;box-shadow:var(--show-shadow)}
+.home-action-icon{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.5);font-size:1.5rem;font-weight:850}
+.home-action-tile strong{align-self:end;font-size:.91rem;line-height:1.2;font-weight:850}
+.home-action-tile small{align-self:start;margin-top:3px;font-size:.69rem;line-height:1.3;color:#435349}
+.scan-tile{background:#d9efc9;color:#07552f}.products-tile{background:#ffebc8;color:#98520a}
+.eat-tile{background:#eadcf5;color:#63318b}.kitchen-tile{background:#dcecf8;color:#17588d}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px 0 12px;border-bottom:1px solid var(--show-line)}
+.home-shortcut{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 2px;background:transparent;color:var(--show-ink)}
+.home-shortcut span{font-size:1.35rem;color:var(--show-green)}
+.home-shortcut strong{font-size:.65rem;line-height:1.2;text-align:center}
+.home-feature-strip{display:grid;gap:9px;padding:14px;border:1px solid var(--show-line);border-radius:17px;background:var(--show-paper)}
+.home-feature-strip>div{display:flex;align-items:center;gap:10px}
+.feature-mark{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#e5f3d9;color:#4a9b27;font-weight:900}
+.home-feature-strip strong,.home-feature-strip small{display:block}.home-feature-strip strong{font-size:.8rem}.home-feature-strip small{font-size:.68rem;color:var(--show-muted)}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 9px}
+.section-heading h2{margin:0;font-size:1.02rem;font-weight:850;letter-spacing:-.025em}
+.text-link{padding:4px 0;background:transparent;color:var(--show-green);font-size:.7rem;font-weight:800}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.category-tile{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--show-line);border-radius:14px;background:var(--show-paper);text-align:left}
+.category-visual{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaf2e3;color:var(--show-green);font-size:1.1rem}
+.category-copy{display:flex;flex-direction:column;min-width:0}.category-copy strong{font-size:.75rem}.category-copy small{font-size:.64rem;color:var(--show-muted)}
+.home-footnote-row{display:flex;justify-content:space-between;padding:12px 3px;color:var(--show-muted);font-size:.7rem}
+.page-intro{padding:17px;border:1px solid var(--show-line);border-radius:18px;background:var(--show-paper);box-shadow:var(--show-shadow)}
+.page-intro .eyebrow{color:var(--show-green);font-size:.65rem;font-weight:850;letter-spacing:.1em}
+.page-intro h2{font-size:1.28rem;font-weight:900;letter-spacing:-.04em}
+.card,.news-card,.source-card,.more-card,.health-section,.pantry-section,.about-section{border:1px solid var(--show-line)!important;border-radius:16px!important;background:var(--show-paper)!important;box-shadow:var(--show-shadow)!important}
+.product-card{grid-template-columns:78px minmax(0,1fr);padding:10px}
+.product-thumb,.image-placeholder{width:78px;height:78px;border-radius:12px;background:#f4f0e5}
+.product-name{font-size:.87rem;font-weight:850}
+.badge{font-weight:800;border-radius:999px}
+button,.btn{touch-action:manipulation}
+.btn,.btn.primary,button.primary{background:var(--show-green);border-color:var(--show-green);border-radius:999px;color:#fff;font-weight:800}
+input,select,textarea{border:1px solid var(--show-line)!important;border-radius:999px!important;background:var(--show-paper)!important}
+.more-grid{grid-template-columns:1fr;gap:7px}
+.more-card{min-height:0;display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:9px;padding:12px 13px;text-align:left}
+.more-card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#e8f2df;color:var(--show-green)}
+.more-card strong{font-size:.8rem}.more-card-desc{grid-column:2;color:var(--show-muted);font-size:.68rem}.more-card-link{grid-column:3;grid-row:1/3}
+.news-card{padding:14px}.news-card h3{font-weight:850}.news-kind,.news-region{background:#e9f2df;color:var(--show-green)}
+.health-hub-head{border-radius:18px;background:linear-gradient(130deg,#eaf3df,#fff5df)}
+.health-section{padding:14px}
+.ingredient-group>.section-heading{margin:0}
+.scan-panel{border-radius:18px;background:var(--show-paper)}
+.calculator-frame{border:1px solid var(--show-line);border-radius:18px;background:var(--show-paper)}
+nav,.bottom-nav,.tabbar{background:rgba(255,253,247,.97)!important;border-color:var(--show-line)!important;box-shadow:0 -4px 16px rgba(40,55,35,.06)!important}
+nav button,.bottom-nav button,.tabbar button{font-size:.68rem;font-weight:750}
+[dir=rtl] .welcome-copy,[dir=rtl] .home-action-tile,[dir=rtl] .category-tile,[dir=rtl] .more-card{text-align:right}
+[dir=rtl] .welcome-art{right:auto;left:4px}
+[dir=rtl] .more-card{direction:rtl}
+@media(min-width:650px){.home-action-grid{gap:13px}.home-action-tile{min-height:120px;padding:17px}.home-feature-strip{grid-template-columns:repeat(3,1fr)}.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.welcome-copy{max-width:76%}.welcome-copy h2{font-size:1.35rem}.home-action-tile{grid-template-columns:34px 1fr;min-height:95px;padding:10px;column-gap:7px}.home-action-icon{width:34px;height:34px;font-size:1.25rem}.home-action-tile strong{font-size:.8rem}.home-action-tile small{font-size:.63rem}}
