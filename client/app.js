@@ -284,12 +284,6 @@ function homeView() {
     return counts;
   }, {});
   const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const lals = allItems.find(item => item.id === 'cand_ba1f6e7fa17a' && item.image_url)
-    || allItems.find(item => /lals.*pure dark 56/i.test(item.name_en || '') && item.image_url);
-  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url && item.id !== lals?.id)
-    .slice(0, 4);
-  const recent = allItems.filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
-    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
   const categoryIcon = c => {
     const key = (c.id + ' ' + c.name_en).toLowerCase();
     if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '🍞';
@@ -340,18 +334,10 @@ function homeView() {
         </svg>
       </div>
     </section>
+    <div id="home-search-slot"></div>
     <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">Choose what you need</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
-    ${lals ? `<section class="featured-product">
-        <div class="section-heading"><div><p class="eyebrow">A REAL PRODUCT FROM THE CATALOGUE</p><h2>Lal’s chocolate</h2></div><span class="muted">Exact pack image</span></div>
-        <div class="featured-product-card">${card(lals)}</div>
-        <p class="muted featured-note">The image identifies the product only. Its gluten-status label and evidence remain exactly as recorded in the catalogue; check the current pack before use.</p>
-      </section>` : ''}
-    <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
-    <div class="category-grid">${cats.slice(0,8).map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    ${photoItems.length ? `<section class="home-photo-section"><div class="section-heading"><h2>${esc(t('homePhotoTitle'))}</h2><span class="muted">${esc(t('homePhotoIntro'))}</span></div><div class="home-photo-grid">${photoItems.map(card).join('')}</div></section>` : ''}
-    ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
 }
@@ -532,10 +518,12 @@ function scanView() {
 
 function renderView() {
   const db = state.db, v = $('#view');
+  const searchRow = $('.searchrow');
+  if (!(state.tab === 'home' && !state.query.trim())) $('#tabs').before(searchRow);
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
-  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
+  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
@@ -568,7 +556,7 @@ function renderChrome() {
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;
   if (st.level === 'stale') b += `<div class="banner danger">${esc(t('staleWarn'))}</div>`; else if (st.level === 'aging') b += `<div class="banner">${esc(t('agingWarn'))}</div>`;
-  if (state.msg) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
+  if (state.msg && !['syncNone','syncSnapshot'].includes(state.msg.key)) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
   $('#banners').innerHTML = b;
   $('#disclaimer').textContent = t('disclaimer');
   const ack = $('#ack'); ack.hidden = state.ack;
