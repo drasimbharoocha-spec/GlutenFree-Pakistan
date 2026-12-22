@@ -368,5 +368,20 @@
     "image_url": "https://syeddietproducts.pk/wp-content/uploads/2022/01/Baqarkhani-600x600.jpg",
     "source_url": "https://syeddietproducts.pk/shop/gluten-free-products/baqarkhani/",
     "note": "Exact official front-of-pack image for Syed Diet Baqarkhani, 180g."
+  },
+  "cand_9bdefc23b007": {
+    "image_url": "https://static-01.daraz.pk/p/f8653874cc617a725d69e37427d1477c.jpg",
+    "source_url": "https://www.daraz.pk/products/pack-of-3-glutenless-gluten-free-chapati-flour-i434796553.html",
+    "note": "Exact front/back packaging image for Glutenless Gluten-Free Chapati Flour, 1kg pouch. The Daraz listing is a multipack of these 1kg pouches; this mapping represents the single 1kg catalogue unit."
+  },
+  "cand_ec52e2d99aec": {
+    "image_url": "https://lhr.greenvalley.pk/cdn/shop/files/Eco20Gluten20Free20Rising20Flour2070020g_e4cf9bf2-30c7-469a-9fcb-8b12b1269030.webp?v=1754901455&width=1946",
+    "source_url": "https://lhr.greenvalley.pk/products/eco-gluten-free-rising-flour-700g",
+    "note": "Exact front-of-pack image for Eco Gluten Free Self-Rising Flour, 700g, from Greenvalley Lahore's matching product listing."
+  },
+  "cand_6f75a1030132": {
+    "image_url": "https://cdn.mafrservices.com/sys-master-root/hd9/hbb/12640105103390/231462_main.jpg",
+    "source_url": "https://www.carrefour.pk/mafpak/en/tablet-chocolates/candyland-nu-treat-milk-choc-40g/p/231462",
+    "note": "Exact product image for Nu Treat No Added Sugar Guilt-Free Milk Chocolate, 40g, from Carrefour Pakistan's matching listing; the brand/product name is confirmed gluten-free by Naheed's 40g listing."
   }
 }
