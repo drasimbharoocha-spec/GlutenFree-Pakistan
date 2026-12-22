@@ -659,7 +659,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; if (!/^\\d{8,14}$/.test(String(code).replace(/\\D/g, ''))) { state.barcodeError = t('scanNotProductBarcode'); return renderView(); } lookupBarcodeOnline(String(code).replace(/\\D/g, '')); return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; if (!/^\d{8,14}$/.test(String(code).replace(/\D/g, ''))) { state.barcodeError = t('scanNotProductBarcode'); return renderView(); } lookupBarcodeOnline(String(code).replace(/\D/g, '')); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
