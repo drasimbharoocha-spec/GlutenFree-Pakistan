@@ -282,57 +282,24 @@ function resultsList(r) {
 
 function homeView() {
   const allItems = Object.values(state.db.items || {});
-  const quick = [
-    ['scan','quickScan','⌕'],
-    ['food','quickFood','◈'],
-    ['outlets','quickEat','⌂'],
-    ['learn','quickLearn','✳']
+  const categories = Object.values(state.db.categories || {});
+  const categoryCounts = allItems.reduce((o,x)=>(o[x.category]=(o[x.category]||0)+1,o),{});
+  const recent = allItems.filter(x=>x.updated_at||x.assessment?.reviewed_at).sort((a,b)=>String(b.updated_at||b.assessment?.reviewed_at||'').localeCompare(String(a.updated_at||a.assessment?.reviewed_at||''))).slice(0,3);
+  const actions = [
+    ['scan','quickScan','▥','scan-tile'],['food','quickFood','▣','products-tile'],
+    ['outlets','quickEat','♨','eat-tile'],['calculator','calculatorTitle','♧','kitchen-tile']
   ];
-  const categoryCounts = allItems.reduce((counts, item) => {
-    counts[item.category] = (counts[item.category] || 0) + 1;
-    return counts;
-  }, {});
-  const categories = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const recent = allItems
-    .filter(item => item.updated_at || item.assessment?.reviewed_at || (item.variants || []).some(v => v.assessment?.reviewed_at))
-    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || '')))
-    .slice(0,3);
-  const categoryIcon = category => {
-    const key = (category.id + ' ' + category.name_en).toLowerCase();
-    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '◒';
-    if (/cake|dessert|sweet|chocolate/.test(key)) return '◉';
-    if (/dairy|milk|cheese/.test(key)) return '◌';
-    if (/drink|juice|beverage/.test(key)) return '◍';
-    if (/spice|sauce|condiment/.test(key)) return '✳';
-    if (/street|restaurant|outlet|fast_food/.test(key)) return '⌂';
-    return '◇';
-  };
-  return `
-    <section class="home-quick">
-      <div class="section-heading"><h2>${esc(t('startWith'))}</h2></div>
-      <div class="quick-grid">
-        ${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}">
-          <span class="quick-icon" aria-hidden="true">${icon}</span>
-          <span class="quick-copy"><strong>${esc(t(key))}</strong><small>${esc(t(key + 'Desc'))}</small></span>
-          <span class="quick-arrow" aria-hidden="true">↗</span>
-        </button>`).join('')}
-      </div>
-    </section>
-    <section class="home-categories">
-      <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${categories.length} ${esc(t('categories'))}</span></div>
-      <div class="category-grid">
-        ${categories.map(category => `<button class="category-tile" data-category-home="${esc(category.id)}">
-          <span class="category-visual" aria-hidden="true">${categoryIcon(category)}</span>
-          <span class="category-copy"><strong>${esc(nm(category))}</strong><small>${categoryCounts[category.id]} ${esc(t('homeStatEntries'))}</small></span>
-          <span class="category-arrow" aria-hidden="true">↗</span>
-        </button>`).join('')}
-      </div>
-    </section>
-    ${recent.length ? `<section class="home-recent">
-      <div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>
-      ${recent.map(card).join('')}
-    </section>` : ''}
-    <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities || {}).length} ${esc(t('homeStatCities'))}</span></div>`;
+  const shortcuts=[['meds','moreMedsTitle','✚'],['learn','moreLearnTitle','▤'],['ing','moreIngredientsTitle','♨'],['news','moreNewsTitle','▣']];
+  return `<section class="welcome-panel">
+    <div class="welcome-copy"><p class="welcome-eyebrow">GLUTEN-FREE LIVING IN PAKISTAN</p><h2>Assalamu Alaikum</h2><p>Your gluten-free companion in Pakistan.</p></div>
+    <div class="welcome-art" aria-hidden="true"><span class="art-leaf">✳</span><span class="art-fruit">●</span><span class="art-fruit second">●</span></div>
+  </section>
+  <section class="home-action-grid">${actions.map(([tab,key,icon,cls])=>`<button class="home-action-tile ${cls}" data-tab="${tab}"><span class="home-action-icon">${icon}</span><strong>${esc(t(key))}</strong><small>${esc(t(key+'Desc'))}</small></button>`).join('')}</section>
+  <section class="home-shortcuts">${shortcuts.map(([tab,key,icon])=>`<button class="home-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</section>
+  <section class="home-feature-strip"><div><span class="feature-mark">✓</span><div><strong>Find safe products</strong><small>Check exact variants and evidence</small></div></div><div><span class="feature-mark">✓</span><div><strong>Eat out with confidence</strong><small>Explore local options and precautions</small></div></div><div><span class="feature-mark">✓</span><div><strong>Learn and stay informed</strong><small>Guides, articles and community support</small></div></div></section>
+  <section class="home-categories"><div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><button class="text-link" data-tab="food">${esc(t('openSection'))} →</button></div><div class="category-grid">${categories.filter(c=>categoryCounts[c.id]).slice(0,8).map(c=>`<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual">◇</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span></button>`).join('')}</div></section>
+  ${recent.length?`<section class="home-recent"><div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><button class="text-link" data-tab="food">${esc(t('sectionFood'))} →</button></div>${recent.map(card).join('')}</section>`:''}
+  <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities||{}).length} ${esc(t('homeStatCities'))}</span></div>`;
 }
 function sectionItems(tab) {
   return Object.values(state.db.items).filter(item => {
