@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, barcodeLookupBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: 'karachi', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, barcodeLookupBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -279,18 +279,59 @@ function resultsList(r) {
 
 
 function homeView() {
-  const allItems=Object.values(state.db.items||{}),quick=[['scan','quickScan','⌕'],['food','quickFood','◈'],['outlets','quickEat','⌂'],['learn','quickLearn','✳']];
-  const categoryCounts=allItems.reduce((c,i)=>(c[i.category]=(c[i.category]||0)+1,c),{}),cats=Object.values(state.db.categories||{}).filter(c=>categoryCounts[c.id]);
-  const recent=allItems.filter(i=>i.updated_at||i.assessment?.reviewed_at||(i.variants||[]).some(v=>v.assessment?.reviewed_at)).sort((a,b)=>String(b.updated_at||b.assessment?.reviewed_at||'').localeCompare(String(a.updated_at||a.assessment?.reviewed_at||''))).slice(0,3);
-  const categoryIcon=c=>{const k=(c.id+' '+c.name_en).toLowerCase();if(/bread|bakery|flour|grain|atta|baking/.test(k))return '◒';if(/cake|dessert|sweet|chocolate/.test(k))return '◉';if(/dairy|milk|cheese/.test(k))return '◌';if(/drink|juice|beverage/.test(k))return '◍';if(/spice|sauce|condiment/.test(k))return '✳';if(/street|restaurant|outlet|fast_food/.test(k))return '⌂';return '◇';};
-  return `<section class="home-welcome"><div class="welcome-copy"><p class="eyebrow">${esc(t('heroEyebrow'))}</p><h2>${esc(t('homeLead'))}</h2><p>${esc(t('homeDesc'))}</p><button class="welcome-action" data-tab="scan">${esc(t('quickScan'))} <span>↗</span></button></div><div class="welcome-orbit" aria-hidden="true"><span class="orbit-leaf">✳</span><span class="orbit-dot"></span><span class="orbit-ring"></span></div></section>
-  <section class="home-quick"><div class="section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div><div class="quick-grid">${quick.map(([tab,key,icon])=>`<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key+'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
-  <section class="home-categories"><div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div><div class="category-grid">${cats.map(c=>`<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
-  <section class="home-trust-strip"><span class="trust-icon">✓</span><div><strong>${esc(t('principles'))}</strong><p>${esc(t('homeFootnote'))}</p></div><button data-tab="about" aria-label="${esc(t('aboutTitle'))}">↗</button></section>
-  ${recent.length?`<section class="home-recent"><div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}</section>`:''}
-  <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities||{}).length} ${esc(t('homeStatCities'))}</span></div>`;
+  const allItems = Object.values(state.db.items || {});
+  const quick = [
+    ['scan','quickScan','⌕'],
+    ['food','quickFood','◈'],
+    ['outlets','quickEat','⌂'],
+    ['learn','quickLearn','✳']
+  ];
+  const categoryCounts = allItems.reduce((counts, item) => {
+    counts[item.category] = (counts[item.category] || 0) + 1;
+    return counts;
+  }, {});
+  const categories = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
+  const recent = allItems
+    .filter(item => item.updated_at || item.assessment?.reviewed_at || (item.variants || []).some(v => v.assessment?.reviewed_at))
+    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || '')))
+    .slice(0,3);
+  const categoryIcon = category => {
+    const key = (category.id + ' ' + category.name_en).toLowerCase();
+    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '◒';
+    if (/cake|dessert|sweet|chocolate/.test(key)) return '◉';
+    if (/dairy|milk|cheese/.test(key)) return '◌';
+    if (/drink|juice|beverage/.test(key)) return '◍';
+    if (/spice|sauce|condiment/.test(key)) return '✳';
+    if (/street|restaurant|outlet|fast_food/.test(key)) return '⌂';
+    return '◇';
+  };
+  return `
+    <section class="home-quick">
+      <div class="section-heading"><h2>${esc(t('startWith'))}</h2></div>
+      <div class="quick-grid">
+        ${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}">
+          <span class="quick-icon" aria-hidden="true">${icon}</span>
+          <span class="quick-copy"><strong>${esc(t(key))}</strong><small>${esc(t(key + 'Desc'))}</small></span>
+          <span class="quick-arrow" aria-hidden="true">↗</span>
+        </button>`).join('')}
+      </div>
+    </section>
+    <section class="home-categories">
+      <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${categories.length} ${esc(t('categories'))}</span></div>
+      <div class="category-grid">
+        ${categories.map(category => `<button class="category-tile" data-category-home="${esc(category.id)}">
+          <span class="category-visual" aria-hidden="true">${categoryIcon(category)}</span>
+          <span class="category-copy"><strong>${esc(nm(category))}</strong><small>${categoryCounts[category.id]} ${esc(t('homeStatEntries'))}</small></span>
+          <span class="category-arrow" aria-hidden="true">↗</span>
+        </button>`).join('')}
+      </div>
+    </section>
+    ${recent.length ? `<section class="home-recent">
+      <div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>
+      ${recent.map(card).join('')}
+    </section>` : ''}
+    <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities || {}).length} ${esc(t('homeStatCities'))}</span></div>`;
 }
-
 function sectionItems(tab) {
   return Object.values(state.db.items).filter(item => {
     if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
