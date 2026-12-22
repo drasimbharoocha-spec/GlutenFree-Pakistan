@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gluten-Free Substitution Calculator — Pakistani &amp; Baking Kitchen</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f3ede2;
+      --border: #e3d8c8;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --primary: #1f4e3d;
+      --primary-dark: #15372b;
+      --primary-soft: #e7f1ed;
+      --accent: #c45d3b;
+      --accent-soft: #fbeee9;
+      --warn-bg: #fff8e6;
+      --warn-border: #e6c670;
+      --warn-text: #704e00;
+      --err-bg: #fdecec;
+      --err-border: #e29595;
+      --err-text: #8b1e1e;
+      --ok-bg: #e9f6ee;
+      --ok-text: #175c35;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .tabs { width: auto; }
+      body { padding-bottom: 32px; }
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      display: block;
+    }
+
+    h2 {
+      margin: 2px 0 0;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 780px) {
+      .grid-2 { grid-template-columns: 1.25fr 0.75fr; }
+    }
+
+    .ingredient-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .ingredient-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .pill-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 11px;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .dish-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 9px 12px;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    select { width: auto; min-width: 96px; }
+
+    .validation-msg {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .validation-msg.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .validation-msg.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+
+    .blend-part {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .blend-part-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .binder-radios {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .binder-radios { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .radio-label.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .radio-label input { margin: 0; accent-color: var(--primary); }
+
+    .readout-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .big-num { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.78rem; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .tray-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .tray-card ul { margin: 8px 0; padding-left: 18px; font-size: 0.86rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--bg); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+
+    .test-row {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .test-row.pass { background: var(--ok-bg); color: var(--ok-text); border-color: #b7dfc7; }
+    .test-row.fail { background: var(--err-bg); color: var(--err-text); border-color: var(--err-border); }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 680px) {
+      .sticky-bar { display: none; }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .sticky-bar, .toast, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Gluten-Free Substitution Calculator</h1>
+        <p>Pakistani &amp; Baking Kitchen • Single-Source Weight &amp; Binder Math</p>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Primary sections">
+        <button id="tab-calc" class="tab-btn" role="tab" aria-selected="true" onclick="switchTab('calculator')">Calculator</button>
+        <button id="tab-tray" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tray')">Recipe Tray (<span id="tray-count">0</span>)</button>
+        <button id="tab-ref" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('reference')">Reference &amp; Tests</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CALCULATOR -->
+    <section id="panel-calculator" class="grid-2" style="grid-template-columns: 1fr;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Step 1</span>
+            <h2>Select Source Gluten Ingredient (16 Staples)</h2>
+          </div>
+          <span id="source-density-badge" class="badge">1 cup = 120g</span>
+        </div>
+        <div id="ingredient-grid" class="ingredient-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow">Step 2</span>
+          <h2>Dish &amp; Blend</h2>
+          <div id="dish-row" class="dish-row" style="margin-bottom: 12px;"></div>
+          <div id="blend-row" class="dish-row"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <div>
+              <span class="eyebrow">Step 3</span>
+              <h2>Original Quantity</h2>
+            </div>
+            <span id="blend-sum-badge" class="badge">Sum: 100%</span>
+          </div>
+          <div class="input-group">
+            <input id="amount-input" type="number" step="any" min="0.1" max="10000" value="250" aria-label="Original recipe amount" />
+            <select id="unit-select" aria-label="Unit">
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="cups">cups</option>
+              <option value="tbsp">tbsp</option>
+              <option value="tsp">tsp</option>
+            </select>
+          </div>
+          <div id="validation-msg" class="validation-msg hidden"></div>
+          <div id="preset-row" class="dish-row" style="margin-top: 10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Converted Blend</span>
+            <h2 id="result-heading">Chakki Atta → Roti / Chapati</h2>
+            <p id="blend-desc" class="muted" style="margin: 3px 0 0;"></p>
+          </div>
+          <button id="save-tray-btn" class="btn btn-primary no-print" onclick="saveCurrentToTray()">+ Save to Recipe Tray</button>
+        </div>
+
+        <div id="blend-parts"></div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="background: var(--bg); box-shadow: none;">
+            <div class="card-header" style="margin-bottom: 8px;">
+              <h3>Exclusive Binder (Pick ONE)</h3>
+              <span class="muted">Live recalculation</span>
+            </div>
+            <div id="binder-radios" class="binder-radios" role="radiogroup" aria-label="Exclusive binder"></div>
+            <div id="binder-readout" class="readout-box"></div>
+          </div>
+
+          <div class="card" style="background: var(--bg); box-shadow: none;">
+            <div class="card-header" style="margin-bottom: 8px;">
+              <h3>Computed Hydration</h3>
+              <span id="liquid-type-label" class="badge">Hot water + ghee</span>
+            </div>
+            <div class="readout-box" style="margin-bottom: 10px;">
+              <div>
+                <div id="hydration-ml" class="big-num">0 ml</div>
+                <div id="hydration-eq" class="muted">≈ 0 cups</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <input id="hydration-num" type="number" min="0" max="600" step="1" style="width: 82px; min-height: 38px;" aria-label="Hydration percentage" />
+                <span class="muted" style="font-weight: 700;">%</span>
+              </div>
+            </div>
+            <input id="hydration-slider" type="range" min="0" max="600" step="1" style="width: 100%; accent-color: var(--primary);" aria-label="Hydration percentage slider" />
+            <div class="readout-box" style="margin-top: 10px;">
+              <span class="muted" style="font-weight: 700;">Resting &amp; Temp</span>
+              <strong id="resting-readout">15 mins</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="background: var(--primary-soft); border-color: #c2d9cf; box-shadow: none;">
+            <h3>Kitchen &amp; Baking Notes</h3>
+            <ul id="tips-list" style="margin: 0; padding-left: 18px; font-size: 0.86rem;"></ul>
+          </div>
+          <div class="card" style="background: var(--accent-soft); border-color: #e8c3b6; box-shadow: none;">
+            <h3>Celiac Safety Reminder</h3>
+            <p id="celiac-note" style="margin: 0; font-size: 0.86rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RECIPE TRAY -->
+    <section id="panel-tray" class="card hidden">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Saved Snapshots</span>
+          <h2>Recipe Tray (Full Reproduction)</h2>
+          <p class="muted" style="margin: 2px 0 0;">Preserves ingredient, dish, blend, binder, hydration %, liquid ml, and notes.</p>
+        </div>
+        <div class="dish-row no-print" id="multiplier-row"></div>
+      </div>
+      <div id="tray-list"></div>
+      <div class="dish-row no-print" style="margin-top: 12px;">
+        <button class="btn btn-primary" onclick="copyTrayRecipe()">Copy Plain-Text Recipe</button>
+        <button class="btn" onclick="window.print()">Print Recipe</button>
+        <button class="btn" onclick="clearTray()">Clear Tray</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: REFERENCE & TESTS -->
+    <section id="panel-reference" class="hidden" style="display: grid; gap: 16px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Verification</span>
+            <h2>Built-In Self-Test Runner</h2>
+            <p id="test-summary" class="muted" style="margin: 2px 0 0;">Click Run Tests to verify math and persistence.</p>
+          </div>
+          <button class="btn btn-primary" onclick="runSelfTests()">Run Tests</button>
+        </div>
+        <div id="test-results"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Single Source of Truth</span>
+            <h2>Density Reference Table (g per Cup, Tbsp, Tsp)</h2>
+          </div>
+          <input id="density-filter" type="text" placeholder="Filter flour or ingredient..." oninput="renderDensityTable()" style="max-width: 260px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th>Category</th>
+                <th>1 Cup (g)</th>
+                <th>1 Tbsp (g)</th>
+                <th>1 Tsp (g)</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="density-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar" aria-live="polite">
+    <div style="min-width: 0;">
+      <div id="sticky-title" style="font-size: 0.82rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Chakki Atta → Roti / Chapati</div>
+      <div id="sticky-meta" class="muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">250g • Psyllium • 200ml</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="saveCurrentToTray()">+ Save</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gf_pak_calculator_tray_v2';
+      const MAX_GRAMS = 10000;
+      const memoryStore = Object.create(null);
+
+      function storageGet(key) {
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (_) {}
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function storageSet(key, value) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, value);
+            return true;
+          }
+        } catch (_) {}
+        memoryStore[key] = String(value);
+        return false;
+      }
+
+      // Single-source-of-truth density table (cupG, tbspG, tspG, cupMl)
+      const DENSITY_TABLE = {
+        'Wheat Flour / Chakki Atta': { category: 'Gluten Ref', cupG: 120, tbspG: 7.5, tspG: 2.5, cupMl: 240, role: 'Roti, chapati & wraps baseline' },
+        'Maida / All-Purpose Flour': { category: 'Gluten Ref', cupG: 125, tbspG: 7.8125, tspG: 2.6042, cupMl: 240, role: 'Cakes, naan & sweets baseline' },
+        'Sooji / Semolina': { category: 'Gluten Ref', cupG: 167, tbspG: 10.4375, tspG: 3.4792, cupMl: 240, role: 'Halwa & rava baseline' },
+        'Breadcrumbs / Crushed Rusk': { category: 'Gluten Ref', cupG: 110, tbspG: 6.875, tspG: 2.2917, cupMl: 240, role: 'Coatings & binders baseline' },
+        'Wheat Thickener': { category: 'Gluten Ref', cupG: 125, tbspG: 7.8125, tspG: 2.6042, cupMl: 240, role: 'Gravies & nihari baseline' },
+        'Soy Sauce': { category: 'Gluten Ref', cupG: 240, tbspG: 15, tspG: 5, cupMl: 240, role: 'Liquid umami baseline' },
+        'Seviyan': { category: 'Gluten Ref', cupG: 100, tbspG: 6.25, tspG: 2.0833, cupMl: 240, role: 'Vermicelli baseline' },
+        'Regular Oats': { category: 'Gluten Ref', cupG: 90, tbspG: 5.625, tspG: 1.875, cupMl: 240, role: 'Rolled oat baseline' },
+        'Barley / Daliya': { category: 'Gluten Ref', cupG: 180, tbspG: 11.25, tspG: 3.75, cupMl: 240, role: 'Daliya & haleem baseline' },
+        'Wheat Pasta': { category: 'Gluten Ref', cupG: 100, tbspG: 6.25, tspG: 2.0833, cupMl: 240, role: 'Pasta baseline' },
+        'Besan (Gram Flour)': { category: 'GF Legume', cupG: 100, tbspG: 6.25, tspG: 2.0833, cupMl: 240, role: 'Savory batters, dosa & binding' },
+        'Rice Flour': { category: 'GF Grain', cupG: 160, tbspG: 10, tspG: 3.3333, cupMl: 240, role: 'Neutral blend & crisp batter base' },
+        'Bajra (Millet Flour)': { category: 'GF Millet', cupG: 125, tbspG: 7.8125, tspG: 2.6042, cupMl: 240, role: 'Hearty winter rotis' },
+        'Jowar (Sorghum Flour)': { category: 'GF Grain', cupG: 120, tbspG: 7.5, tspG: 2.5, cupMl: 240, role: 'Soft flatbreads & blends' },
+        'Singhara (Water Chestnut Flour)': { category: 'GF Root', cupG: 120, tbspG: 7.5, tspG: 2.5, cupMl: 240, role: 'Gulab jamun, halwa & binding' },
+        'Almond / Keto Flour Blends': { category: 'GF Nut', cupG: 96, tbspG: 6, tspG: 2, cupMl: 240, role: 'Brownies, cookies & low-carb bakes' },
+        'Brown Rice Flour': { category: 'GF Grain', cupG: 155, tbspG: 9.6875, tspG: 3.2292, cupMl: 240, role: 'Loaves & structured crumbs' },
+        'Tapioca Starch': { category: 'GF Starch', cupG: 120, tbspG: 7.5, tspG: 2.5, cupMl: 240, role: 'Stretch, chew & crisp crust' },
+        'Potato Starch': { category: 'GF Starch', cupG: 150, tbspG: 9.375, tspG: 3.125, cupMl: 240, role: 'Moisture in sponges & loaves' },
+        'Cornstarch': { category: 'GF Starch', cupG: 128, tbspG: 8, tspG: 2.6667, cupMl: 240, role: 'Tender crumb & slurries' },
+        'Coarse Rice Rava': { category: 'GF Semolina Sub', cupG: 165, tbspG: 10.3125, tspG: 3.4375, cupMl: 240, role: 'Grainy halwa & rava dosa' },
+        'Coconut Flour': { category: 'GF Fiber', cupG: 112, tbspG: 7, tspG: 2.3333, cupMl: 240, role: 'High-absorption low-carb accent' },
+        'Crushed GF Cornflakes': { category: 'GF Crumb', cupG: 60, tbspG: 3.75, tspG: 1.25, cupMl: 240, role: 'Crispy coatings' },
+        'GF Tamari': { category: 'GF Liquid', cupG: 240, tbspG: 15, tspG: 5, cupMl: 240, role: '1:1 wheat-free soy swap' },
+        'GF Rice Vermicelli': { category: 'GF Noodle', cupG: 100, tbspG: 6.25, tspG: 2.0833, cupMl: 240, role: 'Sheer khurma & seviyan' },
+        'Certified GF Oats': { category: 'GF Oat', cupG: 90, tbspG: 5.625, tspG: 1.875, cupMl: 240, role: 'Porridge & oat cookies' },
+        'Millet Daliya & Rice': { category: 'GF Grain', cupG: 170, tbspG: 10.625, tspG: 3.5417, cupMl: 240, role: 'Daliya & haleem grain swap' },
+        'Corn & Rice GF Pasta': { category: 'GF Pasta', cupG: 100, tbspG: 6.25, tspG: 2.0833, cupMl: 240, role: 'Macaroni & baked pasta' }
+      };
+
+      const BINDERS = [
+        { id: 'none', label: 'None', note: 'No binder added.' },
+        { id: 'psyllium', label: 'Psyllium / Isabgol', note: 'Best elasticity for roti, naan, pita, wraps & loaves.' },
+        { id: 'xanthan', label: 'Xanthan Gum', note: 'Clean structure for cakes, sponges, cookies & doughs.' },
+        { id: 'guar', label: 'Guar Gum', note: 'Cold-thickening gum for batters & quick doughs.' },
+        { id: 'flax', label: 'Flax Egg', note: 'Egg-free binder (1 tbsp ground flax + 3 tbsp water per egg).' }
+      ];
+
+      function makeBlend(id, name, tag, desc, parts, rates, hydration, restText, tips, celiacNote, yieldMult) {
+        return {
+          id, name, tag, desc, parts,
+          binderRatesPer100g: rates,
+          hydration,
+          restText,
+          tips,
+          celiacNote,
+          yieldMultiplier: yieldMult || 1.0
+        };
+      }
+
+      const INGREDIENTS = [
+        {
+          id: 'chakki_atta', name: 'Wheat Flour / Chakki Atta', short: 'Chakki Atta', icon: '🌾', isLiquid: false, defaultAmount: 250,
+          dishes: [
+            { id: 'roti_chapati', name: 'Roti / Chapati', blends: [
+              makeBlend('ca_roti_1', 'Soft Tawa Blend', 'Recommended', 'Sorghum, rice, and tapioca for pliable rotis.', [
+                { name: 'Jowar (Sorghum) Flour', pct: 50 }, { name: 'Rice Flour', pct: 30 }, { name: 'Tapioca Starch', pct: 20 }
+              ], { psyllium: 3.5, xanthan: 1.5, guar: 1.5, flaxTbsp: 0.5 }, { min: 65, max: 100, def: 82, liquid: 'Hot water + ghee' }, '15 mins (warm dough)', ['Knead with boiling water.', 'Roll between parchment sheets.'], 'Avoid loose chakki-milled flours.')
+            ]},
+            { id: 'wraps_pita', name: 'Wraps & Pita Bread', blends: [
+              makeBlend('ca_wrap_1', 'Pocket & Wrap Blend', 'Foldable', 'Tapioca and sorghum allow rolling and pocket puffing.', [
+                { name: 'Jowar (Sorghum) Flour', pct: 45 }, { name: 'Tapioca Starch', pct: 30 }, { name: 'Rice Flour', pct: 25 }
+              ], { psyllium: 4.0, xanthan: 1.8, guar: 1.6, flaxTbsp: 0.5 }, { min: 65, max: 95, def: 80, liquid: 'Warm water' }, '20 mins covered', ['Bake or tawa-sear on high heat so pockets separate.'], 'Use a dedicated GF tawa.')
+            ]},
+            { id: 'halwa', name: 'Atta Halwa', blends: [
+              makeBlend('ca_halwa_1', 'Roasted Grain Halwa', 'Rich', 'Sorghum, rice rava, and besan for classic halwa.', [
+                { name: 'Jowar (Sorghum) Flour', pct: 55 }, { name: 'Coarse Rice Rava', pct: 25 }, { name: 'Besan (Gram Flour)', pct: 20 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 180, max: 280, def: 230, liquid: 'Warm milk/water syrup' }, '5 mins', ['Roast gently in ghee before adding hot syrup.'], 'Verify cardamom & colorings are GF.')
+            ]}
+          ]
+        },
+        {
+          id: 'maida', name: 'Maida / All-Purpose Flour', short: 'Maida', icon: '🧁', isLiquid: false, defaultAmount: 250,
+          dishes: [
+            { id: 'cakes_sponge', name: 'Cakes & Sponge Cakes', blends: [
+              makeBlend('m_cake_1', 'Tender Sponge Blend', 'Airy', 'Rice, potato starch, and tapioca for light sponge cakes.', [
+                { name: 'Rice Flour', pct: 45 }, { name: 'Potato Starch', pct: 35 }, { name: 'Tapioca Starch', pct: 20 }
+              ], { psyllium: 1.2, xanthan: 0.8, guar: 0.8, flaxTbsp: 0.8 }, { min: 65, max: 115, def: 90, liquid: 'Milk / eggs' }, '15 mins', ['Sift dry blend twice for even lift.'], 'Verify GF baking powder.')
+            ]},
+            { id: 'brownies', name: 'Brownies', blends: [
+              makeBlend('m_brownie_1', 'Fudgy Nut Blend', 'Dense', 'Almond flour and tapioca for crackly brownies.', [
+                { name: 'Almond / Keto Flour Blends', pct: 60 }, { name: 'Tapioca Starch', pct: 25 }, { name: 'Rice Flour', pct: 15 }
+              ], { psyllium: 1.0, xanthan: 0.6, guar: 0.6, flaxTbsp: 0.6 }, { min: 45, max: 85, def: 65, liquid: 'Butter + coffee' }, '10 mins', ['Do not overbake; center should stay fudgy.'], 'Check chocolate blocks for wheat/malt.')
+            ]},
+            { id: 'cookies_biscuits', name: 'Cookies & Biscuits', blends: [
+              makeBlend('m_cookie_1', 'Bakery Biscuit Blend', 'Crisp', 'Rice, sorghum, and tapioca for cookies & biscuits.', [
+                { name: 'Rice Flour', pct: 45 }, { name: 'Jowar (Sorghum) Flour', pct: 30 }, { name: 'Tapioca Starch', pct: 25 }
+              ], { psyllium: 1.0, xanthan: 0.75, guar: 0.75, flaxTbsp: 0.5 }, { min: 20, max: 45, def: 32, liquid: 'Melted butter / milk' }, '30 mins chilled', ['Chill dough before baking to limit spread.'], 'Check cookie chips for cross-contact.')
+            ]},
+            { id: 'naan_pizza', name: 'Naan & Pizza Bread', blends: [
+              makeBlend('m_naan_1', 'Hearth Dough Blend', 'Chewy', 'Tapioca and rice with sorghum for naan & pizza bread.', [
+                { name: 'Rice Flour', pct: 40 }, { name: 'Tapioca Starch', pct: 35 }, { name: 'Jowar (Sorghum) Flour', pct: 25 }
+              ], { psyllium: 4.5, xanthan: 2.2, guar: 2.0, flaxTbsp: 0 }, { min: 70, max: 98, def: 84, liquid: 'Warm milk / yogurt' }, '45 mins proof', ['Bake on preheated pan or stone.'], 'Use GF yeast.')
+            ]},
+            { id: 'loaf_milky', name: 'Bread Loaf & Milky Bread', blends: [
+              makeBlend('m_loaf_1', 'Soft Milky Loaf Blend', 'Sliceable', 'Brown rice, potato starch, and tapioca for sandwich loaves.', [
+                { name: 'Brown Rice Flour', pct: 45 }, { name: 'Potato Starch', pct: 30 }, { name: 'Tapioca Starch', pct: 25 }
+              ], { psyllium: 4.8, xanthan: 2.4, guar: 2.0, flaxTbsp: 0.5 }, { min: 75, max: 110, def: 90, liquid: 'Warm milk' }, '50 mins proof', ['Cool completely before slicing.'], 'Brush crust with milk/butter.')
+            ]},
+            { id: 'gulab_jamun', name: 'Gulab Jamun', blends: [
+              makeBlend('m_gj_1', 'Singhara Bind', 'Syrup-Ready', 'Singhara and cornstarch hold khoya/milk powder cleanly.', [
+                { name: 'Singhara (Water Chestnut Flour)', pct: 55 }, { name: 'Cornstarch', pct: 30 }, { name: 'Rice Flour', pct: 15 }
+              ], { psyllium: 0.8, xanthan: 0.4, guar: 0.4, flaxTbsp: 0 }, { min: 25, max: 55, def: 38, liquid: 'Warm milk' }, '10 mins', ['Fry on low heat so centers cook evenly.'], 'Use clean syrup pot & oil.')
+            ]},
+            { id: 'balushahi', name: 'Balushahi', blends: [
+              makeBlend('m_balu_1', 'Flaky Layer Blend', 'Layered', 'Tapioca and rice with sorghum for flaky sweets.', [
+                { name: 'Rice Flour', pct: 45 }, { name: 'Tapioca Starch', pct: 35 }, { name: 'Jowar (Sorghum) Flour', pct: 20 }
+              ], { psyllium: 2.0, xanthan: 1.0, guar: 1.0, flaxTbsp: 0 }, { min: 30, max: 55, def: 42, liquid: 'Chilled curd + water' }, '15 mins', ['Fold dough gently to preserve flakes.'], 'Keep ghee at medium-low.')
+            ]},
+            { id: 'jalebi_malpua', name: 'Jalebi & Malpua', blends: [
+              makeBlend('m_jal_1', 'Crisp Batter Blend', 'Golden', 'Rice flour and cornstarch for crisp jalebi & malpua.', [
+                { name: 'Rice Flour', pct: 65 }, { name: 'Cornstarch', pct: 35 }
+              ], { psyllium: 0.5, xanthan: 0.3, guar: 0.4, flaxTbsp: 0 }, { min: 90, max: 130, def: 105, liquid: 'Warm water / milk' }, '20 mins', ['Pipe directly into hot ghee.'], 'Verify food coloring is GF.')
+            ]}
+          ]
+        },
+        {
+          id: 'sooji', name: 'Sooji / Semolina', short: 'Sooji', icon: '🥣', isLiquid: false, defaultAmount: 167,
+          dishes: [
+            { id: 'halwa_sooji', name: 'Halwa (Suji Style)', blends: [
+              makeBlend('s_halwa_1', 'Rice Rava Blend', 'Grainy', 'Coarse rice rava with besan mimics roasted semolina.', [
+                { name: 'Coarse Rice Rava', pct: 80 }, { name: 'Besan (Gram Flour)', pct: 20 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 200, max: 310, def: 255, liquid: 'Warm syrup' }, '5 mins', ['Roast in ghee until fragrant.'], 'Ensure rava is GF-labeled.')
+            ]},
+            { id: 'dosa_sooji', name: 'Dosa (Rava Style)', blends: [
+              makeBlend('s_dosa_1', 'Crisp Rava Dosa', 'Lacy', 'Rice rava, rice flour, and besan for crisp dosas.', [
+                { name: 'Coarse Rice Rava', pct: 45 }, { name: 'Rice Flour', pct: 35 }, { name: 'Besan (Gram Flour)', pct: 20 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 160, max: 230, def: 195, liquid: 'Water + buttermilk' }, '20 mins', ['Pour thin batter onto hot tawa.'], 'Avoid wheat-cut hing.')
+            ]}
+          ]
+        },
+        {
+          id: 'breadcrumbs', name: 'Breadcrumbs / Crushed Rusk', short: 'Breadcrumbs', icon: '🍞', isLiquid: false, defaultAmount: 110,
+          dishes: [
+            { id: 'coating', name: 'Kabab & Cutlet Coating', blends: [
+              makeBlend('bc_1', 'GF Cornflake Crumb', 'Crunchy', 'Crushed GF cornflakes and rice flour.', [
+                { name: 'Crushed GF Cornflakes', pct: 75 }, { name: 'Rice Flour', pct: 25 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 0, max: 25, def: 0, liquid: 'Dry coating' }, '5 mins', ['Avoid barley-malt cornflakes.'], 'Use dedicated fryer oil.')
+            ]}
+          ]
+        },
+        {
+          id: 'thickener', name: 'Wheat Thickener', short: 'Thickener', icon: '🍲', isLiquid: false, defaultAmount: 50,
+          dishes: [
+            { id: 'gravy', name: 'Nihari & Gravies', blends: [
+              makeBlend('th_1', 'Rice & Cornstarch Slurry', 'Silky', 'Smooth thickening without gluten clumping.', [
+                { name: 'Rice Flour', pct: 65 }, { name: 'Cornstarch', pct: 35 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 250, max: 350, def: 300, liquid: 'Cold water slurry' }, '5 mins', ['Whisk in cold water before simmering.'], 'Check spice blends for wheat.')
+            ], yieldMult: 0.75 }
+          ]
+        },
+        {
+          id: 'soy_sauce', name: 'Soy Sauce', short: 'Soy Sauce', icon: '🥢', isLiquid: true, defaultAmount: 30,
+          dishes: [
+            { id: 'stirfry', name: 'Stir-Fry & Marinades', blends: [
+              makeBlend('ss_1', 'GF Tamari 1:1', 'Direct Swap', 'Wheat-free fermented soy alternative.', [
+                { name: 'GF Tamari', pct: 100 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 100, max: 100, def: 100, liquid: 'Direct liquid' }, '0 mins', ['Adjust salt to taste.'], 'Confirm GF tamari label.')
+            ]}
+          ]
+        },
+        {
+          id: 'seviyan', name: 'Seviyan', short: 'Seviyan', icon: '🍜', isLiquid: false, defaultAmount: 100,
+          dishes: [
+            { id: 'sheer', name: 'Sheer Khurma & Sweets', blends: [
+              makeBlend('sev_1', 'Rice Vermicelli', 'Eid Classic', 'Thin rice vermicelli strands.', [
+                { name: 'GF Rice Vermicelli', pct: 100 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 300, max: 450, def: 380, liquid: 'Full-cream milk' }, '5 mins', ['Simmer gently so strands stay intact.'], 'Avoid wheat seviyan.')
+            ]}
+          ]
+        },
+        {
+          id: 'oats', name: 'Regular Oats', short: 'Oats', icon: '🥣', isLiquid: false, defaultAmount: 90,
+          dishes: [
+            { id: 'porridge', name: 'Porridge & Cookies', blends: [
+              makeBlend('o_1', 'Certified GF Oats', '1:1 Swap', 'Purity-tested gluten-free rolled oats.', [
+                { name: 'Certified GF Oats', pct: 100 }
+              ], { psyllium: 0, xanthan: 0.5, guar: 0.5, flaxTbsp: 0.5 }, { min: 180, max: 240, def: 200, liquid: 'Milk / water' }, '5 mins', ['Never use bulk-bin oats for celiac.'], 'Require GF certification.')
+            ]}
+          ]
+        },
+        {
+          id: 'barley_daliya', name: 'Barley / Daliya', short: 'Barley / Daliya', icon: '🌾', isLiquid: false, defaultAmount: 180,
+          dishes: [
+            { id: 'haleem', name: 'Daliya & Haleem', blends: [
+              makeBlend('bd_1', 'Millet & Rice Base', 'Hearty', 'Cracked millet with broken rice.', [
+                { name: 'Millet Daliya & Rice', pct: 100 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 280, max: 380, def: 330, liquid: 'Water / stock' }, '20 mins', ['Rinse well before cooking.'], 'Barley is unsafe for celiac.')
+            ]}
+          ]
+        },
+        {
+          id: 'wheat_pasta', name: 'Wheat Pasta', short: 'Pasta', icon: '🍝', isLiquid: false, defaultAmount: 200,
+          dishes: [
+            { id: 'pasta_dish', name: 'Macaroni & Pasta', blends: [
+              makeBlend('wp_1', 'Corn & Rice Pasta', 'Al Dente', 'Holds shape in sauces and bakes.', [
+                { name: 'Corn & Rice GF Pasta', pct: 100 }
+              ], { psyllium: 0, xanthan: 0, guar: 0, flaxTbsp: 0 }, { min: 400, max: 600, def: 500, liquid: 'Boiling salted water' }, '2 mins', ['Stir early during boiling.'], 'Use clean colander.')
+            ]}
+          ]
+        },
+        {
+          id: 'besan', name: 'Besan (Gram Flour)', short: 'Besan', icon: '🟡', isLiquid: false, defaultAmount: 200,
+          dishes: [
+            { id: 'dosa_besan', name: 'Dosa & Savory Crepes', blends: [
+              makeBlend('b_1', 'Rice & Rava Dosa', 'Crisp', 'Lightens legume batters for dosas.', [
+                { name: 'Rice Flour', pct: 60 }, { name: 'Coarse Rice Rava', pct: 25 }, { name: 'Cornstarch', pct: 15 }
+              ], { psyllium: 0, xanthan: 0.4, guar: 0.4, flaxTbsp: 0 }, { min: 140, max: 200, def: 170, liquid: 'Water + yogurt' }, '15 mins', ['Spread thinly on hot tawa.'], 'Verify GF milling.')
+            ]}
+          ]
+        },
+        {
+          id: 'rice_flour', name: 'Rice Flour', short: 'Rice Flour', icon: '🍚', isLiquid: false, defaultAmount: 250,
+          dishes: [
+            { id: 'loaf_rice', name: 'Bread Loaf & Cakes', blends: [
+              makeBlend('rf_1', 'Moisture-Balanced Loaf', 'Soft', 'Prevents dry crumb in rice-based loaves.', [
+                { name: 'Brown Rice Flour', pct: 50 }, { name: 'Potato Starch', pct: 30 }, { name: 'Tapioca Starch', pct: 20 }
+              ], { psyllium: 4.2, xanthan: 2.0, guar: 1.8, flaxTbsp: 0.5 }, { min: 75, max: 105, def: 88, liquid: 'Warm milk' }, '40 mins', ['Cool before slicing.'], 'Use superfine rice flour.')
+            ]}
+          ]
+        },
+        {
+          id: 'bajra', name: 'Bajra (Millet Flour)', short: 'Bajra', icon: '🌿', isLiquid: false, defaultAmount: 250,
+          dishes: [
+            { id: 'roti_bajra', name: 'Roti, Chapati & Wraps', blends: [
+              makeBlend('bj_1', 'Millet Elasticity Blend', 'Pliable', 'Reduces millet crumbling when rolled.', [
+                { name: 'Jowar (Sorghum) Flour', pct: 50 }, { name: 'Tapioca Starch', pct: 30 }, { name: 'Rice Flour', pct: 20 }
+              ], { psyllium: 3.8, xanthan: 1.6, guar: 1.5, flaxTbsp: 0.5 }, { min: 70, max: 98, def: 84, liquid: 'Hot water' }, '15 mins', ['Keep dough covered while rolling.'], 'Check millet for wheat.')
+            ]}
+          ]
+        },
+        {
+          id: 'jowar', name: 'Jowar (Sorghum Flour)', short: 'Jowar', icon: '🌱', isLiquid: false, defaultAmount: 240,
+          dishes: [
+            { id: 'pita_jowar', name: 'Pita Bread & Flatbreads', blends: [
+              makeBlend('jw_1', 'Puff Flatbread Blend', 'Puffy', 'Adds stretch to sorghum doughs.', [
+                { name: 'Rice Flour', pct: 45 }, { name: 'Tapioca Starch', pct: 35 }, { name: 'Potato Starch', pct: 20 }
+              ], { psyllium: 4.2, xanthan: 2.0, guar: 1.8, flaxTbsp: 0 }, { min: 70, max: 96, def: 82, liquid: 'Warm water' }, '30 mins', ['Preheat tawa thoroughly.'], 'Use dedicated GF mill.')
+            ]}
+          ]
+        },
+        {
+          id: 'singhara', name: 'Singhara (Water Chestnut Flour)', short: 'Singhara', icon: '🌰', isLiquid: false, defaultAmount: 200,
+          dishes: [
+            { id: 'sweets_singhara', name: 'Gulab Jamun & Halwa', blends: [
+              makeBlend('sg_1', 'Sweet Bind Blend', 'Tender', 'Balanced root & starch bind for sweets.', [
+                { name: 'Tapioca Starch', pct: 50 }, { name: 'Rice Flour', pct: 30 }, { name: 'Coconut Flour', pct: 20 }
+              ], { psyllium: 0.6, xanthan: 0.4, guar: 0.4, flaxTbsp: 0 }, { min: 45, max: 80, def: 60, liquid: 'Warm milk' }, '10 mins', ['Fry gently at low-medium heat.'], 'Verify singhara purity.')
+            ]}
+          ]
+        },
+        {
+          id: 'almond_keto', name: 'Almond / Keto Flour Blends', short: 'Almond / Keto', icon: '🥜', isLiquid: false, defaultAmount: 200,
+          dishes: [
+            { id: 'keto_bake', name: 'Brownies, Cakes & Cookies', blends: [
+              makeBlend('ak_1', 'Low-Carb Structure Blend', 'Moist', 'Prevents crumbling in nut-flour bakes.', [
+                { name: 'Almond / Keto Flour Blends', pct: 65 }, { name: 'Tapioca Starch', pct: 20 }, { name: 'Coconut Flour', pct: 15 }
+              ], { psyllium: 1.5, xanthan: 0.9, guar: 0.9, flaxTbsp: 0.8 }, { min: 35, max: 70, def: 52, liquid: 'Eggs + butter' }, '10 mins', ['Measure coconut flour carefully.'], 'Check nut packs.')
+            ]}
+          ]
+        }
+      ];
+
+      function loadTray() {
+        try {
+          const raw = storageGet(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      const state = {
+        tab: 'calculator',
+        ingredientId: INGREDIENTS[0].id,
+        dishId: INGREDIENTS[0].dishes[0].id,
+        blendIdx: 0,
+        amount: 250,
+        unit: 'g',
+        binderId: 'psyllium',
+        hydrationPct: 82,
+        hydrationManual: false,
+        multiplier: 1,
+        tray: loadTray()
+      };
+
+      function fmt(n, d) {
+        if (!Number.isFinite(n)) return '0';
+        const factor = Math.pow(10, d || 0);
+        return String(Math.round(n * factor) / factor);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function getDensity(name, isLiquid) {
+        if (DENSITY_TABLE[name]) return DENSITY_TABLE[name];
+        return isLiquid
+          ? { category: 'Liquid', cupG: 240, tbspG: 15, tspG: 5, cupMl: 240, role: '' }
+          : { category: 'GF', cupG: 125, tbspG: 7.8125, tspG: 2.6042, cupMl: 240, role: '' };
+      }
+
+      function gramsToMeasure(grams, name, isLiquid) {
+        if (grams <= 0) return isLiquid ? '0 ml' : '0 tsp';
+        const d = getDensity(name, isLiquid);
+        const basis = isLiquid ? d.cupMl : d.cupG;
+        const cups = grams / basis;
+        if (cups >= 0.25) return fmt(cups, 2) + ' cups';
+        const tbsp = grams / d.tbspG;
+        if (tbsp >= 1) return fmt(tbsp, 1) + ' tbsp';
+        return fmt(grams / d.tspG, 1) + ' tsp';
+      }
+
+      function validateAmount(raw, unit, ing) {
+        const trimmed = String(raw ?? '').trim();
+        if (trimmed === '') return { ok: false, grams: 0, kind: 'err', msg: 'Enter an amount greater than 0.' };
+        const n = Number(trimmed);
+        if (!Number.isFinite(n) || Number.isNaN(n)) return { ok: false, grams: 0, kind: 'err', msg: 'Amount must be a valid number.' };
+        if (n <= 0) return { ok: false, grams: 0, kind: 'err', msg: 'Amount must be greater than zero.' };
+
+        const d = getDensity(ing.name, ing.isLiquid);
+        let grams = n;
+        if (unit === 'kg') grams = n * 1000;
+        else if (unit === 'cups') grams = n * (ing.isLiquid ? d.cupMl : d.cupG);
+        else if (unit === 'tbsp') grams = n * d.tbspG;
+        else if (unit === 'tsp') grams = n * d.tspG;
+
+        if (grams > MAX_GRAMS) {
+          return { ok: true, grams: MAX_GRAMS, kind: 'warn', msg: 'Clamped to 10,000g max. Use Recipe Tray batch multiplier for larger runs.' };
+        }
+        return { ok: true, grams, kind: 'ok', msg: '' };
+      }
+
+      function calcBinder(binderId, subGrams, blend) {
+        const r = blend.binderRatesPer100g;
+        const f = subGrams / 100;
+        if (binderId === 'none') return { id: 'none', label: 'None', grams: 0, eq: '0g (no binder)' };
+        if (binderId === 'psyllium') {
+          const g = r.psyllium * f;
+          return { id: 'psyllium', label: 'Psyllium / Isabgol', grams: g, eq: '≈ ' + fmt(g / 3, 1) + ' tsp' };
+        }
+        if (binderId === 'xanthan') {
+          const g = r.xanthan * f;
+          return { id: 'xanthan', label: 'Xanthan Gum', grams: g, eq: '≈ ' + fmt(g / 2.8, 1) + ' tsp' };
+        }
+        if (binderId === 'guar') {
+          const g = r.guar * f;
+          return { id: 'guar', label: 'Guar Gum', grams: g, eq: '≈ ' + fmt(g / 2.6, 1) + ' tsp' };
+        }
+        const tbsp = r.flaxTbsp * f;
+        return { id: 'flax', label: 'Flax Egg', grams: tbsp * 7, eq: fmt(tbsp, 1) + ' tbsp flax + ' + fmt(tbsp * 3, 1) + ' tbsp water' };
+      }
+
+      function calcHydration(subGrams, pct, blend) {
+        const ml = (subGrams * pct) / 100;
+        return { ml, pct, liquid: blend.hydration.liquid, eq: '≈ ' + fmt(ml / 240, 2) + ' cups' };
+      }
+
+      function getActive() {
+        const ing = INGREDIENTS.find((x) => x.id === state.ingredientId) || INGREDIENTS[0];
+        const dish = ing.dishes.find((x) => x.id === state.dishId) || ing.dishes[0];
+        const blend = dish.blends[state.blendIdx] || dish.blends[0];
+        return { ing, dish, blend };
+      }
+
+      function switchTab(tab) {
+        state.tab = tab;
+        const map = { calculator: 'panel-calculator', tray: 'panel-tray', reference: 'panel-reference' };
+        const btnMap = { calculator: 'tab-calc', tray: 'tab-tray', reference: 'tab-ref' };
+        Object.keys(map).forEach((k) => {
+          document.getElementById(map[k]).classList.toggle('hidden', k !== tab);
+          document.getElementById(btnMap[k]).setAttribute('aria-selected', String(k === tab));
+        });
+        if (tab === 'tray') renderTray();
+        if (tab === 'reference') { renderDensityTable(); runSelfTests(); }
+      }
+
+      function selectIngredient(id) {
+        state.ingredientId = id;
+        const ing = INGREDIENTS.find((x) => x.id === id) || INGREDIENTS[0];
+        state.dishId = ing.dishes[0].id;
+        state.blendIdx = 0;
+        state.amount = ing.defaultAmount;
+        state.unit = 'g';
+        state.hydrationManual = false;
+        document.getElementById('amount-input').value = state.amount;
+        document.getElementById('unit-select').value = state.unit;
+        renderAll();
+      }
+
+      function selectDish(id) {
+        state.dishId = id;
+        state.blendIdx = 0;
+        state.hydrationManual = false;
+        renderAll();
+      }
+
+      function selectBlend(idx) {
+        state.blendIdx = idx;
+        state.hydrationManual = false;
+        renderAll();
+      }
+
+      function selectBinder(id) {
+        state.binderId = id;
+        renderCalculator();
+      }
+
+      function renderAll() {
+        renderIngredients();
+        renderDishesAndBlends();
+        renderPresets();
+        renderCalculator();
+        renderTrayBadge();
+      }
+
+      function renderIngredients() {
+        const el = document.getElementById('ingredient-grid');
+        el.innerHTML = INGREDIENTS.map((ing) =>
+          '<button type="button" class="pill-btn ' + (ing.id === state.ingredientId ? 'active' : '') + '" onclick="selectIngredient(\'' + ing.id + '\')">' +
+          '<span>' + ing.icon + '</span><span>' + ing.short + '</span></button>'
+        ).join('');
+      }
+
+      function renderDishesAndBlends() {
+        const { ing, dish } = getActive();
+        document.getElementById('dish-row').innerHTML = ing.dishes.map((d) =>
+          '<button type="button" class="chip-btn ' + (d.id === dish.id ? 'active' : '') + '" onclick="selectDish(\'' + d.id + '\')">' + d.name + '</button>'
+        ).join('');
+        document.getElementById('blend-row').innerHTML = dish.blends.map((b, i) =>
+          '<button type="button" class="chip-btn ' + (i === state.blendIdx ? 'active' : '') + '" onclick="selectBlend(' + i + ')">' + b.name + ' (' + b.tag + ')</button>'
+        ).join('');
+      }
+
+      function renderPresets() {
+        const { ing } = getActive();
+        const vals = ing.isLiquid ? [15, 30, 60, 120] : [100, 250, 500, 1000];
+        const u = ing.isLiquid ? 'ml' : 'g';
+        document.getElementById('preset-row').innerHTML = vals.map((v) =>
+          '<button type="button" class="chip-btn btn-sm" onclick="setPreset(' + v + ',\'' + (ing.isLiquid ? 'tbsp' : 'g') + '\')">' + v + u + '</button>'
+        ).join('');
+      }
+
+      function setPreset(val, unit) {
+        state.amount = val;
+        state.unit = unit;
+        document.getElementById('amount-input').value = val;
+        document.getElementById('unit-select').value = unit;
+        renderCalculator();
+      }
+
+      function renderCalculator() {
+        const { ing, dish, blend } = getActive();
+        const d = getDensity(ing.name, ing.isLiquid);
+        document.getElementById('source-density-badge').textContent = '1 cup = ' + (ing.isLiquid ? d.cupMl + 'ml' : d.cupG + 'g');
+
+        const sum = blend.parts.reduce((acc, p) => acc + p.pct, 0);
+        const sumBadge = document.getElementById('blend-sum-badge');
+        sumBadge.textContent = 'Sum: ' + sum + '%';
+        sumBadge.style.background = sum === 100 ? 'var(--ok-bg)' : 'var(--err-bg)';
+        sumBadge.style.color = sum === 100 ? 'var(--ok-text)' : 'var(--err-text)';
+
+        const v = validateAmount(state.amount, state.unit, ing);
+        const msgEl = document.getElementById('validation-msg');
+        const saveBtn = document.getElementById('save-tray-btn');
+
+        if (!v.ok) {
+          msgEl.textContent = v.msg;
+          msgEl.className = 'validation-msg err';
+          saveBtn.disabled = true;
+        } else if (v.kind === 'warn') {
+          msgEl.textContent = v.msg;
+          msgEl.className = 'validation-msg warn';
+          saveBtn.disabled = false;
+        } else {
+          msgEl.className = 'validation-msg hidden';
+          saveBtn.disabled = false;
+        }
+
+        const subGrams = v.grams * blend.yieldMultiplier;
+        const suffix = ing.isLiquid ? 'ml' : 'g';
+
+        document.getElementById('result-heading').textContent = ing.short + ' → ' + dish.name;
+        document.getElementById('blend-desc').textContent = blend.desc + ' (Total blend: ' + fmt(subGrams, 1) + suffix + ')';
+
+        document.getElementById('blend-parts').innerHTML = blend.parts.map((p) => {
+          const partG = (subGrams * p.pct) / 100;
+          return '<div class="blend-part"><div class="blend-part-top"><strong>' + p.name + ' (' + p.pct + '%)</strong>' +
+            '<span><strong>' + fmt(partG, 1) + suffix + '</strong> <span class="muted">(' + gramsToMeasure(partG, p.name, ing.isLiquid) + ')</span></span></div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + p.pct + '%"></div></div></div>';
+        }).join('');
+
+        document.getElementById('binder-radios').innerHTML = BINDERS.map((b) => {
+          const active = b.id === state.binderId;
+          return '<label class="radio-label ' + (active ? 'active' : '') + '">' +
+            '<input type="radio" name="binder" value="' + b.id + '" ' + (active ? 'checked' : '') + ' onchange="selectBinder(\'' + b.id + '\')" />' +
+            '<span>' + b.label + '</span></label>';
+        }).join('');
+
+        const bCalc = calcBinder(state.binderId, subGrams, blend);
+        const bMeta = BINDERS.find((x) => x.id === state.binderId) || BINDERS[0];
+        document.getElementById('binder-readout').innerHTML =
+          '<div><strong>' + bCalc.label + '</strong><div class="muted">' + bMeta.note + '</div></div>' +
+          '<div style="text-align:right;"><div class="big-num">' + fmt(bCalc.grams, 1) + 'g</div><div class="muted">' + bCalc.eq + '</div></div>';
+
+        if (!state.hydrationManual) state.hydrationPct = blend.hydration.def;
+        const slider = document.getElementById('hydration-slider');
+        const numIn = document.getElementById('hydration-num');
+        slider.min = blend.hydration.min;
+        slider.max = Math.max(blend.hydration.max, blend.hydration.min + 50);
+        slider.value = state.hydrationPct;
+        numIn.value = state.hydrationPct;
+
+        const hCalc = calcHydration(subGrams, state.hydrationPct, blend);
+        document.getElementById('liquid-type-label').textContent = hCalc.liquid;
+        document.getElementById('hydration-ml').textContent = fmt(hCalc.ml, 0) + ' ml';
+        document.getElementById('hydration-eq').textContent = hCalc.eq + ' (' + state.hydrationPct + '% of blend)';
+        document.getElementById('resting-readout').textContent = blend.restText;
+
+        document.getElementById('tips-list').innerHTML = blend.tips.map((t) => '<li>' + t + '</li>').join('');
+        document.getElementById('celiac-note').textContent = blend.celiacNote;
+
+        document.getElementById('sticky-title').textContent = ing.short + ' → ' + dish.name;
+        document.getElementById('sticky-meta').textContent = fmt(v.grams, 0) + suffix + ' • ' + bCalc.label + ' • ' + fmt(hCalc.ml, 0) + 'ml';
+      }
+
+      function saveCurrentToTray() {
+        const { ing, dish, blend } = getActive();
+        const v = validateAmount(state.amount, state.unit, ing);
+        if (!v.ok) { showToast('Fix amount before saving.'); return; }
+        const subGrams = v.grams * blend.yieldMultiplier;
+        const bCalc = calcBinder(state.binderId, subGrams, blend);
+        const hCalc = calcHydration(subGrams, state.hydrationPct, blend);
+
+        state.tray.push({
+          uid: Date.now() + Math.random(),
+          ingredientId: ing.id,
+          ingredientName: ing.name,
+          dishId: dish.id,
+          dishName: dish.name,
+          blendIdx: state.blendIdx,
+          blendName: blend.name,
+          inputAmount: Number(state.amount),
+          inputUnit: state.unit,
+          baseGrams: v.grams,
+          subGrams,
+          isLiquid: ing.isLiquid,
+          binderId: state.binderId,
+          binderLabel: bCalc.label,
+          binderGrams: bCalc.grams,
+          binderEq: bCalc.eq,
+          hydrationPct: state.hydrationPct,
+          liquidMl: hCalc.ml,
+          liquidType: hCalc.liquid,
+          restText: blend.restText,
+          celiacNote: blend.celiacNote,
+          parts: blend.parts.map((p) => ({ name: p.name, pct: p.pct, grams: (subGrams * p.pct) / 100 }))
+        });
+
+        storageSet(STORAGE_KEY, JSON.stringify(state.tray));
+        renderTrayBadge();
+        renderTray();
+        showToast('Saved snapshot to Recipe Tray');
+      }
+
+      function restoreSnapshot(uid) {
+        const item = state.tray.find((x) => x.uid === uid);
+        if (!item) return;
+        state.ingredientId = item.ingredientId;
+        state.dishId = item.dishId;
+        state.blendIdx = item.blendIdx || 0;
+        state.amount = item.inputAmount;
+        state.unit = item.inputUnit;
+        state.binderId = item.binderId || 'none';
+        state.hydrationPct = item.hydrationPct;
+        state.hydrationManual = true;
+        document.getElementById('amount-input').value = state.amount;
+        document.getElementById('unit-select').value = state.unit;
+        renderAll();
+        switchTab('calculator');
+        showToast('Restored recipe snapshot');
+      }
+
+      function removeSnapshot(uid) {
+        state.tray = state.tray.filter((x) => x.uid !== uid);
+        storageSet(STORAGE_KEY, JSON.stringify(state.tray));
+        renderTrayBadge();
+        renderTray();
+      }
+
+      function clearTray() {
+        state.tray = [];
+        storageSet(STORAGE_KEY, JSON.stringify(state.tray));
+        renderTrayBadge();
+        renderTray();
+        showToast('Recipe Tray cleared');
+      }
+
+      function setMultiplier(m) {
+        state.multiplier = m;
+        renderTray();
+      }
+
+      function renderTrayBadge() {
+        document.getElementById('tray-count').textContent = String(state.tray.length);
+      }
+
+      function renderTray() {
+        const m = state.multiplier;
+        document.getElementById('multiplier-row').innerHTML = [0.5, 1, 1.5, 2, 3].map((x) =>
+          '<button type="button" class="chip-btn btn-sm ' + (x === m ? 'active' : '') + '" onclick="setMultiplier(' + x + ')">' + x + 'x</button>'
+        ).join('');
+
+        const list = document.getElementById('tray-list');
+        if (!state.tray.length) {
+          list.innerHTML = '<p class="muted">No saved recipes yet. Add a converted blend from the Calculator tab.</p>';
+          return;
+        }
+
+        list.innerHTML = state.tray.map((item) => {
+          const suffix = item.isLiquid ? 'ml' : 'g';
+          const itemsHtml = item.parts.map((p) => {
+            const g = p.grams * m;
+            return '<li>' + p.name + ' (' + p.pct + '%): <strong>' + fmt(g, 1) + suffix + '</strong> (' + gramsToMeasure(g, p.name, item.isLiquid) + ')</li>';
+          }).join('');
+          return '<div class="tray-card"><div class="card-header" style="margin-bottom:4px;">' +
+            '<div><strong>' + item.dishName + ' — ' + item.blendName + '</strong><div class="muted">Replaces ' + fmt(item.baseGrams * m, 1) + suffix + ' ' + item.ingredientName + '</div></div>' +
+            '<div class="dish-row no-print"><button class="btn btn-sm" onclick="restoreSnapshot(' + item.uid + ')">Restore</button>' +
+            '<button class="btn btn-sm" onclick="removeSnapshot(' + item.uid + ')">Remove</button></div></div>' +
+            '<ul>' + itemsHtml + '</ul>' +
+            '<div class="muted"><strong>Binder:</strong> ' + item.binderLabel + ' (' + fmt(item.binderGrams * m, 1) + 'g) • ' +
+            '<strong>Hydration:</strong> ' + fmt(item.liquidMl * m, 0) + 'ml ' + item.liquidType + ' (' + item.hydrationPct + '%) • ' +
+            '<strong>Rest:</strong> ' + item.restText + '</div></div>';
+        }).join('');
+      }
+
+      function copyTrayRecipe() {
+        if (!state.tray.length) { showToast('Tray is empty'); return; }
+        const m = state.multiplier;
+        const lines = ['GLUTEN-FREE RECIPE TRAY (' + m + 'x)', '=============================='];
+        state.tray.forEach((item, i) => {
+          const suffix = item.isLiquid ? 'ml' : 'g';
+          lines.push((i + 1) + '. ' + item.dishName + ' — ' + item.blendName);
+          item.parts.forEach((p) => lines.push('   - ' + p.name + ': ' + fmt(p.grams * m, 1) + suffix));
+          lines.push('   - Binder: ' + item.binderLabel + ' (' + fmt(item.binderGrams * m, 1) + 'g)');
+          lines.push('   - Hydration: ' + fmt(item.liquidMl * m, 0) + 'ml ' + item.liquidType + ' (' + item.hydrationPct + '%)');
+          lines.push('   - Rest: ' + item.restText);
+        });
+        const text = lines.join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(copied ? 'Copied plain-text recipe' : 'Copy unavailable in this browser');
+      }
+
+      function renderDensityTable() {
+        const q = (document.getElementById('density-filter').value || '').trim().toLowerCase();
+        const rows = Object.entries(DENSITY_TABLE)
+          .filter(([name, d]) => !q || name.toLowerCase().includes(q) || d.category.toLowerCase().includes(q) || d.role.toLowerCase().includes(q));
+        document.getElementById('density-tbody').innerHTML = rows.map(([name, d]) =>
+          '<tr><td><strong>' + name + '</strong></td><td>' + d.category + '</td><td>' + d.cupG + 'g</td><td>' + fmt(d.tbspG, 2) + 'g</td><td>' + fmt(d.tspG, 2) + 'g</td><td>' + d.role + '</td></tr>'
+        ).join('');
+      }
+
+      function runSelfTests() {
+        const checks = [];
+        checks.push({ name: '16 source ingredients registered', pass: INGREDIENTS.length === 16 });
+
+        let all100 = true;
+        INGREDIENTS.forEach((ing) => ing.dishes.forEach((d) => d.blends.forEach((b) => {
+          if (b.parts.reduce((s, p) => s + p.pct, 0) !== 100) all100 = false;
+        })));
+        checks.push({ name: 'All blends sum strictly to 100%', pass: all100 });
+
+        const rice = DENSITY_TABLE['Rice Flour'];
+        checks.push({ name: 'Density table cup/tbsp/tsp consistency', pass: Math.abs(rice.cupG / 16 - rice.tbspG) < 1e-6 && Math.abs(rice.tbspG / 3 - rice.tspG) < 1e-6 });
+
+        const atta = INGREDIENTS[0];
+        const rotiBlend = atta.dishes[0].blends[0];
+        const bNone = calcBinder('none', 250, rotiBlend);
+        const bPsyl = calcBinder('psyllium', 250, rotiBlend);
+        const bXan = calcBinder('xanthan', 250, rotiBlend);
+        checks.push({ name: 'Exclusive binder recalculation & 2:1 psyllium/xanthan ratio', pass: bNone.grams === 0 && bPsyl.grams > bXan.grams * 2 });
+
+        const h1 = calcHydration(200, 80, rotiBlend);
+        const h2 = calcHydration(400, 80, rotiBlend);
+        checks.push({ name: 'Hydration scales linearly with weight', pass: h1.ml === 160 && h2.ml === 320 });
+
+        checks.push({
+          name: 'Validation rejects empty/0/negative/NaN & clamps >10,000g',
+          pass: !validateAmount('', 'g', atta).ok && !validateAmount('0', 'g', atta).ok &&
+                !validateAmount('-5', 'g', atta).ok && !validateAmount('abc', 'g', atta).ok &&
+                validateAmount('50000', 'g', atta).grams === MAX_GRAMS
+        });
+
+        const backup = state.tray.slice();
+        const sample = {
+          uid: 777, ingredientId: 'atta', ingredientName: 'Wheat Flour / Chakki Atta',
+          dishId: 'roti_chapati', dishName: 'Roti / Chapati', blendIdx: 0, blendName: 'Soft Tawa Blend',
+          inputAmount: 200, inputUnit: 'g', baseGrams: 200, subGrams: 200, isLiquid: false,
+          binderId: 'guar', binderLabel: 'Guar Gum', binderGrams: 3, binderEq: '1 tsp',
+          hydrationPct: 82, liquidMl: 164, liquidType: 'Hot water + ghee', restText: '15 mins', celiacNote: '',
+          parts: [{ name: 'Rice Flour', pct: 100, grams: 200 }]
+        };
+        storageSet(STORAGE_KEY, JSON.stringify([sample]));
+        const reloaded = loadTray();
+        checks.push({ name: 'Tray round-trip persistence preserves binder & hydration', pass: reloaded.length === 1 && reloaded[0].binderId === 'guar' && reloaded[0].hydrationPct === 82 });
+        state.tray = backup;
+        storageSet(STORAGE_KEY, JSON.stringify(state.tray));
+        renderTrayBadge();
+
+        const passed = checks.filter((c) => c.pass).length;
+        document.getElementById('test-summary').textContent = passed + ' / ' + checks.length + ' tests passed';
+        document.getElementById('test-results').innerHTML = checks.map((c) =>
+          '<div class="test-row ' + (c.pass ? 'pass' : 'fail') + '"><span>' + (c.pass ? 'PASS' : 'FAIL') + ' — ' + c.name + '</span><span>' + (c.pass ? 'OK' : 'CHECK') + '</span></div>'
+        ).join('');
+      }
+
+      window.switchTab = switchTab;
+      window.selectIngredient = selectIngredient;
+      window.selectDish = selectDish;
+      window.selectBlend = selectBlend;
+      window.selectBinder = selectBinder;
+      window.setPreset = setPreset;
+      window.saveCurrentToTray = saveCurrentToTray;
+      window.restoreSnapshot = restoreSnapshot;
+      window.removeSnapshot = removeSnapshot;
+      window.clearTray = clearTray;
+      window.setMultiplier = setMultiplier;
+      window.copyTrayRecipe = copyTrayRecipe;
+      window.renderDensityTable = renderDensityTable;
+      window.runSelfTests = runSelfTests;
+
+      document.getElementById('amount-input').addEventListener('input', (e) => {
+        state.amount = e.target.value;
+        renderCalculator();
+      });
+      document.getElementById('unit-select').addEventListener('change', (e) => {
+        state.unit = e.target.value;
+        renderCalculator();
+      });
+      document.getElementById('hydration-slider').addEventListener('input', (e) => {
+        state.hydrationPct = Number(e.target.value);
+        state.hydrationManual = true;
+        renderCalculator();
+      });
+      document.getElementById('hydration-num').addEventListener('input', (e) => {
+        const n = Number(e.target.value);
+        if (Number.isFinite(n) && n >= 0 && n <= 600) {
+          state.hydrationPct = n;
+          state.hydrationManual = true;
+          renderCalculator();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
