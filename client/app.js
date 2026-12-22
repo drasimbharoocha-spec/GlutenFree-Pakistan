@@ -201,18 +201,11 @@ const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidd
 
 // ---------- views ----------
 function card(item) {
-  const summary = summarize(item);
-  let badges;
-  if (summary.kind === 'withdrawn') badges = wBadge();
-  else if (summary.kind === 'varies') badges = `<span class="badge s-unverified">≠ ${esc(t('varies'))}</span>` +
-    allAssessed(item).map(a => badge(displayStatus(item, a.variant).status, true)).join('');
-  else badges = badge(summary.status);
-  const brand = state.db.brands[item.brand_id];
-  const sub = item.outlet ? item.outlet.business + (item.outlet.branch ? ' · ' + item.outlet.branch : '') : (brand?.name || '');
-  const photo = item.image_url
-    ? `<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
-    : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
-  return `<button class="card product-card" data-open="${esc(item.id)}">${photo}<span class="product-copy"><strong class="product-name">${esc(nm(item))}</strong><span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></button>`;
+  const summary=summarize(item);let badges;
+  if(summary.kind==='withdrawn')badges=wBadge();else if(summary.kind==='varies')badges=`<span class="badge s-unverified">≠ ${esc(t('varies'))}</span>`+allAssessed(item).map(x=>badge(displayStatus(item,x.variant).status,true)).join('');else badges=badge(summary.status);
+  const brand=state.db.brands[item.brand_id],sub=item.outlet?item.outlet.business+(item.outlet.branch?' · '+item.outlet.branch:''):(brand?.name||'');
+  const photo=item.image_url?`<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`:`<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
+  return `<button class="card product-card" data-open="${esc(item.id)}"><span class="product-media">${photo}</span><span class="product-copy"><span class="product-type">${esc(t('type_'+item.item_type))}</span><strong class="product-name">${esc(nm(item))}</strong>${sub?`<span class="product-brand">${esc(sub)}</span>`:''}<span class="product-status">${badges}</span><span class="product-open">${esc(t('openSection'))} <span aria-hidden="true">↗</span></span></span></button>`;
 }
 
 function ingredientCard(hit) {
@@ -249,31 +242,22 @@ function targetBlock(item, a) {
 }
 
 function detailView(item) {
-  const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id), inPantry = state.pantry.includes(item.id);
-  const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
-  const photo = item.image_url
-    ? `<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
-    : `<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
-  const itemWarn = item.withdrawn ? `<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>` : '';
-  const med = ['medicine','cosmetic','personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
-  const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
-  const pack = meta.pack || item.variants?.[0]?.pack_size || '';
-  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
-  const form = item.variants?.[0]?.formulation || item.formulation || {};
-  const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
-  const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
-  const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
-  const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => {
-    const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u;
-    return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;
-  }).join('')}</ul>` : '';
-  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>${photo}
-    <h2>${esc(nm(item))}</h2><p class="muted">${esc(t('type_' + item.item_type))}${brand ? ' · ' + esc(state.lang === 'ur' ? brand.name_ur || brand.name : brand.name) : ''}</p>
-    ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
-    <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
-    <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
-    <button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button>
-    ${(() => { const body = `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`; const m = mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`, body); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>` : ''; })()}</div>`;
+  const saved=state.saved.includes(item.id),listed=state.shopping.includes(item.id),inPantry=state.pantry.includes(item.id),brand=state.db.brands[item.brand_id],meta=item.catalogue||{};
+  const photo=item.image_url?`<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`:`<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
+  const itemWarn=item.withdrawn?`<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>`:'';
+  const med=['medicine','cosmetic','personal_care'].includes(item.item_type)?`<div class="banner med-note">💊 ${esc(t('medNote'))}</div>`:'';
+  const out=item.outlet?`<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business+' · '+item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment===true?esc(t('yes')):item.outlet.shared_equipment===false?esc(t('no')):esc(t('unknown'))}</dd></dl>`:'';
+  const pack=meta.pack||item.variants?.[0]?.pack_size||'';
+  const facts=`<dl class="kv">${pack?`<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>`:''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name||t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country?country(item.variants[0].manufacturing_country):t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country?country(item.variants[0].market_country):t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode||t('notRecorded'))}</dd></dl>`;
+  const form=item.variants?.[0]?.formulation||item.formulation||{};
+  const labelInfo=`<dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text||t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text||t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim||t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact||t('notRecorded'))}</dd></dl>`;
+  const note=meta.note?`<p>${esc(meta.note)}</p>`:'',sourceMeta=meta.source_sheet?`<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label||t('notRecorded'))}</p>`:'';
+  const sourceLinks=(meta.sources||[]).length?`<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u=>{const label=Array.isArray(u)?u[0]:u,url=Array.isArray(u)?u[1]:u;return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;}).join('')}</ul>`:'';
+  return `<div class="detail-topline"><button class="back-control" data-back>← ${esc(t('back'))}</button><span class="detail-kicker">${esc(t('type_'+item.item_type))}</span></div><section class="detail-hero"><div class="detail-visual">${photo}</div><div class="detail-heading"><h2>${esc(nm(item))}</h2><p class="muted">${brand?esc(state.lang==='ur'?brand.name_ur||brand.name:brand.name):esc(t('notRecorded'))}</p></div></section>
+  ${itemWarn}${med}<section class="detail-section safety-detail"><div class="detail-section-title"><span class="section-mark">✓</span><h3>${esc(t('evidence'))}</h3></div>${allAssessed(item).map(x=>targetBlock(item,x)).join('')}</section>${out}
+  <section class="detail-section"><div class="detail-section-title"><span class="section-mark">⌁</span><h3>${esc(t('manufacturer'))}</h3></div>${facts}</section><section class="detail-section"><div class="detail-section-title"><span class="section-mark">≡</span><h3>${esc(t('labelDetails'))}</h3></div>${labelInfo}</section>
+  ${note}${sourceMeta}${sourceLinks}<div class="detail-actions"><button class="btn${saved?' ghost':''}" data-save="${esc(item.id)}">${esc(saved?t('unsave'):t('save'))}</button><button class="btn ghost" data-list="${esc(item.id)}">${esc(listed?t('removeShopping'):t('addShopping'))}</button><button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry?t('removePantry'):t('addPantry'))}</button>
+  ${(()=>{const body=`Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`;const m=mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`,body);return m?`<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>`:'';})()}</div>`;
 }
 
 function ingGuideCard(ing) {
@@ -303,48 +287,16 @@ function resultsList(r) {
 
 
 function homeView() {
-  const allItems = Object.values(state.db.items || {});
-  const quick = [['scan','quickScan','📷'],['food','quickFood','🛍️'],['outlets','quickEat','🍽️'],['learn','quickLearn','🧑‍🍳']];
-  const categoryCounts = allItems.reduce((counts, item) => {
-    counts[item.category] = (counts[item.category] || 0) + 1;
-    return counts;
-  }, {});
-  const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url).slice(0, 4);
-  const recent = allItems.filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
-    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
-  const categoryIcon = c => {
-    const key = (c.id + ' ' + c.name_en).toLowerCase();
-    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '🍞';
-    if (/cake|dessert|sweet|chocolate/.test(key)) return /chocolate/.test(key) ? '🍫' : '🍰';
-    if (/dairy|milk|cheese/.test(key)) return '🥛';
-    if (/drink|juice|beverage/.test(key)) return '🥤';
-    if (/spice|sauce|condiment/.test(key)) return '🫙';
-    if (/street|restaurant|outlet|fast_food/.test(key)) return '🍽️';
-    if (/frozen|snack|savory/.test(key)) return '🥟';
-    return '🛒';
-  };
-  return `<section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
-        <h2>${esc(t('homeLead'))}</h2>
-        <p>${esc(t('homeDesc'))}</p>
-      </div>
-      <div class="hero-art" aria-hidden="true"><span class="hero-art-grain">🌾</span><span class="hero-art-food">🥖</span><span class="hero-art-stamp">GF<br>PK</span></div>
-    </section>
-    <section class="home-stats" aria-label="Catalogue overview">
-      <div class="home-stat"><strong>${allItems.length}</strong><span>${esc(t('homeStatItems'))}</span></div>
-      <div class="home-stat"><strong>${allItems.filter(item => !!item.image_url).length}</strong><span>${esc(t('homeStatPhotos'))}</span></div>
-      <div class="home-stat"><strong>${Object.keys(state.db.cities || {}).length}</strong><span>${esc(t('homeStatCities'))}</span></div>
-    </section>
-    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div>
-    <div class="quick-grid">${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
-    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-
-    ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
-    <p class="home-footnote">${esc(t('homeFootnote'))}</p>
-    <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
+  const allItems=Object.values(state.db.items||{}),quick=[['scan','quickScan','⌕'],['food','quickFood','◈'],['outlets','quickEat','⌂'],['learn','quickLearn','✳']];
+  const categoryCounts=allItems.reduce((c,i)=>(c[i.category]=(c[i.category]||0)+1,c),{}),cats=Object.values(state.db.categories||{}).filter(c=>categoryCounts[c.id]);
+  const recent=allItems.filter(i=>i.updated_at||i.assessment?.reviewed_at||(i.variants||[]).some(v=>v.assessment?.reviewed_at)).sort((a,b)=>String(b.updated_at||b.assessment?.reviewed_at||'').localeCompare(String(a.updated_at||a.assessment?.reviewed_at||''))).slice(0,3);
+  const categoryIcon=c=>{const k=(c.id+' '+c.name_en).toLowerCase();if(/bread|bakery|flour|grain|atta|baking/.test(k))return '◒';if(/cake|dessert|sweet|chocolate/.test(k))return '◉';if(/dairy|milk|cheese/.test(k))return '◌';if(/drink|juice|beverage/.test(k))return '◍';if(/spice|sauce|condiment/.test(k))return '✳';if(/street|restaurant|outlet|fast_food/.test(k))return '⌂';return '◇';};
+  return `<section class="home-welcome"><div class="welcome-copy"><p class="eyebrow">${esc(t('heroEyebrow'))}</p><h2>${esc(t('homeLead'))}</h2><p>${esc(t('homeDesc'))}</p><button class="welcome-action" data-tab="scan">${esc(t('quickScan'))} <span>↗</span></button></div><div class="welcome-orbit" aria-hidden="true"><span class="orbit-leaf">✳</span><span class="orbit-dot"></span><span class="orbit-ring"></span></div></section>
+  <section class="home-quick"><div class="section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div><div class="quick-grid">${quick.map(([tab,key,icon])=>`<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key+'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
+  <section class="home-categories"><div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div><div class="category-grid">${cats.map(c=>`<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
+  <section class="home-trust-strip"><span class="trust-icon">✓</span><div><strong>${esc(t('principles'))}</strong><p>${esc(t('homeFootnote'))}</p></div><button data-tab="about" aria-label="${esc(t('aboutTitle'))}">↗</button></section>
+  ${recent.length?`<section class="home-recent"><div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}</section>`:''}
+  <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities||{}).length} ${esc(t('homeStatCities'))}</span></div>`;
 }
 
 function sectionItems(tab) {
@@ -360,9 +312,8 @@ function sectionItems(tab) {
 }
 
 function categoryChips(tab) {
-  const items = sectionItems(tab), ids = [...new Set(items.map(i => i.category))];
-  const cats = ids.map(id => state.db.categories[id]).filter(Boolean);
-  return `<div class="chips"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category === c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
+  const items=sectionItems(tab),ids=[...new Set(items.map(i=>i.category))],cats=ids.map(id=>state.db.categories[id]).filter(Boolean);
+  return `<div class="chips category-filter"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c=>`<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category===c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
 }
 
 function learnView() {
@@ -524,13 +475,8 @@ function newsView() {
 }
 
 function moreView() {
-  const groups = [
-    { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']] },
-    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']] },
-    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['calculator','Kitchen Converter','Replace gluten ingredients and scale recipes'],['about','moreAboutTitle','moreAboutDesc']] }
-  ];
-  return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
-    ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-grid">${g.items.map(([tab,title,desc]) => `<button class="more-card" data-tab="${tab}"><strong>${esc(t(title))}</strong><span>${esc(t(desc))}</span><span class="linkbtn">${esc(t('openSection'))} →</span></button>`).join('')}</div></section>`).join('')}`;
+  const groups=[{title:t('moreFoodTitle'),items:[['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']]},{title:t('moreKnowledgeTitle'),items:[['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']]},{title:t('morePersonalTitle'),items:[['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['calculator','Kitchen Converter','Replace gluten ingredients and scale recipes'],['about','moreAboutTitle','moreAboutDesc']]}];
+  return `<section class="page-intro more-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section><div class="more-sections">${groups.map(g=>`<section class="more-group"><div class="more-group-heading"><span>✳</span><h3>${esc(g.title)}</h3></div><div class="more-grid">${g.items.map(([tab,title,desc],i)=>`<button class="more-card" data-tab="${tab}"><span class="more-card-icon" aria-hidden="true">${['◈','⌁','✳','↗'][i%4]}</span><strong>${esc(t(title))}</strong><span class="more-card-desc">${esc(t(desc))}</span><span class="more-card-link">${esc(t('openSection'))} <b>↗</b></span></button>`).join('')}</div></section>`).join('')}</div>`;
 }
 
 function lifeView() {
