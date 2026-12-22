@@ -1,5 +1,66 @@
 {
   "schema_version": 1,
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-22T09:00:00Z",
+  "items": [
+    {
+      "id": "codex-pal-2026",
+      "source_id": "cdf",
+      "source_name": "Celiac Disease Foundation",
+      "category": "research",
+      "region": "International",
+      "region_key": "INTL",
+      "date": "2026-07-09",
+      "title_en": "Codex adopts new gluten precautionary-labelling guidance",
+      "summary_en": "The FAO/WHO Codex Alimentarius Commission adopted risk-based guidance for 'may contain' statements covering cereals containing gluten. It introduces a 4 mg gluten reference dose for risk assessment; this is not a new gluten-free threshold. The established gluten-free claim threshold remains below 20 ppm.",
+      "url": "https://celiac.org/2026/07/09/codex-adopts-gluten-pal/"
+    },
+    {
+      "id": "fda-gluten-disclosure-2026",
+      "source_id": "fda_allergies",
+      "source_name": "US FDA — Food Allergies",
+      "category": "food_safety",
+      "region": "United States",
+      "region_key": "US",
+      "date": "2026-01-21",
+      "title_en": "FDA seeks better disclosure of gluten-containing ingredients in packaged foods",
+      "summary_en": "The US FDA opened a request for information on labelling and cross-contact involving barley, rye and oats, seeking evidence to improve ingredient transparency. This is a US policy development, not a Pakistan regulation.",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-takes-steps-improve-gluten-ingredient-disclosure-foods"
+    },
+    {
+      "id": "bsg-guidelines-coeliac-2026",
+      "source_id": "pubmed",
+      "source_name": "British Society of Gastroenterology",
+      "category": "research",
+      "region": "United Kingdom",
+      "region_key": "UK",
+      "date": "2026-07-09",
+      "title_en": "2026 British Society of Gastroenterology guidelines on adult coeliac disease",
+      "summary_en": "Updated clinical guidance covers diagnosis, gluten challenge under clinical direction, and long-term management. It reinforces that diagnostic testing should be planned with clinicians; patients should not start a gluten challenge on their own.",
+      "url": "https://gut.bmj.com/content/early/2026/07/09/gutjnl-2025-337747"
+    },
+    {
+      "id": "aoecs-codex-pal-2026",
+      "source_id": "cdf",
+      "source_name": "Association of European Coeliac Societies",
+      "category": "research",
+      "region": "International",
+      "region_key": "INTL",
+      "date": "2026-07-17",
+      "title_en": "European coeliac societies welcome landmark Codex agreement on gluten labelling",
+      "summary_en": "AOECS welcomed the new Codex framework for risk-based precautionary allergen labelling. The guidance aims to make 'may contain' statements more meaningful and consistent for people with coeliac disease.",
+      "url": "https://www.aoecs.org/news/aoecs-welcomes-landmark-agreement-on-gluten-labelling/"
+    },
+    {
+      "id": "pakistan-celiac-label-reading",
+      "source_id": "pakistani_celiac_society",
+      "source_name": "Pakistani Celiac Society",
+      "category": "education",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "date": "2026-12-22",
+      "title_en": "Pakistan Celiac Society: practical guidance on reading food labels",
+      "summary_en": "The Society explains common hidden gluten sources, including barley malt and uncertain starch sources, and highlights cross-contact risks in locally manufactured foods. This is evergreen patient guidance, not a new regulatory alert.",
+      "url": "https://celiac.com.pk/en/the-essentials-of-food-label-reading/"
+    }
+  ]
 }
