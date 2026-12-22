@@ -69,6 +69,36 @@
       "delivery": "manual",
       "category": "community",
       "description": "Directory of support groups maintained by the US National Celiac Association. International listings may not be relevant to Pakistan."
+    },
+    {
+      "id": "celiac-foundation-cross-contact",
+      "name": "Celiac Disease Foundation — Sources of gluten and cross-contact",
+      "url": "https://celiac.org/what-is-gluten/sources-of-gluten/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Patient education on hidden gluten sources and cross-contact in kitchens, manufacturing and food service. Use as general guidance, not confirmation of any specific Pakistani product."
+    },
+    {
+      "id": "beyond-celiac-gluten-free-diet",
+      "name": "Beyond Celiac — The gluten-free diet",
+      "url": "https://www.beyondceliac.org/gluten-free-diet/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Evidence-informed patient guidance on gluten-free eating, ingredients, food choices and safe living. Product-specific safety still requires exact-pack evidence."
+    },
+    {
+      "id": "pakistani-celiac-society-basics",
+      "name": "Pakistani Celiac Society — The Basics",
+      "url": "https://celiac.com.pk/en/the-basics/",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Pakistan-focused guidance on gluten-containing grains, naturally gluten-free foods and contamination risks. Treat it as educational guidance and check current labels and clinical advice."
     }
   ]
 }
