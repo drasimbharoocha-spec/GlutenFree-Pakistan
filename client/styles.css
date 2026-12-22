@@ -612,3 +612,9 @@ body[data-tab="home"] .home-footnote{margin:16px 0;font-size:.75rem}
  body[data-tab="home"] .quick-card strong{font-size:.76rem}
  body[data-tab="home"] .quick-card .quick-description{font-size:.64rem}
 }
+
+body[data-tab="home"] .compact-featured{margin:15px 0 12px}
+body[data-tab="home"] .compact-featured .section-heading{margin:0 0 7px}
+body[data-tab="home"] .compact-featured .section-heading .eyebrow{margin:0 0 3px}
+body[data-tab="home"] .compact-featured .section-heading h2{font-size:1rem;margin:0}
+body[data-tab="home"] .compact-featured .product-card{padding:10px}
