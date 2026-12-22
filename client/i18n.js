@@ -10,7 +10,7 @@ export const STR = {
     homeDesc:'Search products by their exact variant, explore places to eat, and learn how ingredients and preparation matter.',
     startWith:'Start with a task', categories:'categories', homeFootnote:'A listing is a starting point, not a guarantee. Check the exact current pack and how food is prepared.',
     homeStatItems:'catalogue entries', homeStatPhotos:'pack photos', homeStatCities:'cities covered', homeStatEntries:'items',
-    homeChooseTask:'Pick your next step', homePhotoTitle:'Real packs, not stock photos', homePhotoIntro:'Matched to the exact product where available',
+    homeChooseTask:'Pick your next step', 
     moreTitle:'More from Gluten Free Pakistan', moreIntro:'The rest of the toolkit, grouped so it is easy to find on a phone.',
     moreEyebrow:'TOOLS AND GUIDES', moreFoodTitle:'Food away from home', moreKnowledgeTitle:'Knowledge and practical guidance',
     morePersonalTitle:'Your updates and saved items', moreStreetTitle:'Street food and market food', moreStreetDesc:'Common local foods, ingredients and preparation cautions.',
