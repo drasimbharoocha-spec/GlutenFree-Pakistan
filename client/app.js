@@ -259,16 +259,18 @@ function ingGuideCard(ing) {
     <p class="muted">${bdi(n.text)}${n.fb ? ` (${esc(t('englishOnly'))})` : ''}</p>${aliases ? `<div>${esc(t('alsoWritten'))}: ${aliases}</div>` : ''}</div>`;
 }
 function ingredientsView() {
-  return `<p class="muted">${esc(t('ingGuideIntro'))}</p>` + groupIngredients(state.db).map(g => `<h3><span class="badge ${{ contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[g.relevance] || 's-unverified'}">${esc(t('rel_' + g.relevance))}</span></h3>${g.list.map(ingGuideCard).join('')}`).join('');
+  const groups = groupIngredients(state.db);
+  const count = groups.reduce((n,g) => n + g.list.length, 0);
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t('moreIngredientsTitle'))}</h2><p>${esc(t('ingGuideIntro'))}</p><div class="intro-meta"><span>${count} ${esc(t('homeStatEntries'))}</span><span>${groups.length} ${esc(t('categories'))}</span></div></section><div class="ingredient-groups">` + groups.map(g => `<section class="ingredient-group"><div class="section-heading"><h3>${esc(t('rel_' + g.relevance))}</h3><span class="badge ${{ contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[g.relevance] || 's-unverified'}">${g.list.length}</span></div>${g.list.map(ingGuideCard).join('')}</section>`).join('') + '</div>';
 }
 function aboutView() {
   const order = ['verified_gf','considered_gf','conditional','contains_gluten','unverified'];
-  return `<h2>${esc(t('aboutTitle'))}</h2><p>${esc(t('aboutIntro'))}</p>
-    ${order.map(status => `<div class="card static"><div class="row">${badge(status)}</div><p>${esc(t('def_' + status))}</p></div>`).join('')}
-    <h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p4'))}</li></ul>
-    <h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p>
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t('aboutTitle'))}</h2><p>${esc(t('aboutIntro'))}</p></section><div class="about-content">
+    <section class="status-guide">${order.map(status => `<div class="card static"><div class="row">${badge(status)}</div><p>${esc(t('def_' + status))}</p></div>`).join('')}
+    </section><section class="about-section"><h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p4'))}</li></ul>
+    </section><section class="about-section"><h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p></section>
     ${(() => { const m = mailto('Gluten Free Pakistan: report a problem or suggest a product', `Data version: ${state.db.version}\n\n`); return m ? `<p><a href="${esc(m)}">${esc(t('reportGeneral'))}</a></p>` : ''; })()}
-    <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p>`;
+    <p class="muted data-version">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p></div>`;
 }
 
 function resultsList(r) {
@@ -518,13 +520,13 @@ function lifeView() {
   const shopping = state.shopping.map(id => state.db.items[id]).filter(Boolean);
   const services = state.db.services || [];
   const savedNews = (state.db.news || []).filter((n,i) => state.savedArticles.includes(n.id || n.url || String(i)));
-  return `<h2>${esc(t('lifeTitle'))}</h2><p class="muted">${esc(t('lifeIntro'))}</p>
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t('lifeTitle'))}</h2><p>${esc(t('lifeIntro'))}</p></section><div class="personal-hub">
     <section class="pantry-section"><h3>${esc(t('pantryTitle'))}</h3><p class="muted">${esc(t('pantryIntro'))}</p>
     ${pantry.length ? pantry.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-pantry="${esc(i.id)}">${esc(t('removePantry'))}</button></div>`).join('') : `<p class="muted">${esc(t('pantryEmpty'))}</p>`}</section>
     <h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
     <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
     <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(n.title_en || n.title || '')}</strong><p>${esc(n.summary_en || n.summary || '')}</p><p class="muted">${esc(n.source_name || n.source || '')} · ${esc(fmtDate(n.date))}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
-    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
+    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}</div>`;
 }
 
 function scanView() {
