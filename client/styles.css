@@ -795,3 +795,19 @@ nav button,.bottom-nav button,.tabbar button{font-size:.68rem;font-weight:750}
 [dir=rtl] .more-card{direction:rtl}
 @media(min-width:650px){.home-action-grid{gap:13px}.home-action-tile{min-height:120px;padding:17px}.home-feature-strip{grid-template-columns:repeat(3,1fr)}.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.welcome-copy{max-width:76%}.welcome-copy h2{font-size:1.35rem}.home-action-tile{grid-template-columns:34px 1fr;min-height:95px;padding:10px;column-gap:7px}.home-action-icon{width:34px;height:34px;font-size:1.25rem}.home-action-tile strong{font-size:.8rem}.home-action-tile small{font-size:.63rem}}
+
+/* Screenshot-driven corrections: remove browser-default square shortcut frames,
+   restore clear touch targets, and keep content clear of Android system chrome. */
+html{min-height:100%;background:var(--show-cream)}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{padding-top:max(10px,env(safe-area-inset-top,0px));}
+.home-shortcut{appearance:none!important;-webkit-appearance:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:14px!important;min-width:0;min-height:76px;justify-content:center}
+.home-shortcut:focus-visible{outline:2px solid var(--show-green)!important;outline-offset:2px}
+.home-shortcut span{line-height:1}
+.home-shortcut strong{font-size:clamp(.58rem,2.8vw,.7rem);overflow-wrap:anywhere}
+#view{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+footer{margin-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.welcome-panel{min-height:150px}
+.welcome-copy{max-width:68%}
+@media(max-width:420px){.welcome-copy{max-width:73%}.welcome-art{opacity:.82}.home-shortcut{padding:8px 3px}}
+/* The native Android navigation bar must not wash out app content. */
