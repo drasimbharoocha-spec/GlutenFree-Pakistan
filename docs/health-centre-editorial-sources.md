@@ -44,3 +44,21 @@ City-wise adult and paediatric gastroenterologists, endoscopy services and hospi
 
 ## Local booklet attribution
 The Urdu educational booklet photographed and supplied by the project owner is attributed to **Dr. Khurram Sajid (Karachi)** and **Atfaal Welfare Society (AWS)**. No PDF was supplied. Any later transcription must preserve the original Urdu wording, add a clearly labelled English translation, retain page references and distinguish the booklet's historical recommendations from current clinical guidance. Do not silently modernise or rewrite the source text.
+
+
+## Verified Pakistan clinician and hospital directory sources
+- AKUH Paediatric Gastroenterology Programme (explicitly lists celiac disease): https://hospitals.aku.edu/pakistan/treatment/paeds-gastroenterology
+- Dr. Kamran Sadiq, AKUH official profile: https://hospitals.aku.edu/pakistan/doctor/a6fc0515-6212-4f6b-9057-65fdd6387fa7
+- Dr. Muhammad Salman Khoso, AKUH official profile (lists celiac disease among conditions treated): https://hospitals.aku.edu/pakistan/doctor/27ef60ac-5f4d-4750-b34d-8ae6b1de819b
+- AKUH adult Section of Gastroenterology: https://hospitals.aku.edu/pakistan/others/departments/departments-of-medicine/gastroenterology
+- Dr. Saeed Sadiq Hamid, AKUH official profile: https://hospitals.aku.edu/pakistan/doctor/7b6397b9-878d-4dcb-84f1-e9b794cd0699
+- Dr. S. Hasnain Ali Shah, AKUH official profile: https://hospitals.aku.edu/pakistan/doctor/b63786be-5575-4ef8-96c7-89f1bea16680
+- Liaquat National Hospital Paediatric Gastroenterology, Hepatology & Nutrition Clinic (explicitly lists celiac disease): https://www.lnh.edu.pk/specialty-clinics/paediatric-gastroenterology-hepatology-nutrition
+- Dr. Nadia Waheed, Quaid-e-Azam International Hospital profile (lists celiac disease): https://qih.diyartechs.com/profile/doctor/29
+- PKLI Paediatric Gastroenterology & Hepatology (explicitly lists coeliac disease): https://pkli.org.pk/paediatric-gastroenterology/
+- Children's Hospital / University of Child Health Sciences Lahore Gastroenterology: https://chich.edu.pk/gastroenterology
+- NILGID, Dow University of Health Sciences: https://www.duhs.edu.pk/national-institute-of-liver-gi-diseases/
+- SIAG official website and services: https://siagpk.org/ and https://siagpk.org/index.php/services
+- Dr. Saad Khalid Niaz, SIAG official profile: https://siagpk.org/index.php/dr-saad-khalid-niaz
+
+Directory interpretation: AKUH and LNH paediatric programmes explicitly list celiac disease. PKLI also explicitly lists coeliac disease. Adult AKUH gastroenterology, NILGID and SIAG are general GI services that can be contacted for evaluation; do not imply they run dedicated celiac clinics unless their current service confirms it. Dr. Nadia Waheed's listing is from the hospital profile page; verify current appointment availability and credentials directly with QIH.
