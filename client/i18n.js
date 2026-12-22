@@ -139,7 +139,7 @@ export const STR = {
     homeDesc:'درست ویریئنٹ کے مطابق پراڈکٹس تلاش کریں، کھانے کی جگہیں دیکھیں اور اجزاء و تیاری کے طریقے سمجھیں۔',
     startWith:'کسی کام سے شروع کریں', categories:'کیٹیگریز', homeFootnote:'فہرست صرف آغاز ہے، ضمانت نہیں۔ موجودہ پیک اور کھانا تیار کرنے کا طریقہ ضرور دیکھیں۔',
     homeStatItems:'کیٹلاگ اندراجات', homeStatPhotos:'پیک کی تصاویر', homeStatCities:'شامل شہر', homeStatEntries:'آئٹمز',
-    homeChooseTask:'اگلا قدم منتخب کریں', homePhotoTitle:'اصل پیک کی تصاویر', homePhotoIntro:'جہاں دستیاب ہو، عین اسی پراڈکٹ سے ملائی گئی',
+    homeChooseTask:'اگلا قدم منتخب کریں',
     moreTitle:'گلوٹن فری پاکستان کے مزید حصے', moreIntro:'باقی رہنما مواد اور سہولتیں، آسان گروپس میں۔',
     moreEyebrow:'رہنمائی اور سہولتیں', moreFoodTitle:'گھر سے باہر کھانا', moreKnowledgeTitle:'معلومات اور عملی رہنمائی',
     morePersonalTitle:'آپ کی اپ ڈیٹس اور محفوظ فہرست', moreStreetTitle:'اسٹریٹ فوڈ اور بازار کا کھانا', moreStreetDesc:'مقامی کھانے، اجزاء اور تیاری کے متعلق احتیاطیں۔',
