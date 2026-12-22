@@ -2,6 +2,12 @@
 
 An offline-first English/Urdu informational reference for gluten-free product and ingredient information in Pakistan. It includes eight consumer sections: Food & Grocery Products; Restaurants & Outlets; Street Food & Market Food; Medicines & Personal Care; Product Scanner & Search; Learning & Recipes; News & Updates; and My Gluten-Free Life.
 
+## Celiac health centre
+
+The Learning section includes a celiac health centre with symptom education, diagnostic testing guidance, accidental gluten exposure advice, ongoing care, Pakistan laboratory and hospital links, patient support organisations, and international clinical resources. It also includes an attributed Urdu summary of the booklet **"سیلیک کی بیماری میں مبتلا بچوں کی غذا کیسی ہونی چاہیے؟ (گلوٹن سے پاک غذا)"**, provided by Dr. Khurram Sajid of Atfaal Welfare Society, Karachi. The source notes and editorial safeguards are in `docs/health-centre-editorial-sources.md` and `docs/dr-khurram-sajid-aws-booklet-urdu-notes.md`.
+
+Medical content is educational and requires periodic review by qualified gastroenterology and dietetic professionals. Lab and hospital listings are based on published service pages and must be reconfirmed directly before a patient visits.
+
 ## Five information statuses
 
 - `verified_gf` — Verified GF
