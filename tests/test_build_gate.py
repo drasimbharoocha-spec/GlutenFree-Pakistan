@@ -51,6 +51,9 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(items["wb_noms_nachos_thai_sweet_chilli_homemade_cuisine_hmc_1"]["image_url"].startswith("https://"))
         self.assertGreaterEqual(sum(bool(x.get("image_url")) for x in items.values()), 8)
         self.assertTrue(any(x["name_en"] == "Lals Chocolate - Pure Dark 56%" and x.get("image_url") for x in items.values()))
+        lals = next(x for x in items.values() if x["name_en"] == "Lals Chocolate - Pure Dark 56%")
+        self.assertEqual(lals["assessment"]["status"], "verified_gf")
+        self.assertTrue(any("lalschocolates.com" in (e.get("url") or "") for e in lals["assessment"]["evidence"]))
 
     def test_public_build_requires_no_review_signoff(self):
         with tempfile.TemporaryDirectory() as temp:
