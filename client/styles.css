@@ -319,3 +319,36 @@ footer p{font-size:.8rem;line-height:1.55}
  .hero-art-food{box-shadow:0 12px 24px rgba(0,0,0,.2)}
  .quick-card,.category-tile,.home-stat{box-shadow:none}
 }
+
+
+/* Celiac health centre */
+.health-hub{margin:18px 0 28px}
+.health-hub-head{padding:22px;border-radius:20px;background:linear-gradient(135deg,#123f36,#1b6e4f);color:#fff;margin-bottom:13px}
+.health-hub-head h2{margin:5px 0 8px;color:#fff;font-size:1.55rem}
+.health-hub-head p{margin:0;max-width:720px;color:rgba(255,255,255,.86);line-height:1.55;font-size:.9rem}
+.health-kicker{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#bde8d5}
+.health-alert{border:1px solid #e7c77e;background:#fff8e7;color:#59451b;padding:14px 16px;border-radius:14px;margin:12px 0;line-height:1.55}
+.health-alert p{margin:6px 0 0;font-size:.86rem}
+.health-section{margin:20px 0}
+.health-section h3{font-size:1.13rem;margin:0 0 8px}
+.health-section>p{color:var(--muted);font-size:.88rem;line-height:1.55}
+.health-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.health-topic-grid article,.health-test,.health-directory-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px;min-width:0}
+.health-topic-grid article strong,.health-test strong,.health-directory-card strong{display:block;font-size:.9rem;margin-bottom:5px}
+.health-topic-grid ul,.health-bullets{padding-left:19px;margin:7px 0;font-size:.82rem;line-height:1.55}
+.health-topic-grid li,.health-bullets li{margin:4px 0}
+.health-note{font-size:.79rem!important;color:var(--muted);padding:10px 12px;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 10px 10px 0}
+.health-test{margin:9px 0}
+.health-test p,.health-directory-card p{font-size:.83rem;line-height:1.55;color:var(--muted);margin:5px 0 8px}
+.health-test a,.health-directory-card a{display:inline-block;color:var(--brand);font-weight:700;font-size:.8rem;text-decoration:none;margin-top:4px}
+.health-steps{padding-left:21px}
+.health-steps li{padding:5px 0 7px 3px;font-size:.86rem;line-height:1.55}
+.health-directory-card{margin:9px 0}
+.directory-status{display:inline-block;margin-top:5px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.health-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.health-links a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:13px}
+.health-links a b{color:var(--brand);font-size:.86rem}
+.health-links a span{font-size:.76rem;line-height:1.4;color:var(--muted)}
+.health-disclaimer{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:.75rem;line-height:1.5}
+@media(max-width:420px){.health-topic-grid,.health-links{grid-template-columns:1fr}.health-hub-head{padding:18px}.health-hub-head h2{font-size:1.35rem}}
+@media(prefers-color-scheme:dark){.health-alert{background:#352d1b;border-color:#66532b;color:#f4dfaa}.health-alert p{color:#e9d9b7}}
