@@ -60,6 +60,14 @@ async function lookupBarcodeOnline(code) {
   finally { state.barcodeLookupBusy = false; renderView(); }
 }
 function remoteBarcodeCard(sc) { const p = sc.remote || {}; return '<div class="card static"><div class="row"><strong>' + esc(p.name) + '</strong><span class="badge s-unverified">External listing · unverified</span></div><p>' + esc(p.brands) + ' ' + esc(p.quantity) + '</p><p><b>Ingredients:</b> ' + esc(p.ingredients || 'Not supplied') + '</p><p><b>Allergens:</b> ' + esc(p.allergens || 'Not supplied') + '</p><p><b>Traces:</b> ' + esc(p.traces || 'Not supplied') + '</p><p class="muted">Crowdsourced product information is not gluten-free verification. Check the exact pack and manufacturer.</p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">View Open Food Facts record ↗</a></div>'; }
+function barcodeWebSearchCard(code, failed = false) {
+  const q = encodeURIComponent(String(code));
+  const google = 'https://www.google.com/search?q=' + q + '+barcode+product';
+  const bing = 'https://www.bing.com/search?q=' + q + '+barcode+product';
+  const lookup = 'https://www.barcodelookup.com/' + q;
+  const heading = failed ? 'The product database could not be reached.' : 'No product was listed in Open Food Facts.';
+  return `<div class="banner">${heading} The barcode has not been assessed and this is not a gluten-free verdict.</div><div class="card static"><strong>Search the wider web for barcode ${esc(code)}</strong><p class="muted">These searches open external websites. Check that any result matches the exact product, country and pack.</p><p><a href="${google}" target="_blank" rel="noopener noreferrer">Search Google ↗</a></p><p><a href="${bing}" target="_blank" rel="noopener noreferrer">Search Bing ↗</a></p><p><a href="${lookup}" target="_blank" rel="noopener noreferrer">Check Barcode Lookup ↗</a></p></div>`;
+}
 function stopBarcodeScan(render = true) {
   try { barcodeControls?.stop?.(); } catch {}
   try { barcodeReader?.reset?.(); } catch {}
@@ -325,7 +333,7 @@ function homeView() {
     <div class="quick-grid">${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
     <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    ${photoItems.length ? `<section class="home-photo-section"><div class="section-heading"><h2>${esc(t('homePhotoTitle'))}</h2><span class="muted">${esc(t('homePhotoIntro'))}</span></div><div class="home-photo-grid">${photoItems.map(card).join('')}</div></section>` : ''}
+
     ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
@@ -552,7 +560,7 @@ function scanView() {
       </div>
       <p id="barcodeCameraMessage" class="muted" role="status">${esc(state.barcodeError || (state.barcodeScanning ? t('scanCameraAim') : t('scanCameraPrivacy')))}</p>
       <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
-      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : (sc.lookupState === 'loading' ? `<div class="banner">Checking online product database…</div>` : sc.lookupState === 'found' ? remoteBarcodeCard(sc) : sc.lookupState === 'error' ? `<div class="banner danger">Online lookup failed. The product has not been assessed.</div>` : `<div class="banner">Not found. Unknown does not mean gluten-free.</div>`)) : ''}
+      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : (sc.lookupState === 'loading' ? `<div class="banner">Checking online product database…</div>` : sc.lookupState === 'found' ? remoteBarcodeCard(sc) : sc.lookupState === 'error' ? barcodeWebSearchCard(sc.code, true) : barcodeWebSearchCard(sc.code, false))) : ''}
     </section>
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
