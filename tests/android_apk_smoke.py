@@ -159,10 +159,41 @@ def main() -> int:
         scan_text = all_text(root)
         check("scanner page opens inside Android APK", "barcode" in scan_text or "scan" in scan_text, scan_text[:500])
 
+        # Submit a syntactically valid but deliberately unknown barcode.
+        # Either an API miss or an online API error must lead to useful wider-web links,
+        # never a false gluten-free verdict.
+        barcode_input = None
+        for node in nodes(root):
+            hint = (node.attrib.get("text", "") + " " + node.attrib.get("content-desc", "") + " " + node.attrib.get("hint", "")).lower()
+            if "barcode number" in hint or (node.attrib.get("class", "").endswith("EditText") and "barcode" in hint):
+                barcode_input = node
+                break
+        check("manual barcode field is exposed to Android accessibility", barcode_input is not None, scan_text[:500])
+        if barcode_input:
+            tap(barcode_input)
+            run("adb", "shell", "input", "text", "9999999999999")
+            _, root = dump_ui()
+            lookup_button = find_node(root, text="Look up") or find_node(root, text="Search")
+            check("manual barcode lookup button is visible", lookup_button is not None, all_text(root)[:400])
+            if lookup_button:
+                tap(lookup_button)
+                _, root = wait_for(lambda r: "search google" in all_text(r) or "search the wider web" in all_text(r)
+                                   or "view open food facts record" in all_text(r),
+                                   seconds=35, description="online barcode lookup result or web-search fallback")
+                result_text = all_text(root)
+                screenshot(out, "05-barcode-result")
+                check("unknown barcode produces an external lookup result or web-search fallback",
+                      "search google" in result_text or "search the wider web" in result_text
+                      or "view open food facts record" in result_text,
+                      result_text[:700])
+                check("external barcode result is not presented as verified gluten-free",
+                      "unverified" in result_text or "not been assessed" in result_text or "not a gluten-free verdict" in result_text,
+                      result_text[:700])
+
     # Verify app process remains alive and capture diagnostics.
     pid = run("adb", "shell", "pidof", args.package, check=False).strip()
     check("Android app process remains alive after navigation", bool(pid), "pid=" + pid)
-    screenshot(out, "05-final-screen")
+    screenshot(out, "06-final-screen")
 
     (out / "summary.txt").write_text(
         "\n".join(f"{'PASS' if ok else 'FAIL'} {name} {detail}" for name, ok, detail in checks) + "\n",
