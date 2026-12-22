@@ -1,11 +1,12 @@
 import { search, lookupBarcode, displayStatus, summarize, allAssessed, applyChanges, mergeSnapshot, checkSnapshot, groupIngredients, staleness, sortEvidence } from './core.js';
 import { STR } from './i18n.js';
+import { renderSubstitutionCalculator, calculateBlend } from './substitutions.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', subCalcUse: 'roti', subCalcAmount: 250, subCalcResult: null, subCalcError: false, query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -311,6 +312,7 @@ function categoryChips(tab) {
 function learnView() {
   return `<section class="page-intro"><p class="eyebrow">${esc(t('learnEyebrow'))}</p>
     <h2>${esc(t('learnTitle'))}</h2><p>${esc(t('learnIntro'))}</p></section>
+    ${renderSubstitutionCalculator(state.lang, state.subCalcUse, state.subCalcAmount, state.subCalcResult, state.subCalcError)}
     <div class="learn-grid">
       <button class="learn-card" data-tab="ing"><strong>${esc(t('ingredientGuide'))}</strong><span>${esc(t('ingredientGuideDesc'))}</span><span class="linkbtn">${esc(t('openGuide'))} →</span></button>
       <a class="learn-card" href="https://celiac.org/about-celiac-disease/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('celiacBasics'))}</strong><span>${esc(t('celiacBasicsDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
@@ -362,7 +364,6 @@ function learnView() {
       <h3>${esc(t('everydayLiving'))}</h3><p class="muted">${esc(t('everydayLivingIntro'))}</p>
       <ul class="plain"><li>${esc(t('livingLabels'))}</li><li>${esc(t('livingCrossContact'))}</li><li>${esc(t('livingKitchen'))}</li><li>${esc(t('livingSchoolTravel'))}</li><li>${esc(t('livingExposure'))}</li><li>${esc(t('livingFollowUp'))}</li></ul>
     </section>
-    <div class="banner">${esc(t('substitutionNote'))}</div>
     <div class="banner">${esc(t('ocrRule'))}</div>
     <h3>${esc(t('emergencyInfo'))}</h3><p>${esc(t('emergencyInfoText'))}</p>`;
 }
@@ -541,7 +542,7 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-subcalc-use],[data-subcalc-run],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
@@ -552,6 +553,18 @@ document.addEventListener('click', async e => {
   if (el.dataset.pantry) { const i = state.pantry.indexOf(el.dataset.pantry); i < 0 ? state.pantry.push(el.dataset.pantry) : state.pantry.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
+  if (el.dataset.subcalcUse) { state.subCalcUse = el.dataset.subcalcUse; state.subCalcResult = null; state.subCalcError = false; return renderView(); }
+  if (el.hasAttribute('data-subcalc-run')) {
+    try {
+      state.subCalcResult = calculateBlend(state.subCalcUse, Number($('#subcalcAmount')?.value));
+      state.subCalcAmount = state.subCalcResult.total;
+      state.subCalcError = false;
+    } catch {
+      state.subCalcResult = null;
+      state.subCalcError = true;
+    }
+    return renderView();
+  }
   if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
   if (el.hasAttribute('data-stop-barcode')) return stopBarcodeScan();
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
