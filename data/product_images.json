@@ -233,5 +233,30 @@
     "image_url": "https://www.shopaholic.pk/cdn/shop/files/1230284-1.jpg?v=1744247109",
     "source_url": "https://www.shopaholic.pk/products/nutri-gluten-brownie-plain-gluten-free-3-pack-100g",
     "note": "First gallery image from the exact Shopaholic listing for Nutri Gluten Brownie Plain, 3-Pack, 100g (SKU G69054). Kept separate from the Chocochip Brownie image."
+  },
+  "cand_81130ab8185c": {
+    "image_url": "https://img.drz.lazcdn.com/static/pk/p/5cfbc7ab703a8bf389dd10c252912d76.jpg_720x720q80.jpg_.webp",
+    "source_url": "https://www.daraz.pk/products/suree-rice-stick-noodles-5mm-gluten-free-400gm-i154464548.html",
+    "note": "Exact front-of-pack image for Suree Rice Stick Noodles 5mm, 400g, from its matching product listing."
+  },
+  "cand_d82ab79ecb46": {
+    "image_url": "https://img.drz.lazcdn.com/static/pk/p/4ba47a7908414932f8a24b635a0cd6b6.jpg_720x720q80.jpg_.webp",
+    "source_url": "https://www.daraz.pk/products/suree-rice-sticks-noodles-3mm-gluten-free-400gm-i334334829.html",
+    "note": "Exact front-of-pack image for Suree Rice Sticks Noodles 3mm, 400g, from its matching product listing."
+  },
+  "cand_e1e114cceec2": {
+    "image_url": "https://daaliearthfoods.com.pk/cdn/shop/files/IMG_2920.png?v=1725547155",
+    "source_url": "https://daaliearthfoods.com.pk/products/bajraa-aata-gluten-free-500g",
+    "note": "Official Daali Earthfoods front-of-pack photo for Gluten-Free Bajra Flour, 500g."
+  },
+  "cand_da6a009cfabe": {
+    "image_url": "https://daaliearthfoods.com.pk/cdn/shop/files/IMG_2920.png?v=1725547155",
+    "source_url": "https://daaliearthfoods.com.pk/products/bajraa-aata-gluten-free-500g",
+    "note": "Official Daali Earthfoods front-of-pack photo for Gluten-Free Bajra Flour, 500g; same exact product recorded from a Daraz retailer lead."
+  },
+  "cand_10ad08585a0d": {
+    "image_url": "https://static-01.daraz.pk/p/6c922fe826a4337d1e825ba61d9abfba.jpg",
+    "source_url": "https://diabexy.com/products/nutroactive-keto-gluten-free-atta",
+    "note": "Exact 1kg NutroActive Keto Atta pack image, checked against the manufacturer's product page."
   }
 }
