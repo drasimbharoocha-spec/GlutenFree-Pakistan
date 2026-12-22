@@ -532,9 +532,9 @@ function renderView() {
   const db = state.db, v = $('#view');
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
-  if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
+  if (state.query.trim()) { v.innerHTML = `<section class="page-intro search-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p>${esc(state.query)}</p></section>${resultsList(search(db, state.query, { cityId: state.city || null }))}`; return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
-  if (state.tab === 'calculator') { v.innerHTML = '<section class="page-intro"><p class="eyebrow">Kitchen tools</p><h2>GF Kitchen Converter</h2><p>Convert ingredients and save a scaled recipe.</p></section><iframe title="GF Kitchen Converter" src="calculator.html" style="width:100%;height:calc(100dvh - 190px);min-height:760px;border:0;border-radius:16px;background:#faf7f2"></iframe>'; return; }
+  if (state.tab === 'calculator') { v.innerHTML = '<section class="page-intro calculator-intro"><p class="eyebrow">Kitchen tools</p><h2>GF Kitchen Converter</h2><p>Convert ingredients and save a scaled recipe.</p></section><iframe title="GF Kitchen Converter" src="calculator.html" class="calculator-frame"></iframe>'; return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
@@ -545,7 +545,7 @@ function renderView() {
   if (['food','outlets','street','meds'].includes(state.tab)) {
     const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
-    v.innerHTML = `<h2>${esc(t(labels[state.tab]))}</h2>${categoryChips(state.tab)}${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}`;
+    v.innerHTML = `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="catalogue-list">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
     return;
   }
   v.innerHTML = homeView();
