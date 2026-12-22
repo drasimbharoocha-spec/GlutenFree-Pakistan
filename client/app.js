@@ -322,6 +322,12 @@ function sectionItems(tab) {
     .sort((a,b) => a.name_en.localeCompare(b.name_en));
 }
 
+function eatCard(item,index) {
+  const photos=['https://images.unsplash.com/photo-1547592180-85f173990554?w=560&auto=format&fit=crop&q=82','https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=560&auto=format&fit=crop&q=82','https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=560&auto=format&fit=crop&q=82','https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=560&auto=format&fit=crop&q=82'];
+  const summary=summarize(item),status=summary.kind==='withdrawn'?wBadge():summary.kind==='varies'?'<span class="badge s-unverified">Check details</span>':badge(summary.status);
+  const area=item.outlet?.branch||item.cities?.map(id=>nm(state.db.cities[id]||{})).filter(Boolean).join(', ')||'Pakistan';
+  return '<button class="eat-result-card" data-open="'+esc(item.id)+'"><span class="eat-result-photo"><img src="'+photos[index%photos.length]+'" alt="Illustrative local food photograph" loading="lazy"><small>Illustrative photo</small></span><span class="eat-result-copy"><strong>'+esc(nm(item))+'</strong><span class="eat-result-place">⌖ '+esc(item.outlet?.business||area)+'</span><span class="eat-result-status">'+status+'</span><small>Open details and check ingredients and preparation</small></span><b aria-hidden="true">›</b></button>';
+}
 function categoryChips(tab) {
   const items=sectionItems(tab),ids=[...new Set(items.map(i=>i.category))],cats=ids.map(id=>state.db.categories[id]).filter(Boolean);
   return `<div class="chips category-filter"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c=>`<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category===c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
@@ -538,7 +544,7 @@ function renderView() {
     const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
     const featureImage = state.tab === 'outlets' || state.tab === 'street' ? '<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=82" alt="Prepared fresh meal"><div><p class="eyebrow">EAT OUT WITH CARE</p><h2>Eat Out &amp; Street Food</h2><p>Explore local options and ask about ingredients and cross-contact.</p></div>' : '';
-    v.innerHTML = (featureImage ? '<section class="visual-feature eat-feature">' + featureImage + '</section>' : '') + `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="catalogue-list">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
+    v.innerHTML = (featureImage ? '<section class="visual-feature eat-feature">' + featureImage + '</section>' : '') + `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="${state.tab === 'outlets' || state.tab === 'street' ? 'eat-results-list' : 'catalogue-list'}">${items.length ? (state.tab === 'outlets' || state.tab === 'street' ? items.map(eatCard).join('') : items.map(card).join('')) : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
     return;
   }
   v.innerHTML = homeView();
