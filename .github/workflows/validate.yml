@@ -28,6 +28,7 @@ jobs:
           node --test tests/core.test.mjs tests/substitutions.test.mjs
           node --input-type=module --check < client/app.js
           node --input-type=module --check < client/core.js
+          node --input-type=module --check < client/substitutions.js
       - name: Build public informational catalogue
         run: |
           python scripts/build_dist.py --channel public --site-url "https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/" --out dist
