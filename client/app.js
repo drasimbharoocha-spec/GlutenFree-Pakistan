@@ -272,19 +272,45 @@ function resultsList(r) {
 
 
 function homeView() {
-  const quick = [['scan','quickScan'],['food','quickFood'],['outlets','quickEat'],['learn','quickLearn']];
-  const cats = Object.values(state.db.categories).filter(c => Object.values(state.db.items).some(i => i.category === c.id));
-  const recent = Object.values(state.db.items).filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
+  const allItems = Object.values(state.db.items || {});
+  const quick = [['scan','quickScan','📷'],['food','quickFood','🛍️'],['outlets','quickEat','🍽️'],['learn','quickLearn','🧑‍🍳']];
+  const categoryCounts = allItems.reduce((counts, item) => {
+    counts[item.category] = (counts[item.category] || 0) + 1;
+    return counts;
+  }, {});
+  const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
+  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url).slice(0, 4);
+  const recent = allItems.filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
     .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
+  const categoryIcon = c => {
+    const key = (c.id + ' ' + c.name_en).toLowerCase();
+    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '🍞';
+    if (/cake|dessert|sweet|chocolate/.test(key)) return /chocolate/.test(key) ? '🍫' : '🍰';
+    if (/dairy|milk|cheese/.test(key)) return '🥛';
+    if (/drink|juice|beverage/.test(key)) return '🥤';
+    if (/spice|sauce|condiment/.test(key)) return '🫙';
+    if (/street|restaurant|outlet|fast_food/.test(key)) return '🍽️';
+    if (/frozen|snack|savory/.test(key)) return '🥟';
+    return '🛒';
+  };
   return `<section class="hero">
-      <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
-      <h2>${esc(t('homeLead'))}</h2>
-      <p>${esc(t('homeDesc'))}</p>
+      <div class="hero-copy">
+        <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
+        <h2>${esc(t('homeLead'))}</h2>
+        <p>${esc(t('homeDesc'))}</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="hero-art-grain">🌾</span><span class="hero-art-food">🥖</span><span class="hero-art-stamp">GF<br>PK</span></div>
     </section>
-    <h2 class="section-title">${esc(t('startWith'))}</h2>
-    <div class="quick-grid">${quick.map(([tab,key]) => `<button class="quick-card" data-tab="${tab}"><strong>${esc(t(key))}</strong><span>${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    <section class="home-stats" aria-label="Catalogue overview">
+      <div class="home-stat"><strong>${allItems.length}</strong><span>${esc(t('homeStatItems'))}</span></div>
+      <div class="home-stat"><strong>${allItems.filter(item => !!item.image_url).length}</strong><span>${esc(t('homeStatPhotos'))}</span></div>
+      <div class="home-stat"><strong>${Object.keys(state.db.cities || {}).length}</strong><span>${esc(t('homeStatCities'))}</span></div>
+    </section>
+    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div>
+    <div class="quick-grid">${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
-    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}">${esc(nm(c))}</button>`).join('')}</div>
+    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    ${photoItems.length ? `<section class="home-photo-section"><div class="section-heading"><h2>${esc(t('homePhotoTitle'))}</h2><span class="muted">${esc(t('homePhotoIntro'))}</span></div><div class="home-photo-grid">${photoItems.map(card).join('')}</div></section>` : ''}
     ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
