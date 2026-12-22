@@ -602,6 +602,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-sync')) return sync();
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
+$('#view').addEventListener('input', e => { if (e.target?.id === 'subcalcAmount') state.subCalcAmount = e.target.value; });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
 addEventListener('hashchange', renderView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
