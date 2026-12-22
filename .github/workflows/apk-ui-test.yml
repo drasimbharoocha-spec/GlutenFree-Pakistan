@@ -1,0 +1,76 @@
+name: Android APK end-to-end tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-e2e:
+    name: Build, install and exercise APK on emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build the same public catalogue used by the APK
+        run: python scripts/build_dist.py --channel public --site-url 'https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/' --out dist
+
+      - name: Package offline web app into Android assets
+        run: python scripts/build_apk_assets.py --dist dist
+
+      - name: Build debug APK for device testing
+        run: gradle -p android --no-daemon app:assembleDebug
+
+      - name: Install and run Android UI smoke tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            APK="android/app/build/outputs/apk/debug/app-debug.apk"
+            test -s "$APK"
+            adb install -r "$APK"
+            adb shell am force-stop pk.glutencheck.app.test
+            adb shell monkey -p pk.glutencheck.app.test 1
+            mkdir -p e2e-results
+            python tests/android_apk_smoke.py --package pk.glutencheck.app.test --output e2e-results
+            adb logcat -d -t 12000 > e2e-results/logcat.txt
+
+      - name: Upload emulator screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk-e2e-results
+          path: e2e-results/
+          if-no-files-found: warn
