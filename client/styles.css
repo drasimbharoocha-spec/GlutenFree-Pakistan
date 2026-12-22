@@ -991,3 +991,14 @@ body{max-width:760px;background:var(--bg);padding-inline:clamp(16px,4vw,25px);fo
 .calculator-frame{width:100%;height:calc(100vh - 230px);min-height:720px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
 @media(max-width:390px){.approved-home-tile{grid-template-columns:39px minmax(0,1fr);padding:11px;min-height:112px}.approved-tile-icon{width:38px!important;height:38px!important}.approved-home-shortcuts{gap:5px}.approved-home-shortcut strong{font-size:.64rem}.product-thumb,.image-placeholder{width:78px;height:78px;flex-basis:78px}}
 @media(prefers-color-scheme:dark){.approved-home-tile{border-color:#425447}.approved-home-tile.scan-tile{background:#23452d;color:#d9f5d8}.approved-home-tile.products-tile{background:#4a3920;color:#ffe5ae}.approved-home-tile.eat-tile{background:#40314d;color:#efd9ff}.approved-home-tile.kitchen-tile{background:#203c50;color:#d7efff}.approved-home-benefits>div>span,.more-row-icon,.approved-more-group>h3>span{background:#263d2e;color:#9bd7b0}}
+
+
+/* Editorial photo panels used by Eat Out, Learning and Kitchen Converter. */
+.visual-feature{position:relative;display:flex;align-items:flex-end;min-height:190px;overflow:hidden;margin:5px 0 18px;border:1px solid var(--line);border-radius:22px;background:#e9eee5}
+.visual-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual-feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,28,18,.82),rgba(8,28,18,.02) 85%)}
+.visual-feature>div{position:relative;z-index:1;padding:20px;color:#fff;max-width:36rem}
+.visual-feature .eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:850;margin:0 0 6px;color:#e0f1d7}
+.visual-feature h2{font-size:1.55rem;line-height:1.15;margin:0 0 6px;color:#fff}
+.visual-feature p:last-child{font-size:.85rem;line-height:1.4;margin:0;color:#f0f5ef}
+@media(min-width:540px){.visual-feature{min-height:230px}.visual-feature>div{padding:26px}.visual-feature h2{font-size:1.85rem}}
