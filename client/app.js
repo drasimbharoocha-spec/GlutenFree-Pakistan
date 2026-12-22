@@ -68,14 +68,6 @@ function barcodeWebSearchCard(code, failed = false) {
   const heading = failed ? 'The product database could not be reached.' : 'No product was listed in Open Food Facts.';
   return `<div class="banner">${heading} The barcode has not been assessed and this is not a gluten-free verdict.</div><div class="card static"><strong>Search the wider web for barcode ${esc(code)}</strong><p class="muted">These searches open external websites. Check that any result matches the exact product, country and pack.</p><p><a href="${google}" target="_blank" rel="noopener noreferrer">Search Google ↗</a></p><p><a href="${bing}" target="_blank" rel="noopener noreferrer">Search Bing ↗</a></p><p><a href="${lookup}" target="_blank" rel="noopener noreferrer">Check Barcode Lookup ↗</a></p></div>`;
 }
-function barcodeWebSearchCard(code, failed = false) {
-  const q = encodeURIComponent(String(code));
-  const google = 'https://www.google.com/search?q=' + q + '+barcode+product';
-  const bing = 'https://www.bing.com/search?q=' + q + '+barcode+product';
-  const lookup = 'https://www.barcodelookup.com/' + q;
-  const heading = failed ? 'The product database could not be reached.' : 'No product was listed in Open Food Facts.';
-  return `<div class="banner">${heading} The barcode has not been assessed and this is not a gluten-free verdict.</div><div class="card static"><strong>Search the wider web for barcode ${esc(code)}</strong><p class="muted">These searches open external websites. Check that any result matches the exact product, country and pack.</p><p><a href="${google}" target="_blank" rel="noopener noreferrer">Search Google ↗</a></p><p><a href="${bing}" target="_blank" rel="noopener noreferrer">Search Bing ↗</a></p><p><a href="${lookup}" target="_blank" rel="noopener noreferrer">Check Barcode Lookup ↗</a></p></div>`;
-}
 function stopBarcodeScan(render = true) {
   try { barcodeControls?.stop?.(); } catch {}
   try { barcodeReader?.reset?.(); } catch {}
