@@ -281,26 +281,20 @@ function resultsList(r) {
 
 
 function homeView() {
-  const allItems = Object.values(state.db.items || {});
-  const categories = Object.values(state.db.categories || {});
-  const categoryCounts = allItems.reduce((o,x)=>(o[x.category]=(o[x.category]||0)+1,o),{});
-  const recent = allItems.filter(x=>x.updated_at||x.assessment?.reviewed_at).sort((a,b)=>String(b.updated_at||b.assessment?.reviewed_at||'').localeCompare(String(a.updated_at||a.assessment?.reviewed_at||''))).slice(0,3);
   const actions = [
     ['scan','quickScan','▥','scan-tile'],['food','quickFood','▣','products-tile'],
     ['outlets','quickEat','♨','eat-tile'],['calculator','calculatorTitle','♧','kitchen-tile']
   ];
   const shortcuts=[['meds','moreMedsTitle','✚'],['learn','moreLearnTitle','▤'],['ing','moreIngredientsTitle','♨'],['news','moreNewsTitle','▣']];
-  return `<section class="welcome-panel">
+  return `<section class="welcome-panel approved-welcome">
     <div class="welcome-copy"><p class="welcome-eyebrow">GLUTEN-FREE LIVING IN PAKISTAN</p><h2>Assalamu Alaikum</h2><p>Your gluten-free companion in Pakistan.</p></div>
     <div class="welcome-art" aria-hidden="true"><span class="art-leaf">✳</span><span class="art-fruit">●</span><span class="art-fruit second">●</span></div>
   </section>
-  <section class="home-action-grid">${actions.map(([tab,key,icon,cls])=>`<button class="home-action-tile ${cls}" data-tab="${tab}"><span class="home-action-icon">${icon}</span><strong>${esc(t(key))}</strong><small>${esc(t(tab==='calculator'?'calculatorDesc':key+'Desc'))}</small></button>`).join('')}</section>
-  <section class="home-shortcuts">${shortcuts.map(([tab,key,icon])=>`<button class="home-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</section>
-  <section class="home-feature-strip"><div><span class="feature-mark">✓</span><div><strong>Find safe products</strong><small>Check exact variants and evidence</small></div></div><div><span class="feature-mark">✓</span><div><strong>Eat out with confidence</strong><small>Explore local options and precautions</small></div></div><div><span class="feature-mark">✓</span><div><strong>Learn and stay informed</strong><small>Guides, articles and community support</small></div></div></section>
-  <section class="home-categories"><div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><button class="text-link" data-tab="food">${esc(t('openSection'))} →</button></div><div class="category-grid">${categories.filter(c=>categoryCounts[c.id]).slice(0,8).map(c=>`<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual">◇</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span></button>`).join('')}</div></section>
-  ${recent.length?`<section class="home-recent"><div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><button class="text-link" data-tab="food">${esc(t('sectionFood'))} →</button></div>${recent.map(card).join('')}</section>`:''}
-  <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities||{}).length} ${esc(t('homeStatCities'))}</span></div>`;
+  <section class="home-action-grid approved-action-grid">${actions.map(([tab,key,icon,cls])=>`<button class="home-action-tile ${cls}" data-tab="${tab}"><span class="home-action-icon" aria-hidden="true">${icon}</span><span class="home-action-copy"><strong>${esc(t(key))}</strong><small>${esc(t(tab==='calculator'?'calculatorDesc':key+'Desc'))}</small></span></button>`).join('')}</section>
+  <section class="home-shortcuts approved-shortcuts">${shortcuts.map(([tab,key,icon])=>`<button class="home-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</section>
+  <section class="approved-home-note"><span class="feature-mark">✓</span><div><strong>Find safe food with better information.</strong><small>Check exact variants, ask about preparation, and read the evidence before deciding.</small></div></section>`;
 }
+
 function sectionItems(tab) {
   return Object.values(state.db.items).filter(item => {
     if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
