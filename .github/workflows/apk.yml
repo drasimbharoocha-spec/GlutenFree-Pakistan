@@ -1,10 +1,10 @@
 name: Build Gluten Free Pakistan APK
 on:
   push:
-    branches: [main]
+    branches: [main, feature/barcode-articles-full-converter]
     tags: ['v*']
   pull_request:
-    branches: [main]
+    branches: [main, feature/barcode-articles-full-converter]
   workflow_dispatch:
 
 permissions:
