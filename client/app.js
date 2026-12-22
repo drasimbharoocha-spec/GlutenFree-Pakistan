@@ -273,13 +273,21 @@ function resultsList(r) {
 
 function homeView() {
   const allItems = Object.values(state.db.items || {});
-  const quick = [['scan','quickScan','📷'],['food','quickFood','🛍️'],['outlets','quickEat','🍽️'],['learn','quickLearn','🧑‍🍳']];
+  const quick = [
+    ['scan','quickScan','⌗','scan'],
+    ['food','quickFood','▣','food'],
+    ['outlets','quickEat','♨','eat'],
+    ['learn','quickLearn','✳','learn']
+  ];
   const categoryCounts = allItems.reduce((counts, item) => {
     counts[item.category] = (counts[item.category] || 0) + 1;
     return counts;
   }, {});
   const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url).slice(0, 4);
+  const lals = allItems.find(item => item.id === 'cand_ba1f6e7fa17a' && item.image_url)
+    || allItems.find(item => /lals.*pure dark 56/i.test(item.name_en || '') && item.image_url);
+  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url && item.id !== lals?.id)
+    .slice(0, 4);
   const recent = allItems.filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
     .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
   const categoryIcon = c => {
@@ -293,29 +301,60 @@ function homeView() {
     if (/frozen|snack|savory/.test(key)) return '🥟';
     return '🛒';
   };
-  return `<section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
-        <h2>${esc(t('homeLead'))}</h2>
+  const extras = [
+    ['meds','moreMedsTitle','💊'],
+    ['learn','moreLearnTitle','📘'],
+    ['news','moreNewsTitle','🔔'],
+    ['life','moreLifeTitle','♡']
+  ];
+  return `<section class="welcome-panel">
+      <div class="welcome-copy">
+        <p class="eyebrow">GLUTEN FREE PAKISTAN</p>
+        <h2>Assalamu Alaikum</h2>
         <p>${esc(t('homeDesc'))}</p>
+        <span class="welcome-promise"><span aria-hidden="true">✓</span> Safe food · Trusted information · Local choices</span>
       </div>
-      <div class="hero-art" aria-hidden="true"><span class="hero-art-grain">🌾</span><span class="hero-art-food">🥖</span><span class="hero-art-stamp">GF<br>PK</span></div>
+      <div class="welcome-art" aria-hidden="true">
+        <svg viewBox="0 0 230 190" role="img" aria-label="">
+          <defs>
+            <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff806d"/><stop offset="1" stop-color="#d83443"/></linearGradient>
+            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cbd52"/><stop offset="1" stop-color="#24784d"/></linearGradient>
+          </defs>
+          <path d="M22 132C47 81 78 94 92 43c26 24 18 55-5 73 42-33 60-24 72-66 24 41 2 81-35 93 41-6 62 12 67 35H32Z" fill="url(#leaf)" opacity=".9"/>
+          <path d="M82 118c-22-15-33-41-15-65 17 8 27 23 24 42 13-25 32-28 46-22-6 24-23 39-47 45" fill="#65a84e"/>
+          <path d="M103 71c10-24 36-34 57-18-5 21-21 34-45 34 23 2 38 15 39 34-28 6-51-12-51-38" fill="#3d9252"/>
+          <path d="M24 139c-2-26 15-48 41-51 12 24 4 47-19 59 28-11 50-1 59 22H36Z" fill="#7aaf4a"/>
+          <path d="M143 107c-13-22-4-49 19-61 18 17 19 40 1 59 23-17 45-11 55 7-17 21-43 23-63 4" fill="#4b9857"/>
+          <path d="M105 139c-2-20 11-38 32-41 11 18 5 36-13 48 22-9 39 0 45 17h-58Z" fill="#a4c65b"/>
+          <path d="M73 99c-23-24-17-52 7-69 22 14 26 38 8 59 21-19 46-16 57 1-17 23-42 28-65 9" fill="#418d4c"/>
+          <g transform="translate(136 124)">
+            <path d="M8 3c13-10 43-5 50 13 9 23-16 52-29 53C15 69-10 34 0 14Z" fill="url(#berry)"/>
+            <path d="M7 8 0-2 13 2 20-8 26 2 39-2 36 9" fill="#418e48"/>
+            <g fill="#ffd98a"><ellipse cx="13" cy="19" rx="1.5" ry="2.4"/><ellipse cx="29" cy="15" rx="1.5" ry="2.4"/><ellipse cx="43" cy="24" rx="1.5" ry="2.4"/><ellipse cx="9" cy="36" rx="1.5" ry="2.4"/><ellipse cx="25" cy="34" rx="1.5" ry="2.4"/><ellipse cx="39" cy="42" rx="1.5" ry="2.4"/><ellipse cx="20" cy="51" rx="1.5" ry="2.4"/></g>
+          </g>
+          <g transform="translate(66 127) scale(.78)">
+            <path d="M8 3c13-10 43-5 50 13 9 23-16 52-29 53C15 69-10 34 0 14Z" fill="url(#berry)"/>
+            <path d="M7 8 0-2 13 2 20-8 26 2 39-2 36 9" fill="#418e48"/>
+            <g fill="#ffd98a"><ellipse cx="13" cy="19" rx="1.5" ry="2.4"/><ellipse cx="29" cy="15" rx="1.5" ry="2.4"/><ellipse cx="43" cy="24" rx="1.5" ry="2.4"/><ellipse cx="9" cy="36" rx="1.5" ry="2.4"/><ellipse cx="25" cy="34" rx="1.5" ry="2.4"/><ellipse cx="39" cy="42" rx="1.5" ry="2.4"/></g>
+          </g>
+        </svg>
+      </div>
     </section>
-    <section class="home-stats" aria-label="Catalogue overview">
-      <div class="home-stat"><strong>${allItems.length}</strong><span>${esc(t('homeStatItems'))}</span></div>
-      <div class="home-stat"><strong>${allItems.filter(item => !!item.image_url).length}</strong><span>${esc(t('homeStatPhotos'))}</span></div>
-      <div class="home-stat"><strong>${Object.keys(state.db.cities || {}).length}</strong><span>${esc(t('homeStatCities'))}</span></div>
-    </section>
-    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div>
-    <div class="quick-grid">${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">Choose what you need</span></div>
+    <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
+    ${lals ? `<section class="featured-product">
+        <div class="section-heading"><div><p class="eyebrow">A REAL PRODUCT FROM THE CATALOGUE</p><h2>Lal’s chocolate</h2></div><span class="muted">Exact pack image</span></div>
+        <div class="featured-product-card">${card(lals)}</div>
+        <p class="muted featured-note">The image identifies the product only. Its gluten-status label and evidence remain exactly as recorded in the catalogue; check the current pack before use.</p>
+      </section>` : ''}
     <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
-    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
+    <div class="category-grid">${cats.slice(0,8).map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     ${photoItems.length ? `<section class="home-photo-section"><div class="section-heading"><h2>${esc(t('homePhotoTitle'))}</h2><span class="muted">${esc(t('homePhotoIntro'))}</span></div><div class="home-photo-grid">${photoItems.map(card).join('')}</div></section>` : ''}
     ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
 }
-
 function sectionItems(tab) {
   return Object.values(state.db.items).filter(item => {
     if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
@@ -434,12 +473,12 @@ function newsView() {
 
 function moreView() {
   const groups = [
-    { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']] },
-    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']] },
-    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['about','moreAboutTitle','moreAboutDesc']] }
+    { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc','🥘'],['meds','moreMedsTitle','moreMedsDesc','💊']] },
+    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc','📘'],['ing','moreIngredientsTitle','moreIngredientsDesc','🌿']] },
+    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc','🔔'],['life','moreLifeTitle','moreLifeDesc','♡'],['about','moreAboutTitle','moreAboutDesc','ⓘ']] }
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
-    ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-grid">${g.items.map(([tab,title,desc]) => `<button class="more-card" data-tab="${tab}"><strong>${esc(t(title))}</strong><span>${esc(t(desc))}</span><span class="linkbtn">${esc(t('openSection'))} →</span></button>`).join('')}</div></section>`).join('')}`;
+    ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-list">${g.items.map(([tab,title,desc,icon]) => `<button class="more-row" data-tab="${tab}"><span class="more-row-icon" aria-hidden="true">${icon}</span><span class="more-row-copy"><strong>${esc(t(title))}</strong><small>${esc(t(desc))}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button>`).join('')}</div></section>`).join('')}`;
 }
 
 function lifeView() {
@@ -517,12 +556,14 @@ function renderView() {
 function renderChrome() {
   const db = state.db, S = STR[state.lang];
   document.documentElement.lang = state.lang; document.documentElement.dir = S.dir; document.body.dir = S.dir;
+  document.body.dataset.tab = state.tab;
   $('#appName').textContent = t('app');
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
-  $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${primaryTab === k}">${esc(t(l))}</button>`).join('');
+  const navIcons = { home:'⌂', food:'▣', outlets:'♨', scan:'⌗', more:'☰' };
+  $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${primaryTab === k}"><span class="tab-icon" aria-hidden="true">${navIcons[k]}</span><span class="tab-label">${esc(t(l))}</span></button>`).join('');
   const st = staleness(db);
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;

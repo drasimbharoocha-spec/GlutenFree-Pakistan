@@ -173,15 +173,18 @@ def build_catalogue_records(brands):
                 print(f"WARN : workbook override matched 0 items: {override.get('name')} / {override.get('pack')}")
                 continue
             label = override.get("sheet_label") or ""
-            status = status_from_label(label)
+            status = status_from_label(label, override.get("status"))
             for item in matches:
                 assessment = item.get("assessment") or {}
                 assessment["status"] = status
                 assessment["rationale"] = override.get("note") or assessment.get("rationale")
                 assessment["conditions"] = override.get("note") if status == "conditional" else None
-                assessment["evidence"] = ([{"type":"other",
+                override_evidence = override.get("evidence") or [{
+                    "type":"other",
                     "title":f"Latest master workbook label: {label}. This records the source claim; it is not independent certification.",
-                    "url":None}] if status != "unverified" else [])
+                    "url":None
+                }]
+                assessment["evidence"] = override_evidence if status != "unverified" else []
                 item["assessment"] = assessment
                 item["catalogue"]["source_label"] = label
                 item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")

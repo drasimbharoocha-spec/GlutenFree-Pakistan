@@ -1,1 +1,1031 @@
-{"schema_version":1,"columns":["id","name","type","category","brand","pack","group","sheet","sheet_label","sheet_type","note","sources","aliases","cities","outlet"],"records":[["cand_7df34e413242","Chicken Shami Kebab","food_product","frozen_food","Infinite Gluten Free","Pack of 6","product","Frozen & Savories","Dedicated GF","Local GF","Frozen | WA: 03219833933",[],[],[],null],["cand_1c44f9458904","Chicken Burger Patties","food_product","frozen_food","Infinite Gluten Free","Pack of 2","product","Frozen & Savories","Dedicated GF","Local GF","Frozen | WA: 03219833933",[],[],[],null],["cand_9c3def696f59","Premium Cocoa Powder (Gluten Free)","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pouch","product","Chocolates & Conf","Labeled GF","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_cdd757aac6d6","Standard Low Cost Cocoa Powder","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pouch","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_9e841713b71b","Liquid Chocolate Couverture","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pouch","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_45514c99a7f3","Magnum Chocolate Couverture","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pouch","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_cb180daaf429","Premium Bitter Chocolate","food_product","chocolate_sweets","The Chocolate Lab","2 kg Block","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_677f050e5105","Premium Chocolate (Dark, Milky & White)","food_product","chocolate_sweets","The Chocolate Lab","2 kg Block","product","Chocolates & Conf","Verify Label","Local GF","Available in 3 flavors | WA: 03122771746",[],[],[],null],["cand_380a0e975363","Choco Paste","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pouch","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_e3831ed5deb6","Chocolate Chip (Dark & White)","food_product","chocolate_sweets","The Chocolate Lab","1 kg Pack","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_0e5a890c58cf","Bunties","food_product","chocolate_sweets","The Chocolate Lab","500 gm","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_368e31a82e10","Vermicelli Sprinkles","food_product","chocolate_sweets","The Chocolate Lab","500 gm","product","Chocolates & Conf","Verify Label","Local GF","Locally manufactured | WA: 03122771746",[],[],[],null],["cand_3492d49acf27","Topping and Filling (Imported, 2 Flavors)","food_product","chocolate_sweets","The Chocolate Lab","1 kg Bucket","product","Chocolates & Conf","Verify Label","Imported","WA: 03122771746",[],[],[],null],["cand_ba1f6e7fa17a","Lals Chocolate - Pure Dark 56%","food_product","chocolate_sweets","Lals Chocolates","85g","product","Researched additions","GF claim (source only)","Pakistan","Official Lals product page states no gluten; exact pack/label review pending",["https://www.lalschocolates.com/collections/im-sorry-gifts/products/pure-dark-56","https://www.naheed.pk/lals-chocolate-56-cocoa-pure-dark-gluten-free-85g"],[],[],null],["cand_1fa4134e0080","Lals Chocolate - Orange Dark 56%","food_product","chocolate_sweets","Lals Chocolates","90g","product","Researched additions","GF claim (source only)","Pakistan","Naheed listing; pack and current formulation review pending",["https://www.naheed.pk/lals-chocolate-56-cocoa-orange-dark-gluten-free-90g"],[],[],null],["cand_f01d854c4692","Lals Chocolate - Almond Milk","food_product","chocolate_sweets","Lals Chocolates","90g","product","Researched additions","GF claim conflict (source only)","Pakistan","Naheed title/description disagree on cocoa percentage; verify exact SKU",["https://www.naheed.pk/lals-chocolate-56-cocoa-almond-milk-gluten-free-90g"],[],[],null],["cand_0ed6d31e265b","Lals Chocolate - Pink Salt 56%","food_product","chocolate_sweets","Lals Chocolates","85g","product","Researched additions","GF claim (source only)","Pakistan","Naheed listing; pack and current formulation review pending",["https://www.naheed.pk/lals-chocolate-56-cocoa-pink-salt-gluten-free-85g"],[],[],null],["cand_e313da96d0a2","Prospan Cough Syrup","medicine","medicine","Prospan / Engelhard (Pakistan packer: Route 2 Health)","120ml","medicine","Researched additions","Packer leaflet says gluten-free","Pakistan","Packer-hosted leaflet lists syrup as gluten-free; exact pack/version and medical review pending",["https://highnoon-labs.com/wp-content/uploads/2022/09/prospan.pdf"],["ivy leaf","cough syrup"],[],null],["cand_21b6a6df8c0f","Panadol Plain Paracetamol Tablets","medicine","medicine","Panadol / Haleon","500mg tablets","medicine","Researched additions","Manufacturer leaflet says no gluten","Pakistan","Non-NSAID analgesic candidate; exact excipient and medical review pending",["https://www.haleon.pk/media/1677/panadol-forte-suspension-pil.pdf"],["paracetamol","acetaminophen","pain relief"],[],null],["cand_515b4ee6c540","Peditral ORS Sachet","medicine","medicine","Peditral / Searle","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Oral rehydration salts candidate; exact formulation/excipients review pending",["https://www.dvago.pk/p/peditral-sachet","https://www.pharmacymart.pk/formula/rehydration-salts"],["oral rehydration salts","ORS"],[],null],["cand_6b7ae4d0a3c2","Osmolar ORS Sachet","medicine","medicine","Osmolar / Atco","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Oral rehydration salts candidate; exact formulation/excipients review pending",["https://www.pharmacymart.pk/formula/rehydration-salts"],["ORS"],[],null],["cand_0bf389a17b1d","Getz ORS Lemon","medicine","medicine","Getz Pharma","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Oral rehydration salts candidate; exact formulation review pending",["https://www.pharmacymart.pk/formula/rehydration-salts"],["ORS"],[],null],["cand_21d23b47fe9c","Sudolyt ORS","medicine","medicine","Sudolyt","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Oral rehydration salts candidate; exact formulation review pending",["https://www.pharmacymart.pk/formula/rehydration-salts"],["ORS"],[],null],["cand_b63e24caeb18","Rehydramin ORS","medicine","medicine","Rehydramin / Atco","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Oral rehydration salts candidate; exact formulation review pending",["https://www.pharmacymart.pk/formula/rehydration-salts"],["ORS"],[],null],["cand_e6a37c3fb4e8","Orapro ORS + Zinc + Probiotics","medicine","medicine","Orapro / Matrix Pharma","Sachet","medicine","Researched additions","Retailer listing","Pakistan","Combination hydration product; exact contents and medical review pending",["https://www.daraz.pk/products/matrix-pharma-orapro-sachet-all-in-one-dehydration-solution-with-electrolytes-zinc-probiotics-ors-sachet-i587835376.html"],["ORS","electrolytes","zinc","probiotic"],[],null],["cand_f6b2d0508c9b","Zincat OD Solution","medicine","medicine","Zincat OD / Atco","60ml","medicine","Researched additions","Retailer listing","Pakistan","Zinc supplement candidate; adjunct listing only, exact pack/excipients review pending",["https://www.dvago.pk/p/zincat-od-soln-20-mg-60-ml"],["zinc syrup"],[],null],["cand_557e4dbf24ef","ZincDay Syrup","medicine","medicine","ZincDay / Barrett Hodgson","60ml","medicine","Researched additions","Retailer listing","Pakistan","Zinc supplement candidate; exact ingredients/excipients review pending",["https://qne.com.pk/products/zincday-syr-60ml"],["zinc syrup"],[],null],["cand_9145a66d26b2","Diazinc Syrup","medicine","medicine","Diazinc / Searle","Syrup","medicine","Researched additions","Retailer listing","Pakistan","Zinc supplement candidate; exact ingredients/excipients review pending",["https://oladoc.com/pharmacy/medicine/diazinc-syrup-20mg"],["zinc syrup"],[],null],["cand_536ccde8ab43","Racedo Racecadotril Sachet 10mg","medicine","medicine","Racedo / Curexa","10mg sachet","medicine","Researched additions","DRAP product information / manufacturer","Pakistan","Ingredient/excipient source requires assessment; not a gluten verdict",["https://new.curexa.com.pk/product/racedo/","https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=96X-4U8-AXH1"],["racecadotril","diarrhoea"],[],null],["cand_c286473a299a","Racedo Racecadotril Sachet 30mg","medicine","medicine","Racedo / Curexa","30mg sachet","medicine","Researched additions","DRAP product information / manufacturer","Pakistan","Ingredient/excipient source requires assessment; not a gluten verdict",["https://new.curexa.com.pk/product/racedo/","https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=WVX-L2R-6RDX&product_id=143698"],["racecadotril","diarrhoea"],[],null],["cand_21c0a9ab39a5","Racedo Racecadotril Capsule 100mg","medicine","medicine","Racedo / Curexa","100mg capsule","medicine","Researched additions","DRAP product information / manufacturer","Pakistan","Capsule ingredient list includes pregelatinized starch, source needs confirmation; not a gluten verdict",["https://new.curexa.com.pk/product/racedo/","https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=8MY-1WH-S51X&product_id=144031"],["racecadotril","diarrhoea"],[],null],["cand_7c1d4a2895b2","Imodium Loperamide Capsules","medicine","medicine","Imodium / Aspin","2mg capsules","medicine","Researched additions","Retailer listing","Pakistan","Exact formulation/excipients and medical review pending",["https://dwatson.pk/imodium-2mg-cap.html"],["loperamide","loose motion"],[],null],["cand_8fb5129bf8a7","Noms Nachos - Smoky BBQ","food_product","frozen_food","Noms","32g / 64g","product","Researched additions","Official brand listing says gluten-free","Pakistan","Current brand range candidate; pack and current label review pending",["https://nutribel.pk/our-brands.html","https://shopnoms.com/collections/noms-nachos/products/noms-nachos-original-variety-pack-copy"],["Noms nachos"],[],null],["cand_25de590bca86","Noms Nachos - Thai Sweet Chilli","food_product","frozen_food","Noms","32g / 64g","product","Researched additions","Official brand listing says gluten-free","Pakistan","Current brand range candidate; pack and current label review pending",["https://nutribel.pk/our-brands.html"],["Noms nachos"],[],null],["cand_48ca61f94949","Noms Nachos - Chilli Lemon","food_product","frozen_food","Noms","32g / 64g","product","Researched additions","Official brand listing says gluten-free","Pakistan","Current brand range candidate; old workbook calls this Thai Chilli Lemon; reconcile pack",["https://nutribel.pk/our-brands.html"],["Noms nachos"],[],null],["cand_bfc437f04292","Noms Nachos - Cheddar Jalapeño","food_product","frozen_food","Noms","32g / 64g","product","Researched additions","Official brand listing says gluten-free","Pakistan","Current brand spelling; original workbook Cheddar Jalapeno entry preserved as separate source candidate",["https://nutribel.pk/our-brands.html"],["Noms nachos"],[],null],["cand_750ee5d6c6aa","Noms Nachos - Sour Cream & Herb","food_product","frozen_food","Noms","32g / 64g","product","Researched additions","Official brand listing says gluten-free","Pakistan","Newer flavour name; workbook has Sour Cream & Onion: keep both until label reconciliation",["https://nutribel.pk/our-brands.html"],["Noms nachos"],[],null],["cand_5367e2d51b5e","Noms PopChips - Cheese & Dill","food_product","snacks","Noms","pack size varies","product","Researched additions","Official brand listing says gluten-free","Pakistan","Separate Noms snack line; package details pending",["https://nutribel.pk/our-brands.html"],["Noms popchips"],[],null],["cand_479d9aec7f42","Noms PopChips - Chimichurri","food_product","snacks","Noms","pack size varies","product","Researched additions","Official brand listing says gluten-free","Pakistan","Separate Noms snack line; package details pending",["https://nutribel.pk/our-brands.html"],["Noms popchips"],[],null],["cand_9be6734a13f5","Noms PopChips - Roasted Cumin","food_product","snacks","Noms","pack size varies","product","Researched additions","Official brand listing says gluten-free","Pakistan","Separate Noms snack line; package details pending",["https://nutribel.pk/our-brands.html"],["Noms popchips"],[],null],["cand_a7f3c435d5e7","Sheeza Organics Dried Banana","food_product","snacks","Sheeza Organics","100g / 250g / 500g / 1kg","product","Researched additions","Website says gluten-free","Pakistan","Plain dried banana with coconut oil; review label and facility control",["https://sheezaorganics.com/product/dried-banana/"],["banana chips","dried banana"],[],null],["cand_f810f85604cd","WeNamkeen Banana Chips","food_product","snacks","WeNamkeen","100g","product","Researched additions","Website says gluten-free","Pakistan","Verify ingredients and shared fryer",["https://wenamkeen.com/products/banana-chips"],["banana chips"],[],null],["cand_6727b692c1e7","Kingjees Banana Chips - Smoky BBQ","food_product","snacks","Kingjees Foods","pack size varies","product","Researched additions","Website listing","Pakistan","Seasoned flavour; assess seasoning and shared fryer",["https://kingjeesfoods.com/product/banana-chips-smoky-bbq/"],["banana chips"],[],null],["cand_063cf959f4e1","Kingjees Banana Chips - Sweet Chilli","food_product","snacks","Kingjees Foods","pack size varies","product","Researched additions","Website listing","Pakistan","Seasoned flavour; assess seasoning and shared fryer",["https://kingjeesfoods.com/product/banana-chips-sweet-chilli/"],["banana chips"],[],null],["cand_463ace28d5dd","Kingjees Banana Chips - Peri Peri","food_product","snacks","Kingjees Foods","pack size varies","product","Researched additions","Website listing","Pakistan","Seasoned flavour; assess seasoning and shared fryer",["https://kingjeesfoods.com/product/banana-chips-peri-peri/"],["banana chips"],[],null],["cand_642a875b1e07","Kingjees Banana Chips - Salt & Pepper","food_product","snacks","Kingjees Foods","pack size varies","product","Researched additions","Website listing","Pakistan","Seasoned flavour; assess seasoning and shared fryer",["https://kingjeesfoods.com/product/banana-chips-salt-pepper/"],["banana chips"],[],null],["cand_696d15a08af1","MomdiPur Banana Chips","food_product","snacks","MomdiPur","200g / 400g","product","Researched additions","Website says gluten-free","Pakistan","Naturally dehydrated; confirm current packaging",["https://momdipur.com/products/momdipur-banana-chips-naturally-dehydrated-perfectly-crisp"],["banana chips"],[],null],["cand_4f25d1f6875c","Bare Baked Simply Banana Chips","food_product","snacks","Bare Baked (Daraz)","100g","product","Researched additions","Daraz listing says gluten-free","Canada","Imported listing; confirm actual pack and importer",["https://www.daraz.pk/products/bare-baked-crunchy-simply-banana-chips-100g27-oz-bag-imported-from-canada-i487991857.html"],["banana chips"],[],null],["cand_77f72e4bca72","South Indian Bites Classic Salted Banana Chips","food_product","snacks","South Indian Bites","50g / 100g / 200g","product","Researched additions","Website says gluten-free","Pakistan","Check frying oil and facility",["https://southindianbites.pk/products/banana-chips-salty"],["banana chips"],[],null],["cand_55c5d6e3f344","TERRA Banana Chips Salted","food_product","snacks","TERRA","pack size varies","product","Researched additions","Website says gluten-free","International","Market availability and pack origin pending",["https://www.terraearthfood.com/products/terrabananasalted"],["banana chips"],[],null]]}
+{
+  "schema_version": 1,
+  "columns": [
+    "id",
+    "name",
+    "type",
+    "category",
+    "brand",
+    "pack",
+    "group",
+    "sheet",
+    "sheet_label",
+    "sheet_type",
+    "note",
+    "sources",
+    "aliases",
+    "cities",
+    "outlet"
+  ],
+  "records": [
+    [
+      "cand_7df34e413242",
+      "Chicken Shami Kebab",
+      "food_product",
+      "frozen_food",
+      "Infinite Gluten Free",
+      "Pack of 6",
+      "product",
+      "Frozen & Savories",
+      "Dedicated GF",
+      "Local GF",
+      "Frozen | WA: 03219833933",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_1c44f9458904",
+      "Chicken Burger Patties",
+      "food_product",
+      "frozen_food",
+      "Infinite Gluten Free",
+      "Pack of 2",
+      "product",
+      "Frozen & Savories",
+      "Dedicated GF",
+      "Local GF",
+      "Frozen | WA: 03219833933",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_9c3def696f59",
+      "Premium Cocoa Powder (Gluten Free)",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pouch",
+      "product",
+      "Chocolates & Conf",
+      "Labeled GF",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_cdd757aac6d6",
+      "Standard Low Cost Cocoa Powder",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pouch",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_9e841713b71b",
+      "Liquid Chocolate Couverture",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pouch",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_45514c99a7f3",
+      "Magnum Chocolate Couverture",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pouch",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_cb180daaf429",
+      "Premium Bitter Chocolate",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "2 kg Block",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_677f050e5105",
+      "Premium Chocolate (Dark, Milky & White)",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "2 kg Block",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Available in 3 flavors | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_380a0e975363",
+      "Choco Paste",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pouch",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_e3831ed5deb6",
+      "Chocolate Chip (Dark & White)",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Pack",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_0e5a890c58cf",
+      "Bunties",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "500 gm",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_368e31a82e10",
+      "Vermicelli Sprinkles",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "500 gm",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Local GF",
+      "Locally manufactured | WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_3492d49acf27",
+      "Topping and Filling (Imported, 2 Flavors)",
+      "food_product",
+      "chocolate_sweets",
+      "The Chocolate Lab",
+      "1 kg Bucket",
+      "product",
+      "Chocolates & Conf",
+      "Verify Label",
+      "Imported",
+      "WA: 03122771746",
+      [],
+      [],
+      [],
+      null
+    ],
+    {
+      "id": "cand_ba1f6e7fa17a",
+      "name": "Lals Chocolate - Pure Dark 56%",
+      "type": "food_product",
+      "category": "chocolate_sweets",
+      "brand": "Lals Chocolates",
+      "pack": "85g",
+      "group": "product",
+      "sheet": "Researched additions",
+      "sheet_label": "Verified gluten-free",
+      "sheet_type": "Pakistan",
+      "note": "The project owner has confirmed this exact Lals Pure Dark 56% 85g product as gluten-free. Manufacturer and Pakistan retailer references are retained; check the current pack for formulation and cross-contact updates.",
+      "sources": [
+        "https://www.lalschocolates.com/collections/im-sorry-gifts/products/pure-dark-56",
+        "https://www.naheed.pk/lals-chocolate-56-cocoa-pure-dark-gluten-free-85g"
+      ],
+      "aliases": [],
+      "cities": [],
+      "outlet": null,
+      "status": "verified_gf"
+    },
+    [
+      "cand_1fa4134e0080",
+      "Lals Chocolate - Orange Dark 56%",
+      "food_product",
+      "chocolate_sweets",
+      "Lals Chocolates",
+      "90g",
+      "product",
+      "Researched additions",
+      "GF claim (source only)",
+      "Pakistan",
+      "Naheed listing; pack and current formulation review pending",
+      [
+        "https://www.naheed.pk/lals-chocolate-56-cocoa-orange-dark-gluten-free-90g"
+      ],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_f01d854c4692",
+      "Lals Chocolate - Almond Milk",
+      "food_product",
+      "chocolate_sweets",
+      "Lals Chocolates",
+      "90g",
+      "product",
+      "Researched additions",
+      "GF claim conflict (source only)",
+      "Pakistan",
+      "Naheed title/description disagree on cocoa percentage; verify exact SKU",
+      [
+        "https://www.naheed.pk/lals-chocolate-56-cocoa-almond-milk-gluten-free-90g"
+      ],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_0ed6d31e265b",
+      "Lals Chocolate - Pink Salt 56%",
+      "food_product",
+      "chocolate_sweets",
+      "Lals Chocolates",
+      "85g",
+      "product",
+      "Researched additions",
+      "GF claim (source only)",
+      "Pakistan",
+      "Naheed listing; pack and current formulation review pending",
+      [
+        "https://www.naheed.pk/lals-chocolate-56-cocoa-pink-salt-gluten-free-85g"
+      ],
+      [],
+      [],
+      null
+    ],
+    [
+      "cand_e313da96d0a2",
+      "Prospan Cough Syrup",
+      "medicine",
+      "medicine",
+      "Prospan / Engelhard (Pakistan packer: Route 2 Health)",
+      "120ml",
+      "medicine",
+      "Researched additions",
+      "Packer leaflet says gluten-free",
+      "Pakistan",
+      "Packer-hosted leaflet lists syrup as gluten-free; exact pack/version and medical review pending",
+      [
+        "https://highnoon-labs.com/wp-content/uploads/2022/09/prospan.pdf"
+      ],
+      [
+        "ivy leaf",
+        "cough syrup"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_21b6a6df8c0f",
+      "Panadol Plain Paracetamol Tablets",
+      "medicine",
+      "medicine",
+      "Panadol / Haleon",
+      "500mg tablets",
+      "medicine",
+      "Researched additions",
+      "Manufacturer leaflet says no gluten",
+      "Pakistan",
+      "Non-NSAID analgesic candidate; exact excipient and medical review pending",
+      [
+        "https://www.haleon.pk/media/1677/panadol-forte-suspension-pil.pdf"
+      ],
+      [
+        "paracetamol",
+        "acetaminophen",
+        "pain relief"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_515b4ee6c540",
+      "Peditral ORS Sachet",
+      "medicine",
+      "medicine",
+      "Peditral / Searle",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Oral rehydration salts candidate; exact formulation/excipients review pending",
+      [
+        "https://www.dvago.pk/p/peditral-sachet",
+        "https://www.pharmacymart.pk/formula/rehydration-salts"
+      ],
+      [
+        "oral rehydration salts",
+        "ORS"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_6b7ae4d0a3c2",
+      "Osmolar ORS Sachet",
+      "medicine",
+      "medicine",
+      "Osmolar / Atco",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Oral rehydration salts candidate; exact formulation/excipients review pending",
+      [
+        "https://www.pharmacymart.pk/formula/rehydration-salts"
+      ],
+      [
+        "ORS"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_0bf389a17b1d",
+      "Getz ORS Lemon",
+      "medicine",
+      "medicine",
+      "Getz Pharma",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Oral rehydration salts candidate; exact formulation review pending",
+      [
+        "https://www.pharmacymart.pk/formula/rehydration-salts"
+      ],
+      [
+        "ORS"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_21d23b47fe9c",
+      "Sudolyt ORS",
+      "medicine",
+      "medicine",
+      "Sudolyt",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Oral rehydration salts candidate; exact formulation review pending",
+      [
+        "https://www.pharmacymart.pk/formula/rehydration-salts"
+      ],
+      [
+        "ORS"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_b63e24caeb18",
+      "Rehydramin ORS",
+      "medicine",
+      "medicine",
+      "Rehydramin / Atco",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Oral rehydration salts candidate; exact formulation review pending",
+      [
+        "https://www.pharmacymart.pk/formula/rehydration-salts"
+      ],
+      [
+        "ORS"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_e6a37c3fb4e8",
+      "Orapro ORS + Zinc + Probiotics",
+      "medicine",
+      "medicine",
+      "Orapro / Matrix Pharma",
+      "Sachet",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Combination hydration product; exact contents and medical review pending",
+      [
+        "https://www.daraz.pk/products/matrix-pharma-orapro-sachet-all-in-one-dehydration-solution-with-electrolytes-zinc-probiotics-ors-sachet-i587835376.html"
+      ],
+      [
+        "ORS",
+        "electrolytes",
+        "zinc",
+        "probiotic"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_f6b2d0508c9b",
+      "Zincat OD Solution",
+      "medicine",
+      "medicine",
+      "Zincat OD / Atco",
+      "60ml",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Zinc supplement candidate; adjunct listing only, exact pack/excipients review pending",
+      [
+        "https://www.dvago.pk/p/zincat-od-soln-20-mg-60-ml"
+      ],
+      [
+        "zinc syrup"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_557e4dbf24ef",
+      "ZincDay Syrup",
+      "medicine",
+      "medicine",
+      "ZincDay / Barrett Hodgson",
+      "60ml",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Zinc supplement candidate; exact ingredients/excipients review pending",
+      [
+        "https://qne.com.pk/products/zincday-syr-60ml"
+      ],
+      [
+        "zinc syrup"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_9145a66d26b2",
+      "Diazinc Syrup",
+      "medicine",
+      "medicine",
+      "Diazinc / Searle",
+      "Syrup",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Zinc supplement candidate; exact ingredients/excipients review pending",
+      [
+        "https://oladoc.com/pharmacy/medicine/diazinc-syrup-20mg"
+      ],
+      [
+        "zinc syrup"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_536ccde8ab43",
+      "Racedo Racecadotril Sachet 10mg",
+      "medicine",
+      "medicine",
+      "Racedo / Curexa",
+      "10mg sachet",
+      "medicine",
+      "Researched additions",
+      "DRAP product information / manufacturer",
+      "Pakistan",
+      "Ingredient/excipient source requires assessment; not a gluten verdict",
+      [
+        "https://new.curexa.com.pk/product/racedo/",
+        "https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=96X-4U8-AXH1"
+      ],
+      [
+        "racecadotril",
+        "diarrhoea"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_c286473a299a",
+      "Racedo Racecadotril Sachet 30mg",
+      "medicine",
+      "medicine",
+      "Racedo / Curexa",
+      "30mg sachet",
+      "medicine",
+      "Researched additions",
+      "DRAP product information / manufacturer",
+      "Pakistan",
+      "Ingredient/excipient source requires assessment; not a gluten verdict",
+      [
+        "https://new.curexa.com.pk/product/racedo/",
+        "https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=WVX-L2R-6RDX&product_id=143698"
+      ],
+      [
+        "racecadotril",
+        "diarrhoea"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_21c0a9ab39a5",
+      "Racedo Racecadotril Capsule 100mg",
+      "medicine",
+      "medicine",
+      "Racedo / Curexa",
+      "100mg capsule",
+      "medicine",
+      "Researched additions",
+      "DRAP product information / manufacturer",
+      "Pakistan",
+      "Capsule ingredient list includes pregelatinized starch, source needs confirmation; not a gluten verdict",
+      [
+        "https://new.curexa.com.pk/product/racedo/",
+        "https://eapp.dra.gov.pk/smpcView.php?application_trackingNumber=8MY-1WH-S51X&product_id=144031"
+      ],
+      [
+        "racecadotril",
+        "diarrhoea"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_7c1d4a2895b2",
+      "Imodium Loperamide Capsules",
+      "medicine",
+      "medicine",
+      "Imodium / Aspin",
+      "2mg capsules",
+      "medicine",
+      "Researched additions",
+      "Retailer listing",
+      "Pakistan",
+      "Exact formulation/excipients and medical review pending",
+      [
+        "https://dwatson.pk/imodium-2mg-cap.html"
+      ],
+      [
+        "loperamide",
+        "loose motion"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_8fb5129bf8a7",
+      "Noms Nachos - Smoky BBQ",
+      "food_product",
+      "frozen_food",
+      "Noms",
+      "32g / 64g",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Current brand range candidate; pack and current label review pending",
+      [
+        "https://nutribel.pk/our-brands.html",
+        "https://shopnoms.com/collections/noms-nachos/products/noms-nachos-original-variety-pack-copy"
+      ],
+      [
+        "Noms nachos"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_25de590bca86",
+      "Noms Nachos - Thai Sweet Chilli",
+      "food_product",
+      "frozen_food",
+      "Noms",
+      "32g / 64g",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Current brand range candidate; pack and current label review pending",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms nachos"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_48ca61f94949",
+      "Noms Nachos - Chilli Lemon",
+      "food_product",
+      "frozen_food",
+      "Noms",
+      "32g / 64g",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Current brand range candidate; old workbook calls this Thai Chilli Lemon; reconcile pack",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms nachos"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_bfc437f04292",
+      "Noms Nachos - Cheddar Jalapeño",
+      "food_product",
+      "frozen_food",
+      "Noms",
+      "32g / 64g",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Current brand spelling; original workbook Cheddar Jalapeno entry preserved as separate source candidate",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms nachos"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_750ee5d6c6aa",
+      "Noms Nachos - Sour Cream & Herb",
+      "food_product",
+      "frozen_food",
+      "Noms",
+      "32g / 64g",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Newer flavour name; workbook has Sour Cream & Onion: keep both until label reconciliation",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms nachos"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_5367e2d51b5e",
+      "Noms PopChips - Cheese & Dill",
+      "food_product",
+      "snacks",
+      "Noms",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Separate Noms snack line; package details pending",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms popchips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_479d9aec7f42",
+      "Noms PopChips - Chimichurri",
+      "food_product",
+      "snacks",
+      "Noms",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Separate Noms snack line; package details pending",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms popchips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_9be6734a13f5",
+      "Noms PopChips - Roasted Cumin",
+      "food_product",
+      "snacks",
+      "Noms",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Official brand listing says gluten-free",
+      "Pakistan",
+      "Separate Noms snack line; package details pending",
+      [
+        "https://nutribel.pk/our-brands.html"
+      ],
+      [
+        "Noms popchips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_a7f3c435d5e7",
+      "Sheeza Organics Dried Banana",
+      "food_product",
+      "snacks",
+      "Sheeza Organics",
+      "100g / 250g / 500g / 1kg",
+      "product",
+      "Researched additions",
+      "Website says gluten-free",
+      "Pakistan",
+      "Plain dried banana with coconut oil; review label and facility control",
+      [
+        "https://sheezaorganics.com/product/dried-banana/"
+      ],
+      [
+        "banana chips",
+        "dried banana"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_f810f85604cd",
+      "WeNamkeen Banana Chips",
+      "food_product",
+      "snacks",
+      "WeNamkeen",
+      "100g",
+      "product",
+      "Researched additions",
+      "Website says gluten-free",
+      "Pakistan",
+      "Verify ingredients and shared fryer",
+      [
+        "https://wenamkeen.com/products/banana-chips"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_6727b692c1e7",
+      "Kingjees Banana Chips - Smoky BBQ",
+      "food_product",
+      "snacks",
+      "Kingjees Foods",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Website listing",
+      "Pakistan",
+      "Seasoned flavour; assess seasoning and shared fryer",
+      [
+        "https://kingjeesfoods.com/product/banana-chips-smoky-bbq/"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_063cf959f4e1",
+      "Kingjees Banana Chips - Sweet Chilli",
+      "food_product",
+      "snacks",
+      "Kingjees Foods",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Website listing",
+      "Pakistan",
+      "Seasoned flavour; assess seasoning and shared fryer",
+      [
+        "https://kingjeesfoods.com/product/banana-chips-sweet-chilli/"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_463ace28d5dd",
+      "Kingjees Banana Chips - Peri Peri",
+      "food_product",
+      "snacks",
+      "Kingjees Foods",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Website listing",
+      "Pakistan",
+      "Seasoned flavour; assess seasoning and shared fryer",
+      [
+        "https://kingjeesfoods.com/product/banana-chips-peri-peri/"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_642a875b1e07",
+      "Kingjees Banana Chips - Salt & Pepper",
+      "food_product",
+      "snacks",
+      "Kingjees Foods",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Website listing",
+      "Pakistan",
+      "Seasoned flavour; assess seasoning and shared fryer",
+      [
+        "https://kingjeesfoods.com/product/banana-chips-salt-pepper/"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_696d15a08af1",
+      "MomdiPur Banana Chips",
+      "food_product",
+      "snacks",
+      "MomdiPur",
+      "200g / 400g",
+      "product",
+      "Researched additions",
+      "Website says gluten-free",
+      "Pakistan",
+      "Naturally dehydrated; confirm current packaging",
+      [
+        "https://momdipur.com/products/momdipur-banana-chips-naturally-dehydrated-perfectly-crisp"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_4f25d1f6875c",
+      "Bare Baked Simply Banana Chips",
+      "food_product",
+      "snacks",
+      "Bare Baked (Daraz)",
+      "100g",
+      "product",
+      "Researched additions",
+      "Daraz listing says gluten-free",
+      "Canada",
+      "Imported listing; confirm actual pack and importer",
+      [
+        "https://www.daraz.pk/products/bare-baked-crunchy-simply-banana-chips-100g27-oz-bag-imported-from-canada-i487991857.html"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_77f72e4bca72",
+      "South Indian Bites Classic Salted Banana Chips",
+      "food_product",
+      "snacks",
+      "South Indian Bites",
+      "50g / 100g / 200g",
+      "product",
+      "Researched additions",
+      "Website says gluten-free",
+      "Pakistan",
+      "Check frying oil and facility",
+      [
+        "https://southindianbites.pk/products/banana-chips-salty"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ],
+    [
+      "cand_55c5d6e3f344",
+      "TERRA Banana Chips Salted",
+      "food_product",
+      "snacks",
+      "TERRA",
+      "pack size varies",
+      "product",
+      "Researched additions",
+      "Website says gluten-free",
+      "International",
+      "Market availability and pack origin pending",
+      [
+        "https://www.terraearthfood.com/products/terrabananasalted"
+      ],
+      [
+        "banana chips"
+      ],
+      [],
+      null
+    ]
+  ]
+}
