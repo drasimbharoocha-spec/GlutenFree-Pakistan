@@ -14,7 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.PermissionRequest;
-import android.webkit.ValueCallback;
+import android.webkit.ValueCallback;\nimport android.util.Log;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -22,7 +22,7 @@ import androidx.webkit.WebViewAssetLoader;
  * A deliberately tiny shell: it shows the bundled web app from the APK's own assets (works offline from the first launch)
  * and nothing else. No JavaScript bridge, no file access, no cleartext traffic, no navigation to other sites inside the app.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity {\n    private static final String TAG = "GlutenFreePakistan";
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
 
@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
 
-        web.setWebChromeClient(new WebChromeClient() {
+        web.setWebChromeClient(new WebChromeClient() {\n            @Override\n            public boolean onConsoleMessage(android.webkit.ConsoleMessage message) {\n                Log.e(TAG, "WebView " + message.messageLevel() + " " + message.sourceId() + ":" + message.lineNumber() + " " + message.message());\n                return true;\n            }
             @Override
             public void onPermissionRequest(PermissionRequest request) {
                 // Only our bundled app origin may request camera access, and only for video capture.
@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.setWebViewClient(new WebViewClient() {
+        web.setWebViewClient(new WebViewClient() {\n            @Override\n            public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {\n                super.onReceivedError(view, request, error);\n                if (request.isForMainFrame()) Log.e(TAG, "Main-frame load error: " + error.getDescription() + " (" + error.getErrorCode() + ")");\n            }
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return loader.shouldInterceptRequest(request.getUrl());
