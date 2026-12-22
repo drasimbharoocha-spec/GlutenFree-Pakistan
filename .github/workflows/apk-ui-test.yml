@@ -17,8 +17,11 @@ concurrency:
 jobs:
   android-e2e:
     name: Build, install and exercise APK on emulator
+    # A standard GitHub-hosted runner is more reliable for the AVD than a
+    # restricted container/virtualised runner. Keep the emulator setup isolated
+    # in its own step so failures are diagnosable.
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -48,22 +51,29 @@ jobs:
       - name: Build debug APK for device testing
         run: gradle -p android --no-daemon app:assembleDebug
 
+      - name: Verify APK exists
+        run: test -s android/app/build/outputs/apk/debug/app-debug.apk
+
       - name: Install and run Android UI smoke tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: 34
+          target: default
           arch: x86_64
           profile: pixel_2
+          force-avd-creation: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           script: |
             set -euo pipefail
+            mkdir -p e2e-results
+            adb wait-for-device
+            adb shell getprop sys.boot_completed | grep -q 1
             APK="android/app/build/outputs/apk/debug/app-debug.apk"
             test -s "$APK"
             adb install -r "$APK"
             adb shell am force-stop pk.glutencheck.app.test
             adb shell monkey -p pk.glutencheck.app.test 1
-            mkdir -p e2e-results
             python tests/android_apk_smoke.py --package pk.glutencheck.app.test --output e2e-results
             adb logcat -d -t 12000 > e2e-results/logcat.txt
 
