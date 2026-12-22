@@ -62,3 +62,37 @@ The Urdu educational booklet photographed and supplied by the project owner is a
 - Dr. Saad Khalid Niaz, SIAG official profile: https://siagpk.org/index.php/dr-saad-khalid-niaz
 
 Directory interpretation: AKUH and LNH paediatric programmes explicitly list celiac disease. PKLI also explicitly lists coeliac disease. Adult AKUH gastroenterology, NILGID and SIAG are general GI services that can be contacted for evaluation; do not imply they run dedicated celiac clinics unless their current service confirms it. Dr. Nadia Waheed's listing is from the hospital profile page; verify current appointment availability and credentials directly with QIH.
+
+
+## Additional Pakistan laboratory sources
+- Chughtai Lab, Anti-tTG IgA: https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/
+- Chughtai Lab, Anti-tTG IgG: https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/
+- Chughtai Lab, EMA-IgA: https://chughtailab.com/tests/serum-anti-endomysial-iga/
+- Chughtai Lab, total serum IgA: https://chughtailab.com/tests/serum-iga/
+- Chughtai Lab, DGP-IgA: https://chughtailab.com/tests/serum-anti-gliadin-iga-anti-dgp-iga/
+- Islamabad Diagnostic Centre, Immunology & Serology (lists Endomysial IgA, Celiac IgA and Celiac IgG): https://idc.net.pk/service/immunology-serology/
+
+Do not state prices or turnaround times in the app unless freshly confirmed by the laboratory. A lab listing a test does not establish availability at every collection branch. Avoid implying EMA-IgA is a universal replacement for tTG-IgA; it is a complementary/selected diagnostic test. Total IgA is important when interpreting IgA-based serology.
+
+## Additional Karachi clinician and hospital sources
+- Dr. Syedda Ayesha, AKUH official profile (adult gastroenterologist; lists celiac disease and upper-GI endoscopy/endoscopic biopsy): https://hospitals.aku.edu/pakistan/doctor/38c81e65-a47a-4310-8d6b-af8e18074bf6
+- Usman Memorial Hospital Gastroenterology (explicitly lists celiac disease and endoscopy suite): https://www.umh.com.pk/gastroenterology/
+- Dr. Ziauddin Hospital Gastroenterology (explicitly lists celiac disease and endoscopic biopsy): https://www.ziauddinhospital.com/specialties/gastroenterology/
+- Liaquat National Hospital adult Gastroenterology (outpatient, inpatient and endoscopy services): https://www.lnh.edu.pk/departments/detail/gastroenterology
+- SIAG Endoscopy Unit (publishes upper-GI endoscopy): https://siagpk.org/index.php/endoscopy-unit
+
+## Patient support and community
+- Pakistani Celiac Society home and get-involved information: https://celiac.com.pk/en/main-page/
+- Karachi Celiac Society: https://www.karachiceliacsociety.org/
+
+Community spaces are for peer support and practical experience, not diagnosis, treatment, or authoritative product/test verification. Do not invent Facebook or WhatsApp group URLs; link only to society-owned pages where current contact options are displayed.
+
+## Booklet attribution and transcription
+- Project file: docs/dr-khurram-sajid-aws-booklet-urdu-notes.md
+- Attribution: Dr. Khurram Sajid, Karachi; Atfaal Welfare Society (AWS).
+- Basis: user-provided page photographs; no complete PDF supplied. The in-app excerpt is explicitly a summary, not a verbatim full transcription. Nutrient tables and quantities are not reproduced as current recommendations because image quality is insufficient and dietary reference values require contemporary clinical review.
+
+## Clinical editorial notes
+- NIDDK describes tTG-IgA as the preferred serologic test for most patients, with IgG-based tests useful in IgA deficiency; accurate serology requires ongoing gluten intake. Duodenal biopsies are used to confirm in many patients.
+- ACG 2023 guidance recommends upper endoscopy with multiple duodenal biopsies for confirmation in most children and adults; a specific no-biopsy pathway may be considered in selected children by specialist teams.
+- Never advise patients to start or restart gluten, undertake a gluten challenge, or alter a child's diet without clinician guidance.
