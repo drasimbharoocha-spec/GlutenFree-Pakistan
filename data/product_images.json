@@ -170,8 +170,13 @@
     "note": "Exact Al-Fatah product image for FF Gluten Free Cake Rusk; retailer SKU AFP-000443657. Catalogue pack size is not recorded."
   },
   "cand_3b248e4f1159": {
-    "image_url": "https://img.drz.lazcdn.com/static/pk/p/377cc6798881e6504ca199ace89fcb6a.jpg_720x720q80.jpg",
-    "source_url": "https://www.daraz.pk/products/gluten-free-nimko-250g-i408593829.html",
-    "note": "Front-of-pack image for Homemade Cuisine Gluten Free Nimko, 250g. Matched to the existing Premium Nimko 250g candidate using the same brand, product type and pack size; official HMC Premium Nimko 250g product page also exists."
+    "image_url": "https://static-01.daraz.pk/p/b3837c2585821c322dcd179c74d17d05.jpg",
+    "source_url": "https://www.daraz.pk/products/gluten-free-premium-nimko-250g-i403718494.html",
+    "note": "Exact front-of-pack image for Homemade Cuisine Gluten Free Premium Nimko, 250g; label visibly identifies Premium Nimko and the 250g pack."
+  },
+  "cand_aad984ffee0b": {
+    "image_url": "https://sehatmund.com/cdn/shop/files/NUTRIGLUTENFREEPOUNDCAKEBANANA200GM.webp?v=1748688319&width=1200",
+    "source_url": "https://sehatmund.com/products/nutri-gluten-free-pound-cake-banana-200g",
+    "note": "Exact front-of-pack image for Nutri Gluten Banana Pound Cake, 200g."
   }
 }
