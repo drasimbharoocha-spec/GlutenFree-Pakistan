@@ -710,3 +710,14 @@ body{background:var(--cream);color:var(--ink)}
 .learn-card:nth-child(2):before{content:"🥘";display:grid;place-items:center;font-size:2rem}
 .learn-card:nth-child(3):before{content:"🥗";display:grid;place-items:center;font-size:2rem}
 .learn-card:nth-child(4):before{content:"💊";display:grid;place-items:center;font-size:2rem}
+
+
+/* Learning Centre: full-width illustrated rows, matching the approved reference. */
+.learn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 20px}
+.learn-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;min-height:112px;padding:16px 15px 16px 104px;border:1px solid #e7e0d3;border-radius:18px;background:#fffefa;text-align:start;overflow:hidden}
+.learn-card:before{left:14px;top:50%;transform:translateY(-50%);width:76px;height:76px;border-radius:16px}
+.learn-card strong{display:block;margin:0 0 2px;font-size:1rem;line-height:1.25;color:#175d3e}
+.learn-card>span:not(.linkbtn){display:block;font-size:.84rem;line-height:1.4;color:#657067}
+.learn-card .linkbtn{display:block;margin:4px 0 0;font-size:.82rem;color:#176344}
+@media(min-width:620px){.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-card{min-height:130px}}
+@media(max-width:390px){.learn-card{min-height:108px;padding:13px 12px 13px 94px}.learn-card:before{left:12px;width:68px;height:68px}.learn-card strong{font-size:.94rem}.learn-card>span:not(.linkbtn){font-size:.8rem}}
