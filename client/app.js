@@ -282,28 +282,32 @@ function resultsList(r) {
 
 function homeView() {
   const actions = [
-    ['scan','quickScan','▥','scan-tile','Scan Barcode','Scan a product barcode or label'],
-    ['food','quickFood','▣','products-tile','Find Products','Browse the product database'],
-    ['outlets','quickEat','♨','eat-tile','Eat Out & Street Food','Restaurants, bakeries and local food'],
-    ['calculator','calculatorTitle','♧','kitchen-tile','Kitchen Converter','Replace ingredients and convert measures']
+    ['scan','▥','scan-tile','Scan product','Look up a barcode or label'],
+    ['food','▣','products-tile','Food & products','Browse the product database'],
+    ['outlets','♨','eat-tile','Where to eat','Restaurants, bakeries and street food'],
+    ['calculator','♧','kitchen-tile','Kitchen converter','Convert measures and replace ingredients']
   ];
-  const shortcuts=[['meds','moreMedsTitle','✚'],['learn','moreLearnTitle','▤'],['ing','moreIngredientsTitle','♨'],['news','moreNewsTitle','▣']];
-  const featured = [
-    ['https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=720&auto=format&fit=crop&q=82','Gluten-free food ideas','Explore ingredients and meals'],
-    ['https://images.unsplash.com/photo-1547592180-85f173990554?w=720&auto=format&fit=crop&q=82','Fresh food choices','Read preparation precautions']
-  ];
-  return `<section class="approved-home-hero">
-    <div class="approved-home-brand"><span class="wheat-mark" aria-hidden="true">🌾</span><span><strong>Gluten Free Pakistan</strong><small>Safe food · Trusted information · Local choices</small></span><span class="hero-bell" aria-hidden="true">♧</span></div>
-    <div class="approved-home-greeting"><div><h2>Assalamu Alaikum</h2><p>Your gluten-free companion in Pakistan</p></div><img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=420&auto=format&fit=crop&q=82" alt="" onerror="this.style.display='none'"></div>
-    <label class="home-search-wrap"><span aria-hidden="true">⌕</span><input type="search" value="" placeholder="Search food, brand or ingredient..." data-home-search></label>
-    <div class="approved-home-actions">${actions.map(([tab,key,icon,cls,title,desc])=>`<button class="approved-home-tile ${cls}" data-tab="${tab}"><span class="approved-tile-icon" aria-hidden="true">${icon}</span><strong>${esc(title || t(key))}</strong><small>${esc(desc || t(key+'Desc'))}</small></button>`).join('')}</div>
-    <div class="approved-home-shortcuts">${shortcuts.map(([tab,key,icon])=>`<button class="approved-home-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
-  </section>
-  <section class="approved-home-benefits"><div><span>✓</span><p><strong>Find safe products</strong><small>Check exact variants and evidence</small></p></div><div><span>✓</span><p><strong>Eat out with confidence</strong><small>Explore local options and precautions</small></p></div><div><span>✓</span><p><strong>Learn and stay informed</strong><small>Guides, articles and community support</small></p></div></section>
-  <div class="section-heading"><h2>Browse categories</h2><button class="linkbtn" data-tab="food">Open section →</button></div>
-  <section class="category-grid approved-category-grid">${Object.values(state.db.categories).filter(c=>c.applies_to?.includes('food_product')).slice(0,8).map((c,i)=>`<button class="category-tile" data-tab="food" data-cat="${esc(c.id)}"><span class="category-visual">${['◇','◈','✦','◉','◌','⌘','✣','▱'][i]}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${Object.values(state.db.items).filter(x=>x.category===c.id).length} items</small></span></button>`).join('')}</section>
-  <div class="home-catalogue-count"><span>${Object.keys(state.db.items).length} catalogue entries</span><span>${Object.keys(state.db.cities).length} cities covered</span></div>
-  <p class="home-footnote">For informational purposes only. Always check the exact product label and avoid cross-contact.</p>`;
+  const shortcuts=[['meds','✚','Medicines'],['learn','▤','Guides'],['ing','♨','Ingredients'],['news','▣','Updates']];
+  return `<section class="replica-home">
+    <div class="replica-welcome">
+      <div class="replica-welcome-copy">
+        <p class="replica-eyebrow">GLUTEN-FREE LIVING IN PAKISTAN</p>
+        <h2>Assalamu Alaikum</h2>
+        <p>Your gluten-free companion in Pakistan.</p>
+      </div>
+      <div class="replica-welcome-art" aria-hidden="true"><span class="art-wheat">🌾</span><span class="art-fruit">● ● ●</span></div>
+    </div>
+    <div class="replica-action-grid">${actions.map(([tab,icon,cls,title,desc])=>`<button class="replica-action ${cls}" data-tab="${tab}"><span class="replica-action-icon" aria-hidden="true">${icon}</span><span class="replica-action-copy"><strong>${title}</strong><small>${desc}</small></span></button>`).join('')}</div>
+    <div class="replica-shortcuts">${shortcuts.map(([tab,icon,title])=>`<button class="replica-shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${title}</strong></button>`).join('')}</div>
+    <section class="replica-trust"><h3>Gluten-free living, made more practical</h3>
+      <div><span>✓</span><p><strong>Find safer products</strong><small>Check exact variants and evidence</small></p></div>
+      <div><span>✓</span><p><strong>Eat out with more confidence</strong><small>Explore local choices and preparation cautions</small></p></div>
+      <div><span>✓</span><p><strong>Cook, learn and stay informed</strong><small>Guides, substitutions and community resources</small></p></div>
+    </section>
+    <div class="section-heading"><h2>Browse categories</h2><button class="linkbtn" data-tab="food">All products →</button></div>
+    <section class="category-grid approved-category-grid">${Object.values(state.db.categories).filter(c=>c.applies_to?.includes('food_product')).slice(0,8).map((c,i)=>`<button class="category-tile" data-tab="food" data-cat="${esc(c.id)}"><span class="category-visual">${['◇','◈','✦','◉','◌','⌘','✣','▱'][i]}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${Object.values(state.db.items).filter(x=>x.category===c.id).length} items</small></span></button>`).join('')}</section>
+    <p class="home-footnote">Always check the exact product label and prevent cross-contact.</p>
+  </section>`;
 }
 
 function sectionItems(tab) {
