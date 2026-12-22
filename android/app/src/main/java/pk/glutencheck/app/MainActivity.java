@@ -15,7 +15,6 @@ import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
-import android.util.Log;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -24,7 +23,6 @@ import androidx.webkit.WebViewAssetLoader;
  * and nothing else. No JavaScript bridge, no file access, no cleartext traffic, no navigation to other sites inside the app.
  */
 public class MainActivity extends Activity {
-    private static final String TAG = "GlutenFreePakistan";
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
 
@@ -55,11 +53,6 @@ public class MainActivity extends Activity {
         s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
 
         web.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public boolean onConsoleMessage(android.webkit.ConsoleMessage message) {
-                Log.e(TAG, "WebView " + message.messageLevel() + " " + message.sourceId() + ":" + message.lineNumber() + " " + message.message());
-                return true;
-            }
             @Override
             public void onPermissionRequest(PermissionRequest request) {
                 // Only our bundled app origin may request camera access, and only for video capture.
@@ -112,11 +105,6 @@ public class MainActivity extends Activity {
         });
 
         web.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {
-                super.onReceivedError(view, request, error);
-                if (request.isForMainFrame()) Log.e(TAG, "Main-frame load error: " + error.getDescription() + " (" + error.getErrorCode() + ")");
-            }
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 return loader.shouldInterceptRequest(request.getUrl());
