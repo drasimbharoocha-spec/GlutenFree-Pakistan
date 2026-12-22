@@ -1,5 +1,76 @@
 {
   "schema_version": 1,
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-22",
+  "items": [
+    {
+      "id": "mayoclinic-celiac-overview",
+      "title_en": "Celiac disease: Symptoms and causes",
+      "summary_en": "A clinical overview of celiac disease, common symptoms, risk factors and how gluten exposure affects the small intestine. Use this as introductory reading; diagnosis requires proper testing.",
+      "source_name": "Mayo Clinic",
+      "url": "https://www.mayoclinic.org/diseases-conditions/celiac-disease/symptoms-causes/syc-20352220",
+      "region": "International",
+      "region_key": "INTL",
+      "category": "research"
+    },
+    {
+      "id": "clevelandclinic-celiac-overview",
+      "title_en": "Celiac disease: Overview and patient guidance",
+      "summary_en": "Patient-oriented explanation of celiac disease, symptoms, diagnosis and management. Helpful for understanding the condition, but not a substitute for a clinician's advice.",
+      "source_name": "Cleveland Clinic",
+      "url": "https://my.clevelandclinic.org/health/diseases/14240-celiac-disease",
+      "region": "International",
+      "region_key": "INTL",
+      "category": "research"
+    },
+    {
+      "id": "niddk-celiac",
+      "title_en": "Celiac disease — causes, symptoms, diagnosis and treatment",
+      "summary_en": "Government health information from the US National Institute of Diabetes and Digestive and Kidney Diseases. Prioritise this source for evidence-based explanations of testing and medical management.",
+      "source_name": "NIDDK · US National Institutes of Health",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease",
+      "region": "International · United States",
+      "region_key": "US",
+      "category": "research"
+    },
+    {
+      "id": "medlineplus-celiac",
+      "title_en": "Celiac disease",
+      "summary_en": "A plain-language health library overview from the US National Library of Medicine, with information about symptoms, diagnosis and treatment.",
+      "source_name": "MedlinePlus · US National Library of Medicine",
+      "url": "https://medlineplus.gov/celiacdisease.html",
+      "region": "International · United States",
+      "region_key": "US",
+      "category": "research"
+    },
+    {
+      "id": "healthline-celiac-overview",
+      "title_en": "Celiac disease (sprue): Overview",
+      "summary_en": "Accessible secondary reading about celiac disease. Healthline is included for patient-friendly explanation, not as the primary authority for diagnosis or treatment.",
+      "source_name": "Healthline",
+      "url": "https://www.healthline.com/health/celiac-disease-sprue",
+      "region": "International",
+      "region_key": "INTL",
+      "category": "general"
+    },
+    {
+      "id": "healthline-celiac-symptoms",
+      "title_en": "Celiac disease symptoms",
+      "summary_en": "A patient-friendly review of the range of possible celiac symptoms. Symptoms overlap with many other conditions and cannot establish a diagnosis.",
+      "source_name": "Healthline",
+      "url": "https://www.healthline.com/nutrition/celiac-disease-symptoms",
+      "region": "International",
+      "region_key": "INTL",
+      "category": "general"
+    },
+    {
+      "id": "healthline-celiac-diet",
+      "title_en": "Celiac disease diet: What to eat and avoid",
+      "summary_en": "Secondary reading about gluten-free dietary management. Packaged food safety still depends on the exact product, ingredients, manufacturing and cross-contact controls.",
+      "source_name": "Healthline",
+      "url": "https://www.healthline.com/nutrition/celiac-disease-diet",
+      "region": "International",
+      "region_key": "INTL",
+      "category": "general"
+    }
+  ]
 }

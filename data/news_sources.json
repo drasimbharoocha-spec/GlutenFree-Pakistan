@@ -2,134 +2,103 @@
   "schema_version": 1,
   "sources": [
     {
-      "id": "drap",
-      "name": "Drug Regulatory Authority of Pakistan (DRAP)",
-      "url": "https://www.dra.gov.pk/safety-information/product-recalls/rapid-alert-system/",
-      "region": "Pakistan",
-      "delivery": "manual",
-      "category": "regulatory_alert",
-      "description": "Official medicine recalls and rapid alerts from Pakistan. These notices concern therapeutic goods, not food products."
-    },
-    {
-      "id": "pfa",
-      "name": "Punjab Food Authority — Alerts",
-      "url": "https://pfa.gop.pk/category/alerts/",
-      "region": "Pakistan · Punjab",
-      "delivery": "manual",
-      "category": "food_safety",
-      "description": "Official food-safety enforcement and public alerts for Punjab. Not a celiac-specific feed."
-    },
-    {
-      "id": "sfa",
-      "name": "Sindh Food Authority — Press Releases",
-      "url": "https://sfa.gos.pk/press-release.php",
-      "region": "Pakistan · Sindh",
-      "delivery": "manual",
-      "category": "food_safety",
-      "description": "Official public updates from the Sindh Food Authority, relevant to Karachi and Sindh food businesses."
-    },
-    {
-      "id": "nih_phb",
-      "name": "National Institutes of Health Pakistan — Public Health Bulletin",
-      "url": "https://www.nih.org.pk/phb/weekly-bulletin",
+      "id": "idc-celiac-facebook",
+      "name": "Islamabad Diagnostic Centre — Celiac awareness post",
+      "url": "https://www.facebook.com/IslamabadDiagnosticCentre/posts/1438434878311297/",
       "region": "Pakistan",
       "delivery": "manual",
       "category": "general",
-      "description": "Weekly public-health surveillance and outbreak bulletin; useful health context, not specifically about gluten or celiac disease."
+      "description": "A social-media awareness post about celiac disease. Treat as public education, not a substitute for the laboratory's current test catalogue or a clinician."
     },
     {
-      "id": "cdf",
-      "name": "Celiac Disease Foundation — News",
-      "url": "https://celiac.org/",
-      "region": "International",
-      "region_key": "INTL",
-      "delivery": "manual",
-      "category": "research",
-      "description": "Celiac-focused research, education and advocacy. Use its featured news and research pages; international developments need local context."
-    },
-    {
-      "id": "beyond_celiac",
-      "name": "Beyond Celiac — Research News",
-      "url": "https://www.beyondceliac.org/research/research-news/",
-      "region": "International · United States",
-      "region_key": "US",
-      "delivery": "manual",
-      "category": "research",
-      "description": "Research news reviewed by its science team; source site also provides a free monthly newsletter."
-    },
-    {
-      "id": "coeliac_uk",
-      "name": "Coeliac UK — Food Alerts",
-      "url": "https://www.coeliac.org.uk/food-alerts/",
-      "region": "International · United Kingdom",
-      "region_key": "UK",
-      "delivery": "manual",
-      "category": "recalls",
-      "description": "Food and allergy alerts, including gluten-related recalls, compiled for the UK market. UK stock notices do not automatically apply in Pakistan."
-    },
-    {
-      "id": "gfco",
-      "name": "Gluten-Free Certification Organization — Safety Alerts",
-      "url": "https://gfco.org/safety-alerts/",
-      "region": "International",
-      "region_key": "INTL",
-      "delivery": "manual",
-      "category": "food_safety",
-      "description": "Certification-program safety notices. Country, certification and exact product variant must be checked."
-    },
-    {
-      "id": "fda_food_safety",
-      "name": "US FDA — Food Safety",
-      "url": "https://www.fda.gov/food/recalls-outbreaks-emergencies",
-      "feed_url": "https://www.fda.gov/AboutFDA/ContactFDA/StayInformed/RSSFeeds/FoodSafety/rss.xml",
-      "region": "United States",
-      "region_key": "US",
-      "delivery": "feed",
-      "category": "food_safety",
-      "description": "Official US food-safety alerts and recalls, including allergen issues. These apply to US-market distribution unless a product is also sold locally.",
-      "filter_relevant_alerts": true
-    },
-    {
-      "id": "fda_allergies",
-      "name": "US FDA — Food Allergies",
-      "url": "https://www.fda.gov/food/food-labeling-nutrition/food-allergies",
-      "feed_url": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/food-allergies/rss.xml",
-      "region": "United States",
-      "region_key": "US",
-      "delivery": "feed",
-      "category": "food_safety",
-      "description": "Official US food-allergy and undeclared-allergen alerts. Not a Pakistan recall list.",
-      "filter_relevant_alerts": true
-    },
-    {
-      "id": "pubmed",
-      "name": "PubMed — Celiac and Gluten-Free Research",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28celiac+disease%29+OR+%28coeliac+disease%29",
-      "region": "International",
-      "region_key": "INTL",
-      "delivery": "feed",
-      "category": "research",
-      "description": "Searches the US National Library of Medicine research index for recent celiac and gluten-free diet literature."
-    },
-    {
-      "id": "karachi_celiac_society",
-      "name": "Karachi Celiac Society",
-      "url": "https://www.karachiceliacsociety.org/",
-      "region": "Pakistan · Karachi",
-      "region_key": "PK",
-      "delivery": "manual",
-      "category": "community",
-      "description": "Karachi-based patient community focused on celiac awareness, education and practical support. Community information is not product-level safety verification."
-    },
-    {
-      "id": "pakistani_celiac_society",
+      "id": "pakistani-celiac-society",
       "name": "Pakistani Celiac Society",
       "url": "https://celiac.com.pk/en/main-page/",
       "region": "Pakistan",
       "region_key": "PK",
       "delivery": "manual",
       "category": "community",
-      "description": "Pakistan-based volunteer society with English and Urdu educational resources and patient/family support."
+      "description": "Pakistan-based celiac awareness and patient support organisation; check its website for current activities and contact routes."
+    },
+    {
+      "id": "karachi-celiac-society",
+      "name": "Karachi Celiac Society",
+      "url": "https://www.karachiceliacsociety.org/",
+      "region": "Pakistan · Karachi",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Karachi-based community support and celiac awareness. Community experience is useful for practical living, not product-level safety verification."
+    },
+    {
+      "id": "karachi-celiac-instagram",
+      "name": "Karachi Celiac Society — Instagram",
+      "url": "https://www.instagram.com/karachiceliacsociety/",
+      "region": "Pakistan · Karachi",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Social updates from Karachi Celiac Society. Verify advice against clinical sources and exact product labels."
+    },
+    {
+      "id": "pakistan-celiac-facebook-group",
+      "name": "Pakistan Celiac Support Group — Facebook",
+      "url": "https://www.facebook.com/groups/795149197215633/",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Peer discussion and shared experience. Posts are user-generated and must not be treated as medical advice or confirmation that a product is safe."
+    },
+    {
+      "id": "celiac-pk-blog",
+      "name": "Celiac PK — Blog archive",
+      "url": "https://celiacpk.blogspot.com/",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Older Pakistan-focused celiac blog archive. Check publication dates and cross-check medical information against current clinical sources."
+    },
+    {
+      "id": "national-celiac-support-groups",
+      "name": "National Celiac Association — Support groups",
+      "url": "https://nationalceliac.org/celiac-disease-support-groups/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "community",
+      "description": "Directory of support groups maintained by the US National Celiac Association. International listings may not be relevant to Pakistan."
+    },
+    {
+      "id": "celiac-foundation-cross-contact",
+      "name": "Celiac Disease Foundation — Sources of gluten and cross-contact",
+      "url": "https://celiac.org/what-is-gluten/sources-of-gluten/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Patient education on hidden gluten sources and cross-contact in kitchens, manufacturing and food service. Use as general guidance, not confirmation of any specific Pakistani product."
+    },
+    {
+      "id": "beyond-celiac-gluten-free-diet",
+      "name": "Beyond Celiac — The gluten-free diet",
+      "url": "https://www.beyondceliac.org/gluten-free-diet/",
+      "region": "International · United States",
+      "region_key": "US",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Evidence-informed patient guidance on gluten-free eating, ingredients, food choices and safe living. Product-specific safety still requires exact-pack evidence."
+    },
+    {
+      "id": "pakistani-celiac-society-basics",
+      "name": "Pakistani Celiac Society — The Basics",
+      "url": "https://celiac.com.pk/en/the-basics/",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "delivery": "manual",
+      "category": "research",
+      "description": "Pakistan-focused guidance on gluten-containing grains, naturally gluten-free foods and contamination risks. Treat it as educational guidance and check current labels and clinical advice."
     }
   ]
 }

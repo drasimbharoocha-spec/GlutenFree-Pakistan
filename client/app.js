@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, barcodeLookupBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan'],['more','navMore']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -45,6 +45,37 @@ function loadBarcodeLibrary() {
   });
   return barcodeLibraryPromise;
 }
+async function lookupBarcodeOnline(code) {
+  const local = lookupBarcode(state.db, code);
+  if (local) { state.scan = { code, hit: local, source: 'local' }; renderView(); return; }
+  state.barcodeLookupBusy = true; state.scan = { code, hit: null, lookupState: 'loading' }; renderView();
+  try {
+    const fields = 'code,product_name,product_name_en,brands,quantity,ingredients_text,ingredients_text_en,allergens,traces,labels,labels_tags,countries,last_modified_t';
+    const response = await fetch('https://world.openfoodfacts.org/api/v3.6/product/' + encodeURIComponent(code) + '.json?fields=' + fields, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const payload = await response.json();
+    if (payload.status !== 1 || !payload.product) state.scan = { code, hit: null, lookupState: 'not_found' };
+    else { const p = payload.product; state.scan = { code, hit: null, lookupState: 'found', remote: { name: p.product_name || p.product_name_en || 'Unnamed product', brands: p.brands || '', quantity: p.quantity || '', ingredients: p.ingredients_text_en || p.ingredients_text || '', allergens: p.allergens || '', traces: p.traces || '', labels: p.labels || '', url: 'https://world.openfoodfacts.org/product/' + encodeURIComponent(code) } }; }
+  } catch (error) { state.scan = { code, hit: null, lookupState: 'error' }; }
+  finally { state.barcodeLookupBusy = false; renderView(); }
+}
+function remoteBarcodeCard(sc) { const p = sc.remote || {}; return '<div class="card static"><div class="row"><strong>' + esc(p.name) + '</strong><span class="badge s-unverified">External listing · unverified</span></div><p>' + esc(p.brands) + ' ' + esc(p.quantity) + '</p><p><b>Ingredients:</b> ' + esc(p.ingredients || 'Not supplied') + '</p><p><b>Allergens:</b> ' + esc(p.allergens || 'Not supplied') + '</p><p><b>Traces:</b> ' + esc(p.traces || 'Not supplied') + '</p><p class="muted">Crowdsourced product information is not gluten-free verification. Check the exact pack and manufacturer.</p><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">View Open Food Facts record ↗</a></div>'; }
+function barcodeWebSearchCard(code, failed = false) {
+  const q = encodeURIComponent(String(code));
+  const google = 'https://www.google.com/search?q=' + q + '+barcode+product';
+  const bing = 'https://www.bing.com/search?q=' + q + '+barcode+product';
+  const lookup = 'https://www.barcodelookup.com/' + q;
+  const heading = failed ? 'The product database could not be reached.' : 'No product was listed in Open Food Facts.';
+  return `<div class="banner">${heading} The barcode has not been assessed and this is not a gluten-free verdict.</div><div class="card static"><strong>Search the wider web for barcode ${esc(code)}</strong><p class="muted">These searches open external websites. Check that any result matches the exact product, country and pack.</p><p><a href="${google}" target="_blank" rel="noopener noreferrer">Search Google ↗</a></p><p><a href="${bing}" target="_blank" rel="noopener noreferrer">Search Bing ↗</a></p><p><a href="${lookup}" target="_blank" rel="noopener noreferrer">Check Barcode Lookup ↗</a></p></div>`;
+}
+function barcodeWebSearchCard(code, failed = false) {
+  const q = encodeURIComponent(String(code));
+  const google = 'https://www.google.com/search?q=' + q + '+barcode+product';
+  const bing = 'https://www.bing.com/search?q=' + q + '+barcode+product';
+  const lookup = 'https://www.barcodelookup.com/' + q;
+  const heading = failed ? 'The product database could not be reached.' : 'No product was listed in Open Food Facts.';
+  return `<div class="banner">${heading} The barcode has not been assessed and this is not a gluten-free verdict.</div><div class="card static"><strong>Search the wider web for barcode ${esc(code)}</strong><p class="muted">These searches open external websites. Check that any result matches the exact product, country and pack.</p><p><a href="${google}" target="_blank" rel="noopener noreferrer">Search Google ↗</a></p><p><a href="${bing}" target="_blank" rel="noopener noreferrer">Search Bing ↗</a></p><p><a href="${lookup}" target="_blank" rel="noopener noreferrer">Check Barcode Lookup ↗</a></p></div>`;
+}
 function stopBarcodeScan(render = true) {
   try { barcodeControls?.stop?.(); } catch {}
   try { barcodeReader?.reset?.(); } catch {}
@@ -81,7 +112,7 @@ async function startBarcodeScan() {
         return;
       }
       stopBarcodeScan(false);
-      state.scan = { code: digits, hit: lookupBarcode(state.db, digits) };
+      lookupBarcodeOnline(digits);
       state.barcodeError = '';
       renderView();
     });
@@ -170,18 +201,11 @@ const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidd
 
 // ---------- views ----------
 function card(item) {
-  const summary = summarize(item);
-  let badges;
-  if (summary.kind === 'withdrawn') badges = wBadge();
-  else if (summary.kind === 'varies') badges = `<span class="badge s-unverified">≠ ${esc(t('varies'))}</span>` +
-    allAssessed(item).map(a => badge(displayStatus(item, a.variant).status, true)).join('');
-  else badges = badge(summary.status);
-  const brand = state.db.brands[item.brand_id];
-  const sub = item.outlet ? item.outlet.business + (item.outlet.branch ? ' · ' + item.outlet.branch : '') : (brand?.name || '');
-  const photo = item.image_url
-    ? `<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
-    : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
-  return `<button class="card product-card" data-open="${esc(item.id)}">${photo}<span class="product-copy"><strong class="product-name">${esc(nm(item))}</strong><span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></button>`;
+  const summary=summarize(item);let badges;
+  if(summary.kind==='withdrawn')badges=wBadge();else if(summary.kind==='varies')badges=`<span class="badge s-unverified">≠ ${esc(t('varies'))}</span>`+allAssessed(item).map(x=>badge(displayStatus(item,x.variant).status,true)).join('');else badges=badge(summary.status);
+  const brand=state.db.brands[item.brand_id],sub=item.outlet?item.outlet.business+(item.outlet.branch?' · '+item.outlet.branch:''):(brand?.name||'');
+  const photo=item.image_url?`<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`:`<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
+  return `<button class="card product-card" data-open="${esc(item.id)}"><span class="product-media">${photo}</span><span class="product-copy"><span class="product-type">${esc(t('type_'+item.item_type))}</span><strong class="product-name">${esc(nm(item))}</strong>${sub?`<span class="product-brand">${esc(sub)}</span>`:''}<span class="product-status">${badges}</span><span class="product-open">${esc(t('openSection'))} <span aria-hidden="true">↗</span></span></span></button>`;
 }
 
 function ingredientCard(hit) {
@@ -218,31 +242,22 @@ function targetBlock(item, a) {
 }
 
 function detailView(item) {
-  const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id), inPantry = state.pantry.includes(item.id);
-  const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
-  const photo = item.image_url
-    ? `<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
-    : `<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
-  const itemWarn = item.withdrawn ? `<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>` : '';
-  const med = ['medicine','cosmetic','personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
-  const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
-  const pack = meta.pack || item.variants?.[0]?.pack_size || '';
-  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
-  const form = item.variants?.[0]?.formulation || item.formulation || {};
-  const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
-  const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
-  const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
-  const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => {
-    const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u;
-    return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;
-  }).join('')}</ul>` : '';
-  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>${photo}
-    <h2>${esc(nm(item))}</h2><p class="muted">${esc(t('type_' + item.item_type))}${brand ? ' · ' + esc(state.lang === 'ur' ? brand.name_ur || brand.name : brand.name) : ''}</p>
-    ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
-    <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
-    <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
-    <button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button>
-    ${(() => { const body = `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`; const m = mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`, body); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>` : ''; })()}</div>`;
+  const saved=state.saved.includes(item.id),listed=state.shopping.includes(item.id),inPantry=state.pantry.includes(item.id),brand=state.db.brands[item.brand_id],meta=item.catalogue||{};
+  const photo=item.image_url?`<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`:`<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
+  const itemWarn=item.withdrawn?`<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>`:'';
+  const med=['medicine','cosmetic','personal_care'].includes(item.item_type)?`<div class="banner med-note">💊 ${esc(t('medNote'))}</div>`:'';
+  const out=item.outlet?`<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business+' · '+item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment===true?esc(t('yes')):item.outlet.shared_equipment===false?esc(t('no')):esc(t('unknown'))}</dd></dl>`:'';
+  const pack=meta.pack||item.variants?.[0]?.pack_size||'';
+  const facts=`<dl class="kv">${pack?`<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>`:''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name||t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country?country(item.variants[0].manufacturing_country):t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country?country(item.variants[0].market_country):t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode||t('notRecorded'))}</dd></dl>`;
+  const form=item.variants?.[0]?.formulation||item.formulation||{};
+  const labelInfo=`<dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text||t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text||t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim||t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact||t('notRecorded'))}</dd></dl>`;
+  const note=meta.note?`<p>${esc(meta.note)}</p>`:'',sourceMeta=meta.source_sheet?`<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label||t('notRecorded'))}</p>`:'';
+  const sourceLinks=(meta.sources||[]).length?`<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u=>{const label=Array.isArray(u)?u[0]:u,url=Array.isArray(u)?u[1]:u;return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;}).join('')}</ul>`:'';
+  return `<div class="detail-topline"><button class="back-control" data-back>← ${esc(t('back'))}</button><span class="detail-kicker">${esc(t('type_'+item.item_type))}</span></div><section class="detail-hero"><div class="detail-visual">${photo}</div><div class="detail-heading"><h2>${esc(nm(item))}</h2><p class="muted">${brand?esc(state.lang==='ur'?brand.name_ur||brand.name:brand.name):esc(t('notRecorded'))}</p></div></section>
+  ${itemWarn}${med}<section class="detail-section safety-detail"><div class="detail-section-title"><span class="section-mark">✓</span><h3>${esc(t('evidence'))}</h3></div>${allAssessed(item).map(x=>targetBlock(item,x)).join('')}</section>${out}
+  <section class="detail-section"><div class="detail-section-title"><span class="section-mark">⌁</span><h3>${esc(t('manufacturer'))}</h3></div>${facts}</section><section class="detail-section"><div class="detail-section-title"><span class="section-mark">≡</span><h3>${esc(t('labelDetails'))}</h3></div>${labelInfo}</section>
+  ${note}${sourceMeta}${sourceLinks}<div class="detail-actions"><button class="btn${saved?' ghost':''}" data-save="${esc(item.id)}">${esc(saved?t('unsave'):t('save'))}</button><button class="btn ghost" data-list="${esc(item.id)}">${esc(listed?t('removeShopping'):t('addShopping'))}</button><button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry?t('removePantry'):t('addPantry'))}</button>
+  ${(()=>{const body=`Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`;const m=mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`,body);return m?`<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>`:'';})()}</div>`;
 }
 
 function ingGuideCard(ing) {
@@ -272,48 +287,16 @@ function resultsList(r) {
 
 
 function homeView() {
-  const allItems = Object.values(state.db.items || {});
-  const quick = [['scan','quickScan','📷'],['food','quickFood','🛍️'],['outlets','quickEat','🍽️'],['learn','quickLearn','🧑‍🍳']];
-  const categoryCounts = allItems.reduce((counts, item) => {
-    counts[item.category] = (counts[item.category] || 0) + 1;
-    return counts;
-  }, {});
-  const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const photoItems = allItems.filter(item => item.item_type === 'food_product' && item.image_url).slice(0, 4);
-  const recent = allItems.filter(i => i.updated_at || i.assessment?.reviewed_at || (i.variants || []).some(v => v.assessment?.reviewed_at))
-    .sort((a,b) => String(b.updated_at || b.assessment?.reviewed_at || '').localeCompare(String(a.updated_at || a.assessment?.reviewed_at || ''))).slice(0,4);
-  const categoryIcon = c => {
-    const key = (c.id + ' ' + c.name_en).toLowerCase();
-    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '🍞';
-    if (/cake|dessert|sweet|chocolate/.test(key)) return /chocolate/.test(key) ? '🍫' : '🍰';
-    if (/dairy|milk|cheese/.test(key)) return '🥛';
-    if (/drink|juice|beverage/.test(key)) return '🥤';
-    if (/spice|sauce|condiment/.test(key)) return '🫙';
-    if (/street|restaurant|outlet|fast_food/.test(key)) return '🍽️';
-    if (/frozen|snack|savory/.test(key)) return '🥟';
-    return '🛒';
-  };
-  return `<section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
-        <h2>${esc(t('homeLead'))}</h2>
-        <p>${esc(t('homeDesc'))}</p>
-      </div>
-      <div class="hero-art" aria-hidden="true"><span class="hero-art-grain">🌾</span><span class="hero-art-food">🥖</span><span class="hero-art-stamp">GF<br>PK</span></div>
-    </section>
-    <section class="home-stats" aria-label="Catalogue overview">
-      <div class="home-stat"><strong>${allItems.length}</strong><span>${esc(t('homeStatItems'))}</span></div>
-      <div class="home-stat"><strong>${allItems.filter(item => !!item.image_url).length}</strong><span>${esc(t('homeStatPhotos'))}</span></div>
-      <div class="home-stat"><strong>${Object.keys(state.db.cities || {}).length}</strong><span>${esc(t('homeStatCities'))}</span></div>
-    </section>
-    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div>
-    <div class="quick-grid">${quick.map(([tab,key,icon]) => `<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    <div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div>
-    <div class="category-grid">${cats.map(c => `<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    ${photoItems.length ? `<section class="home-photo-section"><div class="section-heading"><h2>${esc(t('homePhotoTitle'))}</h2><span class="muted">${esc(t('homePhotoIntro'))}</span></div><div class="home-photo-grid">${photoItems.map(card).join('')}</div></section>` : ''}
-    ${recent.length ? `<div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}` : ''}
-    <p class="home-footnote">${esc(t('homeFootnote'))}</p>
-    <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
+  const allItems=Object.values(state.db.items||{}),quick=[['scan','quickScan','⌕'],['food','quickFood','◈'],['outlets','quickEat','⌂'],['learn','quickLearn','✳']];
+  const categoryCounts=allItems.reduce((c,i)=>(c[i.category]=(c[i.category]||0)+1,c),{}),cats=Object.values(state.db.categories||{}).filter(c=>categoryCounts[c.id]);
+  const recent=allItems.filter(i=>i.updated_at||i.assessment?.reviewed_at||(i.variants||[]).some(v=>v.assessment?.reviewed_at)).sort((a,b)=>String(b.updated_at||b.assessment?.reviewed_at||'').localeCompare(String(a.updated_at||a.assessment?.reviewed_at||''))).slice(0,3);
+  const categoryIcon=c=>{const k=(c.id+' '+c.name_en).toLowerCase();if(/bread|bakery|flour|grain|atta|baking/.test(k))return '◒';if(/cake|dessert|sweet|chocolate/.test(k))return '◉';if(/dairy|milk|cheese/.test(k))return '◌';if(/drink|juice|beverage/.test(k))return '◍';if(/spice|sauce|condiment/.test(k))return '✳';if(/street|restaurant|outlet|fast_food/.test(k))return '⌂';return '◇';};
+  return `<section class="home-welcome"><div class="welcome-copy"><p class="eyebrow">${esc(t('heroEyebrow'))}</p><h2>${esc(t('homeLead'))}</h2><p>${esc(t('homeDesc'))}</p><button class="welcome-action" data-tab="scan">${esc(t('quickScan'))} <span>↗</span></button></div><div class="welcome-orbit" aria-hidden="true"><span class="orbit-leaf">✳</span><span class="orbit-dot"></span><span class="orbit-ring"></span></div></section>
+  <section class="home-quick"><div class="section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('homeChooseTask'))}</span></div><div class="quick-grid">${quick.map(([tab,key,icon])=>`<button class="quick-card" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key+'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
+  <section class="home-categories"><div class="section-heading"><h2>${esc(t('browseCategories'))}</h2><span class="muted">${cats.length} ${esc(t('categories'))}</span></div><div class="category-grid">${cats.map(c=>`<button class="category-tile" data-category-home="${esc(c.id)}"><span class="category-visual" aria-hidden="true">${categoryIcon(c)}</span><span class="category-copy"><strong>${esc(nm(c))}</strong><small>${categoryCounts[c.id]} ${esc(t('homeStatEntries'))}</small></span><span class="category-arrow" aria-hidden="true">↗</span></button>`).join('')}</div></section>
+  <section class="home-trust-strip"><span class="trust-icon">✓</span><div><strong>${esc(t('principles'))}</strong><p>${esc(t('homeFootnote'))}</p></div><button data-tab="about" aria-label="${esc(t('aboutTitle'))}">↗</button></section>
+  ${recent.length?`<section class="home-recent"><div class="section-heading"><h2>${esc(t('recentlyUpdated'))}</h2><span class="muted">${esc(t('datedUpdates'))}</span></div>${recent.map(card).join('')}</section>`:''}
+  <div class="home-footnote-row"><span>${allItems.length} ${esc(t('homeStatItems'))}</span><span>${Object.keys(state.db.cities||{}).length} ${esc(t('homeStatCities'))}</span></div>`;
 }
 
 function sectionItems(tab) {
@@ -329,14 +312,73 @@ function sectionItems(tab) {
 }
 
 function categoryChips(tab) {
-  const items = sectionItems(tab), ids = [...new Set(items.map(i => i.category))];
-  const cats = ids.map(id => state.db.categories[id]).filter(Boolean);
-  return `<div class="chips"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category === c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
+  const items=sectionItems(tab),ids=[...new Set(items.map(i=>i.category))],cats=ids.map(id=>state.db.categories[id]).filter(Boolean);
+  return `<div class="chips category-filter"><button class="chip" data-cat="" aria-pressed="${!state.category}">${esc(t('all'))}</button>${cats.map(c=>`<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${state.category===c.id}">${esc(nm(c))}</button>`).join('')}</div>`;
 }
 
 function learnView() {
   return `<section class="page-intro"><p class="eyebrow">${esc(t('learnEyebrow'))}</p>
     <h2>${esc(t('learnTitle'))}</h2><p>${esc(t('learnIntro'))}</p></section>
+    <section class="health-hub">
+      <div class="health-hub-head"><span class="health-kicker">HEALTH &amp; DIAGNOSIS</span><h2>Celiac health centre</h2><p>A practical starting point for recognising symptoms, getting properly tested and finding reliable support. This is education, not a substitute for an individual clinician.</p></div>
+      <section class="health-section booklet-source"><h3>Children with Celiac Disease: A Gluten-Free Diet</h3><p><b>Original publication:</b> Atfaal Welfare Society (AWS), Karachi. <b>Booklet contribution:</b> Dr. Khurram Sajid. Available in English and Urdu. These editions are adapted from the supplied page photographs; they are not certified word-for-word translations.</p><div class="booklet-language-links"><a href="https://github.com/drasimbharoocha-spec/GlutenFree-Pakistan/blob/feature/celiac-health-centre/docs/aws-celiac-child-diet-booklet-english.md" target="_blank" rel="noopener noreferrer">Read the English edition ↗</a><a href="https://github.com/drasimbharoocha-spec/GlutenFree-Pakistan/blob/feature/celiac-health-centre/docs/dr-khurram-sajid-aws-booklet-urdu-notes.md" target="_blank" rel="noopener noreferrer">اردو خلاصہ اور تدوینی نوٹس ↗</a></div><details class="guide-accordion"><summary><strong>English booklet overview</strong><span>Symptoms, food groups, nutrients and practical guidance</span></summary><div class="guide-body"><h4>Understanding celiac disease</h4><p>Celiac disease is a condition in which eating gluten damages the small intestine and interferes with nutrient absorption. Gluten is found in wheat, barley and rye.</p><h4>Signs and symptoms in children</h4><p>Possible features described in the booklet include poor weight gain or weight loss, abdominal bloating, diarrhoea, constipation, abdominal pain, poor growth or short stature, anaemia, dental problems, weak or thinning hair, delayed physical development and learning difficulties. Not every child has all symptoms, and this list cannot diagnose celiac disease.</p><h4>Dietary treatment and food groups</h4><p>The booklet's central message is to avoid foods made from wheat, barley and rye and provide balanced alternatives. Food groups covered include cereals and starches, fruits, vegetables, milk and dairy, eggs, meat/poultry/fish, sweets, savoury foods and drinks.</p><p>Plain rice, maize, potatoes, pulses, fruit, vegetables, eggs, plain meat, fish and milk can be naturally gluten-free, but contamination and preparation matter. Check packaged ingredients and prevent cross-contact in kitchens.</p><h4>Nutrients</h4><p>The booklet highlights iron, folate, thiamine (B1), riboflavin (B2) and calcium. Do not use old table quantities as a prescription or start supplements without professional advice.</p><h4>Guidance for parents</h4><p>Provide a varied balanced diet, read ingredient labels each time, prevent cross-contact, ask food providers about shared equipment and arrange follow-up with the child's gastroenterologist and a dietitian experienced in celiac disease.</p><p><b>Modern clinical note:</b> Do not remove gluten before discussing diagnostic testing with a clinician. Confirmed celiac disease requires a strict lifelong gluten-free diet and professional follow-up. This educational booklet does not replace medical advice.</p><p><b>Credit:</b> Original publication by Atfaal Welfare Society (AWS), Karachi; booklet contributed by Dr. Khurram Sajid.</p></div></details></section>
+
+      <section class="health-section booklet-source" lang="ur" dir="rtl"><h3>مریضوں اور والدین کے لیے مختصر رہنمائی</h3><details class="guide-accordion"><summary><strong>علامات، ٹیسٹ اور غلطی سے گلوٹن کھانے کی صورت میں کیا کریں؟</strong><span>اردو میں فوری رہنمائی</span></summary><div class="guide-body"><p><b>ممکنہ علامات:</b> مسلسل اسہال یا قبض، پیٹ پھولنا، پیٹ درد، وزن کم ہونا، خون یا آئرن کی کمی، تھکن، منہ کے چھالے، ہڈیوں کا درد، جلد پر خارش، اور بچوں میں قد یا وزن کی نشوونما متاثر ہونا۔ بعض مریضوں میں پیٹ کی واضح علامات نہیں ہوتیں۔</p><p><b>تشخیص:</b> عموماً ابتدائی خون کے ٹیسٹ tTG-IgA اور Total IgA ہوتے ہیں۔ ڈاکٹر ضرورت کے مطابق EMA-IgA، DGP یا IgG ٹیسٹ تجویز کر سکتا ہے۔ بالغوں میں اکثر اینڈوسکوپی کے ساتھ چھوٹی آنت کے ابتدائی حصے (ڈیوڈینم) کی بایوپسی درکار ہوتی ہے۔ ٹیسٹ سے پہلے اپنی مرضی سے گلوٹن بند نہ کریں۔</p><p><b>اگر غلطی سے گلوٹن کھا لیا ہو:</b> مشتبہ کھانا مزید نہ کھائیں، معمول کی سخت گلوٹن فری غذا پر واپس آئیں، برداشت کے مطابق پانی/سیال لیں اور علامات نوٹ کریں۔ کوئی ثابت شدہ detox یا antidote نہیں۔ شدید درد، بار بار قے، خون، بے ہوشی، الجھن، سانس میں دشواری یا پانی نہ ٹھہرنے پر فوری طبی مدد لیں۔</p><p><b>بچوں کے لیے:</b> بچوں کی تشخیص، غذا اور نشوونما کی نگرانی بچوں کے معدہ و آنت کے ماہر سے کروائیں۔ خود سے gluten challenge یا سپلیمنٹ شروع نہ کریں۔</p></div></details></section>
+
+      <section class="health-section"><h3>Signs and symptoms</h3><p>Celiac disease can present at any age. Symptoms vary, and some people have few or no digestive symptoms.</p>
+        <div class="health-topic-grid">
+          <article><strong>Digestive</strong><ul><li>Chronic diarrhoea or constipation</li><li>Bloating, gas or abdominal pain</li><li>Nausea or vomiting</li><li>Greasy, bulky stools</li></ul></article>
+          <article><strong>Nutrition and growth</strong><ul><li>Unexplained weight loss or poor weight gain</li><li>Iron-deficiency anaemia</li><li>Delayed growth or puberty in children</li><li>Vitamin and mineral deficiencies</li></ul></article>
+          <article><strong>Beyond the gut</strong><ul><li>Fatigue, headaches or brain fog</li><li>Bone or joint pain; low bone density</li><li>Itchy blistering rash (dermatitis herpetiformis)</li><li>Mouth ulcers, enamel defects or fertility problems</li></ul></article>
+          <article><strong>Who should discuss testing?</strong><ul><li>First-degree relatives of a person with celiac disease</li><li>People with type 1 diabetes or autoimmune thyroid disease</li><li>Unexplained persistent iron deficiency or raised liver enzymes</li><li>Children with growth faltering or delayed puberty</li></ul></article>
+        </div><p class="health-note">Symptoms alone cannot confirm or exclude celiac disease. Many overlap with other conditions.</p>
+      </section>
+
+      <section class="health-section"><h3>Testing and diagnosis</h3><p>For most people, blood antibody testing is the first step, followed by specialist assessment and often an upper-GI endoscopy with duodenal biopsies.</p>
+        <div class="health-test"><strong>1. tTG-IgA (anti-tissue transglutaminase IgA)</strong><p>Preferred first-line serology for most age groups. Usually order <b>total serum IgA</b> alongside it, so IgA deficiency is not missed.</p></div>
+        <div class="health-test"><strong>2. EMA-IgA (endomysial antibody IgA)</strong><p>A highly specific antibody test that may be used to clarify results or as part of selected diagnostic pathways. Islamabad Diagnostic Centre lists Endomysial IgA among its tests. Confirm current availability, specimen requirements and method directly with the lab.</p><a href="https://idc.net.pk/service/immunology-serology/" target="_blank" rel="noopener noreferrer">IDC immunology &amp; serology test list ↗</a></div>
+        <div class="health-test"><strong>3. Other blood tests a clinician may consider</strong><p>tTG-IgG or DGP-IgG when IgA deficiency is present; DGP tests in selected young children or uncertain cases. A clinician may also check CBC, ferritin/iron studies, folate, B12, vitamin D, calcium, liver enzymes and other tests guided by symptoms. These assess complications; they do not independently diagnose celiac disease.</p><p><b>Pakistan lab options documented online:</b> Chughtai Lab lists tTG-IgA, tTG-IgG, EMA-IgA, DGP-IgA and serum IgA. IDC lists Endomysial IgA, Celiac IgA and Celiac IgG in its immunology/serology service. Test naming and panels differ; confirm the exact assay, total IgA availability, sample requirements, location and current price before going.</p><a href="https://idc.net.pk/service/immunology-serology/" target="_blank" rel="noopener noreferrer">IDC immunology &amp; serology ↗</a></div>
+        <div class="health-test"><strong>4. Upper-GI endoscopy and duodenal biopsy</strong><p>In adults, diagnosis is commonly confirmed with multiple samples from the duodenal bulb and distal duodenum. Ask the gastroenterologist and endoscopy unit whether the procedure includes adequate duodenal sampling and histopathology review. A normal-looking intestine alone does not rule out celiac disease.</p></div>
+        <div class="health-test"><strong>5. HLA-DQ2 / HLA-DQ8 genetic testing</strong><p>Useful in selected unclear cases, especially after a gluten-free diet has already started. A negative result makes celiac disease very unlikely; a positive result does not diagnose it because these genes are common in people without celiac disease.</p></div>
+        <div class="health-alert"><strong>Do not self-interpret a negative result</strong><p>Serology can be negative with low gluten intake, IgA deficiency or occasionally despite celiac disease. Persistent suspicion needs specialist review.</p></div>
+      </section>
+
+      <section class="health-section"><h3>What if gluten is eaten by mistake?</h3>
+        <ol class="health-steps"><li><b>Stop the exposure.</b> Do not keep eating the suspected food. Keep the packaging or note the ingredients if useful.</li><li><b>Return to the usual strict gluten-free diet.</b> There is no proven antidote, cleanse or medicine that reverses the immune reaction.</li><li><b>Hydrate and rest.</b> Sip fluids; use familiar, tolerated gluten-free foods. Manage symptoms only with medicines previously considered safe for that person by their clinician or pharmacist.</li><li><b>Watch for dehydration or severe symptoms.</b> Seek urgent medical care for severe or worsening abdominal pain, repeated vomiting, blood in stool, fainting, confusion, inability to keep fluids down, very little urine, breathing difficulty or signs of an allergic reaction.</li><li><b>Record the suspected source.</b> Note food, timing and symptoms. If exposures recur, investigate cross-contact and discuss persistent symptoms with the care team.</li></ol>
+        <p class="health-note">Accidental exposure does not mean the person has failed. Do not induce vomiting, fast, take unproven “gluten detox” products or deliberately challenge yourself at home.</p>
+      </section>
+
+      <section class="health-section"><h3>Ongoing medical care</h3><ul class="health-bullets"><li>Work with a gastroenterologist and a dietitian familiar with celiac disease.</li><li>Review symptoms, growth/weight, adherence and possible hidden gluten at follow-up.</li><li>Monitor blood count, iron and nutrient deficiencies as clinically indicated; repeat celiac serology may help assess response but is not a perfect measure of intestinal healing.</li><li>Assess bone health, vaccinations and associated autoimmune conditions based on age, history and clinical advice.</li><li>Children need growth-chart monitoring and paediatric specialist follow-up; do not use adult assumptions for a child’s diagnosis or diet.</li></ul></section>
+
+      <section class="health-section"><h3>Pakistan: testing, societies and support</h3>
+        <div class="health-directory-card"><strong>Pakistani Celiac Society</strong><p>National awareness and support organisation; its website includes Urdu-language education and background on the society.</p><a href="https://celiac.com.pk/" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi Celiac Society</strong><p>Community-led education and peer support in Karachi. Its website identifies Dr. Faisal Wasim Ismail (Aga Khan University gastroenterology) as medical advisor. Check its website for current activities and community contact routes.</p><a href="https://www.karachiceliacsociety.org/" target="_blank" rel="noopener noreferrer">Official website ↗</a></div>
+        <div class="health-directory-card"><strong>Patient community and peer support</strong><p>Start with the Pakistani Celiac Society and Karachi Celiac Society for community connection, shared experience and local education. Peer groups are useful for practical living tips, but crowd-sourced claims about tests, medicines, restaurants or products must not replace medical advice or evidence checks. We are not presenting an unmoderated public forum as a medical authority.</p><a href="https://celiac.com.pk/en/main-page/" target="_blank" rel="noopener noreferrer">Pakistani Celiac Society · get involved ↗</a><br><a href="https://www.karachiceliacsociety.org/" target="_blank" rel="noopener noreferrer">Karachi Celiac Society ↗</a></div>
+        <div class="health-directory-card"><strong>Islamabad Diagnostic Centre (IDC)</strong><p>IDC's published immunology list includes Endomysial IgA and celiac antibody testing. Confirm the exact test name, whether total IgA is available, current branch availability and reporting time before visiting.</p><a href="https://idc.net.pk/service/immunology-serology/" target="_blank" rel="noopener noreferrer">IDC test information ↗</a></div>
+        <div class="health-directory-card"><strong>Chughtai Lab · celiac blood tests</strong><p>Its published catalogue lists Anti-tTG IgA, Anti-tTG IgG, EMA-IgA, DGP-IgA and total serum IgA. The lab's own patient information describes tTG-IgA as the usual first-line screen and total IgA as important when interpreting a negative result. Confirm current branch availability, prices and reporting times directly.</p><a href="https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/" target="_blank" rel="noopener noreferrer">Anti-tTG IgA ↗</a><br><a href="https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/" target="_blank" rel="noopener noreferrer">Anti-tTG IgG ↗</a><br><a href="https://chughtailab.com/tests/serum-anti-endomysial-iga/" target="_blank" rel="noopener noreferrer">EMA-IgA ↗</a><br><a href="https://chughtailab.com/tests/serum-iga/" target="_blank" rel="noopener noreferrer">Serum IgA ↗</a><br><a href="https://chughtailab.com/tests/serum-anti-gliadin-iga-anti-dgp-iga/" target="_blank" rel="noopener noreferrer">DGP-IgA ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Adult gastroenterologist with celiac disease listed</strong><p><b>Dr. Syedda Ayesha</b>, Consultant Gastroenterologist at Aga Khan University Hospital, lists celiac disease among conditions treated and upper-GI endoscopy/endoscopic biopsy among procedures. Confirm clinic location and availability with AKUH.</p><a href="https://hospitals.aku.edu/pakistan/doctor/38c81e65-a47a-4310-8d6b-af8e18074bf6" target="_blank" rel="noopener noreferrer">Official AKUH profile ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Usman Memorial Hospital</strong><p>The hospital's Gastroenterology service explicitly lists celiac disease and says it has an endoscopy suite. Ask whether duodenal biopsies for celiac diagnosis and histopathology are currently available, and whether a paediatric service is provided.</p><a href="https://www.umh.com.pk/gastroenterology/" target="_blank" rel="noopener noreferrer">Gastroenterology service ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi and Sukkur · Dr. Ziauddin Hospital</strong><p>The hospital's gastroenterology department explicitly lists celiac disease and endoscopic biopsy among its services. Confirm which campus offers the relevant consultant, upper-GI endoscopy and duodenal histopathology.</p><a href="https://www.ziauddinhospital.com/specialties/gastroenterology/" target="_blank" rel="noopener noreferrer">Gastroenterology department ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Paediatric gastroenterology</strong><p><b>Dr. Kamran Sadiq</b> — AKUH Associate Professor, Paediatric Gastroenterology. <b>Dr. Muhammad Salman Khoso</b> — AKUH Paediatric Gastroenterology; his published profile lists celiac disease among conditions treated. Confirm current clinic availability directly.</p><a href="https://hospitals.aku.edu/pakistan/doctor/a6fc0515-6212-4f6b-9057-65fdd6387fa7" target="_blank" rel="noopener noreferrer">Dr. Kamran Sadiq · AKUH ↗</a><br><a href="https://hospitals.aku.edu/pakistan/doctor/27ef60ac-5f4d-4750-b34d-8ae6b1de819b" target="_blank" rel="noopener noreferrer">Dr. Muhammad Salman Khoso · AKUH ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Adult gastroenterology</strong><p><b>Aga Khan University Hospital</b> publishes an adult Section of Gastroenterology and lists consultants including Prof. Saeed Sadiq Hamid and Prof. S. Hasnain Ali Shah. These are gastroenterology services, not a claim of a dedicated celiac clinic. Ask when booking about experience with celiac diagnosis and follow-up.</p><a href="https://hospitals.aku.edu/pakistan/others/departments/departments-of-medicine/gastroenterology" target="_blank" rel="noopener noreferrer">AKUH adult gastroenterology ↗</a><br><a href="https://hospitals.aku.edu/pakistan/doctor/7b6397b9-878d-4dcb-84f1-e9b794cd0699" target="_blank" rel="noopener noreferrer">Prof. Saeed Sadiq Hamid · AKUH ↗</a><br><a href="https://hospitals.aku.edu/pakistan/doctor/b63786be-5575-4ef8-96c7-89f1bea16680" target="_blank" rel="noopener noreferrer">Prof. S. Hasnain Ali Shah · AKUH ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Paediatric hospital service</strong><p><b>Liaquat National Hospital</b> publishes a Paediatric Gastroenterology, Hepatology and Nutrition Clinic and explicitly includes celiac disease in its chronic disease management. It also lists upper-GI endoscopy services. Confirm consultant roster and clinic schedule with LNH.</p><a href="https://www.lnh.edu.pk/specialty-clinics/paediatric-gastroenterology-hepatology-nutrition" target="_blank" rel="noopener noreferrer">LNH paediatric GI clinic ↗</a></div>
+        <div class="health-directory-card"><strong>Karachi · Public-sector gastroenterology</strong><p><b>National Institute of Liver &amp; Gastrointestinal Diseases (NILGID), Dow University Ojha Campus</b> and <b>Sindh Institute of Advanced Endoscopy &amp; Gastroenterology (SIAG), Civil Hospital</b> publish specialist gastroenterology/endoscopy services. These are possible routes for assessment; confirm whether celiac serology, endoscopy and duodenal histopathology are available through the current clinic.</p><a href="https://www.duhs.edu.pk/national-institute-of-liver-gi-diseases/" target="_blank" rel="noopener noreferrer">Dow University / NILGID information ↗</a><br><a href="https://siagpk.org/" target="_blank" rel="noopener noreferrer">SIAG official website ↗</a></div>
+        <div class="health-directory-card"><strong>Islamabad · Paediatric gastroenterology</strong><p><b>Dr. Nadia Waheed</b> is listed by Quaid-e-Azam International Hospital as a consultant paediatric gastroenterologist; the profile includes celiac disease among clinical services. Confirm her current OPD schedule before visiting.</p><a href="https://qih.com.pk/" target="_blank" rel="noopener noreferrer">Quaid-e-Azam International Hospital ↗</a></div>
+        <div class="health-directory-card"><strong>Lahore · Paediatric gastroenterology</strong><p><b>Pakistan Kidney and Liver Institute (PKLI)</b> publishes a Paediatric Gastroenterology &amp; Hepatology service that explicitly includes coeliac disease. The Children's Hospital / University of Child Health Sciences also publishes a Gastroenterology department. Confirm current clinicians, referral requirements and endoscopy arrangements.</p><a href="https://pkli.org.pk/paediatric-gastroenterology/" target="_blank" rel="noopener noreferrer">PKLI paediatric gastroenterology ↗</a><br><a href="https://chich.edu.pk/gastroenterology" target="_blank" rel="noopener noreferrer">Children's Hospital Lahore gastroenterology ↗</a></div>
+        <div class="health-directory-card"><strong>Endoscopy and biopsy: what to ask</strong><p>For celiac assessment, ask whether the unit performs upper-GI endoscopy (OGD) with multiple biopsies from the duodenal bulb and distal duodenum, and whether samples are reviewed by a pathologist familiar with celiac histology. A generic “endoscopy available” listing does not establish that the complete celiac biopsy pathway is available. SIAG publishes upper-GI endoscopy; LNH and Ziauddin publish endoscopy/biopsy services.</p><a href="https://siagpk.org/index.php/endoscopy-unit" target="_blank" rel="noopener noreferrer">SIAG Endoscopy Unit ↗</a><br><a href="https://www.lnh.edu.pk/departments/detail/gastroenterology" target="_blank" rel="noopener noreferrer">LNH Gastroenterology ↗</a></div>
+        <div class="health-directory-card"><strong>Directory limitations</strong><p>These are publicly documented gastroenterology services and clinician profiles, not a ranking or endorsement. A celiac diagnosis may require a specific combination of blood tests and duodenal biopsies; call to confirm that exact pathway, age group, referral requirements and current clinician availability. We will expand adult and paediatric services in other cities after checking official sources.</p><span class="directory-status">Official service pages reviewed · 22 Dec 2026 · Call ahead to confirm availability</span></div>
+      </section>
+
+      <section class="health-section"><h3>Reliable international reading</h3><div class="health-links">
+        <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease" target="_blank" rel="noopener noreferrer"><b>NIDDK</b><span>Symptoms, diagnosis, treatment and diet</span></a>
+        <a href="https://www.healthline.com/health/celiac-disease" target="_blank" rel="noopener noreferrer"><b>Healthline</b><span>Patient-friendly explainers; cross-check medical decisions with clinical guidelines</span></a>
+        <a href="https://celiac.org/about-celiac-disease/" target="_blank" rel="noopener noreferrer"><b>Celiac Disease Foundation</b><span>Condition overview and practical resources</span></a>
+        <a href="https://www.beyondceliac.org/" target="_blank" rel="noopener noreferrer"><b>Beyond Celiac</b><span>Research, diagnosis and living gluten-free</span></a>
+        <a href="https://www.coeliac.org.uk/information-and-support/" target="_blank" rel="noopener noreferrer"><b>Coeliac UK</b><span>Evidence-based patient guidance</span></a>
+        <a href="https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals" target="_blank" rel="noopener noreferrer"><b>NIDDK: clinician testing guide</b><span>Serology, IgA deficiency and biopsy pathway</span></a>
+      </div></section>
+      <p class="health-disclaimer">Medical content is educational and should be reviewed periodically by a qualified gastroenterologist and dietitian. It does not diagnose, prescribe or replace emergency care. Test availability and hospital services can change; call ahead.</p>
+    </section>
     <div class="learn-grid">
       <button class="learn-card" data-tab="ing"><strong>${esc(t('ingredientGuide'))}</strong><span>${esc(t('ingredientGuideDesc'))}</span><span class="linkbtn">${esc(t('openGuide'))} →</span></button>
       <a class="learn-card" href="https://celiac.org/about-celiac-disease/" target="_blank" rel="noopener noreferrer"><strong>${esc(t('celiacBasics'))}</strong><span>${esc(t('celiacBasicsDesc'))}</span><span class="linkbtn">${esc(t('openSource'))} ↗</span></a>
@@ -433,13 +475,8 @@ function newsView() {
 }
 
 function moreView() {
-  const groups = [
-    { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']] },
-    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']] },
-    { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['about','moreAboutTitle','moreAboutDesc']] }
-  ];
-  return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
-    ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-grid">${g.items.map(([tab,title,desc]) => `<button class="more-card" data-tab="${tab}"><strong>${esc(t(title))}</strong><span>${esc(t(desc))}</span><span class="linkbtn">${esc(t('openSection'))} →</span></button>`).join('')}</div></section>`).join('')}`;
+  const groups=[{title:t('moreFoodTitle'),items:[['street','moreStreetTitle','moreStreetDesc'],['meds','moreMedsTitle','moreMedsDesc']]},{title:t('moreKnowledgeTitle'),items:[['learn','moreLearnTitle','moreLearnDesc'],['ing','moreIngredientsTitle','moreIngredientsDesc']]},{title:t('morePersonalTitle'),items:[['news','moreNewsTitle','moreNewsDesc'],['life','moreLifeTitle','moreLifeDesc'],['calculator','Kitchen Converter','Replace gluten ingredients and scale recipes'],['about','moreAboutTitle','moreAboutDesc']]}];
+  return `<section class="page-intro more-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section><div class="more-sections">${groups.map(g=>`<section class="more-group"><div class="more-group-heading"><span>✳</span><h3>${esc(g.title)}</h3></div><div class="more-grid">${g.items.map(([tab,title,desc],i)=>`<button class="more-card" data-tab="${tab}"><span class="more-card-icon" aria-hidden="true">${['◈','⌁','✳','↗'][i%4]}</span><strong>${esc(t(title))}</strong><span class="more-card-desc">${esc(t(desc))}</span><span class="more-card-link">${esc(t('openSection'))} <b>↗</b></span></button>`).join('')}</div></section>`).join('')}</div>`;
 }
 
 function lifeView() {
@@ -477,7 +514,7 @@ function scanView() {
       </div>
       <p id="barcodeCameraMessage" class="muted" role="status">${esc(state.barcodeError || (state.barcodeScanning ? t('scanCameraAim') : t('scanCameraPrivacy')))}</p>
       <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
-      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : `<div class="banner">${esc(t('noBarcode'))}</div>`) : ''}
+      ${sc ? (sc.hit ? card(sc.hit.item) + `<p class="muted">${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p>` : (sc.lookupState === 'loading' ? `<div class="banner">Checking online product database…</div>` : sc.lookupState === 'found' ? remoteBarcodeCard(sc) : sc.lookupState === 'error' ? barcodeWebSearchCard(sc.code, true) : barcodeWebSearchCard(sc.code, false))) : ''}
     </section>
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
@@ -495,8 +532,9 @@ function renderView() {
   const db = state.db, v = $('#view');
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
-  if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
+  if (state.query.trim()) { v.innerHTML = `<section class="page-intro search-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p>${esc(state.query)}</p></section>${resultsList(search(db, state.query, { cityId: state.city || null }))}`; return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
+  if (state.tab === 'calculator') { v.innerHTML = '<section class="page-intro calculator-intro"><p class="eyebrow">Kitchen tools</p><h2>GF Kitchen Converter</h2><p>Convert ingredients and save a scaled recipe.</p></section><iframe title="GF Kitchen Converter" src="calculator.html" class="calculator-frame"></iframe>'; return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
@@ -507,7 +545,7 @@ function renderView() {
   if (['food','outlets','street','meds'].includes(state.tab)) {
     const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
-    v.innerHTML = `<h2>${esc(t(labels[state.tab]))}</h2>${categoryChips(state.tab)}${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}`;
+    v.innerHTML = `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="catalogue-list">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
     return;
   }
   v.innerHTML = homeView();
@@ -583,7 +621,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; if (!/^\d{8,14}$/.test(String(code).replace(/\D/g, ''))) { state.barcodeError = t('scanNotProductBarcode'); return renderView(); } lookupBarcodeOnline(String(code).replace(/\D/g, '')); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
