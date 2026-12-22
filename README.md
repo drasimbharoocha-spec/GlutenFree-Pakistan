@@ -4,7 +4,7 @@ An offline-first English/Urdu informational reference for gluten-free product an
 
 ## Celiac health centre
 
-The Learning section includes a celiac health centre with symptom education, diagnostic testing guidance, accidental gluten exposure advice, ongoing care, Pakistan laboratory and hospital links, patient support organisations, and international clinical resources. It also includes an attributed Urdu summary of the booklet **"سیلیک کی بیماری میں مبتلا بچوں کی غذا کیسی ہونی چاہیے؟ (گلوٹن سے پاک غذا)"**, provided by Dr. Khurram Sajid of Atfaal Welfare Society, Karachi. The source notes and editorial safeguards are in `docs/health-centre-editorial-sources.md` and `docs/dr-khurram-sajid-aws-booklet-urdu-notes.md`.
+The Learning section includes a celiac health centre with symptom education, diagnostic testing guidance, accidental gluten exposure advice, ongoing care, Pakistan laboratory and hospital links, patient support organisations, and international clinical resources. It also includes English and Urdu editions/adaptations of the booklet **"سیلیک کی بیماری میں مبتلا بچوں کی غذا کیسی ہونی چاہیے؟ (گلوٹن سے پاک غذا)"**, published by **Atfaal Welfare Society (AWS), Karachi**, with contribution from Dr. Khurram Sajid. Read the English edition in `docs/aws-celiac-child-diet-booklet-english.md`; Urdu source notes and editorial safeguards are in `docs/dr-khurram-sajid-aws-booklet-urdu-notes.md` and `docs/health-centre-editorial-sources.md`.
 
 Medical content is educational and requires periodic review by qualified gastroenterology and dietetic professionals. Lab and hospital listings are based on published service pages and must be reconfirmed directly before a patient visits.
 
