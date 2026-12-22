@@ -84,6 +84,31 @@
       "pack": "175g",
       "sheet_label": "Not Gluten Free",
       "note": "Verify wheat cross-contact"
+    },
+    {
+      "name": "Lals Chocolate - Pure Dark 56%",
+      "brand": "Lals Chocolates",
+      "pack": "85g",
+      "sheet_label": "Verified GF",
+      "status": "verified_gf",
+      "note": "The project owner has confirmed this exact Lals Pure Dark 56% 85g product as gluten-free. Lals' official product page states no gluten; check the current pack and cross-contact statement before use.",
+      "evidence": [
+        {
+          "type": "other",
+          "title": "Lals official product page states no gluten for Pure Dark 56%.",
+          "url": "https://www.lalschocolates.com/collections/im-sorry-gifts/products/pure-dark-56"
+        },
+        {
+          "type": "other",
+          "title": "Pakistan retailer listing for Lals Pure Dark 56% Cocoa, 85g.",
+          "url": "https://www.naheed.pk/lals-chocolate-56-cocoa-pure-dark-gluten-free-85g"
+        },
+        {
+          "type": "other",
+          "title": "Project owner confirmation for this exact 85g product.",
+          "url": null
+        }
+      ]
     }
   ]
 }
