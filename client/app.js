@@ -469,7 +469,7 @@ function newsView() {
 function moreView() {
   const groups = [
     { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc','🥘'],['meds','moreMedsTitle','moreMedsDesc','💊']] },
-    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc','📘'],['ing','moreIngredientsTitle','moreIngredientsDesc','🌿']] },
+    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc','📘'],['ing','moreIngredientsTitle','moreIngredientsDesc','🌿'],['calculator','Kitchen Converter','Gluten-free flour substitutions, quantities and baking guidance.','⚖️']] },
     { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc','🔔'],['life','moreLifeTitle','moreLifeDesc','♡'],['about','moreAboutTitle','moreAboutDesc','ⓘ']] }
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
@@ -543,6 +543,7 @@ function renderView() {
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
   if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
+  if (state.tab === 'calculator') { v.innerHTML = `<section class="calculator-embed"><div class="calculator-embed-head"><button class="back-btn" type="button" data-tab="more">← More</button><h2>Kitchen Converter</h2></div><iframe title="Gluten-Free Substitution Calculator" src="calculator.html" loading="eager"></iframe></section>`; return; }
   if (state.tab === 'news') { v.innerHTML = newsView(); return; }
   if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
   if (['outlets','street'].includes(state.tab)) {
