@@ -217,24 +217,34 @@ Community posts are peer support, not medical advice or product verification. Th
 
 Healthline is a secondary patient-education source, not a diagnostic guideline. For medical decisions, prioritise NIDDK, NHS/NICE, ACG and specialist celiac organisations.
 
-## 9. Urdu booklet supplied by the project owner — AWs / Atfaal Welfare Society
+## 9. Urdu booklet provided by Dr. Khurram Sajid — Atfaal Welfare Society (AWS)
 
 The supplied photographed pages are from a booklet titled:
 
 **"سیلیک کی بیماری میں مبتلا بچوں کی غذا کیسی ہونی چاہیے؟ (گلوٹن سے پاک غذا)"**  
 (What should the diet be for children suffering from celiac disease? — Gluten-free diet.)  
-Publisher/logo shown: **AWS — Atfaal Welfare Society**.
+Publisher/logo shown: **AWS — Atfaal Welfare Society**.  
+**Source attribution supplied by the project owner:** Dr. Khurram Sajid, Karachi. The project owner confirms this is authentic educational material provided by Dr. Khurram Sajid. The app must credit him and AWS, without implying that either has reviewed or endorsed the app itself.
 
 Visible content in the supplied pages includes:
 - A short explanation of celiac disease as an immune-system-related condition associated with gluten and intestinal damage/malabsorption.
-- A symptom section divided into two groups. The visible list includes weight loss, abdominal distension, diarrhoea, constipation, abdominal pain, anaemia, tiredness, irritability, growth/weight concerns, and other possible developmental/nutritional effects. Some wording is faint and should be transcribed from the original PDF before quoting verbatim.
+- A symptom section divided into two groups. The visible list includes weight loss, abdominal distension, diarrhoea, constipation, abdominal pain, anaemia, tiredness, irritability, growth/weight concerns, and other possible developmental/nutritional effects. Some wording is faint in the supplied photographs. Transcribe directly from the photographs page by page; mark genuinely unreadable words for later confirmation rather than guessing. No original PDF is available.
 - A treatment page stating that symptoms may improve after removing gluten-containing foods such as wheat, barley and rye, while emphasising that the overall diet still needs to be nutritionally complete.
 - Food-group tables for grains/cereals, fruits, vegetables, milk/dairy, eggs, meat/fish, sweets, snacks and drinks, with columns for foods to use and foods to avoid.
 - A section on important nutrients including iron, folate, vitamin B1, calcium, vitamin B2, riboflavin, niacin and other micronutrients.
 - Child age-band nutrient tables and household measures/food quantities.
 - Practical notes on food preparation, introducing varied foods, and avoiding nutritional inadequacy.
 
-**Use limitations:** This is a historical educational booklet, not a current clinical guideline. The exact nutrient quantities, age-based recommendations and food lists must be transcribed carefully and reviewed by a paediatric dietitian before use. Do not copy its food classifications into the live product catalogue: each ingredient/brand/pack and cross-contact risk must be assessed separately. The original supplied images are project assets; preserve attribution to AWS and do not imply endorsement by the society.
+**Use limitations:** This is an authentic educational booklet and an important local source, but it should not be presented as a substitute for current clinical guidelines. The exact nutrient quantities, age-based recommendations and food lists must be transcribed carefully and reviewed by a paediatric dietitian before use. Do not copy its food classifications into the live product catalogue: each ingredient/brand/pack and cross-contact risk must be assessed separately. The supplied page photographs are the source assets; preserve attribution to Dr. Khurram Sajid and AWS. Do not imply endorsement of the app by AWS.
+
+### Digitisation workflow
+1. Preserve each supplied page photograph as the source record and retain the printed page number.
+2. Transcribe the Urdu text faithfully, including the food-group tables and age-band nutrient quantities; do not silently modernise or correct the source.
+3. Create a separate plain-language English translation, linked to the Urdu transcription rather than replacing it.
+4. Mark unclear text and figures as `[unclear in supplied photograph]`; never reconstruct a nutrient quantity from context.
+5. Store each table row with source page, original wording, translated wording, and review status.
+6. Have a paediatric dietitian review nutrient quantities and age-specific recommendations before displaying them as current practical guidance.
+7. Keep the booklet's original recommendations visibly attributed and separate from updated clinical guidance.
 
 ## 10. Publication and review requirements
 
@@ -258,3 +268,17 @@ Before this guide appears in the public app:
 - IDC Immunology & Serology: https://idc.net.pk/service/immunology-serology/
 - Karachi Celiac Society: https://www.karachiceliacsociety.org/
 - Pakistan Celiac Society: https://celiac.com.pk/
+
+
+## 12. Directory expansion backlog
+
+The first directory pass is deliberately a verified-candidate list, not a claim that Pakistan has no other celiac specialists or support groups. Keep these city/province sections visible and expandable:
+
+- **Sindh:** Karachi (initial clinician, hospital and society candidates above); Hyderabad, Sukkur and other cities — awaiting verified referrals.
+- **Punjab:** Lahore, Rawalpindi, Islamabad-adjacent Punjab, Faisalabad, Multan (initial paediatric candidate above), Gujranwala and other cities — awaiting verified referrals.
+- **Islamabad Capital Territory:** Islamabad (initial paediatric candidate above); adult gastroenterology and biopsy service candidates to be expanded.
+- **Khyber Pakhtunkhwa:** Peshawar, Abbottabad and other cities — awaiting verified referrals.
+- **Balochistan:** Quetta and other cities — awaiting verified referrals.
+- **AJK and Gilgit-Baltistan:** separate sections for future verified contacts.
+
+Each doctor record should capture: name, adult/paediatric scope, specialty, hospital/clinic, city, official profile URL, celiac-specific evidence, endoscopy/biopsy capability where confirmed, appointment contact, last-checked date, and verification status. Each hospital record should capture: adult/paediatric service, gastroenterology availability, upper-GI endoscopy, duodenal biopsy capability, pathology support, appointment contact, and last-checked date. Each society/community record should capture: official website/social URL, city/province coverage, public contact, administrator confirmation, activity date, and moderation/contact policy.
