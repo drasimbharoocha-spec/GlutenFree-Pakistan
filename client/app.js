@@ -273,6 +273,8 @@ function resultsList(r) {
 
 function homeView() {
   const allItems = Object.values(state.db.items || {});
+  const lals = allItems.find(item => item.id === 'cand_ba1f6e7fa17a' && item.image_url)
+    || allItems.find(item => /lals.*pure dark 56/i.test(item.name_en || '') && item.image_url);
   const quick = [
     ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
@@ -338,6 +340,10 @@ function homeView() {
     <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">Choose what you need</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
+    ${lals ? `<section class="featured-product compact-featured">
+        <div class="section-heading"><div><p class="eyebrow">VERIFIED GLUTEN-FREE PICK</p><h2>Lal’s Pure Dark 56%</h2></div></div>
+        <div class="featured-product-card">${card(lals)}</div>
+      </section>` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
     <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
 }
