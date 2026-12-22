@@ -598,7 +598,7 @@ function renderChrome() {
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;
   if (st.level === 'stale') b += `<div class="banner danger">${esc(t('staleWarn'))}</div>`; else if (st.level === 'aging') b += `<div class="banner">${esc(t('agingWarn'))}</div>`;
-  if (state.msg) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
+  if (state.msg && ['syncRejected','syncResync','syncOffline'].includes(state.msg.key)) b += `<div class="banner danger">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
   $('#banners').innerHTML = b;
   $('#disclaimer').textContent = t('disclaimer');
   const ack = $('#ack'); ack.hidden = state.ack;
