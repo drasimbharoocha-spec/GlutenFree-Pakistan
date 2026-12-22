@@ -721,3 +721,11 @@ body{background:var(--cream);color:var(--ink)}
 .learn-card .linkbtn{display:block;margin:4px 0 0;font-size:.82rem;color:#176344}
 @media(min-width:620px){.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-card{min-height:130px}}
 @media(max-width:390px){.learn-card{min-height:108px;padding:13px 12px 13px 94px}.learn-card:before{left:12px;width:68px;height:68px}.learn-card strong{font-size:.94rem}.learn-card>span:not(.linkbtn){font-size:.8rem}}
+
+
+/* Keep the full standalone calculator usable inside the app shell. */
+.calculator-embed{margin:0 -2px 18px}
+.calculator-embed-head{display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.calculator-embed-head h2{margin:0;font-size:1.15rem}
+.calculator-embed-head .back-btn{border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:var(--card);color:var(--brand);font:inherit;font-weight:700}
+.calculator-embed iframe{display:block;width:100%;height:calc(100dvh - 190px);min-height:650px;border:1px solid var(--line);border-radius:17px;background:#faf7f2}
