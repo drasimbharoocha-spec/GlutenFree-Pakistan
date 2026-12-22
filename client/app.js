@@ -222,27 +222,31 @@ function detailView(item) {
   const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
   const photo = item.image_url
     ? `<img class="detail-photo" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
-    : `<div class="detail-photo-placeholder">${esc(t('photoMissing'))}</div>`;
+    : `<div class="detail-photo-placeholder"><span aria-hidden="true">🍫</span><small>${esc(t('photoMissing'))}</small></div>`;
+  const assessments = allAssessed(item);
+  const assessment = assessments[0] || {};
+  const status = assessment.status || 'unverified';
+  const statusLabel = t('status_' + status) || t('rel_' + status);
   const itemWarn = item.withdrawn ? `<div class="banner danger">⛔ ${esc(t('withdrawnOn'))} ${esc(fmtDate(item.withdrawn.at))}: ${bdi(wReason(item.withdrawn))}</div>` : '';
   const med = ['medicine','cosmetic','personal_care'].includes(item.item_type) ? `<div class="banner">💊 ${esc(t('medNote'))}</div>` : '';
   const out = item.outlet ? `<dl class="kv"><dt>${esc(t('outlet'))}</dt><dd>${bdi(item.outlet.business + ' · ' + item.outlet.branch)}</dd><dt>${esc(t('address'))}</dt><dd>${bdi(item.outlet.address)}</dd><dt>${esc(t('sharedEq'))}</dt><dd>${item.outlet.shared_equipment === true ? esc(t('yes')) : item.outlet.shared_equipment === false ? esc(t('no')) : esc(t('unknown'))}</dd></dl>` : '';
   const pack = meta.pack || item.variants?.[0]?.pack_size || '';
-  const facts = `<dl class="kv">${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
+  const facts = `<dl class="kv"><dt>${esc(t('category'))}</dt><dd>${esc(nm(state.db.categories[item.category] || {name_en:item.category || t('notRecorded')}))}</dd>${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
   const form = item.variants?.[0]?.formulation || item.formulation || {};
   const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
   const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
   const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
-  const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => {
-    const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u;
-    return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;
-  }).join('')}</ul>` : '';
-  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>${photo}
-    <h2>${esc(nm(item))}</h2><p class="muted">${esc(t('type_' + item.item_type))}${brand ? ' · ' + esc(state.lang === 'ur' ? brand.name_ur || brand.name : brand.name) : ''}</p>
-    ${itemWarn}${med}${out}${facts}${labelInfo}${allAssessed(item).map(a => targetBlock(item, a)).join('')}${note}${sourceMeta}${sourceLinks}
-    <div class="row"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button>
-    <button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button>
-    <button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button>
-    ${(() => { const body = `Item: ${item.name_en}\nID: ${item.id}\nData version: ${state.db.version}\n\nWhat changed or needs checking (ingredients, allergen statement, formulation, pack, country, outlet preparation):\n\nPlease attach a clear photo of the current package or menu/ingredient information.\n`; const m = mailto(`Gluten Free Pakistan — product change report: ${item.name_en}`, body); return m ? `<a class="btn ghost" href="${esc(m)}" style="display:inline-grid;place-items:center;text-decoration:none">${esc(t('reportChange'))}</a>` : ''; })()}</div>`;
+  const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => { const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u; return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`; }).join('')}</ul>` : '';
+  const verdict = status === 'verified_gf' ? '✓ Verified Gluten-Free' : statusLabel;
+  return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
+    <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
+    <section class="detail-safety-card"><span class="detail-safety-icon">${status === 'verified_gf' ? '✓' : 'i'}</span><div><strong>${status === 'verified_gf' ? 'Gluten-Free' : esc(statusLabel)}</strong><p>${esc(assessment.rationale || assessment.summary || meta.note || 'Review the current pack, ingredients and cross-contact information before use.')}</p></div></section>
+    <nav class="detail-tabs" aria-label="Product information"><a href="#detail-facts">Details</a><a href="#detail-ingredients">Ingredients</a><a href="#detail-notes">Notes</a><a href="#detail-sources">Sources</a></nav>
+    ${itemWarn}${med}<section id="detail-facts" class="detail-section">${facts}${out}</section>
+    <section id="detail-ingredients" class="detail-section">${labelInfo}</section>
+    <section id="detail-notes" class="detail-section">${assessments.map(x => targetBlock(item,x)).join('')}${note}${sourceMeta}</section>
+    <section id="detail-sources" class="detail-section">${sourceLinks}</section>
+    <div class="row detail-actions"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button><button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button><button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button></div>`;
 }
 
 function ingGuideCard(ing) {
@@ -311,31 +315,30 @@ function homeView() {
         <span class="welcome-promise"><span aria-hidden="true">✓</span> Safe food · Trusted information · Local choices</span>
       </div>
       <div class="welcome-art" aria-hidden="true">
-        <svg viewBox="0 0 230 190" role="img" aria-label="">
+        <svg viewBox="0 0 250 200" role="img" aria-label="Fresh strawberries and leaves">
           <defs>
-            <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff806d"/><stop offset="1" stop-color="#d83443"/></linearGradient>
-            <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cbd52"/><stop offset="1" stop-color="#24784d"/></linearGradient>
+            <radialGradient id="berrySkin" cx="30%" cy="20%" r="85%"><stop stop-color="#ffb07b"/><stop offset=".42" stop-color="#ed4c50"/><stop offset="1" stop-color="#a81f3e"/></radialGradient>
+            <linearGradient id="leafRich" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6d65c"/><stop offset=".52" stop-color="#4c9b4e"/><stop offset="1" stop-color="#176744"/></linearGradient>
           </defs>
-          <path d="M22 132C47 81 78 94 92 43c26 24 18 55-5 73 42-33 60-24 72-66 24 41 2 81-35 93 41-6 62 12 67 35H32Z" fill="url(#leaf)" opacity=".9"/>
-          <path d="M82 118c-22-15-33-41-15-65 17 8 27 23 24 42 13-25 32-28 46-22-6 24-23 39-47 45" fill="#65a84e"/>
-          <path d="M103 71c10-24 36-34 57-18-5 21-21 34-45 34 23 2 38 15 39 34-28 6-51-12-51-38" fill="#3d9252"/>
-          <path d="M24 139c-2-26 15-48 41-51 12 24 4 47-19 59 28-11 50-1 59 22H36Z" fill="#7aaf4a"/>
-          <path d="M143 107c-13-22-4-49 19-61 18 17 19 40 1 59 23-17 45-11 55 7-17 21-43 23-63 4" fill="#4b9857"/>
-          <path d="M105 139c-2-20 11-38 32-41 11 18 5 36-13 48 22-9 39 0 45 17h-58Z" fill="#a4c65b"/>
-          <path d="M73 99c-23-24-17-52 7-69 22 14 26 38 8 59 21-19 46-16 57 1-17 23-42 28-65 9" fill="#418d4c"/>
-          <g transform="translate(136 124)">
-            <path d="M8 3c13-10 43-5 50 13 9 23-16 52-29 53C15 69-10 34 0 14Z" fill="url(#berry)"/>
-            <path d="M7 8 0-2 13 2 20-8 26 2 39-2 36 9" fill="#418e48"/>
-            <g fill="#ffd98a"><ellipse cx="13" cy="19" rx="1.5" ry="2.4"/><ellipse cx="29" cy="15" rx="1.5" ry="2.4"/><ellipse cx="43" cy="24" rx="1.5" ry="2.4"/><ellipse cx="9" cy="36" rx="1.5" ry="2.4"/><ellipse cx="25" cy="34" rx="1.5" ry="2.4"/><ellipse cx="39" cy="42" rx="1.5" ry="2.4"/><ellipse cx="20" cy="51" rx="1.5" ry="2.4"/></g>
+          <ellipse cx="128" cy="174" rx="100" ry="13" fill="#b8d4a0" opacity=".28"/>
+          <g fill="url(#leafRich)" stroke="#367d48" stroke-width="1.1">
+            <path d="M118 126C71 120 47 83 63 43c35 7 56 32 55 65C126 70 155 43 190 55c-1 40-27 68-68 70 36-5 68 6 82 34-42 16-74 2-86-33Z"/>
+            <path d="M80 143C33 133 19 101 31 72c32 1 51 22 50 53 12-33 40-44 65-31-8 37-32 56-66 52Z" fill="#8cbd4d"/>
+            <path d="M145 117c-6-38 12-65 45-70 17 32 7 61-25 77 32-15 60-5 71 21-34 25-69 16-91-28Z" fill="#368a4d"/>
           </g>
-          <g transform="translate(66 127) scale(.78)">
-            <path d="M8 3c13-10 43-5 50 13 9 23-16 52-29 53C15 69-10 34 0 14Z" fill="url(#berry)"/>
-            <path d="M7 8 0-2 13 2 20-8 26 2 39-2 36 9" fill="#418e48"/>
-            <g fill="#ffd98a"><ellipse cx="13" cy="19" rx="1.5" ry="2.4"/><ellipse cx="29" cy="15" rx="1.5" ry="2.4"/><ellipse cx="43" cy="24" rx="1.5" ry="2.4"/><ellipse cx="9" cy="36" rx="1.5" ry="2.4"/><ellipse cx="25" cy="34" rx="1.5" ry="2.4"/><ellipse cx="39" cy="42" rx="1.5" ry="2.4"/></g>
+          <g transform="translate(117 106) rotate(9)">
+            <path d="M24 5C45-3 69 10 69 34c0 28-27 61-42 61C10 95-13 60-8 35-4 15 7 7 24 5Z" fill="url(#berrySkin)" stroke="#b52d43" stroke-width="1.2"/>
+            <path d="M20 12 8-1 26 4 39-9 43 7 61 3 51 18 35 21Z" fill="#247b48"/>
+            <g fill="#ffe4a0"><ellipse cx="12" cy="30" rx="2" ry="3.1"/><ellipse cx="31" cy="25" rx="2" ry="3.1"/><ellipse cx="50" cy="33" rx="2" ry="3.1"/><ellipse cx="5" cy="49" rx="2" ry="3.1"/><ellipse cx="24" cy="47" rx="2" ry="3.1"/><ellipse cx="44" cy="53" rx="2" ry="3.1"/><ellipse cx="16" cy="68" rx="2" ry="3.1"/><ellipse cx="36" cy="73" rx="2" ry="3.1"/></g>
+            <path d="M7 25c5-11 15-15 22-13" fill="none" stroke="#ffd0a6" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(53 119) scale(.78) rotate(-12)">
+            <path d="M24 5C45-3 69 10 69 34c0 28-27 61-42 61C10 95-13 60-8 35-4 15 7 7 24 5Z" fill="url(#berrySkin)" stroke="#b52d43" stroke-width="1.2"/>
+            <path d="M20 12 8-1 26 4 39-9 43 7 61 3 51 18 35 21Z" fill="#247b48"/>
+            <g fill="#ffe4a0"><ellipse cx="12" cy="30" rx="2" ry="3.1"/><ellipse cx="31" cy="25" rx="2" ry="3.1"/><ellipse cx="50" cy="33" rx="2" ry="3.1"/><ellipse cx="5" cy="49" rx="2" ry="3.1"/><ellipse cx="24" cy="47" rx="2" ry="3.1"/><ellipse cx="44" cy="53" rx="2" ry="3.1"/><ellipse cx="16" cy="68" rx="2" ry="3.1"/></g>
           </g>
         </svg>
-      </div>
-    </section>
+      </div>    </section>
     <div id="home-search-slot"></div>
     <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">Choose what you need</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
@@ -496,6 +499,10 @@ function scanView() {
     return `<div class="card static scan-hit"><div class="row"><strong>${esc(String(ing.canonical_name || '').replace(/_/g, ' '))}</strong><span class="badge ${cls}">${esc(t('rel_' + ing.gluten_relevance))}</span></div><p class="muted">${esc(hit.matches.join(', '))}</p><p>${esc(state.lang === 'ur' && ing.note_ur ? ing.note_ur : (ing.note || ''))}</p></div>`;
   }).join('');
   return `<section class="page-intro"><p class="eyebrow">${esc(t('scanEyebrow'))}</p><h2>${esc(t('sectionScan'))}</h2><p>${esc(t('scanIntro'))}</p></section>
+    <section class="scan-reference-art" aria-label="Barcode scanning illustration">
+      <div class="scan-pack"><div class="scan-pack-brand">Lal’s</div><div class="scan-pack-name">PURE DARK<br>CHOCOLATE</div><div class="scan-pack-barcode"></div><small>Scan the barcode on your pack</small></div>
+      <div class="scan-frame"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
+    </section>
     <section class="card static scan-panel barcode-panel">
       <h3>${esc(t('scanBarcodeTitle'))}</h3><p class="muted">${esc(t('scanBarcodeHelp'))}</p>
       <div class="barcode-camera">
@@ -537,8 +544,17 @@ function renderView() {
   if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
   if (state.tab === 'news') { v.innerHTML = newsView(); return; }
   if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
-  if (['food','outlets','street','meds'].includes(state.tab)) {
-    const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
+  if (['outlets','street'].includes(state.tab)) {
+    const items = sectionItems(state.tab);
+    const cityName = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : 'Karachi';
+    const photoFor = item => item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(nm(item))}" loading="lazy">` : `<div class="outlet-art outlet-art-${item.category === 'street_food' ? 'street' : 'cafe'}" aria-hidden="true"><span>${item.category === 'street_food' ? '🥘' : '🍽️'}</span><small>LOCAL FOOD</small></div>`;
+    v.innerHTML = `<section class="outlet-heading"><p class="eyebrow">GLUTEN-FREE EATING IN PAKISTAN</p><h2>${esc(t(state.tab === 'street' ? 'sectionStreet' : 'sectionOutlets'))}</h2><p>Explore places and menu options. Always confirm ingredients and preparation with the outlet.</p><label class="outlet-city">⌖ <select id="eatCitySel" aria-label="Choose city">${Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('')}</select></label></section>
+      <div class="chips outlet-filters">${categoryChips(state.tab)}</div>
+      <div class="outlet-grid">${items.length ? items.map(item => `<button class="outlet-card" data-open="${esc(item.id)}"><div class="outlet-photo">${photoFor(item)}</div><div class="outlet-copy"><strong>${esc(nm(item))}</strong><span class="outlet-safe-note">Check preparation & cross-contact</span><small>⌖ ${esc(item.outlet?.branch || cityName)}</small></div></button>`).join('') : `<div class="empty">No outlet entries are currently available for this filter. Browse the guides for safer ordering tips.</div>`}</div>`;
+    return;
+  }
+  if (['food','meds'].includes(state.tab)) {
+    const labels = {food:'sectionFood',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
     v.innerHTML = `<h2>${esc(t(labels[state.tab]))}</h2>${categoryChips(state.tab)}${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}`;
     return;
@@ -625,6 +641,7 @@ document.addEventListener('click', async e => {
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
+$('#view').addEventListener('change', e => { if (e.target.id === 'eatCitySel') { state.city = e.target.value; renderView(); savePrefs(); } });
 addEventListener('hashchange', renderView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
 addEventListener('pagehide', () => stopBarcodeScan(false));
@@ -637,6 +654,7 @@ addEventListener('pagehide', () => stopBarcodeScan(false));
   state.db = await kvGet('db');
   if (!state.db) { state.db = await (await fetch('data/bundle.json')).json(); await kvSet('db', state.db); }
   render();
+  setTimeout(() => $('#launch-splash')?.classList.add('splash-hidden'), 1350);
   if ('serviceWorker' in navigator && !state.native) navigator.serviceWorker.register('sw.js').catch(() => {});   // the Android app bundles its own files
   if (navigator.onLine) sync();
 })();
