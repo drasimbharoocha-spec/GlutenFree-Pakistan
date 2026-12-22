@@ -556,6 +556,7 @@ function renderView() {
 function renderChrome() {
   const db = state.db, S = STR[state.lang];
   document.documentElement.lang = state.lang; document.documentElement.dir = S.dir; document.body.dir = S.dir;
+  document.body.dataset.tab = state.tab;
   $('#appName').textContent = t('app');
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
   $('#q').placeholder = t('search'); $('#q').value = state.query;
