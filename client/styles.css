@@ -568,3 +568,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .chip[aria-pressed=true]{background:#176b50;color:white}
   .empty{background:#19251e;border-color:#405447}
 }
+
+/* Home search stays uncluttered; city filter remains available throughout local discovery. */
+body[data-tab="home"] .searchrow{grid-template-columns:minmax(0,1fr)}
+body[data-tab="home"] #citySel{display:none}
