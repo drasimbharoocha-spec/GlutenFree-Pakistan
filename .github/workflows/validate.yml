@@ -25,7 +25,7 @@ jobs:
           python tests/test_android_project.py
       - name: Core tests and JavaScript syntax
         run: |
-          node --test tests/core.test.mjs
+          node --test tests/core.test.mjs tests/substitutions.test.mjs
           node --input-type=module --check < client/app.js
           node --input-type=module --check < client/core.js
       - name: Build public informational catalogue
