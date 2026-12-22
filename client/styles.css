@@ -352,3 +352,11 @@ footer p{font-size:.8rem;line-height:1.55}
 .health-disclaimer{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:.75rem;line-height:1.5}
 @media(max-width:420px){.health-topic-grid,.health-links{grid-template-columns:1fr}.health-hub-head{padding:18px}.health-hub-head h2{font-size:1.35rem}}
 @media(prefers-color-scheme:dark){.health-alert{background:#352d1b;border-color:#66532b;color:#f4dfaa}.health-alert p{color:#e9d9b7}}
+
+
+.booklet-source{border:1px solid var(--line);border-radius:15px;padding:14px;background:var(--surface)}
+.booklet-source h3{font-family:inherit}
+.booklet-source>p,.booklet-source .guide-body p{font-size:.86rem;line-height:1.85}
+.booklet-source .guide-accordion{margin-top:10px}
+.booklet-source .guide-body{text-align:right;line-height:1.9}
+.booklet-source .guide-body a{display:inline-block;margin:5px 0;color:var(--brand);font-weight:700}
