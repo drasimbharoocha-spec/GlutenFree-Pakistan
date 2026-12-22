@@ -360,3 +360,68 @@ footer p{font-size:.8rem;line-height:1.55}
 .booklet-source .guide-accordion{margin-top:10px}
 .booklet-source .guide-body{text-align:right;line-height:1.9}
 .booklet-source .guide-body a{display:inline-block;margin:5px 0;color:var(--brand);font-weight:700}
+
+
+/* Gluten Free Pakistan — calm premium visual system */
+:root{
+ color-scheme:light;
+ --bg:#f7f5ef;--card:#fffefa;--surface:#f1f3eb;--ink:#24352d;--muted:#68776e;
+ --line:#e5e7dd;--brand:#17634b;--brand-ink:#fff;--verified:#176b4e;--verified-bg:#e6f2e9;
+ --considered:#3d7180;--considered-bg:#e8f1f3;--conditional:#94651d;--conditional-bg:#fff3dc;
+ --contains:#a6423a;--contains-bg:#fae9e5;--unverified:#66716b;--unverified-bg:#eef0eb;
+ --warn-bg:#fff3dc;--radius:20px;--shadow:0 7px 24px rgba(43,61,48,.055);
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:light}}
+html{background:var(--bg);scroll-behavior:smooth}
+body{max-width:760px;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) clamp(15px,4vw,25px) calc(100px + env(safe-area-inset-bottom));font-size:15.5px;line-height:1.58}
+h1,h2,h3{color:var(--ink);letter-spacing:-.025em}
+h1{font-size:1.12rem;font-weight:760}h2{font-size:1.32rem;font-weight:760;line-height:1.28;margin:.35rem 0 .7rem}h3{font-size:1rem;font-weight:720}
+p{line-height:1.58}.muted{color:var(--muted)}
+.top{position:sticky;top:0;z-index:20;margin-inline:-2px;padding:11px 2px 12px;background:rgba(247,245,239,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(221,226,216,.65)}
+.brand{gap:11px}.logo{width:43px;height:43px;flex:0 0 43px;border-radius:15px;background:linear-gradient(145deg,#1b7657,#104a39);color:#fff;box-shadow:0 5px 12px rgba(23,99,75,.16)}
+.brand-home h1{font-size:1.05rem}.brand-home p{font-size:.76rem;color:var(--muted)}
+.pill{min-height:40px;background:var(--card);border-color:var(--line);border-radius:999px;font-size:.83rem}
+.searchrow{margin:13px 0 10px;gap:9px}
+input[type=search],input[type=text],select{background:var(--card);border:1px solid var(--line);border-radius:15px;min-height:47px;box-shadow:0 2px 8px rgba(43,61,48,.025);font-size:.9rem}
+input:focus,select:focus{border-color:#8fb5a0;outline:3px solid rgba(23,99,75,.1)}
+/* Persistent, quiet bottom navigation */
+.tabs{position:fixed;z-index:40;inset:auto 0 0;margin:0;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible;background:rgba(255,254,250,.96);border-top:1px solid #e6e7df;box-shadow:0 -7px 24px rgba(35,52,42,.07);backdrop-filter:blur(18px)}
+.tab{min-width:0;min-height:51px;padding:5px 2px;border-radius:14px;color:#718077;font-size:.72rem;font-weight:680;white-space:normal}
+.tab[aria-selected=true]{background:#e8f1e9;color:var(--brand)}
+.card,.news-card,.source-card,.more-card,.learn-card{background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 12px rgba(43,61,48,.035)}
+.card{padding:15px;margin:9px 0}.card:hover{border-color:#cbd9ce}
+.card.static{cursor:default}
+.badge{border:0;font-size:.75rem;font-weight:750;padding:5px 10px}
+.banner{border-radius:15px;padding:12px 14px;background:#fff3dc;border-color:#efdfb8;color:#72531e}
+.banner.danger{background:#fae9e5;color:#963d35;border-color:#f0d0ca}
+.hero{min-height:190px;padding:22px 20px;border-radius:25px;background:linear-gradient(135deg,#edf3e9 0%,#fffdf6 78%);border:1px solid #e3e9dc;box-shadow:var(--shadow)}
+.hero h2{font-size:clamp(1.45rem,4.5vw,1.95rem);line-height:1.16;max-width:22ch}
+.hero .eyebrow,.eyebrow{color:var(--brand);letter-spacing:.09em;font-size:.68rem}
+.hero-art-food{border:1px solid #e7e9df;background:#fffefa;box-shadow:0 12px 25px rgba(43,61,48,.09)}
+.hero-art-stamp{background:#1c6b50}
+.home-stat{background:var(--card);border-color:var(--line);border-radius:16px;box-shadow:none}
+.home-stat strong{color:var(--brand)}
+.quick-card,.category-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px rgba(43,61,48,.035)}
+.quick-card{min-height:92px}.quick-icon{background:#edf3e9;color:var(--brand);border-radius:13px}
+.quick-card strong{font-size:.88rem}.quick-card .quick-description{font-size:.71rem}
+.category-visual{background:#f1f3eb;border-radius:13px}
+.section-heading{margin-top:21px}.section-heading h2,.home-section-heading h2{font-size:1.05rem}
+.product-thumb,.image-placeholder{border:1px solid #e8e8df;border-radius:15px;background:#f6f5ef}
+.detail-photo{border:1px solid var(--line);border-radius:19px;background:#fffefa}
+button.btn{min-height:47px;border-radius:14px;background:linear-gradient(135deg,#1d7657,#15543f);box-shadow:0 4px 10px rgba(23,99,75,.12);font-weight:720}
+button.btn.ghost{background:var(--card);box-shadow:none}
+.chip{border-color:var(--line);background:var(--card);border-radius:999px;font-size:.82rem}
+.chip[aria-pressed=true]{background:#e7f1e9;color:var(--brand);border-color:#d2e3d6}
+.more-card,.learn-card{min-height:124px;padding:16px}
+.more-card strong,.learn-card strong{color:var(--brand)}
+.news-card{padding:16px}.news-kind,.source-region{background:#e9f1e9;color:#35634b}
+.health-hub-head{background:linear-gradient(135deg,#174d3c,#267458);border-radius:22px;padding:22px}
+.health-topic-grid article,.health-test,.health-directory-card{background:var(--card);border-color:var(--line);border-radius:17px}
+.health-alert{border-radius:16px}
+.barcode-camera{border-radius:19px}
+.overlay .sheet{border-radius:22px;box-shadow:0 18px 60px rgba(0,0,0,.2)}
+.empty{border:1px dashed #d9dfd6;border-radius:18px;background:#fbfaf6}
+footer{padding-bottom:12px}
+@media(min-width:760px){body{margin-inline:auto}.tabs{left:50%;right:auto;width:min(760px,100%);transform:translateX(-50%);border-radius:20px 20px 0 0}}
+@media(max-width:390px){body{padding-inline:12px}.hero{grid-template-columns:minmax(0,1fr) 82px}.tab{font-size:.67rem}.quick-card{min-height:88px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
