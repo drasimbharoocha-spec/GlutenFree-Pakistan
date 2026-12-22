@@ -6,17 +6,17 @@
   <title>Gluten-Free Substitution Calculator — Pakistani &amp; Baking Kitchen</title>
   <style>
     :root {
-      --bg: #faf7f2;
-      --surface: #ffffff;
-      --surface-alt: #f3ede2;
-      --border: #e3d8c8;
-      --text: #1f2421;
-      --muted: #5c635e;
-      --primary: #1f4e3d;
-      --primary-dark: #15372b;
-      --primary-soft: #e7f1ed;
-      --accent: #c45d3b;
-      --accent-soft: #fbeee9;
+      --bg: #f7f6f0;
+      --surface: #fffefa;
+      --surface-alt: #eaf1e9;
+      --border: #e3e6dd;
+      --text: #1d3027;
+      --muted: #68766e;
+      --primary: #17634b;
+      --primary-dark: #104b39;
+      --primary-soft: #eaf1e9;
+      --accent: #a77a32;
+      --accent-soft: #f6f0df;
       --warn-bg: #fff8e6;
       --warn-border: #e6c670;
       --warn-text: #704e00;
@@ -25,8 +25,8 @@
       --err-text: #8b1e1e;
       --ok-bg: #e9f6ee;
       --ok-text: #175c35;
-      --radius: 14px;
-      --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(28, 52, 39, 0.045);
     }
 
     * { box-sizing: border-box; }
@@ -44,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 247, 242, 0.96);
+      background: rgba(247, 246, 240, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -438,7 +438,18 @@
       body { background: #fff; padding: 0; }
       .card { box-shadow: none; border: 1px solid #ccc; }
     }
-  </style>
+  
+    /* Shared Gluten Free Pakistan visual language */
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .topbar { border-bottom-color: var(--border); }
+    .card, .tray-card, .blend-part, .readout-box, .test-row { border-radius: 15px; }
+    .tabs { border-radius: 13px; }
+    .tab-btn { border-radius: 10px; }
+    .eyebrow { color: var(--primary); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid rgba(23,99,75,.2); outline-offset: 2px; }
+    @media (max-width: 420px) { .container { padding: 12px; gap: 12px; } .card { padding: 14px; } }
+</style>
 </head>
 <body>
   <header class="topbar">
