@@ -522,18 +522,19 @@ function renderView() {
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
   if (state.query.trim()) { v.innerHTML = `<section class="page-intro search-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p>${esc(state.query)}</p></section>${resultsList(search(db, state.query, { cityId: state.city || null }))}`; return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); return; }
-  if (state.tab === 'calculator') { v.innerHTML = '<section class="page-intro calculator-intro"><p class="eyebrow">Kitchen tools</p><h2>GF Kitchen Converter</h2><p>Convert ingredients and save a scaled recipe.</p></section><iframe title="GF Kitchen Converter" src="calculator.html" class="calculator-frame"></iframe>'; return; }
+  if (state.tab === 'calculator') { v.innerHTML = '<section class="visual-feature converter-feature"><img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=1000&auto=format&fit=crop&q=82" alt="Rice flour and baking ingredients"><div><p class="eyebrow">KITCHEN TOOLS</p><h2>GF Kitchen Converter</h2><p>Replace gluten ingredients, convert measures and scale recipes.</p></div></section><iframe title="GF Kitchen Converter" src="calculator.html" class="calculator-frame"></iframe>'; return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
-  if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
+  if (state.tab === 'learn') { v.innerHTML = '<section class="visual-feature learn-feature"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&auto=format&fit=crop&q=82" alt="Freshly baked bread"><div><p class="eyebrow">LEARNING CENTRE</p><h2>Learn, cook and stay informed</h2><p>Guides, food safety, recipes and community support.</p></div></section>' + learnView(); return; }
   if (state.tab === 'news') { v.innerHTML = newsView(); return; }
   if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
   if (['food','outlets','street','meds'].includes(state.tab)) {
     const labels = {food:'sectionFood',outlets:'sectionOutlets',street:'sectionStreet',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
-    v.innerHTML = `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="catalogue-list">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
+    const featureImage = state.tab === 'outlets' || state.tab === 'street' ? '<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&auto=format&fit=crop&q=82" alt="Prepared fresh meal"><div><p class="eyebrow">EAT OUT WITH CARE</p><h2>Eat Out &amp; Street Food</h2><p>Explore local options and ask about ingredients and cross-contact.</p></div>' : '';
+    v.innerHTML = (featureImage ? '<section class="visual-feature eat-feature">' + featureImage + '</section>' : '') + `<section class="page-intro catalogue-intro"><p class="eyebrow">${esc(t('app'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${items.length} ${esc(t('itemsFound'))}</p></section>${categoryChips(state.tab)}<div class="catalogue-list">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
     return;
   }
   v.innerHTML = homeView();
