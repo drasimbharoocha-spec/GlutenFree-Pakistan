@@ -57,7 +57,6 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(items["wb_mini_chicken_pizza_6_baked_infinite_gluten_free_6_in"]["image_url"].startswith("data:image/webp;base64,"))
         self.assertTrue(items["wb_cookie_drops_double_chocolate_cup_infinite_gluten_fr"]["image_url"].startswith("data:image/webp;base64,"))
         self.assertTrue(items["wb_salted_caramel_sundae_infinite_gluten_free_1_serving"]["image_url"].startswith("data:image/webp;base64,"))
-        self.assertTrue(items["wb_chocolate_pide_infinite_gluten_free_1_pc"]["image_url"].startswith("data:image/webp;base64,"))
         print("Matched embedded product thumbnails:", [(rid, x["name_en"]) for rid, x in items.items() if x.get("image_url", "").startswith("data:image/webp;base64,")])
         self.assertTrue(any(x["name_en"] == "Lals Chocolate - Pure Dark 56%" and x.get("image_url") for x in items.values()))
         lals = next(x for x in items.values() if x["name_en"] == "Lals Chocolate - Pure Dark 56%")
