@@ -55,6 +55,14 @@ def brand_logo_for(label):
         (("getz pharma",), "https://i.brecorder.com/primary/2021/11/619d733c3062f.jpg"),
         (("searle",), "https://cshpharmagroup.com/wp-content/uploads/2025/07/Searle-Round-Logo.png"),
         (("haleon",), "https://www.pharmacy.biz/media-library/image.png?coordinates=133%2C0%2C133%2C0&height=1500&id=54516152&width=2000"),
+
+        (("dipitt",), "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f06145169927067.6454f076f1e18.jpg"),
+        (("reload",), "https://cdn.shopify.com/s/files/1/0624/0799/9587/files/Reload_Snacks_-_Multi.png?v=1740767274"),
+        (("jazaa",), "https://www.buymadeinpakistan.com/laravel_project/public/storage/item/gallery/gallary-2024-07-12-6690c2208ca06.jpg"),
+        (("deens", "deen's"), "https://www.dsmonline.pk/media/catalog/product/cache/e626209f6586797a49e0d0a395e17e33/i/m/image_2023-04-19_142821026.png"),
+        (("best day",), "https://img.drz.lazcdn.com/static/pk/p/fb84efb0f1cd7cd232e7c6bdabc86ca5.png_720x720q80.png"),
+        (("italiano",), "https://www.kkmart.pk/cdn/shop/files/4000310.png?v=1722594459&width=460"),
+        (("bake parlor", "bakeparlor"), "https://static.wixstatic.com/media/caf46b_ffd97d2473354a949462c5a028feba8f~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/caf46b_ffd97d2473354a949462c5a028feba8f~mv2.jpg"),
     ]
     for names, url in known:
         if any(norm(name) in key for name in names):
