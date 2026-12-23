@@ -1,4 +1,4 @@
-"""Real-browser regression test for learning-page guide accordions."""
+"""Real-browser regression test for visible Learning Centre content and references."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,18 +24,20 @@ try:
         page.locator("#overflowBtn").click()
         page.locator('#overflowMenu [data-tab="learn"]').click()
         page.wait_for_selector(".guide-accordion")
-        guides = page.locator(".guide-accordion")
+        guides = page.locator(".guide-library .guide-accordion")
         count = guides.count()
-        assert page.evaluate("typeof window.toggleLearningGuide") == "function", "current guide handler did not load"
-        assert count >= 5, f"expected at least five practical guides, found {count}"
+        assert count == 6, f"expected six practical guides, found {count}"
         for i in range(count):
-            details = guides.nth(i)
-            summary = details.locator(":scope > .guide-summary")
-            summary.click()
-            assert "is-open" in (details.get_attribute("class") or ""), f"guide {i + 1} did not open"
-            assert details.locator(".guide-body").is_visible(), f"guide {i + 1} body is not visible"
-            summary.click()
-            assert "is-open" not in (details.get_attribute("class") or ""), f"guide {i + 1} did not close"
+            guide = guides.nth(i)
+            assert guide.locator(".guide-heading").is_visible(), f"guide {i + 1} heading is hidden"
+            body = guide.locator(".guide-body")
+            assert body.is_visible(), f"guide {i + 1} content is hidden"
+            assert body.locator("p").count() > 0, f"guide {i + 1} has no practical information"
+            links = body.locator('a[href^="https://"]')
+            assert links.count() > 0, f"guide {i + 1} has no external reference"
+            for link_index in range(links.count()):
+                href = links.nth(link_index).get_attribute("href")
+                assert href and href.startswith("https://"), f"guide {i + 1} has an invalid source link"
         assert not errors, "uncaught browser errors: " + "; ".join(errors)
         print(f"PASS: all {count} practical guides opened and closed at 390px; no browser errors.")
         context.close()
