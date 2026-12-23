@@ -548,5 +548,35 @@
     "image_url": "https://www.mycart.pk/media/catalog/product/cache/1/thumbnail/800x/17f82f742ffe127f42dca9de82fb58b1/0/7/0705632490181.png",
     "source_url": "https://www.mycart.pk/misc/eid-mubarak-meaty-eid-festival/eid-essentials/afghani-seekh-kabab.html",
     "note": "Exact Malka Afghani Seekh Kabab Masala 50g retail pack photo; front label visibly carries the gluten-free mark. Workbook entry lists 50g/100g variants; photo represents the 50g pack."
+  },
+  "wb_syed_diet_biscuits_almond_peanut_crunch_syed_flour_mills_syed_diet_products_not_listed": {
+    "image_url": "https://syeddietproducts.pk/wp-content/uploads/2020/03/SDP-Biscuits-1-300x300.jpg",
+    "source_url": "https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-biscuits/",
+    "note": "Exact official front-of-pack image for Syed Diet Almond & Peanut Crunch Biscuits; manufacturer confirms 250g pack."
+  },
+  "wb_syed_diet_choco_cake_syed_flour_mills_syed_diet_products_300g": {
+    "image_url": "https://syeddietproducts.pk/wp-content/uploads/2022/03/SDP-Choco-Cake-1-600x600.jpg",
+    "source_url": "https://syeddietproducts.pk/shop/gluten-free-products/choco-cake/",
+    "note": "Exact official front-of-pack image for Syed Diet Choco Cake, 300g (six 50g slices)."
+  },
+  "wb_brownie_syed_diet_products_syed_flour_mills_250g": {
+    "image_url": "https://syeddietproducts.pk/wp-content/uploads/2021/03/Syed-Diet-Brownie.jpg",
+    "source_url": "https://syeddietproducts.pk/shop/gluten-free-products/brownie/",
+    "note": "Exact official front-of-pack image for Syed Diet Brownie, 250g (six pieces)."
+  },
+  "wb_syed_diet_gold_flour_rice_corn_chickpea_syed_flour_mills_syed_diet_products_1kg": {
+    "image_url": "https://www.shopaholic.pk/cdn/shop/files/1082642-1.jpg?v=1744243478",
+    "source_url": "https://www.shopaholic.pk/products/syed-flour-mills-diet-gold-atta-wheat-gluten-free-1-kg",
+    "note": "Exact Syed Diet Gold Flour 1kg front-of-pack image; ingredients shown on pack include rice, corn and split chickpeas."
+  },
+  "wb_gold_flour_blend_rice_corn_split_chickpeas_syed_diet_products_syed_flour_mills_1kg": {
+    "image_url": "https://www.shopaholic.pk/cdn/shop/files/1082642-1.jpg?v=1744243478",
+    "source_url": "https://www.shopaholic.pk/products/syed-flour-mills-diet-gold-atta-wheat-gluten-free-1-kg",
+    "note": "Exact pack image for the same 1kg Gold Flour blend; this generic brochure entry is being deduplicated against the named manufacturer product."
+  },
+  "wb_platinum_flour_blend_white_rice_quinoa_sorghum_syed_diet_products_syed_flour_mills_1kg": {
+    "image_url": "https://www.shopaholic.pk/cdn/shop/files/1121195-1.jpg?v=1744246874",
+    "source_url": "https://www.shopaholic.pk/products/syed-flour-mills-diet-platinum-atta-wheat-gluten-free-1-kg",
+    "note": "Exact Syed Diet Platinum Atta 1kg front-of-pack image; manufacturer confirms rice, quinoa and sorghum blend."
   }
 }
