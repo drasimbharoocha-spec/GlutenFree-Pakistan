@@ -1493,6 +1493,13 @@
 
  // Additional everyday Urdu labels used by the live ingredient, dish and tray controls.
  Object.assign(words, {
+  'Brownies, Cakes & Cookies':'براؤنیز، کیک اور کوکیز',
+  'Low-Carb Structure Blend':'کم کاربوہائیڈریٹ بیکنگ آمیزہ',
+  'Moist':'نرم و نم',
+  'Recipe Tray (':'ترکیبوں کی فہرست (',
+  'Calculator':'کیلکولیٹر',
+  'Reference & Tests':'حوالہ اور جانچ',
+  'Step 1':'مرحلہ ۱','Step 2':'مرحلہ ۲','Step 3':'مرحلہ ۳',
   'Chakki Atta':'چکی کا آٹا','Maida':'میدہ','Sooji':'سوجی','Breadcrumbs':'ڈبل روٹی کا چورا',
   'Thickener':'گاڑھا کرنے والا جزو','Soy Sauce':'سویا ساس','Seviyan':'سویاں','Oats':'جئی',
   'Barley / Daliya':'جو / دلیہ','Pasta':'پاستا','Besan':'بیسن','Rice Flour':'چاول کا آٹا',
@@ -1525,6 +1532,9 @@
   if (!node || node.nodeType !== Node.TEXT_NODE) return;
   const raw=node.nodeValue, key=raw.trim();
   if (words[key]) { node.nodeValue=raw.replace(key,words[key]); return; }
+  if (node.parentElement?.id === 'tray-count' && /^\\d+$/.test(key)) {
+   node.nodeValue=key.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]); return;
+  }
   const tray=key.match(/^Recipe Tray\s*\((\d+)\)$/);
   if (tray) {
    const digits=String(tray[1]).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
