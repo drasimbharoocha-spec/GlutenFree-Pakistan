@@ -1084,3 +1084,9 @@ button.btn:disabled{opacity:.55;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Navigation refinement: compact top rail and overflow menu; no fixed bottom navigation. */
+.header-actions{display:flex;align-items:center;gap:8px}.overflow-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--brand);font-size:1.65rem;line-height:1;cursor:pointer}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:6px;padding:7px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:74px}
+.overflow-menu{position:fixed;z-index:80;top:64px;inset-inline-end:12px;width:min(260px,calc(100vw - 24px));padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 12px 34px #10291d2b;display:grid;gap:3px}.overflow-menu[hidden]{display:none}.overflow-menu button{border:0;background:transparent;color:var(--ink);text-align:start;padding:12px;border-radius:10px;font:inherit}.overflow-menu button:focus-visible,.overflow-menu button:hover{background:var(--verified-bg)}
+[dir=rtl] .tabs{direction:rtl}.calculator-embed iframe{width:100%;min-height:calc(100dvh - 180px)}
