@@ -70,7 +70,10 @@ def build_catalogue_records(brands):
     brochure_duplicates = {
         "biscuits", "bread", "cake rusk", "choco creamer", "choco lava balls",
         "coffo biscuits", "lemon creamer", "strawberry creamer",
-        "namak paray", "shakar paray", "bread crumbs"
+        "namak paray", "shakar paray", "bread crumbs",
+        "gold flour blend (rice, corn, split chickpeas)",
+        "platinum flour blend (white rice, quinoa, sorghum)",
+        "silk flour (sorghum)", "salanty", "chutney"
     }
     for r, is_workbook in merged:
         name = r.get("name")
