@@ -141,6 +141,9 @@ def build_catalogue_records(brands):
         image = photo.get("image_url") or r.get("image_url")
         if isinstance(image, str) and image.startswith("https://"):
             item["image_url"] = image
+        product_url = photo.get("product_url") or photo.get("source_url")
+        if isinstance(product_url, str) and product_url.startswith("https://"):
+            item["product_url"] = product_url
         if r.get("cities"):
             item["cities"] = r["cities"]
         outlet = r.get("outlet")
