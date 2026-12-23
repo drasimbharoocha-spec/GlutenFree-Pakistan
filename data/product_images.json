@@ -920,9 +920,9 @@
     "note": "Official Belco Bridal Shower Sugar-Free Bar photo from the manufacturer's Chocolate Bar collection."
   },
   "cand_940d16a47d8c": {
-    "image_url": "https://nazarjanssupermarket.com/cdn/shop/files/GHIZA_GLUTEN_FREE_BESAN_1KG.png?v=1760353139",
-    "source_url": "https://nazarjanssupermarket.com/products/ghiza-gluten-free-besan-1kg",
-    "note": "Exact Ghiza Gluten Free Besan 1kg pack photo; front label explicitly says GLUTEN FREE."
+    "image_url": "https://snapcart.pk/cdn/shop/files/8961103503138.gif?v=1779649991&width=1000",
+    "source_url": "https://snapcart.pk/products/ghiza-gluten-free-multigrain-atta-1kg",
+    "note": "Exact front pack photo for Ghiza Gluten Free Multigrain Atta 1kg."
   },
   "wb_ghiza_multigrain_atta_gluten_free_1kg": {
     "image_url": "https://snapcart.pk/cdn/shop/files/8961103503138.gif?v=1779649991&width=1000",
@@ -938,5 +938,10 @@
     "image_url": "https://static.wixstatic.com/media/caf46b_b2ba4e4e4c80455294ff29914baff651~mv2.jpg/v1/fill/w_1024%2Ch_1024%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/caf46b_b2ba4e4e4c80455294ff29914baff651~mv2.jpg",
     "source_url": "https://www.bakeparlorflours.com/product-page/besan-500g",
     "note": "Exact Bake Parlor Besan 500g pack photo; product listing confirmed by manufacturer."
+  },
+  "cand_ghiza_gluten_free_besan_1kg": {
+    "image_url": "https://nazarjanssupermarket.com/cdn/shop/files/GHIZA_GLUTEN_FREE_BESAN_1KG.png?v=1760353139",
+    "source_url": "https://nazarjanssupermarket.com/products/ghiza-gluten-free-besan-1kg",
+    "note": "Exact Ghiza Gluten Free Besan 1kg pack photo; front label explicitly says GLUTEN FREE."
   }
 }
