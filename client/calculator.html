@@ -1511,17 +1511,42 @@
   'Hearty':'غذائیت بھرا','Al Dente':'ہلکا سخت، درست پکا ہوا'
  });
 
- const replaceText = root => {
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(n=>{const raw=n.nodeValue; const key=raw.trim(); if(words[key]) n.nodeValue=raw.replace(key,words[key]); else { const tray=key.match(/^Recipe Tray\\s*\\((\\d+)\\)$/); if(tray) n.nodeValue=raw.replace(key,'ترکیبوں کی فہرست ('+String(tray[1]).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])+')'); }});
-  root.querySelectorAll('input[placeholder],button,option,[aria-label],title').forEach(el=>{
-    for(const attr of ['placeholder','aria-label','title']) if(el.hasAttribute(attr)&&words[el.getAttribute(attr)]) el.setAttribute(attr,words[el.getAttribute(attr)]);
-    if(el.tagName==='OPTION'&&words[el.textContent.trim()]) el.textContent=words[el.textContent.trim()];
+ const translateTextNode = node => {
+  if (!node || node.nodeType !== Node.TEXT_NODE) return;
+  const raw=node.nodeValue, key=raw.trim();
+  if (words[key]) { node.nodeValue=raw.replace(key,words[key]); return; }
+  const tray=key.match(/^Recipe Tray\s*\((\d+)\)$/);
+  if (tray) {
+   const digits=String(tray[1]).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+   node.nodeValue=raw.replace(key,'ترکیبوں کی فہرست ('+digits+')');
+  }
+ };
+ const translateElement = root => {
+  if (!root || root.nodeType!==Node.ELEMENT_NODE) return;
+  const elements=[root,...root.querySelectorAll('input[placeholder],button,option,[aria-label],title')];
+  elements.forEach(el=>{
+   for(const attr of ['placeholder','aria-label','title']) {
+    if(el.hasAttribute(attr)){const value=el.getAttribute(attr);if(words[value])el.setAttribute(attr,words[value]);}
+   }
+   if(el.tagName==='OPTION')translateTextNode(el.firstChild);
   });
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(translateTextNode);
  };
  document.documentElement.lang='ur';document.documentElement.dir='rtl';document.body.dir='rtl';
- replaceText(document.body);
- new MutationObserver(records=>records.forEach(r=>{r.addedNodes.forEach(n=>{if(n.nodeType===1)replaceText(n);else if(n.nodeType===3){const k=n.nodeValue.trim();if(words[k])n.nodeValue=n.nodeValue.replace(k,words[k]);}})})).observe(document.body,{childList:true,subtree:true});
+ translateElement(document.body);
+ new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==='characterData')translateTextNode(record.target);
+  else if(record.type==='attributes'){
+   const el=record.target,attr=record.attributeName;
+   if(attr&&el.hasAttribute(attr)){const value=el.getAttribute(attr);if(words[value])el.setAttribute(attr,words[value]);}
+  } else record.addedNodes.forEach(node=>{
+   if(node.nodeType===Node.ELEMENT_NODE)translateElement(node);
+   else if(node.nodeType===Node.TEXT_NODE)translateTextNode(node);
+  });
+ })).observe(document.body,{childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title'],subtree:true});
+
 })();
 </script>
 </body>
