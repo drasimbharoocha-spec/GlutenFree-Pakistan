@@ -833,5 +833,20 @@
     "image_url": "https://cdn.mafrservices.com/sys-master-root/h7e/h5b/9839476834334/164263_main.jpg?im=Resize%3D376",
     "source_url": "https://www.carrefour.pk/mafpak/en/tablet-chocolates/cadbury-dairy-milk-90gm/p/164263",
     "note": "Representative Cadbury Dairy Milk 90g pack photo from Carrefour Pakistan; catalogue entry covers 35g–212g variants."
+  },
+  "cand_09917da0b614": {
+    "image_url": "https://tayyib.pk/cdn/shop/files/date-nut-cookie-1108682.jpg?v=1785696847&width=480",
+    "source_url": "https://tayyib.pk/products/date-nut-cookie",
+    "note": "Exact Date Nut Cookie product image from Tayyib Store; listed as Infinite Gluten Free."
+  },
+  "cand_efa30b85f961": {
+    "image_url": "https://tayyib.pk/cdn/shop/files/vanilla-cake-mix-300g-1988506.jpg?v=1785696847&width=480",
+    "source_url": "https://tayyib.pk/collections/food-cupboard/products/vanilla-cake-mix-300g",
+    "note": "Exact Vanilla Cake Mix 300g product image from Tayyib Store; listed as Infinite Gluten Free."
+  },
+  "cand_dba650eea7d4": {
+    "image_url": "https://tayyib.pk/cdn/shop/files/brooki-hazelnut-chocolate-chip-6337367.jpg?v=1785696847&width=480",
+    "source_url": "https://tayyib.pk/collections/food-cupboard/products/brooki-hazelnut-chocolate-chip",
+    "note": "Retailer product image for Infinite Gluten Free Brooki Hazelnut Chocolate Chip; verify exact flavour/variant before treating as pack-specific."
   }
 }
