@@ -251,6 +251,7 @@ function detailView(item) {
   const facts = `<dl class="kv"><dt>${esc(t('category'))}</dt><dd>${esc(nm(state.db.categories[item.category] || {name_en:item.category || t('notRecorded')}))}</dd>${pack ? `<dt>${esc(t('pack'))}</dt><dd>${bdi(pack)}</dd>` : ''}<dt>${esc(t('manufacturer'))}</dt><dd>${esc(brand?.name || t('notRecorded'))}</dd><dt>${esc(t('madeIn'))}</dt><dd>${esc(item.variants?.[0]?.manufacturing_country ? country(item.variants[0].manufacturing_country) : t('notRecorded'))}</dd><dt>${esc(t('market'))}</dt><dd>${esc(item.variants?.[0]?.market_country ? country(item.variants[0].market_country) : t('notRecorded'))}</dd><dt>${esc(t('barcode'))}</dt><dd dir="ltr">${esc(item.variants?.[0]?.barcode || t('notRecorded'))}</dd></dl>`;
   const form = item.variants?.[0]?.formulation || item.formulation || {};
   const labelInfo = `<h3>${esc(t('labelDetails'))}</h3><dl class="kv"><dt>${esc(t('ingredients'))}</dt><dd>${esc(form.ingredients_text || t('notRecorded'))}</dd><dt>${esc(t('allergens'))}</dt><dd>${esc(form.allergen_text || t('notRecorded'))}</dd><dt>${esc(t('claim'))}</dt><dd>${esc(form.manufacturer_claim || t('notRecorded'))}</dd><dt>${esc(t('crossContact'))}</dt><dd>${esc(form.cross_contact || t('notRecorded'))}</dd></dl>`;
+  const description = item.description ? `<p>${esc(item.description)}</p>` : '';
   const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
   const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
   const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => { const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u; return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`; }).join('')}</ul>` : '';
@@ -266,7 +267,7 @@ function detailView(item) {
     <nav class="detail-tabs" aria-label="Product information"><a href="#detail-facts">Details</a><a href="#detail-ingredients">Ingredients</a><a href="#detail-notes">Notes</a><a href="#detail-sources">Sources</a></nav>
     ${itemWarn}${med}<section id="detail-facts" class="detail-section">${facts}${out}</section>
     <section id="detail-ingredients" class="detail-section">${labelInfo}</section>
-    <section id="detail-notes" class="detail-section">${assessments.map(x => targetBlock(item,x)).join('')}${note}${sourceMeta}</section>
+    <section id="detail-notes" class="detail-section">${assessments.map(x => targetBlock(item,x)).join('')}${description}${note}${sourceMeta}</section>
     <section id="detail-sources" class="detail-section">${sourceLinks}${retailerSection}</section>
     <div class="row detail-actions"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button><button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button><button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button></div>`;
 }
