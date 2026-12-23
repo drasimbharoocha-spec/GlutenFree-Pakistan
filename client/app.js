@@ -309,10 +309,10 @@ function homeView() {
   ];
   return `<section class="welcome-panel">
       <div class="welcome-copy">
-        <p class="eyebrow">GLUTEN FREE PAKISTAN</p>
+        <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
         <h2>Assalamu Alaikum</h2>
         <p>${esc(t('homeDesc'))}</p>
-        <span class="welcome-promise"><span aria-hidden="true">✓</span> Safe food · Trusted information · Local choices</span>
+        <span class="welcome-promise"><span aria-hidden="true">✓</span> ${esc(t('welcomePromise'))}</span>
       </div>
       <div class="welcome-art" aria-hidden="true">
         <svg viewBox="0 0 250 200" role="img" aria-label="Fresh strawberries and leaves">
@@ -340,11 +340,11 @@ function homeView() {
         </svg>
       </div>    </section>
     <div id="home-search-slot"></div>
-    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">Choose what you need</span></div>
+    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('chooseNeed'))}</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
     <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
     ${lals ? `<section class="featured-product compact-featured">
-        <div class="section-heading"><div><p class="eyebrow">VERIFIED GLUTEN-FREE PICK</p><h2>Lal’s Pure Dark 56%</h2></div></div>
+        <div class="section-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div></div>
         <div class="featured-product-card">${card(lals)}</div>
       </section>` : ''}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>
@@ -543,7 +543,7 @@ function renderView() {
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
   if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
-  if (state.tab === 'calculator') { v.innerHTML = `<section class="calculator-embed"><div class="calculator-embed-head"><button class="back-btn" type="button" data-tab="more">← More</button><h2>Kitchen Converter</h2></div><iframe title="Gluten-Free Substitution Calculator" src="calculator.html" loading="eager"></iframe></section>`; return; }
+  if (state.tab === 'calculator') { v.innerHTML = `<section class="calculator-embed"><div class="calculator-embed-head"><button class="back-btn" type="button" data-tab="more">← ${esc(t('navMore'))}</button><h2>${esc(t('calculatorTitle'))}</h2></div><iframe title="Gluten-Free Substitution Calculator" src="calculator.html" loading="eager"></iframe></section>`; return; }
   if (state.tab === 'news') { v.innerHTML = newsView(); return; }
   if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
   if (['outlets','street'].includes(state.tab)) {
