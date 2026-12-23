@@ -189,7 +189,7 @@ def build_catalogue_records(brands):
             image = brand_mark
             item["catalogue"]["photo_note"] = photo.get("note") or "Brand mark fallback: no reliable exact-pack photo or official logo located."
 
-        if isinstance(image, str) and (image.startswith("https://") or image.startswith(("data:image/webp;base64,", "data:image/png;base64,", "data:image/jpeg;base64,"))):
+        if isinstance(image, str) and (image.startswith("https://") or image.startswith(("data:image/webp;base64,", "data:image/png;base64,", "data:image/jpeg;base64,", "data:image/svg+xml;base64,"))):
             item["image_url"] = image
         product_url = photo.get("product_url") or photo.get("source_url")
         if isinstance(product_url, str) and product_url.startswith("https://"):
