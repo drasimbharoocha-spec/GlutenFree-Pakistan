@@ -23,6 +23,25 @@ def gate(channel, site):
 def norm(value):
     return " ".join(unicodedata.normalize("NFKC", str(value or "")).casefold().split())
 
+def brand_mark_data_uri(label):
+    """Create a small local brand-wordmark image when no sourced pack/logo exists.
+    This is deliberately a fallback mark, not represented as an official logo.
+    """
+    import base64, html
+    label = " ".join(str(label or "Gluten Free").split())[:34]
+    words = label.split()
+    initials = "".join(w[0] for w in words[:2]).upper() or "GF"
+    safe = html.escape(label, quote=True)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">'
+           f'<rect width="320" height="240" rx="28" fill="#edf4e8"/>'
+           f'<circle cx="160" cy="92" r="58" fill="#dcebd9"/>'
+           f'<text x="160" y="111" text-anchor="middle" font-family="Arial,sans-serif" '
+           f'font-size="58" font-weight="700" fill="#17634b">{html.escape(initials)}</text>'
+           f'<text x="160" y="190" text-anchor="middle" font-family="Arial,sans-serif" '
+           f'font-size="22" font-weight="700" fill="#194b3b">{safe}</text></svg>')
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
 def status_from_label(label, explicit=None):
     if explicit in STATUSES:
         return explicit
@@ -161,6 +180,15 @@ def build_catalogue_records(brands):
             "sources":catalogue_sources, "source_image_ref":r.get("source_image_ref") or "",
             "photo_note":photo.get("note") or ""}
         image = photo.get("image_url") or r.get("image_url")
+        # Every catalogue card gets a renderable image: retain exact pack photos
+        # where sourced, otherwise use a locally embedded brand-wordmark fallback.
+        brand_mark_label = brand_name or name or category.replace("_", " ").title()
+        brand_mark = brand_mark_data_uri(brand_mark_label)
+        item["brand_logo_url"] = brand_mark
+        if not image:
+            image = brand_mark
+            item["catalogue"]["photo_note"] = photo.get("note") or "Brand mark fallback: no reliable exact-pack photo or official logo located."
+
         if isinstance(image, str) and (image.startswith("https://") or image.startswith(("data:image/webp;base64,", "data:image/png;base64,", "data:image/jpeg;base64,"))):
             item["image_url"] = image
         product_url = photo.get("product_url") or photo.get("source_url")
