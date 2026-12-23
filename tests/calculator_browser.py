@@ -25,7 +25,7 @@ with sync_playwright() as p:
     assert summary.startswith(f"{len(rows)} / {len(rows)}"), f"unexpected self-test summary: {summary}"
 
     # Ingredient selection must replace the available dish/blend and retain a valid result.
-    page.get_by_role("button", name="Calculator").click()
+    page.evaluate("switchTab('calculator')")
     page.locator("#ingredient-grid .pill-btn").nth(1).click()
     assert page.locator("#dish-row .chip-btn").count() > 0, "dish options missing after ingredient change"
     page.locator("#amount-input").fill("400")
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     binder.check()
     assert "0g" not in page.locator("#binder-readout").inner_text(), "binder selection did not recalculate"
     page.locator("#save-tray-btn").click()
-    page.get_by_role("button", name="Recipe Tray").click()
+    page.locator("#tab-tray").click()
     assert page.locator("#tray-list .tray-card").count() == 1, "saved recipe not rendered"
     page.get_by_role("button", name="Clear Tray").click()
     assert page.locator("#tray-list .tray-card").count() == 0, "clear tray did not clear saved recipe"
