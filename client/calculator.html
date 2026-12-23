@@ -1480,9 +1480,40 @@
  'cups':'کپ','tbsp':'کھانے کے چمچ','tsp':'چائے کے چمچ','kg':'کلوگرام','g':'گرام',
  '1 cup':'۱ کپ','1 tbsp':'۱ کھانے کا چمچ','1 tsp':'۱ چائے کا چمچ'
  };
+
+ // Additional everyday Urdu labels used by the live ingredient, dish and tray controls.
+ Object.assign(words, {
+  'Chakki Atta':'چکی کا آٹا','Maida':'میدہ','Sooji':'سوجی','Breadcrumbs':'ڈبل روٹی کا چورا',
+  'Thickener':'گاڑھا کرنے والا جزو','Soy Sauce':'سویا ساس','Seviyan':'سویاں','Oats':'جئی',
+  'Barley / Daliya':'جو / دلیہ','Pasta':'پاستا','Besan':'بیسن','Rice Flour':'چاول کا آٹا',
+  'Bajra':'باجرہ','Jowar':'جوار','Singhara':'سنگھاڑا','Almond / Keto Flour Blends':'بادام / کیٹو آٹے کے آمیزے',
+  'Roti / Chapati':'روٹی / چپاتی','Wraps & Pita Bread':'رَیپ اور پِٹا بریڈ','Atta Halwa':'آٹے کا حلوہ',
+  'Cakes & Sponge Cakes':'کیک اور اسفنج کیک','Brownies':'براؤنیز','Cookies & Biscuits':'کوکیز اور بسکٹ',
+  'Naan & Pizza Bread':'نان اور پیزا بریڈ','Bread Loaf & Milky Bread':'ڈبل روٹی اور دودھ والی بریڈ',
+  'Gulab Jamun':'گلاب جامن','Balushahi':'بالوشاہی','Jalebi & Malpua':'جلیبی اور مالپوا',
+  'Halwa (Suji Style)':'سوجی والا حلوہ','Dosa (Rava Style)':'رَوا ڈوسا',
+  'Kabab & Cutlet Coating':'کباب اور کٹلس کی تہہ','Nihari & Gravies':'نہاری اور سالن',
+  'Stir-Fry & Marinades':'فرائی اور میرینیڈ','Sheer Khurma & Sweets':'شیر خورمہ اور مٹھائیاں',
+  'Porridge & Cookies':'دلیہ اور کوکیز','Daliya & Haleem':'دلیہ اور حلیم',
+  'Macaroni & Pasta':'میکرونی اور پاستا','Dosa & Savory Crepes':'ڈوسا اور نمکین کریپس',
+  'Bread Loaf & Cakes':'ڈبل روٹی اور کیک','Roti, Chapati & Wraps':'روٹی، چپاتی اور رَیپ',
+  'Save +':'محفوظ کریں +','+ Save':'+ محفوظ کریں','Save to Recipe Tray':'ترکیبوں میں محفوظ کریں',
+  'Recipe Tray':'ترکیبوں کی فہرست','Original Quantity':'اصل مقدار','Converted Quantity':'متبادل مقدار',
+  'Original recipe amount':'اصل ترکیب کی مقدار','Quantity':'مقدار','Unit':'اکائی',
+  '1 cup = 120g':'۱ کپ = ۱۲۰ گرام','cup':'کپ','grams':'گرام','gram':'گرام',
+  'Psyllium / Isabgol':'اسپغول','Psyllium':'اسپغول','Isabgol':'اسپغول',
+  'Hot water + ghee':'گرم پانی اور گھی','Warm water':'نیم گرم پانی','Water':'پانی',
+  'Milk':'دودھ','Oil':'تیل','Ghee':'گھی','minutes':'منٹ','mins':'منٹ',
+  'Recipe Tray (0)':'ترکیبوں کی فہرست (۰)','Recommended':'تجویز کردہ','Foldable':'موڑنے کے قابل',
+  'Airy':'ہلکا پھلکا','Dense':'گاڑھا','Crisp':'خستہ','Chewy':'چبانے میں لچکدار',
+  'Soft':'نرم','Rich':'مزیدار','Grainy':'دانے دار','Crunchy':'کرارا',
+  'Silky':'ملائم','Direct Swap':'براہِ راست متبادل','Eid Classic':'عید کی روایتی ڈش',
+  'Hearty':'غذائیت بھرا','Al Dente':'ہلکا سخت، درست پکا ہوا'
+ });
+
  const replaceText = root => {
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  nodes.forEach(n=>{const raw=n.nodeValue; const key=raw.trim(); if(words[key]) n.nodeValue=raw.replace(key,words[key]);});
+  nodes.forEach(n=>{const raw=n.nodeValue; const key=raw.trim(); if(words[key]) n.nodeValue=raw.replace(key,words[key]); else { const tray=key.match(/^Recipe Tray\\s*\\((\\d+)\\)$/); if(tray) n.nodeValue=raw.replace(key,'ترکیبوں کی فہرست ('+String(tray[1]).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])+')'); }});
   root.querySelectorAll('input[placeholder],button,option,[aria-label],title').forEach(el=>{
     for(const attr of ['placeholder','aria-label','title']) if(el.hasAttribute(attr)&&words[el.getAttribute(attr)]) el.setAttribute(attr,words[el.getAttribute(attr)]);
     if(el.tagName==='OPTION'&&words[el.textContent.trim()]) el.textContent=words[el.textContent.trim()];
