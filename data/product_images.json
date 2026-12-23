@@ -527,7 +527,7 @@
   "cand_beanies_barista_mocha_50g": {
     "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
-    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability.",
+    "note": "Exact Beanies Barista Mocha 50g product image from the Pakistani Caffeine & Co. listing.",
     "retailer_links": {
       "c_karachi": [
         {
@@ -591,6 +591,7 @@
           "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
         }
       ]
-    }
+    },
+    "image_url": "https://www.caffeine.pk/cdn/shop/files/BeaniesBaristaMocha.jpg?v=1761305418&width=1500"
   }
 }
