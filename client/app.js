@@ -403,38 +403,44 @@ function learnView() {
     <section class="guide-library">
       <h3>${esc(t('quickGuidesTitle'))}</h3><p class="muted">${esc(t('quickGuidesIntro'))}</p>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideGrainsTitle'))}</strong><span>${esc(t('guideGrainsIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideGrainsBody'))}</p><p class="muted">${esc(t('guideNaturallyBody'))}</p>
+        <div class="guide-heading"><strong>${esc(t('guideGrainsTitle'))}</strong><span>${esc(t('guideGrainsIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideGrainsBody'))}</p><p class="muted">${esc(t('guideNaturallyBody'))}</p>
           <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">${esc(t('sourceNiddk'))} ↗</a>
           <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
         </div>
       </div>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideLabelsTitle'))}</strong><span>${esc(t('guideLabelsIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideLabelsBody'))}</p><p class="muted">${esc(t('guideCountryCaution'))}</p>
+        <div class="guide-heading"><strong>${esc(t('guideLabelsTitle'))}</strong><span>${esc(t('guideLabelsIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideLabelsBody'))}</p><p class="muted">${esc(t('guideCountryCaution'))}</p>
           <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
           <a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/food-and-drink-information/how-to-read-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCoeliacUK'))} ↗</a>
         </div>
       </div>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideCrossTitle'))}</strong><span>${esc(t('guideCrossIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideCrossBody'))}</p>
+        <div class="guide-heading"><strong>${esc(t('guideCrossTitle'))}</strong><span>${esc(t('guideCrossIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideCrossBody'))}</p>
           <a href="https://celiac.org/what-is-gluten/sources-of-gluten/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
         </div>
       </div>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideEatingOutTitle'))}</strong><span>${esc(t('guideEatingOutIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideEatingOutBody'))}</p><p class="muted">${esc(t('guideMealIdeas'))}</p></div>
+        <div class="guide-heading"><strong>${esc(t('guideEatingOutTitle'))}</strong><span>${esc(t('guideEatingOutIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideEatingOutBody'))}</p><p class="muted">${esc(t('guideMealIdeas'))}</p>
+          <a href="https://www.beyondceliac.org/gluten-free-diet/eating-out/" target="_blank" rel="noopener noreferrer">${esc(t('sourceBeyondCeliac'))} ↗</a>
+          <a href="https://www.coeliac.org.uk/information-and-support/living-gluten-free/the-gluten-free-diet/eating-out/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCoeliacUK'))} ↗</a>
+        </div>
       </div>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideOatsTitle'))}</strong><span>${esc(t('guideOatsIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideOatsBody'))}</p>
+        <div class="guide-heading"><strong>${esc(t('guideOatsTitle'))}</strong><span>${esc(t('guideOatsIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideOatsBody'))}</p>
           <a href="https://celiac.org/gluten-free-living/gluten-free-foods/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
         </div>
       </div>
       <div class="guide-accordion">
-        <button type="button" class="guide-summary" aria-expanded="false" onclick="toggleLearningGuide(this)"><strong>${esc(t('guideSubstitutionsTitle'))}</strong><span>${esc(t('guideSubstitutionsIntro'))}</span></button>
-        <div class="guide-body" hidden><p>${esc(t('guideSubstitutionsBody'))}</p><p class="muted">${esc(t('guideCornFlourCaution'))}</p></div>
+        <div class="guide-heading"><strong>${esc(t('guideSubstitutionsTitle'))}</strong><span>${esc(t('guideSubstitutionsIntro'))}</span></div>
+        <div class="guide-body"><p>${esc(t('guideSubstitutionsBody'))}</p><p class="muted">${esc(t('guideCornFlourCaution'))}</p>
+          <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">${esc(t('sourceNiddk'))} ↗</a>
+          <a href="https://www.coeliac.org.uk/information-and-support/living-gluten-free/the-gluten-free-diet/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCoeliacUK'))} ↗</a>
+        </div>
       </div>
     </section>
     <section class="card static learning-map">
