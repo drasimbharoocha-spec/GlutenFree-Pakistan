@@ -445,8 +445,8 @@ function newsView() {
     const kind = t('newsType_' + (n.category || 'general'));
     return `<article class="news-card">
       <div class="news-meta"><span class="news-kind">${esc(kind)}</span><span class="news-region">${esc(n.region || t('newsRegionInternational'))}</span></div>
-      <h3>${esc(n.title_en || n.title || '')}</h3>
-      ${n.summary_en || n.summary ? `<p>${esc(n.summary_en || n.summary)}</p>` : ''}
+      <h3>${esc(state.lang === 'ur' && n.title_ur ? n.title_ur : (n.title_en || n.title || ''))}</h3>
+      ${(state.lang === 'ur' && n.summary_ur) || n.summary_en || n.summary ? `<p>${esc(state.lang === 'ur' && n.summary_ur ? n.summary_ur : (n.summary_en || n.summary))}${state.lang === 'ur' && !n.summary_ur ? ' · ' + esc(t('englishOnly')) : ''}</p>` : ''}
       <div class="news-byline"><span>${esc(n.source_name || n.source || '')}</span><span>${esc(fmtDate(n.date))}</span></div>
       <div class="news-actions">${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>` : ''}
       <button class="linkbtn" data-save-article="${esc(id)}">${esc(saved ? t('removeArticle') : t('saveArticle'))}</button></div>
