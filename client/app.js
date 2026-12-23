@@ -168,6 +168,17 @@ const country = c => c ? (STR[state.lang]['c_' + c] || c) : t('unknown');
 const badge = (status, small) => `<span class="badge s-${status}${small ? ' small' : ''}"><span class="ic" aria-hidden="true">${ICON[status]}</span>${esc(t('status_' + status))}</span>`;
 const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidden="true">⛔</span>${esc(t('withdrawn'))}</span>`;
 
+// Resolve product shopping links by the selected city. Never fall back to an overseas manufacturer page.
+function productRetailerLinks(item) {
+  const byCity = item.retailer_links || {};
+  const links = state.city ? (byCity[state.city] || []) : Object.values(byCity).flat();
+  return links.filter(x => x && typeof x.url === 'string' && x.url.startsWith('https://'));
+}
+function productPrimaryLink(item) {
+  const links = productRetailerLinks(item);
+  return links[0]?.url || '';
+}
+
 // ---------- views ----------
 function card(item) {
   const summary = summarize(item);
@@ -181,7 +192,8 @@ function card(item) {
   const photo = item.image_url
     ? `<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
     : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
-  const productName = item.product_url ? `<a class="product-name product-link" data-product-link href="${esc(item.product_url)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : `<strong class="product-name">${esc(nm(item))}</strong>`;
+  const retailerUrl = productPrimaryLink(item);
+  const productName = retailerUrl ? `<a class="product-name product-link" data-product-link href="${esc(retailerUrl)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : `<strong class="product-name">${esc(nm(item))}</strong>`;
   return `<div class="card product-card" data-open="${esc(item.id)}" role="button" tabindex="0">${photo}<span class="product-copy">${productName}<span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></div>`;
 }
 
@@ -238,15 +250,17 @@ function detailView(item) {
   const note = meta.note ? `<p>${esc(meta.note)}</p>` : '';
   const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
   const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => { const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u; return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`; }).join('')}</ul>` : '';
+  const retailerLinks = productRetailerLinks(item);
+  const retailerSection = retailerLinks.length ? `<h3>Buy in ${esc(state.city ? (state.db.cities[state.city]?.name_en || "Pakistan") : "Pakistan")}</h3><ul class="plain">${retailerLinks.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></li>`).join("")}</ul>` : (item.retailer_links ? `<p class="muted">No retailer link confirmed for the selected city yet.</p>` : "");
   const verdict = status === 'verified_gf' ? '✓ Verified Gluten-Free' : statusLabel;
   return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
-    <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${item.product_url ? `<a class="product-link" href="${esc(item.product_url)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
+    <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${productPrimaryLink(item) ? `<a class="product-link" href="${esc(productPrimaryLink(item))}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
     <section class="detail-safety-card"><span class="detail-safety-icon">${status === 'verified_gf' ? '✓' : 'i'}</span><div><strong>${status === 'verified_gf' ? 'Gluten-Free' : esc(statusLabel)}</strong><p>${esc(assessment.rationale || assessment.summary || meta.note || 'Review the current pack, ingredients and cross-contact information before use.')}</p></div></section>
     <nav class="detail-tabs" aria-label="Product information"><a href="#detail-facts">Details</a><a href="#detail-ingredients">Ingredients</a><a href="#detail-notes">Notes</a><a href="#detail-sources">Sources</a></nav>
     ${itemWarn}${med}<section id="detail-facts" class="detail-section">${facts}${out}</section>
     <section id="detail-ingredients" class="detail-section">${labelInfo}</section>
     <section id="detail-notes" class="detail-section">${assessments.map(x => targetBlock(item,x)).join('')}${note}${sourceMeta}</section>
-    <section id="detail-sources" class="detail-section">${sourceLinks}</section>
+    <section id="detail-sources" class="detail-section">${sourceLinks}${retailerSection}</section>
     <div class="row detail-actions"><button class="btn${saved ? ' ghost' : ''}" data-save="${esc(item.id)}">${esc(saved ? t('unsave') : t('save'))}</button><button class="btn ghost" data-list="${esc(item.id)}">${esc(listed ? t('removeShopping') : t('addShopping'))}</button><button class="btn ghost" data-pantry="${esc(item.id)}">${esc(inPantry ? t('removePantry') : t('addPantry'))}</button></div>`;
 }
 
