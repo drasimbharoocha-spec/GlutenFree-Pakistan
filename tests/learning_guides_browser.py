@@ -28,7 +28,7 @@ try:
         assert count >= 5, f"expected at least five practical guides, found {count}"
         for i in range(count):
             details = guides.nth(i)
-            summary = details.locator(":scope > summary")
+            summary = details.locator(":scope > .guide-summary")
             summary.click()
             assert details.get_attribute("open") is not None, f"guide {i + 1} did not open"
             assert details.locator(".guide-body").is_visible(), f"guide {i + 1} body is not visible"
