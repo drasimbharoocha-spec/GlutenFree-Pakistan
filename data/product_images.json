@@ -393,16 +393,26 @@
     "image_url": "https://www.caffeine.pk/cdn/shop/files/Beanies_Very_Vanilla.jpg?v=1759231598&width=750",
     "source_url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g",
     "product_url": "https://beaniesflavourco.co.uk/ie/product/beanies-coffee-very-vanilla-flavoured-coffee/",
-    "note": "Exact Beanies Very Vanilla 50g jar thumbnail from a Pakistan product listing; product link points to the manufacturer's official product page."
+    "note": "Exact Beanies Very Vanilla 50g jar thumbnail from a Pakistan product listing; product link points to the manufacturer's official product page.",
+    "retailer_links": {
+      "c_karachi": [
+        {
+          "label": "Fresh & More — Karachi",
+          "url": "https://freshnmore.com.pk/product/beanies-coffee-very-vanilla-50gm/"
+        }
+      ]
+    }
   },
   "cand_beanies_double_chocolate_50g": {
     "source_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
-    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability."
+    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability.",
+    "retailer_links": {}
   },
   "cand_beanies_barista_mocha_50g": {
     "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
-    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability."
+    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability.",
+    "retailer_links": {}
   }
 }
