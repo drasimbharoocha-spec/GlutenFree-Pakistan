@@ -679,7 +679,22 @@ async function sync() {
   state.syncing = false; render();
 }
 
+
 const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack });
+
+// Explicit, WebView-safe disclosure handling. These are buttons inside ordinary divs,
+// not native <summary> elements, so the same interaction works across WebView versions.
+document.addEventListener('click', e => {
+  const button = e.target.closest?.('.guide-accordion > .guide-summary');
+  if (!button) return;
+  const accordion = button.parentElement;
+  const body = accordion.querySelector('.guide-body');
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  accordion.classList.toggle('is-open', open);
+  button.setAttribute('aria-expanded', String(open));
+  if (body) body.hidden = !open;
+});
+
 
 // Learning guides use native <details>/<button type="button" class="guide-summary" aria-expanded="false"> disclosure controls.
 // Avoid intercepting their click events: WebView and Chromium perform the toggle natively.
