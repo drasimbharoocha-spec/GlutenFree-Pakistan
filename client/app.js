@@ -403,37 +403,37 @@ function learnView() {
     <section class="guide-library">
       <h3>${esc(t('quickGuidesTitle'))}</h3><p class="muted">${esc(t('quickGuidesIntro'))}</p>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideGrainsTitle'))}</strong><span>${esc(t('guideGrainsIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideGrainsTitle'))}</strong><span>${esc(t('guideGrainsIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideGrainsBody'))}</p><p class="muted">${esc(t('guideNaturallyBody'))}</p>
           <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">${esc(t('sourceNiddk'))} ↗</a>
           <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
         </div>
       </details>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideLabelsTitle'))}</strong><span>${esc(t('guideLabelsIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideLabelsTitle'))}</strong><span>${esc(t('guideLabelsIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideLabelsBody'))}</p><p class="muted">${esc(t('guideCountryCaution'))}</p>
           <a href="https://celiac.ca/living-with-celiac/reading-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacCanada'))} ↗</a>
           <a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/food-and-drink-information/how-to-read-food-labels/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCoeliacUK'))} ↗</a>
         </div>
       </details>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideCrossTitle'))}</strong><span>${esc(t('guideCrossIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideCrossTitle'))}</strong><span>${esc(t('guideCrossIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideCrossBody'))}</p>
           <a href="https://celiac.org/what-is-gluten/sources-of-gluten/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
         </div>
       </details>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideEatingOutTitle'))}</strong><span>${esc(t('guideEatingOutIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideEatingOutTitle'))}</strong><span>${esc(t('guideEatingOutIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideEatingOutBody'))}</p><p class="muted">${esc(t('guideMealIdeas'))}</p></div>
       </details>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideOatsTitle'))}</strong><span>${esc(t('guideOatsIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideOatsTitle'))}</strong><span>${esc(t('guideOatsIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideOatsBody'))}</p>
           <a href="https://celiac.org/gluten-free-living/gluten-free-foods/" target="_blank" rel="noopener noreferrer">${esc(t('sourceCeliacFoundation'))} ↗</a>
         </div>
       </details>
       <details class="guide-accordion">
-        <summary><strong>${esc(t('guideSubstitutionsTitle'))}</strong><span>${esc(t('guideSubstitutionsIntro'))}</span></summary>
+        <button type="button" class="guide-summary" aria-expanded="false"><strong>${esc(t('guideSubstitutionsTitle'))}</strong><span>${esc(t('guideSubstitutionsIntro'))}</span></button>
         <div class="guide-body"><p>${esc(t('guideSubstitutionsBody'))}</p><p class="muted">${esc(t('guideCornFlourCaution'))}</p></div>
       </details>
     </section>
@@ -448,27 +448,27 @@ function learnView() {
     <section class="recipe-library">
       <div class="section-heading"><div><p class="eyebrow">PAKISTANI GLUTEN-FREE KITCHEN</p><h2>Everyday Recipes</h2></div></div>
       ${state.lang === 'ur' ? `<p class="banner">${esc(t('englishOnly'))}: Recipe instructions are currently in English only. If any step is unclear, do not guess; switch to English before cooking.</p>` : `<p class="muted">Original kitchen recipes for this app. These are not copied from or endorsed by a brand. Use only ingredients whose current packs and cross-contact controls you have checked.</p>`}
-      <details class="guide-accordion"><summary><strong>Rice-flour chapati (چاول کی روٹی)</strong><span>Soft, simple stovetop flatbread · 4 small rotis</span></summary>
+      <details class="guide-accordion"><button type="button" class="guide-summary" aria-expanded="false"><strong>Rice-flour chapati (چاول کی روٹی)</strong><span>Soft, simple stovetop flatbread · 4 small rotis</span></button>
         <div class="guide-body"><p><strong>Ingredients:</strong> 150 g labelled gluten-free rice flour, ¼ tsp salt, 1 tsp oil, about 160–190 ml hot water. Optional: 1 tsp psyllium husk powder for better flexibility.</p>
         <p><strong>Method:</strong> Mix flour, salt and optional psyllium. Add hot water gradually and stir with a spoon. Rest 5 minutes, knead while warm until smooth. Divide into four balls; roll between two sheets of baking paper. Cook on a clean, dedicated tawa over medium heat, turning gently until cooked and lightly spotted. Brush lightly with oil if desired.</p>
         <p><strong>Tip:</strong> Rice-flour dough cracks more easily than wheat dough. Keep it warm and roll between sheets. Do not use a tawa or rolling pin dusted with wheat flour.</p>
         <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">Celiac diet and food guidance ↗</a></div></details>
-      <details class="guide-accordion"><summary><strong>Besan chilla (بیسن کا چِلّا)</strong><span>Savoury chickpea pancake · 4 medium chillas</span></summary>
+      <details class="guide-accordion"><button type="button" class="guide-summary" aria-expanded="false"><strong>Besan chilla (بیسن کا چِلّا)</strong><span>Savoury chickpea pancake · 4 medium chillas</span></button>
         <div class="guide-body"><p><strong>Ingredients:</strong> 120 g labelled gluten-free besan, 1 small finely chopped onion, 1 chopped tomato, green chilli and coriander to taste, ½ tsp cumin, ¼ tsp turmeric, salt, and 180–220 ml water.</p>
         <p><strong>Method:</strong> Whisk besan, spices and water into a pourable batter. Fold in vegetables and rest 10 minutes. Pour a ladle onto a lightly oiled, clean non-stick pan; spread gently. Cook on medium-low heat until the top looks set, flip and cook the other side. Serve hot.</p>
         <p><strong>Safety:</strong> Besan is naturally made from chickpeas, but milling and packing cross-contact matter. Use a pack with suitable gluten-free controls; do not assume every besan is safe.</p>
         <a href="https://celiac.org/what-is-gluten/sources-of-gluten/" target="_blank" rel="noopener noreferrer">Gluten sources and cross-contact basics ↗</a></div></details>
-      <details class="guide-accordion"><summary><strong>Aloo tikki (آلو ٹکی)</strong><span>Pan-fried potato patties · 6 patties</span></summary>
+      <details class="guide-accordion"><button type="button" class="guide-summary" aria-expanded="false"><strong>Aloo tikki (آلو ٹکی)</strong><span>Pan-fried potato patties · 6 patties</span></button>
         <div class="guide-body"><p><strong>Ingredients:</strong> 400 g boiled potatoes, 2 tbsp labelled gluten-free rice flour or cornflour, 1 tbsp chopped coriander, ½ tsp cumin, chilli and salt to taste, and oil for shallow frying.</p>
         <p><strong>Method:</strong> Mash cooled potatoes. Mix in flour, herbs and spices. Shape into six patties and chill for 15 minutes. Shallow-fry in fresh oil in a clean pan until both sides are crisp and golden. Serve with yoghurt or a verified gluten-free chutney.</p>
         <p><strong>Safety:</strong> Avoid shared fryers and oil previously used for battered wheat foods.</p>
         <a href="https://celiac.org/about-the-foundation/featured-news/" target="_blank" rel="noopener noreferrer">Celiac Foundation food-safety and research updates ↗</a></div></details>
-      <details class="guide-accordion"><summary><strong>Pakora with besan batter (بیسن کے پکوڑے)</strong><span>Onion or vegetable fritters · 3–4 servings</span></summary>
+      <details class="guide-accordion"><button type="button" class="guide-summary" aria-expanded="false"><strong>Pakora with besan batter (بیسن کے پکوڑے)</strong><span>Onion or vegetable fritters · 3–4 servings</span></button>
         <div class="guide-body"><p><strong>Ingredients:</strong> 150 g labelled gluten-free besan, 1 sliced onion or 250 g mixed vegetables, ½ tsp cumin, ½ tsp coriander powder, chilli, salt, water as needed, and fresh oil.</p>
         <p><strong>Method:</strong> Combine besan and spices. Add water a little at a time to make a thick coating batter. Fold in vegetables. Drop small portions into medium-hot fresh oil and fry until cooked through and crisp. Drain on a clean rack or paper.</p>
         <p><strong>Safety:</strong> Use a dedicated fryer or fresh oil and clean utensils. Restaurant pakoras are not safe merely because the batter is besan; shared oil is a major cross-contact risk.</p>
         <a href="https://www.coeliac.org.uk/information-and-support/" target="_blank" rel="noopener noreferrer">Coeliac UK practical living guidance ↗</a></div></details>
-      <details class="guide-accordion"><summary><strong>Syed Diet bread-flour mix: bread and pizza tutorials</strong><span>Manufacturer video instructions, not an independently tested recipe</span></summary>
+      <details class="guide-accordion"><button type="button" class="guide-summary" aria-expanded="false"><strong>Syed Diet bread-flour mix: bread and pizza tutorials</strong><span>Manufacturer video instructions, not an independently tested recipe</span></button>
         <div class="guide-body"><p>Syed Diet publishes separate demonstrations for bread, pizza dough, cake and cake rusk using its gluten-free bread flour mix. Follow the current video and pack instructions for exact quantities; the app does not invent missing measurements.</p>
         <a href="https://syeddietproducts.pk/cooking-tutorials/" target="_blank" rel="noopener noreferrer">Syed Diet official cooking tutorials ↗</a>
         <a href="https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-bread-flour-mix/" target="_blank" rel="noopener noreferrer">Syed Diet bread flour mix: ingredients and pack details ↗</a></div></details>
@@ -681,7 +681,7 @@ async function sync() {
 
 const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack });
 
-// Learning guides use native <details>/<summary> disclosure controls.
+// Learning guides use native <details>/<button type="button" class="guide-summary" aria-expanded="false"> disclosure controls.
 // Avoid intercepting their click events: WebView and Chromium perform the toggle natively.
 
 // ---------- events ----------
