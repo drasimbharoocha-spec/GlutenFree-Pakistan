@@ -399,66 +399,6 @@
         {
           "label": "Fresh & More — Karachi",
           "url": "https://freshnmore.com.pk/product/beanies-coffee-very-vanilla-50gm/"
-        },
-        {
-          "label": "Ajwa Super Mart — Karachi",
-          "url": "https://ajwamart.pk/product/beanies-very-vanilla-50g/"
-        },
-        {
-          "label": "Jodia Bazaar — Karachi delivery",
-          "url": "https://jodiabaazar.com/products/beanies-very-vanilla-flavour-instant-coffee-50g"
-        },
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_lahore": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_islamabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_rawalpindi": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_faisalabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_multan": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_peshawar": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_hyderabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
-        }
-      ],
-      "c_quetta": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g"
         }
       ]
     }
@@ -467,62 +407,7 @@
     "source_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
     "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability.",
-    "retailer_links": {
-      "c_karachi": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_lahore": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_islamabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_rawalpindi": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_faisalabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_multan": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_peshawar": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_hyderabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ],
-      "c_quetta": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
-        }
-      ]
-    }
+    "retailer_links": {}
   },
   "cand_beanies_barista_mocha_50g": {
     "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
@@ -537,58 +422,6 @@
         {
           "label": "Chase Plus — Karachi",
           "url": "https://chaseplus.pk/products/beanies-barista-instant-coffee-mocha-50gm-imp"
-        },
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_lahore": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_islamabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_rawalpindi": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_faisalabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_multan": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_peshawar": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_hyderabad": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
-        }
-      ],
-      "c_quetta": [
-        {
-          "label": "Caffeine & Co. — online delivery",
-          "url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g"
         }
       ]
     },
