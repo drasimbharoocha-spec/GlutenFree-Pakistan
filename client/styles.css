@@ -1154,7 +1154,7 @@ footer{padding-bottom:18px}
 .guide-accordion .guide-summary{appearance:none;-webkit-appearance:none;width:100%;border:0;background:transparent;color:inherit;text-align:start;font:inherit;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:4px;padding:16px 18px;list-style:none}
 
 .guide-accordion .guide-summary:after{content:"＋";color:var(--brand);font-size:1.35rem;font-weight:800;grid-column:2;grid-row:1/3;align-self:center}
-.guide-accordion[open] summary:after{content:"−"}
+.guide-accordion.is-open .guide-summary:after{content:"−"}
 .guide-accordion .guide-summary strong{font-size:1rem;line-height:1.45;color:var(--ink);grid-column:1}
 .guide-accordion .guide-summary span{font-size:.86rem;line-height:1.45;color:var(--muted);grid-column:1}
 .guide-accordion .guide-body{padding:0 18px 16px}
