@@ -181,7 +181,8 @@ function card(item) {
   const photo = item.image_url
     ? `<img class="product-thumb" src="${esc(item.image_url)}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
     : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
-  return `<button class="card product-card" data-open="${esc(item.id)}">${photo}<span class="product-copy"><strong class="product-name">${esc(nm(item))}</strong><span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></button>`;
+  const productName = item.product_url ? `<a class="product-name product-link" data-product-link href="${esc(item.product_url)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : `<strong class="product-name">${esc(nm(item))}</strong>`;
+  return `<div class="card product-card" data-open="${esc(item.id)}" role="button" tabindex="0">${photo}<span class="product-copy">${productName}<span class="muted">${esc(t('type_' + item.item_type))}${sub ? ' · ' + esc(sub) : ''}</span><span class="row">${badges}</span></span></div>`;
 }
 
 function ingredientCard(hit) {
@@ -239,7 +240,7 @@ function detailView(item) {
   const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => { const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u; return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`; }).join('')}</ul>` : '';
   const verdict = status === 'verified_gf' ? '✓ Verified Gluten-Free' : statusLabel;
   return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
-    <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
+    <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${item.product_url ? `<a class="product-link" href="${esc(item.product_url)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
     <section class="detail-safety-card"><span class="detail-safety-icon">${status === 'verified_gf' ? '✓' : 'i'}</span><div><strong>${status === 'verified_gf' ? 'Gluten-Free' : esc(statusLabel)}</strong><p>${esc(assessment.rationale || assessment.summary || meta.note || 'Review the current pack, ingredients and cross-contact information before use.')}</p></div></section>
     <nav class="detail-tabs" aria-label="Product information"><a href="#detail-facts">Details</a><a href="#detail-ingredients">Ingredients</a><a href="#detail-notes">Notes</a><a href="#detail-sources">Sources</a></nav>
     ${itemWarn}${med}<section id="detail-facts" class="detail-section">${facts}${out}</section>
@@ -622,6 +623,7 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
+  if (e.target.closest('[data-product-link]')) return;
   const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
   if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
   if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
