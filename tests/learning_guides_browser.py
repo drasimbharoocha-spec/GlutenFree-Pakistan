@@ -38,6 +38,22 @@ try:
             for link_index in range(links.count()):
                 href = links.nth(link_index).get_attribute("href")
                 assert href and href.startswith("https://"), f"guide {i + 1} has an invalid source link"
+        # The Pakistan-specific learning sections and recipe instructions must be real,
+        # visible content rather than a list of empty headings or collapsed placeholders.
+        kitchen = page.locator(".learning-map").nth(0)
+        living = page.locator(".learning-map").nth(1)
+        assert kitchen.locator(".local-topic").count() >= 6, "Pakistan kitchen guide is missing practical topic content"
+        assert living.locator(".local-topic").count() >= 6, "everyday living guide is missing practical topic content"
+        for panel in page.locator(".local-topic").all():
+            assert panel.is_visible(), "a local guide panel is hidden"
+            assert len((panel.inner_text() or "").strip()) > 100, "a local guide panel is a placeholder"
+        recipes = page.locator(".recipe-library .guide-accordion")
+        assert recipes.count() >= 5, "everyday recipe cards are missing"
+        for i in range(recipes.count()):
+            recipe = recipes.nth(i)
+            assert recipe.locator(".recipe-heading").is_visible(), f"recipe {i + 1} heading is hidden"
+            assert recipe.locator(".guide-body").is_visible(), f"recipe {i + 1} instructions are hidden"
+            assert len((recipe.locator(".guide-body").inner_text() or "").strip()) > 80, f"recipe {i + 1} has no useful instructions"
         assert not errors, "uncaught browser errors: " + "; ".join(errors)
         print(f"PASS: all {count} practical guides opened and closed at 390px; no browser errors.")
         context.close()
