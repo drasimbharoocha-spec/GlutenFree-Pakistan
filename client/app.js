@@ -194,7 +194,7 @@ function card(item) {
   const brand = state.db.brands[item.brand_id];
   const sub = item.outlet ? item.outlet.business + (item.outlet.branch ? ' · ' + item.outlet.branch : '') : (brand?.name || '');
   const photo = item.image_url
-    ? `<img class="product-thumb" src="${esc(item.image_url)}" data-brand-fallback="${esc(item.brand_logo_url || '')}" onerror="if(this.dataset.brandFallback){this.onerror=null;this.src=this.dataset.brandFallback}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
+    ? `<img class="product-thumb" src="${esc(item.image_url)}" data-brand-fallback="${esc(item.brand_wordmark_fallback_url || item.brand_logo_url || '')}" onerror="if(this.dataset.brandFallback){this.onerror=null;this.src=this.dataset.brandFallback}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
     : `<span class="image-placeholder">${esc(t('photoMissing'))}</span>`;
   const retailerUrl = productPrimaryLink(item);
   const productName = retailerUrl ? `<a class="product-name product-link" data-product-link href="${esc(retailerUrl)}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : `<strong class="product-name">${esc(nm(item))}</strong>`;
@@ -238,7 +238,7 @@ function detailView(item) {
   const saved = state.saved.includes(item.id), listed = state.shopping.includes(item.id), inPantry = state.pantry.includes(item.id);
   const brand = state.db.brands[item.brand_id], meta = item.catalogue || {};
   const photo = item.image_url
-    ? `<img class="detail-photo" src="${esc(item.image_url)}" data-brand-fallback="${esc(item.brand_logo_url || '')}" onerror="if(this.dataset.brandFallback){this.onerror=null;this.src=this.dataset.brandFallback}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
+    ? `<img class="detail-photo" src="${esc(item.image_url)}" data-brand-fallback="${esc(item.brand_wordmark_fallback_url || item.brand_logo_url || '')}" onerror="if(this.dataset.brandFallback){this.onerror=null;this.src=this.dataset.brandFallback}" alt="${esc(t('productPhoto'))}: ${esc(nm(item))}" loading="lazy">`
     : `<div class="detail-photo-placeholder"><span aria-hidden="true">🍫</span><small>${esc(t('photoMissing'))}</small></div>`;
   const assessments = allAssessed(item);
   const assessment = assessments[0] || {};
