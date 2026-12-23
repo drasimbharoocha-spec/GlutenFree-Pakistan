@@ -30,10 +30,10 @@ try:
             details = guides.nth(i)
             summary = details.locator(":scope > .guide-summary")
             summary.click()
-            assert details.get_attribute("open") is not None, f"guide {i + 1} did not open"
+            assert "is-open" in (details.get_attribute("class") or ""), f"guide {i + 1} did not open"
             assert details.locator(".guide-body").is_visible(), f"guide {i + 1} body is not visible"
             summary.click()
-            assert details.get_attribute("open") is None, f"guide {i + 1} did not close"
+            assert "is-open" not in (details.get_attribute("class") or ""), f"guide {i + 1} did not close"
         assert not errors, "uncaught browser errors: " + "; ".join(errors)
         print(f"PASS: all {count} practical guides opened and closed at 390px; no browser errors.")
         browser.close()
