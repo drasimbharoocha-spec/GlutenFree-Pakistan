@@ -50,7 +50,7 @@ US and UK alerts are clearly marked by market and must not be interpreted as Pak
 The mobile navigation prioritises Home, Products, Eat, Scan and More. The More area retains street-food/market guidance, medicines and personal care, ingredient guidance, learning, news, saved products and the household pantry.
 Users can keep an on-device pantry and shopping list, save products and articles, search exact catalogue entries, use manual barcode-number lookup, and read English ingredient-label text from a selected photo. The OCR image is processed on-device and is not uploaded.
 The product-change link opens an email draft and asks the reporter to attach the current label or menu evidence. It is not yet a server-side moderation queue.
-The ingredient substitution calculator and full image-based product/variant recognition remain roadmap items: substitutions must be tested per recipe, and a product photograph must not be mistaken for exact pack identity.
+The Kitchen Converter is implemented in the app and includes ingredient swaps, quantity scaling and recipe-tray functions. Its ratios are kitchen starting points, not universal baking guarantees; test each recipe and verify all ingredients and cross-contact controls. Full image-based product/variant recognition remains a roadmap item. The recipe library currently has English-only instructions; Urdu mode labels this limitation rather than silently implying a translation.
 
 ## Build
 
