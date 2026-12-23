@@ -1258,3 +1258,18 @@ footer{padding-bottom:18px}
 .guide-library .guide-body[hidden]{display:block!important}
 .guide-library .guide-body p{margin:8px 0;line-height:1.55}
 .guide-library .guide-body a{display:inline-block;margin:6px 12px 2px 0;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Substantive Pakistan kitchen and daily-living learning modules. */
+.local-topic{padding:14px 0;border-top:1px solid var(--line)}
+.local-topic h4{margin:0 0 7px;color:var(--ink);font-size:1rem;line-height:1.4}
+.local-topic p{margin:7px 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+.local-topic strong{color:var(--ink)}
+.local-topic a,.learning-map>a{display:inline-block;margin:8px 12px 3px 0;color:var(--brand);font-size:.86rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.recipe-library .guide-accordion{margin:12px 0;overflow:hidden}
+.recipe-library .recipe-heading{display:grid;gap:5px;padding:16px 18px 0}
+.recipe-library .recipe-heading strong{font-size:1rem;line-height:1.45;color:var(--ink)}
+.recipe-library .recipe-heading span{font-size:.86rem;line-height:1.45;color:var(--muted)}
+.recipe-library .guide-body{display:block!important;padding:8px 18px 17px}
+.recipe-library .guide-body[hidden]{display:block!important}
+.recipe-library .guide-body p{margin:9px 0;line-height:1.6}
