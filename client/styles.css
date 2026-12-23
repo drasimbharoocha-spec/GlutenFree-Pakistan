@@ -1144,3 +1144,23 @@ footer{padding-bottom:18px}
 [dir=rtl] .quick-card{direction:rtl}
 @media(max-width:520px){.welcome-panel{grid-template-columns:minmax(0,1fr) 112px;gap:4px;padding:18px}.welcome-art svg{max-height:145px}.quick-card{grid-template-columns:42px minmax(0,1fr);min-height:124px;padding:13px;column-gap:9px}.quick-icon{width:42px;height:42px;font-size:1.25rem}.home-shortcuts{gap:3px}.shortcut strong{font-size:.72rem}.tabs{top:74px}}
 @media(max-width:360px){.welcome-panel{grid-template-columns:1fr}.welcome-art{display:none}.quick-grid{grid-template-columns:1fr}.searchrow{grid-template-columns:1fr}}
+
+
+/* Learning centre: editorial horizontal guide rows, not a grid of generic tiles. */
+.learn-grid{display:flex;flex-direction:column;gap:10px}
+.learn-card{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:104px;padding:14px 16px}
+.learn-card:before{grid-row:1/4;content:"📚";display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#e7efe2;font-size:1.8rem}
+.learn-card:nth-child(2):before{content:"🧭";background:#f8edcf}
+.learn-card:nth-child(3):before{content:"🥗";background:#e6f0e8}
+.learn-card:nth-child(4):before{content:"🌿";background:#e9e7f1}
+.learn-card strong{align-self:end}.learn-card>span:not(.linkbtn){align-self:start}.learn-card .linkbtn{grid-column:2;margin-top:3px}
+[dir=rtl] .learn-card{direction:rtl}
+.guide-accordion{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;margin:9px 0}
+.guide-accordion summary{cursor:pointer;display:grid;gap:3px;list-style:none}
+.guide-accordion summary::-webkit-details-marker{display:none}
+.guide-accordion summary:after{content:"＋";color:var(--brand);font-weight:800;justify-self:end;grid-column:1;grid-row:1}
+.guide-accordion[open] summary:after{content:"−"}
+.guide-accordion summary strong{font-size:1rem;color:var(--ink)}
+.guide-accordion summary span{font-size:.86rem;color:var(--muted)}
+.guide-body{padding-top:12px}
+.guide-body a{display:inline-block;margin:5px 12px 0 0;color:var(--brand);font-weight:650}
