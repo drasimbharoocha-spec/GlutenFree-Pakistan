@@ -201,6 +201,7 @@ def build_catalogue_records(brands):
         brand_mark_label = brand_name or name or category.replace("_", " ").title()
         brand_mark = brand_logo_for(brand_mark_label)
         item["brand_logo_url"] = brand_mark
+        item["brand_wordmark_fallback_url"] = brand_mark_data_uri(brand_mark_label)
         if not image:
             image = brand_mark
             item["catalogue"]["photo_note"] = photo.get("note") or "Brand mark fallback: no reliable exact-pack photo or official logo located."
