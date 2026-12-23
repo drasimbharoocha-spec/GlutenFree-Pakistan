@@ -685,9 +685,10 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 // Explicit, WebView-safe disclosure handling. These are buttons inside ordinary divs,
 // not native <summary> elements, so the same interaction works across WebView versions.
 document.addEventListener('click', e => {
-  const button = e.target.closest?.('.guide-accordion > .guide-summary');
+  const button = e.target instanceof Element ? e.target.closest('.guide-summary') : null;
   if (!button) return;
-  const accordion = button.parentElement;
+  const accordion = button.closest('.guide-accordion');
+  if (!accordion) return;
   const body = accordion.querySelector('.guide-body');
   const open = button.getAttribute('aria-expanded') !== 'true';
   accordion.classList.toggle('is-open', open);
