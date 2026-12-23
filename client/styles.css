@@ -1247,3 +1247,14 @@ footer{padding-bottom:18px}
   [dir=rtl] .learn-card { padding-left: 12px; padding-right: 94px; }
   [dir=rtl] .learn-card:before { left: auto; right: 12px; }
 }
+
+
+/* Learning Centre quick guides are readable content panels, not collapsed controls. */
+.guide-library .guide-accordion{padding:0 0 2px}
+.guide-library .guide-heading{display:grid;gap:5px;padding:15px 18px 0}
+.guide-library .guide-heading strong{font-size:1rem;line-height:1.45;color:var(--ink)}
+.guide-library .guide-heading span{font-size:.86rem;line-height:1.45;color:var(--muted)}
+.guide-library .guide-body{display:block!important;padding:8px 18px 16px}
+.guide-library .guide-body[hidden]{display:block!important}
+.guide-library .guide-body p{margin:8px 0;line-height:1.55}
+.guide-library .guide-body a{display:inline-block;margin:6px 12px 2px 0;color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
