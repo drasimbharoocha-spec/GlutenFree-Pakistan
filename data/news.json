@@ -1,19 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:32:32.885Z",
+  "updated_at": "2026-12-23T12:35:47.130Z",
   "items": [
-    {
-      "id": "jimdc-digital-gf-adherence-2026",
-      "source_id": "pubmed",
-      "source_name": "Journal of Islamabad Medical & Dental College",
-      "category": "research",
-      "region": "Pakistan",
-      "region_key": "PK",
-      "date": "2026-12-16",
-      "title_en": "Pakistani systematic review examines digital tools for gluten-free diet adherence",
-      "summary_en": "Researchers affiliated with Pakistani medical institutions reviewed digital interventions that may support adherence to a gluten-free diet in people with confirmed celiac disease. The review highlights the potential role of digital health tools; it does not establish that any single app guarantees dietary safety.",
-      "url": "https://www.jimdc.org.pk/index.php/JIMDC/article/view/1620"
-    },
     {
       "id": "cdf-argenx-fb102-2026-10-26",
       "source_id": "cdf",
@@ -24,7 +12,7 @@
       "date": "2026-10-26",
       "title_en": "argenx reports positive early results for investigational celiac treatment FB102",
       "summary_en": "The company reported positive top-line Phase 2 results for FB102, an investigational therapy being studied for celiac disease. These are preliminary trial findings, not proof of an approved treatment. FB102 remains investigational and does not replace a strict gluten-free diet.",
-      "url": "https://celiac.org/category/research-news/"
+      "url": "https://celiac.org/2026/10/26/argenx-announces-positive-top-line-results-from-phase-2-study-of-investigational-celiac-disease-treatment/"
     },
     {
       "id": "cdf-shared-fryers-2026-10-20",
@@ -35,8 +23,8 @@
       "region_key": "US",
       "date": "2026-10-20",
       "title_en": "New study measures gluten cross-contact risk in shared fryers",
-      "summary_en": "A Celiac Disease Foundation report describes testing in which about 1 in 9 sampled French-fry orders exceeded the US FDA gluten-free threshold. The finding reinforces that shared fryer oil can create a real cross-contact risk; restaurant claims and local practices still need checking.",
-      "url": "https://celiac.org/about-the-foundation/featured-news/"
+      "summary_en": "A multi-centre study tested 55 French-fry orders and 43 tortilla-chip orders prepared in shared fryers. Six fry orders (about 11%) exceeded the US FDA's 20 ppm threshold; all tortilla-chip samples tested below 5 ppm. This does not establish shared fryers as safe. The findings are from US restaurants and do not change the need to ask about dedicated preparation.",
+      "url": "https://celiac.org/2026/10/20/new-shared-fryer-study-offers-real-world-data-for-people-with-celiac-disease/"
     },
     {
       "id": "reuters-anb033-2026-10-14",
@@ -46,8 +34,8 @@
       "region": "International",
       "region_key": "INTL",
       "date": "2026-10-14",
-      "title_en": "Early trial reports investigational drug may reduce gluten-related intestinal injury",
-      "summary_en": "Reuters reported early clinical findings for ANB033, an investigational therapy being studied in people with celiac disease during a supervised gluten challenge. The results are preliminary and require further study; this is not an approved treatment and does not change current gluten-free diet advice.",
+      "title_en": "Early trial reports investigational ANB033 may protect against gluten-related intestinal injury",
+      "summary_en": "Reuters reported early Phase 1b findings for ANB033, an investigational therapy studied during a supervised gluten challenge. The small trial reported less intestinal damage and symptoms in the treatment group. These preliminary findings do not establish an approved treatment and do not change the need for a strict gluten-free diet.",
       "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/experimental-drug-treats-gluten-caused-intestinal-damage-celiac-patients-2026-10-14/"
     },
     {
