@@ -85,7 +85,7 @@ def build_catalogue_records(brands):
         # The brochure's generic "Biscuits" row is not a distinct product;
         # the manufacturer identifies this 250g pack as Almond & Peanut Crunch.
         if (is_workbook and norm(name) == "syed diet biscuits — almond & peanut crunch"
-                and not r.get("pack")):
+                and norm(r.get("pack")) in {"", "not listed"}):
             r["pack"] = "250g"
         rid = r.get("id")
         if not rid or not name:
