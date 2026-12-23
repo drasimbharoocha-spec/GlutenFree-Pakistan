@@ -571,6 +571,8 @@ function renderChrome() {
   document.body.dataset.tab = state.tab;
   $('#appName').textContent = t('app');
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
+  const overflow = $('#overflowMenu');
+  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
@@ -620,7 +622,9 @@ const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, sav
 
 // ---------- events ----------
 document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
+  if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
+  if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
