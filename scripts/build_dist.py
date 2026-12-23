@@ -50,6 +50,7 @@ def brand_logo_for(label):
         (("malka",), "https://media.licdn.com/dms/image/v2/C4D05AQEFtk8eb_IgvQ/videocover-high/videocover-high/0/1655908618392?e=2147483647&t=0xdjp880THKU_oVHCM8u2v2NwjLjVE1rVQoKOGZ11vo&v=beta"),
         (("almarai",), "https://www.mrcastingksa.com/images/almarai.jpg"),
         (("fresh basket", "baker street"), "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?height=628&pad_color=fff&v=1685652033&width=1200"),
+        (("nutri gluten",), "https://ttt.com.pk/wp-content/uploads/2021/10/Nutri-Gluten-Logo.png"),
     ]
     for names, url in known:
         if any(norm(name) in key for name in names):
