@@ -62,7 +62,7 @@ bdi{unicode-bidi:isolate}
 /* Eight-section catalogue and product media */
 .product-card{display:flex;align-items:center;gap:12px;text-align:start}
 .product-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
-.product-name{font-weight:700;overflow-wrap:anywhere}
+.product-name{font-weight:700;overflow-wrap:anywhere}.product-link{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.product-card{cursor:pointer}
 .product-thumb,.image-placeholder{width:76px;height:76px;flex:0 0 76px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .image-placeholder,.detail-photo-placeholder{display:grid;place-items:center;text-align:center;padding:8px;box-sizing:border-box;color:var(--muted);font-size:.76rem}
 .detail-photo{display:block;width:min(100%,360px);max-height:320px;object-fit:contain;margin:8px auto 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
