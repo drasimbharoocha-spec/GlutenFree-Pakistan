@@ -520,7 +520,7 @@ function newsView() {
 function moreView() {
   const groups = [
     { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc','🥘'],['meds','moreMedsTitle','moreMedsDesc','💊']] },
-    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc','📘'],['ing','moreIngredientsTitle','moreIngredientsDesc','🌿'],['calculator','Kitchen Converter','Gluten-free flour substitutions, quantities and baking guidance.','⚖️']] },
+    { title: t('moreKnowledgeTitle'), items: [['learn','moreLearnTitle','moreLearnDesc','📘'],['ing','moreIngredientsTitle','moreIngredientsDesc','🌿'],['calculator','converterMenuTitle','converterMenuDesc','⚖️']] },
     { title: t('morePersonalTitle'), items: [['news','moreNewsTitle','moreNewsDesc','🔔'],['life','moreLifeTitle','moreLifeDesc','♡'],['about','moreAboutTitle','moreAboutDesc','ⓘ']] }
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
@@ -540,7 +540,7 @@ function lifeView() {
     <h3>${esc(t('tabSaved'))}</h3>${saved.length ? saved.map(card).join('') : `<p class="muted">${esc(t('savedEmpty'))}</p>`}
     <h3>${esc(t('shoppingList'))}</h3>${shopping.length ? shopping.map(i => `<div class="shopping-row">${card(i)}<button class="linkbtn" data-list="${esc(i.id)}">${esc(t('removeShopping'))}</button></div>`).join('') : `<p class="muted">${esc(t('shoppingEmpty'))}</p>`}
     <h3>${esc(t('savedArticles'))}</h3>${savedNews.length ? savedNews.map(n => `<div class="card static"><strong>${esc(state.lang === 'ur' ? (n.title_ur || n.title_en || n.title || '') : (n.title_en || n.title || ''))}</strong><p>${esc(state.lang === 'ur' ? (n.summary_ur || n.summary_en || n.summary || '') : (n.summary_en || n.summary || ''))}</p><p class="muted">${esc(state.lang === 'ur' ? (n.source_name_ur || n.source_name || n.source || '') : (n.source_name || n.source || ''))} · ${esc(fmtDate(n.date))}</p></div>`).join('') : `<p class="muted">${esc(t('noSavedArticles'))}</p>`}
-    <h3>${esc(t('deliveryInfo'))}</h3>${services.length ? services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('') : ''}`;
+    ${services.length ? `<section class="delivery-section"><h3>${esc(t('deliveryInfo'))}</h3>${services.map(x => `<div class="card static"><strong>${esc(x.provider)} · ${esc(x.name)}</strong><p>${esc(x.pack)}</p><p class="muted">${esc(x.note)}</p></div>`).join('')}</section>` : ''}`;
 }
 
 function scanView() {
