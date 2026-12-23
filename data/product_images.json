@@ -452,10 +452,18 @@
     }
   },
   "cand_beanies_double_chocolate_50g": {
+    "image_url": "https://www.wilko.com/assets/bWFzdGVyfGltYWdlc3wzMTQyMDN8aW1hZ2UvanBlZ3xoNDgvaGM0Lzk1NTk3Mzk2OTUxMzQvODA5OTg2MV8xLmpwZ3w4MjUwYTRkMjc1MWZjODgxYTRmZDIwYmYwNGQwMDY3MWU2NDk5NzkyNWI4ZjViOTBhNzRiZDYxZTI2YTRhODE5/8099861-1.jpg",
     "source_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
-    "note": "Exact Pakistan product page. Product thumbnail not yet extracted. Manufacturer's official gluten-free FAQ is included in the product evidence; Pakistan retailer product page is linked for availability.",
-    "retailer_links": {}
+    "note": "Exact 50g Beanies Double Chocolate jar image. Image source: Wilko product listing; Pakistan purchase link: Caffeine & Co.",
+    "retailer_links": {
+      "c_karachi": [
+        {
+          "label": "Caffeine & Co. — Karachi delivery",
+          "url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g"
+        }
+      ]
+    }
   },
   "cand_beanies_barista_mocha_50g": {
     "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
