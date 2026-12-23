@@ -2,6 +2,7 @@ import { search, lookupBarcode, displayStatus, summarize, allAssessed, applyChan
 import { STR } from './i18n.js';
 
 const $ = s => document.querySelector(s);
+const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
@@ -444,81 +445,81 @@ function learnView() {
       </div>
     </section>
     <section class="card static learning-map">
-      <p class="eyebrow">PAKISTANI FOOD, MADE PRACTICAL</p>
+      <p class="eyebrow">${tr("PAKISTANI FOOD, MADE PRACTICAL", "پاکستانی کھانے اور باورچی خانے کی عملی رہنمائی")}</p>
       <h3>${esc(t('pakistanKitchen'))}</h3>
       <p class="muted">${esc(t('pakistanKitchenIntro'))}</p>
       <article class="local-topic">
-        <h4>1. Atta, maida, suji and flour replacements</h4>
-        <p><strong>What to know:</strong> Regular wheat atta, maida, suji (semolina) and dalia (broken wheat) contain gluten and are not suitable for a gluten-free diet. Barley flour and rye flour are also unsuitable.</p>
-        <p><strong>Practical swaps:</strong> Use labelled gluten-free rice flour, maize flour (makai), certified gluten-free besan, millet (bajra) flour or sorghum (jowar) flour where the recipe suits them. These flours behave differently; rice flour alone usually makes a more fragile roti, while besan has a strong savoury flavour.</p>
-        <p><strong>Buying rule:</strong> “Naturally gluten-free” is not the same as safe in a shared mill. Ask whether the grain was milled, packed and stored separately from wheat, and check the current pack every time. Avoid loose flour from an unverified chakki.</p>
-        <p class="muted">Do not assume “corn flour” means the same thing everywhere: in Pakistan it may mean fine maize starch or maize flour depending on the seller. Check the ingredient and intended use.</p>
+        <h4>${tr("1. Atta, maida, suji and flour replacements", "۱۔ آٹا، میدہ، سوجی اور ان کے متبادل")}</h4>
+        <p><strong>${tr("What to know:", "یہ جاننا ضروری ہے:")}</strong> ${tr("Regular wheat atta, maida, suji (semolina) and dalia (broken wheat) contain gluten and are not suitable for a gluten-free diet. Barley flour and rye flour are also unsuitable.", "عام گندم کے آٹے، میدے، سوجی اور دلیے میں گلوٹن ہوتا ہے، اس لیے یہ گلوٹن فری غذا کے لیے موزوں نہیں۔ جو اور رائی کا آٹا بھی استعمال نہ کریں۔")}</p>
+        <p><strong>${tr("Practical swaps:", "متبادل:")}</strong> ${tr("Use labelled gluten-free rice flour, maize flour (makai), certified gluten-free besan, millet (bajra) flour or sorghum (jowar) flour where the recipe suits them. These flours behave differently; rice flour alone usually makes a more fragile roti, while besan has a strong savoury flavour.", "ترکیب کے مطابق لیبل شدہ گلوٹن فری چاول کا آٹا، مکئی کا آٹا، تصدیق شدہ گلوٹن فری بیسن، باجرے یا جوار کا آٹا استعمال کیا جا سکتا ہے۔ ہر آٹے کا رویہ مختلف ہوتا ہے؛ صرف چاول کے آٹے کی روٹی عموماً جلد ٹوٹتی ہے جبکہ بیسن کا ذائقہ نمایاں ہوتا ہے۔")}</p>
+        <p><strong>${tr("Buying rule:", "خریداری کا اصول:")}</strong> ${tr("“Naturally gluten-free” is not the same as safe in a shared mill. Ask whether the grain was milled, packed and stored separately from wheat, and check the current pack every time. Avoid loose flour from an unverified chakki.", "قدرتی طور پر گلوٹن سے پاک ہونا اس بات کی ضمانت نہیں کہ مشترکہ چکی میں پسنے کے بعد بھی چیز محفوظ ہے۔ پوچھیں کہ اناج گندم سے الگ پیسا، پیک اور محفوظ کیا گیا ہے یا نہیں۔ ہر بار نیا پیک چیک کریں اور غیر تصدیق شدہ چکی کا کھلا آٹا استعمال نہ کریں۔")}</p>
+        <p class="muted">${tr("Do not assume “corn flour” means the same thing everywhere: in Pakistan it may mean fine maize starch or maize flour depending on the seller. Check the ingredient and intended use.", "یہ نہ سمجھیں کہ ہر جگہ “کارن فلور” ایک ہی چیز ہے۔ پاکستان میں دکاندار کے لحاظ سے اس سے مکئی کا باریک آٹا یا کارن اسٹارچ مراد ہو سکتا ہے۔ اجزاء اور استعمال ضرور دیکھیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>2. Roti, paratha and everyday breads</h4>
-        <p><strong>Roti:</strong> Try a purpose-made gluten-free flour blend or a rice-and-millet blend with a binder such as psyllium, if tolerated. Roll between baking paper and cook on a clean, dedicated tawa. Expect a different texture from wheat chapati.</p>
-        <p><strong>Paratha:</strong> Use a tested gluten-free dough and a clean pan with fresh oil or ghee. Do not use the family atta container, rolling board, rolling pin or flour-dusted surface.</p>
-        <p><strong>Commercial breads:</strong> Check the full ingredient list and allergen statement. “Multigrain”, “brown”, “bran”, “healthy” and “gluten-friendly” do not mean gluten-free. Bakery counters and shared toasters are high cross-contact risks.</p>
+        <h4>${tr("2. Roti, paratha and everyday breads", "۲۔ روٹی، پراٹھا اور روزمرہ کی ڈبل روٹی")}</h4>
+        <p><strong>Roti:</strong> ${tr("Try a purpose-made gluten-free flour blend or a rice-and-millet blend with a binder such as psyllium, if tolerated. Roll between baking paper and cook on a clean, dedicated tawa. Expect a different texture from wheat chapati.", "خاص طور پر گلوٹن فری روٹی کے لیے تیار کردہ آٹے کا آمیزہ یا چاول اور باجرے کا آمیزہ استعمال کریں۔ اگر موافق ہو تو اسبغول بطور بائنڈر شامل کیا جا سکتا ہے۔ آٹے کو بیکنگ پیپر کے درمیان بیلیں اور صاف، مخصوص توے پر پکائیں۔ اس کی ساخت گندم کی روٹی جیسی نہیں ہوگی۔")}</p>
+        <p><strong>Paratha:</strong> ${tr("Use a tested gluten-free dough and a clean pan with fresh oil or ghee. Do not use the family atta container, rolling board, rolling pin or flour-dusted surface.", "آزمودہ گلوٹن فری آٹا، صاف توّا اور تازہ تیل یا گھی استعمال کریں۔ گھر کے عام آٹے کا ڈبہ، بیلنے کا تختہ، بیلن یا گندم کے آٹے والی سطح استعمال نہ کریں۔")}</p>
+        <p><strong>Commercial breads:</strong> ${tr("Check the full ingredient list and allergen statement. “Multigrain”, “brown”, “bran”, “healthy” and “gluten-friendly” do not mean gluten-free. Bakery counters and shared toasters are high cross-contact risks.", "اجزاء کی مکمل فہرست اور الرجی سے متعلق بیان پڑھیں۔ “ملٹی گرین”، “براؤن”، “بران”، “صحت بخش” یا “گلوٹن فرینڈلی” کا مطلب گلوٹن فری نہیں۔ بیکری کے کاؤنٹر اور مشترکہ ٹوسٹر میں ملاوٹ کا خطرہ زیادہ ہوتا ہے۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>3. Cakes, brownies, halwa and desserts</h4>
-        <p><strong>Usually adaptable:</strong> Some recipes can use rice flour, maize starch, besan or a labelled gluten-free baking blend. Choose the flour for the recipe; a one-for-one swap does not always work.</p>
-        <p><strong>Check carefully:</strong> Suji halwa is wheat-based. Many bakery cakes, biscuits, rusks, brownies and pastries use maida or shared equipment. Traditional desserts may contain wheat-based vermicelli (seviyan), suji, biscuit crumbs or contaminated nuts.</p>
-        <p><strong>At sweet shops:</strong> Ask for the complete ingredients and whether separate utensils, trays, oil and preparation surfaces are used. If staff cannot confirm, treat it as unknown rather than safe.</p>
+        <h4>${tr("3. Cakes, brownies, halwa and desserts", "۳۔ کیک، براؤنی، حلوہ اور مٹھائیاں")}</h4>
+        <p><strong>Usually adaptable:</strong> ${tr("Some recipes can use rice flour, maize starch, besan or a labelled gluten-free baking blend. Choose the flour for the recipe; a one-for-one swap does not always work.", "بعض ترکیبوں میں چاول کا آٹا، مکئی کا اسٹارچ، بیسن یا لیبل شدہ گلوٹن فری بیکنگ مکس استعمال ہو سکتا ہے۔ آٹے کا انتخاب ترکیب کے مطابق کریں؛ ہر آٹے کو برابر مقدار میں بدلنا درست نتیجہ نہیں دیتا۔")}</p>
+        <p><strong>Check carefully:</strong> ${tr("Suji halwa is wheat-based. Many bakery cakes, biscuits, rusks, brownies and pastries use maida or shared equipment. Traditional desserts may contain wheat-based vermicelli (seviyan), suji, biscuit crumbs or contaminated nuts.", "سوجی کا حلوہ گندم سے بنتا ہے۔ بیکری کے بہت سے کیک، بسکٹ، رسک، براؤنی اور پیسٹری میں میدہ یا مشترکہ سامان استعمال ہوتا ہے۔ روایتی مٹھائیوں میں گندم والی سویاں، سوجی، بسکٹ کے چورے یا آلودہ میوے شامل ہو سکتے ہیں۔")}</p>
+        <p><strong>At sweet shops:</strong> ${tr("Ask for the complete ingredients and whether separate utensils, trays, oil and preparation surfaces are used. If staff cannot confirm, treat it as unknown rather than safe.", "تمام اجزاء پوچھیں اور تصدیق کریں کہ الگ برتن، ٹرے، تیل اور تیاری کی سطح استعمال ہوتی ہے۔ اگر عملہ یقین سے جواب نہ دے سکے تو اسے محفوظ سمجھنے کے بجائے غیر تصدیق شدہ سمجھیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>4. Pakistani masalas, whole spices and blended seasonings</h4>
-        <p><strong>Whole spices:</strong> Single-ingredient whole spices are a simpler starting point, but check for added ingredients and contamination during grinding or packing. Wash or sort only when appropriate for the product; do not rely on washing to remove gluten from flour contamination.</p>
-        <p><strong>Blended masalas:</strong> Read every ingredient. Check for wheat flour, maida, suji, malt, hydrolysed wheat protein, seasoning carriers and vague “starch” or flavouring declarations where the source is unclear. Contact the manufacturer if the label does not answer the question.</p>
-        <p><strong>Kitchen tip:</strong> Keep verified spices in closed, clearly marked containers. Never dip a flour-dusted spoon back into a shared spice jar.</p>
+        <h4>${tr("4. Pakistani masalas, whole spices and blended seasonings", "۴۔ پاکستانی مصالحے، ثابت مصالحے اور تیار شدہ مصالحہ مکس")}</h4>
+        <p><strong>Whole spices:</strong> ${tr("Single-ingredient whole spices are a simpler starting point, but check for added ingredients and contamination during grinding or packing. Wash or sort only when appropriate for the product; do not rely on washing to remove gluten from flour contamination.", "ایک جزو پر مشتمل ثابت مصالحے نسبتاً آسان انتخاب ہیں، لیکن اضافی اجزاء اور پیسنے یا پیک کرنے کے دوران ملاوٹ کا امکان بھی چیک کریں۔ دھونا ہر قسم کی آلودگی دور نہیں کرتا؛ گندم کے آٹے کی ملاوٹ کو دھو کر ختم نہیں کیا جا سکتا۔")}</p>
+        <p><strong>Blended masalas:</strong> ${tr("Read every ingredient. Check for wheat flour, maida, suji, malt, hydrolysed wheat protein, seasoning carriers and vague “starch” or flavouring declarations where the source is unclear. Contact the manufacturer if the label does not answer the question.", "ہر جزو پڑھیں۔ گندم کا آٹا، میدہ، سوجی، مالٹ، ہائیڈرولائزڈ وہیٹ پروٹین، مصالحے کے مکس میں شامل کیریئر اور غیر واضح “اسٹارچ” یا فلیورنگ پر توجہ دیں۔ لیبل سے بات واضح نہ ہو تو کمپنی سے رابطہ کریں۔")}</p>
+        <p><strong>Kitchen tip:</strong> ${tr("Keep verified spices in closed, clearly marked containers. Never dip a flour-dusted spoon back into a shared spice jar.", "تصدیق شدہ مصالحے بند اور واضح نشان والے ڈبوں میں رکھیں۔ آٹے لگا چمچ دوبارہ مشترکہ مصالحے کے ڈبے میں ہرگز نہ ڈالیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>5. Street food and market snacks</h4>
-        <p><strong>Common traps:</strong> Samosa and roll wrappers, naan, bread crumbs, papri, some chaat mixtures, battered pakoras, bakery snacks and shared fryer oil can introduce wheat. Chaat masala and chutneys also need ingredient checks.</p>
-        <p><strong>Ask before ordering:</strong> Is the batter or coating made with wheat? Is the same oil used for samosas or other wheat-coated foods? Are the tongs, counter, chopping board and serving plate shared? Can the food be prepared from sealed, verified ingredients in a clean area?</p>
-        <p><strong>Reality check:</strong> Removing the visible bread or asking for “no maida” does not make a contaminated dish safe. If the vendor cannot explain preparation and shared equipment, choose another option.</p>
+        <h4>${tr("5. Street food and market snacks", "۵۔ اسٹریٹ فوڈ اور بازار کے اسنیکس")}</h4>
+        <p><strong>Common traps:</strong> ${tr("Samosa and roll wrappers, naan, bread crumbs, papri, some chaat mixtures, battered pakoras, bakery snacks and shared fryer oil can introduce wheat. Chaat masala and chutneys also need ingredient checks.", "سموسے اور رول کی پٹیاں، نان، ڈبل روٹی کا چورا، پاپڑی، بعض چاٹ مکس، بیسن یا میدے میں ڈبو کر تلی ہوئی اشیا، بیکری اسنیکس اور مشترکہ فرائنگ آئل گندم کی ملاوٹ کا سبب بن سکتے ہیں۔ چاٹ مصالحہ اور چٹنیاں بھی چیک کریں۔")}</p>
+        <p><strong>Ask before ordering:</strong> ${tr("Is the batter or coating made with wheat? Is the same oil used for samosas or other wheat-coated foods? Are the tongs, counter, chopping board and serving plate shared? Can the food be prepared from sealed, verified ingredients in a clean area?", "کیا بیٹر یا کوٹنگ میں گندم ہے؟ کیا یہی تیل سموسے یا گندم والی دوسری چیزیں تلنے کے لیے بھی استعمال ہوتا ہے؟ کیا چمٹے، کاؤنٹر، تختہ اور پلیٹ مشترکہ ہیں؟ کیا کھانا صاف جگہ پر بند اور تصدیق شدہ اجزاء سے تیار ہو سکتا ہے؟")}</p>
+        <p><strong>Reality check:</strong> ${tr("Removing the visible bread or asking for “no maida” does not make a contaminated dish safe. If the vendor cannot explain preparation and shared equipment, choose another option.", "صرف نظر آنے والی روٹی ہٹا دینے یا “میدہ نہ ڈالیں” کہنے سے آلودہ کھانا محفوظ نہیں ہو جاتا۔ اگر دکاندار تیاری اور مشترکہ سامان کے بارے میں واضح جواب نہ دے سکے تو دوسری جگہ سے کھائیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>6. Restaurant orders and shared preparation</h4>
-        <p>Explain that this is a medical gluten-free requirement, not a preference. Ask the staff to check sauces, marinades, stock cubes, spice mixes, coatings and thickening agents. Confirm a clean pan, utensils, preparation surface and separate oil or water.</p>
-        <p>Ask the person preparing the food—not only the server. If the restaurant cannot answer clearly or cannot prevent contact with wheat flour, do not rely on the dish being safe. A plain-looking meal is not proof.</p>
+        <h4>${tr("6. Restaurant orders and shared preparation", "۶۔ ریستوران میں آرڈر اور مشترکہ تیاری")}</h4>
+        <p>${tr("Explain that this is a medical gluten-free requirement, not a preference. Ask the staff to check sauces, marinades, stock cubes, spice mixes, coatings and thickening agents. Confirm a clean pan, utensils, preparation surface and separate oil or water.", "واضح بتائیں کہ گلوٹن سے پرہیز طبی ضرورت ہے، محض پسند ناپسند نہیں۔ ساس، میرینیڈ، اسٹاک کیوب، مصالحہ مکس، کوٹنگ اور گاڑھا کرنے والے اجزاء چیک کروائیں۔ صاف پین، برتن، تیاری کی سطح اور الگ تیل یا پانی کی تصدیق کریں۔")}</p>
+        <p>${tr("Ask the person preparing the food—not only the server. If the restaurant cannot answer clearly or cannot prevent contact with wheat flour, do not rely on the dish being safe. A plain-looking meal is not proof.", "صرف ویٹر نہیں بلکہ کھانا تیار کرنے والے شخص سے پوچھیں۔ اگر ریستوران واضح جواب نہ دے سکے یا گندم کے آٹے سے رابطہ روک نہ سکے تو کھانے کو محفوظ نہ سمجھیں۔ سادہ دکھائی دینے والا کھانا محفوظ ہونے کا ثبوت نہیں۔")}</p>
         <a href="https://www.beyondceliac.org/gluten-free-diet/eating-out/" target="_blank" rel="noopener noreferrer">Beyond Celiac: eating out ↗</a>
       </article>
       <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">NIDDK: celiac disease diet and nutrition ↗</a>
     </section>
     <section class="card static learning-map">
-      <p class="eyebrow">DAILY ROUTINES AND SAFETY</p>
+      <p class="eyebrow">${tr("DAILY ROUTINES AND SAFETY", "روزمرہ معمولات اور حفاظت")}</p>
       <h3>${esc(t('everydayLiving'))}</h3>
       <p class="muted">${esc(t('everydayLivingIntro'))}</p>
       <article class="local-topic">
-        <h4>1. Reading ingredient and allergen labels</h4>
-        <p>Read the entire ingredient list every time, including small print and allergen statements. Look for wheat, barley, rye, malt, semolina/suji, durum, couscous and ordinary oats. Ingredients and manufacturing can change, so do not rely on an old photograph or a previous purchase.</p>
-        <p>“Wheat-free” does not automatically mean gluten-free: barley and rye may still be present. If a label uses an unclear starch, flavouring or processing aid, ask the manufacturer. If the answer is not clear, leave the product unverified.</p>
+        <h4>${tr("1. Reading ingredient and allergen labels", "۱۔ اجزاء اور الرجی کے لیبل پڑھنا")}</h4>
+        <p>${tr("Read the entire ingredient list every time, including small print and allergen statements. Look for wheat, barley, rye, malt, semolina/suji, durum, couscous and ordinary oats. Ingredients and manufacturing can change, so do not rely on an old photograph or a previous purchase.", "ہر بار اجزاء کی پوری فہرست، باریک چھپائی اور الرجی سے متعلق بیان پڑھیں۔ گندم، جو، رائی، مالٹ، سوجی، ڈورم، کسکس اور عام جئی پر نظر رکھیں۔ اجزاء اور تیاری کا طریقہ بدل سکتا ہے، اس لیے پرانی تصویر یا پچھلی خریداری پر بھروسا نہ کریں۔")}</p>
+        <p>${tr("“Wheat-free” does not automatically mean gluten-free: barley and rye may still be present. If a label uses an unclear starch, flavouring or processing aid, ask the manufacturer. If the answer is not clear, leave the product unverified.", "“وہیٹ فری” لازماً گلوٹن فری نہیں ہوتا؛ اس میں جو یا رائی موجود ہو سکتی ہے۔ اگر اسٹارچ، فلیورنگ یا پروسیسنگ ایڈ واضح نہ ہو تو کمپنی سے پوچھیں۔ جواب واضح نہ ہو تو پراڈکٹ کو غیر تصدیق شدہ ہی سمجھیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>2. Hidden gluten and cross-contact</h4>
-        <p>Gluten can enter food through shared fryers, toaster slots, sieves, colanders, wooden boards, rolling pins, flour dust, butter or jam jars with crumb-covered knives, and shared serving spoons.</p>
-        <p>Use clean equipment and separate spreads, condiments and storage. A quick wipe is not a substitute for proper cleaning. Keep gluten-free food covered and prepare it away from airborne wheat flour.</p>
+        <h4>${tr("2. Hidden gluten and cross-contact", "۲۔ چھپا ہوا گلوٹن اور باہمی ملاوٹ")}</h4>
+        <p>${tr("Gluten can enter food through shared fryers, toaster slots, sieves, colanders, wooden boards, rolling pins, flour dust, butter or jam jars with crumb-covered knives, and shared serving spoons.", "گلوٹن مشترکہ فرائیر، ٹوسٹر، چھلنی، کولینڈر، لکڑی کے تختے، بیلن، اڑتے آٹے، روٹی کے ذرات لگے چاقو سے مکھن یا جام کے ڈبے، اور مشترکہ چمچوں کے ذریعے کھانے میں شامل ہو سکتا ہے۔")}</p>
+        <p>${tr("Use clean equipment and separate spreads, condiments and storage. A quick wipe is not a substitute for proper cleaning. Keep gluten-free food covered and prepare it away from airborne wheat flour.", "صاف سامان استعمال کریں اور مکھن، چٹنیاں اور ذخیرہ الگ رکھیں۔ صرف کپڑا پھیر دینا مناسب صفائی کا متبادل نہیں۔ گلوٹن فری کھانا ڈھانپ کر رکھیں اور اسے اڑتے ہوئے گندم کے آٹے سے دور تیار کریں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>3. Kitchen setup and family pantry</h4>
-        <p>Create a clearly marked gluten-free shelf and keep sealed ingredients separate from wheat flour. Store gluten-free food above wheat-containing food to reduce spills and crumbs. Use dedicated or thoroughly cleaned toaster, colander, chopping board, rolling pin and utensils.</p>
-        <p>Agree simple household rules: clean hands and surfaces, no double-dipping, separate butter and spreads, and never use a flour-covered cloth or sponge on gluten-free equipment.</p>
+        <h4>${tr("3. Kitchen setup and family pantry", "۳۔ باورچی خانے اور گھر کے راشن کا انتظام")}</h4>
+        <p>${tr("Create a clearly marked gluten-free shelf and keep sealed ingredients separate from wheat flour. Store gluten-free food above wheat-containing food to reduce spills and crumbs. Use dedicated or thoroughly cleaned toaster, colander, chopping board, rolling pin and utensils.", "گلوٹن فری اشیا کے لیے واضح نشان والی الگ شیلف بنائیں اور بند اجزاء کو گندم کے آٹے سے الگ رکھیں۔ گلوٹن فری کھانا گندم والی اشیا سے اوپر رکھیں تاکہ ذرات نہ گریں۔ ٹوسٹر، کولینڈر، تختہ، بیلن اور برتن الگ رکھیں یا اچھی طرح صاف کریں۔")}</p>
+        <p>${tr("Agree simple household rules: clean hands and surfaces, no double-dipping, separate butter and spreads, and never use a flour-covered cloth or sponge on gluten-free equipment.", "گھر میں چند اصول طے کریں: ہاتھ اور سطحیں صاف ہوں، ایک ہی چمچ بار بار مشترکہ ڈبے میں نہ ڈالیں، مکھن اور اسپریڈ الگ ہوں، اور آٹے والے کپڑے یا اسفنج سے گلوٹن فری سامان صاف نہ کریں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>4. School, travel and social events</h4>
-        <p>Pack a reliable snack and a backup meal. Tell the host, school or organiser exactly which ingredients and preparation risks matter. For travel, carry sealed familiar foods and check airline, hotel and destination arrangements in advance.</p>
-        <p>Do not assume “vegetarian”, “halal”, “homemade” or “healthy” means gluten-free. Ask about ingredients and shared preparation every time.</p>
+        <h4>${tr("4. School, travel and social events", "۴۔ اسکول، سفر اور تقریبات")}</h4>
+        <p>${tr("Pack a reliable snack and a backup meal. Tell the host, school or organiser exactly which ingredients and preparation risks matter. For travel, carry sealed familiar foods and check airline, hotel and destination arrangements in advance.", "اپنے ساتھ قابلِ اعتماد اسنیک اور متبادل کھانا رکھیں۔ میزبان، اسکول یا منتظم کو واضح بتائیں کہ کن اجزاء اور تیاری کے خطرات سے بچنا ہے۔ سفر میں بند پیک والی مانوس خوراک رکھیں اور ایئرلائن، ہوٹل اور منزل کے انتظامات پہلے معلوم کریں۔")}</p>
+        <p>${tr("Do not assume “vegetarian”, “halal”, “homemade” or “healthy” means gluten-free. Ask about ingredients and shared preparation every time.", "“ویجیٹیرین”، “حلال”، “گھریلو” یا “صحت بخش” ہونے کا مطلب گلوٹن فری ہونا نہیں۔ ہر بار اجزاء اور مشترکہ تیاری کے بارے میں پوچھیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>5. Accidental exposure: what to do</h4>
-        <p>Stop eating the suspected food and note what was eaten and when. Symptoms vary; some people have delayed or no obvious symptoms. Drink fluids if needed and follow the care plan given by your clinician.</p>
-        <p>There is no proven home remedy that removes gluten or reverses the immune reaction. Do not induce vomiting or start medicines or supplements just to “flush it out”. Seek urgent medical care for severe symptoms such as difficulty breathing, fainting or signs of significant dehydration.</p>
+        <h4>${tr("5. Accidental exposure: what to do", "۵۔ غلطی سے گلوٹن کھا لیا جائے تو کیا کریں")}</h4>
+        <p>${tr("Stop eating the suspected food and note what was eaten and when. Symptoms vary; some people have delayed or no obvious symptoms. Drink fluids if needed and follow the care plan given by your clinician.", "مشکوک کھانا کھانا فوراً روک دیں اور نوٹ کریں کہ کیا اور کب کھایا تھا۔ علامات ہر شخص میں مختلف ہو سکتی ہیں؛ بعض کو دیر سے یا بالکل واضح علامات نہیں ہوتیں۔ ضرورت کے مطابق پانی پئیں اور اپنے معالج کے دیے ہوئے منصوبے پر عمل کریں۔")}</p>
+        <p>${tr("There is no proven home remedy that removes gluten or reverses the immune reaction. Do not induce vomiting or start medicines or supplements just to “flush it out”. Seek urgent medical care for severe symptoms such as difficulty breathing, fainting or signs of significant dehydration.", "ایسا کوئی ثابت شدہ گھریلو نسخہ نہیں جو گلوٹن کو جسم سے نکال دے یا مدافعتی ردعمل کو ختم کر دے۔ قے نہ کروائیں اور اسے “نکالنے” کے لیے خود سے دوا یا سپلیمنٹ نہ لیں۔ سانس میں دشواری، بے ہوشی یا شدید پانی کی کمی جیسی علامات ہوں تو فوری طبی مدد لیں۔")}</p>
       </article>
       <article class="local-topic">
-        <h4>6. Nutrition, follow-up testing and dietitian support</h4>
-        <p>A gluten-free diet can become low in fibre, iron, folate, B vitamins or other nutrients if it relies heavily on refined starches and packaged substitutes. Include a varied mix of naturally gluten-free foods such as pulses, vegetables, fruit, dairy or alternatives, eggs, meat, fish and suitable whole grains.</p>
-        <p>People with diagnosed coeliac disease should discuss follow-up blood tests, symptoms, bone health and nutritional assessment with their treating clinician. A dietitian familiar with coeliac disease can help plan a balanced diet. Do not use symptom improvement alone as proof that the intestine has healed.</p>
+        <h4>${tr("6. Nutrition, follow-up testing and dietitian support", "۶۔ غذائیت، فالو اَپ ٹیسٹ اور ڈائٹیشن کی مدد")}</h4>
+        <p>${tr("A gluten-free diet can become low in fibre, iron, folate, B vitamins or other nutrients if it relies heavily on refined starches and packaged substitutes. Include a varied mix of naturally gluten-free foods such as pulses, vegetables, fruit, dairy or alternatives, eggs, meat, fish and suitable whole grains.", "اگر گلوٹن فری غذا زیادہ تر صاف شدہ نشاستے اور پیک شدہ متبادل پر مشتمل ہو تو اس میں فائبر، آئرن، فولیٹ، بی وٹامنز اور دیگر غذائی اجزاء کم ہو سکتے ہیں۔ دالیں، سبزیاں، پھل، دودھ یا اس کے متبادل، انڈے، گوشت، مچھلی اور موزوں ثابت اناج شامل کریں۔")}</p>
+        <p>${tr("People with diagnosed coeliac disease should discuss follow-up blood tests, symptoms, bone health and nutritional assessment with their treating clinician. A dietitian familiar with coeliac disease can help plan a balanced diet. Do not use symptom improvement alone as proof that the intestine has healed.", "سیلیک بیماری کی تشخیص ہونے پر اپنے معالج سے فالو اَپ خون کے ٹیسٹ، علامات، ہڈیوں کی صحت اور غذائیت کے جائزے پر بات کریں۔ سیلیک بیماری سے واقف ڈائٹیشن متوازن غذا بنانے میں مدد دے سکتا ہے۔ صرف علامات کم ہونے کو آنتوں کے ٹھیک ہونے کا ثبوت نہ سمجھیں۔")}</p>
         <a href="https://www.coeliac.org.uk/information-and-support/your-gluten-free-hub/health-and-wellbeing/follow-up-appointments/" target="_blank" rel="noopener noreferrer">Coeliac UK: follow-up care ↗</a>
       </article>
       <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">NIDDK: diet and nutrition ↗</a>
