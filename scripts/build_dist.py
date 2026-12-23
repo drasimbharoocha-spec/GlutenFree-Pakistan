@@ -161,7 +161,7 @@ def build_catalogue_records(brands):
             "sources":catalogue_sources, "source_image_ref":r.get("source_image_ref") or "",
             "photo_note":photo.get("note") or ""}
         image = photo.get("image_url") or r.get("image_url")
-        if isinstance(image, str) and image.startswith("https://"):
+        if isinstance(image, str) and (image.startswith("https://") or image.startswith(("data:image/webp;base64,", "data:image/png;base64,", "data:image/jpeg;base64,"))):
             item["image_url"] = image
         product_url = photo.get("product_url") or photo.get("source_url")
         if isinstance(product_url, str) and product_url.startswith("https://"):
