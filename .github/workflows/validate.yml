@@ -36,6 +36,8 @@ jobs:
           node --check /tmp/calculator-inline.js
       - name: Calculator browser regression tests
         run: python tests/calculator_browser.py
+      - name: Practical guides browser regression tests
+        run: python tests/learning_guides_browser.py
       - name: Build public informational catalogue
         run: |
           python scripts/build_dist.py --channel public --site-url "https://drasimbharoocha-spec.github.io/GlutenFree-Pakistan/" --out dist
