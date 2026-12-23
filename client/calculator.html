@@ -1629,7 +1629,13 @@
   // Translate known English fragments inside dynamic text such as "200g • Psyllium • 104ml".
   let translated=raw;
   Object.keys(words).sort((a,b)=>b.length-a.length).forEach(source=>{
+   if(!translated.includes(source)) return;
+   if(source.length<=3){
+    const escaped=source.replace(/[.*+?^${}()|[\]\\]/g,'\\  Object.keys(words).sort((a,b)=>b.length-a.length).forEach(source=>{
    if(source.length>1 && translated.includes(source)) translated=translated.split(source).join(words[source]);
+  });');
+    translated=translated.replace(new RegExp('(^|[^A-Za-z])'+escaped+'(?=$|[^A-Za-z])','g'),(m,prefix)=>prefix+words[source]);
+   } else translated=translated.split(source).join(words[source]);
   });
   if(translated!==raw){node.nodeValue=translated;return;}
   if (node.parentElement?.id === 'tray-count' && /^\\d+$/.test(key)) {
