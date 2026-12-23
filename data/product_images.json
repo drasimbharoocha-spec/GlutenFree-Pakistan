@@ -461,18 +461,7 @@
     "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
     "product_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
     "note": "Exact Beanies Barista Mocha 50g product image from the Pakistani Caffeine & Co. listing.",
-    "retailer_links": {
-      "c_karachi": [
-        {
-          "label": "Ajwa Super Mart — Karachi",
-          "url": "https://ajwamart.pk/product/beanies-barista-mocha-50g/"
-        },
-        {
-          "label": "Chase Plus — Karachi",
-          "url": "https://chaseplus.pk/products/beanies-barista-instant-coffee-mocha-50gm-imp"
-        }
-      ]
-    },
+    "retailer_links": {},
     "image_url": "https://www.caffeine.pk/cdn/shop/files/BeaniesBaristaMocha.jpg?v=1761305418&width=1500"
   }
 }
