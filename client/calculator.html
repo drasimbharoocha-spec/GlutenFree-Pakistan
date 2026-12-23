@@ -1424,5 +1424,48 @@
       renderAll();
     })();
   </script>
+
+<script>
+(function(){
+ const ur = parent && parent.document && parent.document.documentElement.lang === 'ur';
+ if(!ur) return;
+ const words = {
+ 'Gluten-Free Substitution Calculator':'کیلئے گلوٹن فری متبادل کیلکولیٹر',
+ 'Pakistani & Baking Kitchen • Single-Source Weight & Binder Math':'پاکستانی کھانے اور بیکنگ • وزن اور بائنڈر کا حساب',
+ 'Calculator':'کیلکولیٹر','Recipe Tray':'ترکیبوں کی فہرست','Reference & Tests':'حوالہ اور آزمائشیں',
+ 'Step 1':'مرحلہ ۱','Step 2':'مرحلہ ۲','Step 3':'مرحلہ ۳','Select Source Gluten Ingredient (16 Staples)':'اصل گلوٹن والے جزو کا انتخاب کریں (۱۶ بنیادی اجزاء)',
+ 'Dish & Blend':'ڈش اور آمیزہ','Original Quantity':'اصل مقدار','Find Substitutions':'متبادل تلاش کریں','Save':'محفوظ کریں','Clear':'صاف کریں',
+ 'Wheat Flour / Chakki Atta':'گندم کا آٹا / چکی کا آٹا','Maida / All-Purpose Flour':'میدہ / عام میدہ','Sooji / Semolina':'سوجی','Breadcrumbs / Crushed Rusk':'بریڈ کرمز / پسا ہوا رسک',
+ 'Wheat Thickener':'گندم سے گاڑھا کرنے والا جزو','Soy Sauce':'سویا ساس','Seviyan':'سویاں','Regular Oats':'عام جئی','Barley / Daliya':'جو / دلیہ','Wheat Pasta':'گندم کا پاستا',
+ 'Besan (Gram Flour)':'بیسن','Rice Flour':'چاول کا آٹا','Bajra (Millet Flour)':'باجرے کا آٹا','Jowar (Sorghum Flour)':'جوار کا آٹا',
+ 'Singhara (Water Chestnut Flour)':'سنگھاڑے کا آٹا','Almond / Keto Flour Blends':'بادام / کیٹو آٹے کے آمیزے','Brown Rice Flour':'بھورے چاول کا آٹا',
+ 'Tapioca Starch':'ٹیپیوکا نشاستہ','Potato Starch':'آلو کا نشاستہ','Cornstarch':'مکئی کا نشاستہ','Coarse Rice Rava':'موٹا چاول کا رَوا',
+ 'Coconut Flour':'ناریل کا آٹا','Crushed GF Cornflakes':'پسے ہوئے گلوٹن فری کارن فلیکس','GF Tamari':'گلوٹن فری تماری','GF Rice Vermicelli':'گلوٹن فری چاول کی سویاں',
+ 'Certified GF Oats':'تصدیق شدہ گلوٹن فری جئی','Millet Daliya & Rice':'باجرے اور چاول کا دلیہ','Corn & Rice GF Pasta':'مکئی اور چاول کا گلوٹن فری پاستا',
+ 'Roti, chapati & wraps baseline':'روٹی، چپاتی اور ریپ کے لیے بنیادی مقدار','Cakes, naan & sweets baseline':'کیک، نان اور مٹھائی کے لیے بنیادی مقدار',
+ 'Halwa & rava baseline':'حلوہ اور رَوا کے لیے بنیادی مقدار','Coatings & binders baseline':'کوٹنگ اور بائنڈنگ کے لیے بنیادی مقدار','Gravies & nihari baseline':'سالن اور نہاری کے لیے بنیادی مقدار',
+ 'Liquid umami baseline':'مائع ذائقے کی بنیادی مقدار','Vermicelli baseline':'سویاں کی بنیادی مقدار','Rolled oat baseline':'جئی کی بنیادی مقدار','Daliya & haleem baseline':'دلیہ اور حلیم کی بنیادی مقدار',
+ 'Pasta baseline':'پاستا کی بنیادی مقدار','Savory batters, dosa & binding':'نمکین بیٹر، ڈوسا اور بائنڈنگ','Neutral blend & crisp batter base':'نیوٹرل آمیزہ اور خستہ بیٹر کی بنیاد',
+ 'Hearty winter rotis':'سردیوں کی بھرپور روٹیاں','Soft flatbreads & blends':'نرم روٹیاں اور آمیزے','Gulab jamun, halwa & binding':'گلاب جامن، حلوہ اور بائنڈنگ',
+ 'Brownies, cookies & low-carb bakes':'براؤنیز، کوکیز اور کم کارب بیکنگ','Loaves & structured crumbs':'ڈبل روٹی اور ساخت والے کرمز','Stretch, chew & crisp crust':'لچک، چبانے کا احساس اور خستہ تہہ',
+ 'Moisture in sponges & loaves':'اسفنج کیک اور ڈبل روٹی میں نمی','Tender crumb & slurries':'نرم کرمب اور گاڑھا آمیزہ','Grainy halwa & rava dosa':'دانے دار حلوہ اور رَوا ڈوسا',
+ 'High-absorption low-carb accent':'زیادہ جذب کرنے والا کم کارب جزو','Crispy coatings':'خستہ کوٹنگ','1:1 wheat-free soy swap':'گندم سے پاک سویا کا ۱:۱ متبادل',
+ 'Sheer khurma & seviyan':'شیر خورمہ اور سویاں','Porridge & oat cookies':'دلیہ اور جئی کی کوکیز','Daliya & haleem grain swap':'دلیہ اور حلیم کے اناج کا متبادل',
+ 'Macaroni & baked pasta':'میکرونی اور بیکڈ پاستا','Original Quantity':'اصل مقدار','Quantity':'مقدار','grams':'گرام','cups':'کپ','tablespoons':'کھانے کے چمچ','teaspoons':'چائے کے چمچ',
+ 'Copy':'کاپی کریں','Copied plain-text recipe':'ترکیب کا متن کاپی ہو گیا','Copy unavailable in this browser':'اس براؤزر میں کاپی دستیاب نہیں'
+ };
+ const replaceText = root => {
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const raw=n.nodeValue; const key=raw.trim(); if(words[key]) n.nodeValue=raw.replace(key,words[key]);});
+  root.querySelectorAll('input[placeholder],button,option,[aria-label],title').forEach(el=>{
+    for(const attr of ['placeholder','aria-label','title']) if(el.hasAttribute(attr)&&words[el.getAttribute(attr)]) el.setAttribute(attr,words[el.getAttribute(attr)]);
+    if(el.tagName==='OPTION'&&words[el.textContent.trim()]) el.textContent=words[el.textContent.trim()];
+  });
+ };
+ document.documentElement.lang='ur';document.documentElement.dir='rtl';document.body.dir='rtl';
+ replaceText(document.body);
+ new MutationObserver(records=>records.forEach(r=>{r.addedNodes.forEach(n=>{if(n.nodeType===1)replaceText(n);else if(n.nodeType===3){const k=n.nodeValue.trim();if(words[k])n.nodeValue=n.nodeValue.replace(k,words[k]);}})})).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
