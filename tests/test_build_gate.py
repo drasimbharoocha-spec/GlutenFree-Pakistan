@@ -55,6 +55,7 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertTrue(items["wb_burger_buns_infinite_gluten_free_pack_of_2"]["image_url"].startswith("data:image/webp;base64,"))
         self.assertGreaterEqual(sum(str(x.get("image_url", "")).startswith("data:image/webp;base64,") for x in items.values()), 18)
         print("Infinite image matches:", [(rid, x["name_en"]) for rid, x in items.items() if x.get("image_url", "").startswith("data:image/webp;base64,")])
+        print("Infinite catalogue records:", [(rid, x["name_en"], (x.get("catalogue") or {}).get("pack"), bool(x.get("image_url"))) for rid, x in items.items() if "infinite" in rid.lower()])
         self.assertTrue(any(x["name_en"] == "Lals Chocolate - Pure Dark 56%" and x.get("image_url") for x in items.values()))
         lals = next(x for x in items.values() if x["name_en"] == "Lals Chocolate - Pure Dark 56%")
         self.assertEqual(lals["assessment"]["status"], "verified_gf")
