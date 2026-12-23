@@ -1,5 +1,66 @@
 {
   "schema_version": 1,
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-23T12:32:32.885Z",
+  "items": [
+    {
+      "id": "jimdc-digital-gf-adherence-2026",
+      "source_id": "pubmed",
+      "source_name": "Journal of Islamabad Medical & Dental College",
+      "category": "research",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "date": "2026-12-16",
+      "title_en": "Pakistani systematic review examines digital tools for gluten-free diet adherence",
+      "summary_en": "Researchers affiliated with Pakistani medical institutions reviewed digital interventions that may support adherence to a gluten-free diet in people with confirmed celiac disease. The review highlights the potential role of digital health tools; it does not establish that any single app guarantees dietary safety.",
+      "url": "https://www.jimdc.org.pk/index.php/JIMDC/article/view/1620"
+    },
+    {
+      "id": "cdf-argenx-fb102-2026-10-26",
+      "source_id": "cdf",
+      "source_name": "Celiac Disease Foundation",
+      "category": "research",
+      "region": "International · United States",
+      "region_key": "US",
+      "date": "2026-10-26",
+      "title_en": "argenx reports positive early results for investigational celiac treatment FB102",
+      "summary_en": "The company reported positive top-line Phase 2 results for FB102, an investigational therapy being studied for celiac disease. These are preliminary trial findings, not proof of an approved treatment. FB102 remains investigational and does not replace a strict gluten-free diet.",
+      "url": "https://celiac.org/category/research-news/"
+    },
+    {
+      "id": "cdf-shared-fryers-2026-10-20",
+      "source_id": "cdf",
+      "source_name": "Celiac Disease Foundation",
+      "category": "food_safety",
+      "region": "International · United States",
+      "region_key": "US",
+      "date": "2026-10-20",
+      "title_en": "New study measures gluten cross-contact risk in shared fryers",
+      "summary_en": "A Celiac Disease Foundation report describes testing in which about 1 in 9 sampled French-fry orders exceeded the US FDA gluten-free threshold. The finding reinforces that shared fryer oil can create a real cross-contact risk; restaurant claims and local practices still need checking.",
+      "url": "https://celiac.org/about-the-foundation/featured-news/"
+    },
+    {
+      "id": "reuters-anb033-2026-10-14",
+      "source_id": "beyond_celiac",
+      "source_name": "Reuters",
+      "category": "research",
+      "region": "International",
+      "region_key": "INTL",
+      "date": "2026-10-14",
+      "title_en": "Early trial reports investigational drug may reduce gluten-related intestinal injury",
+      "summary_en": "Reuters reported early clinical findings for ANB033, an investigational therapy being studied in people with celiac disease during a supervised gluten challenge. The results are preliminary and require further study; this is not an approved treatment and does not change current gluten-free diet advice.",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/experimental-drug-treats-gluten-caused-intestinal-damage-celiac-patients-2026-10-14/"
+    },
+    {
+      "id": "cdf-teva-tev408-2026-09-03",
+      "source_id": "cdf",
+      "source_name": "Celiac Disease Foundation",
+      "category": "research",
+      "region": "International · United States",
+      "region_key": "US",
+      "date": "2026-09-03",
+      "title_en": "Teva reports Phase 2a results for investigational celiac drug TEV ’408",
+      "summary_en": "A small randomized Phase 2a study reported less gluten-challenge-related intestinal damage and inflammation in participants who received TEV ’408 than in the placebo group. The study was small and early-stage; the drug is investigational, not an approved way to eat gluten.",
+      "url": "https://celiac.org/2026/09/03/teva-announces-positive-phase-2a-results-for-investigational-celiac-treatment/"
+    }
+  ]
 }
