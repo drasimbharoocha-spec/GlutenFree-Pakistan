@@ -14,7 +14,8 @@ errors = []
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 390, "height": 844})
+        context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        page = context.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(f"http://127.0.0.1:{server.server_port}/index.html", wait_until="domcontentloaded")
         page.wait_for_selector("#view .quick-grid")
@@ -25,6 +26,7 @@ try:
         page.wait_for_selector(".guide-accordion")
         guides = page.locator(".guide-accordion")
         count = guides.count()
+        assert page.evaluate("typeof window.toggleLearningGuide") == "function", "current guide handler did not load"
         assert count >= 5, f"expected at least five practical guides, found {count}"
         for i in range(count):
             details = guides.nth(i)
@@ -36,6 +38,7 @@ try:
             assert "is-open" not in (details.get_attribute("class") or ""), f"guide {i + 1} did not close"
         assert not errors, "uncaught browser errors: " + "; ".join(errors)
         print(f"PASS: all {count} practical guides opened and closed at 390px; no browser errors.")
+        context.close()
         browser.close()
 finally:
     server.shutdown()
