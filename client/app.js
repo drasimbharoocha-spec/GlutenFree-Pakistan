@@ -593,6 +593,16 @@ function renderChrome() {
   document.body.dataset.tab = state.tab;
   $('#appName').textContent = t('app');
   $('#tagline').textContent = t('tagline'); $('#langBtn').textContent = S.otherLang;
+  $('[data-home]').setAttribute('aria-label', t('homeAria'));
+  $('#langBtn').setAttribute('aria-label', t('switchLanguageAria'));
+  $('#overflowBtn').setAttribute('aria-label', t('moreOptionsAria'));
+  $('#q').setAttribute('aria-label', t('searchAria'));
+  $('#citySel').setAttribute('aria-label', t('cityAria'));
+  const splashBrand = document.querySelector('.splash-brand strong');
+  if (splashBrand) splashBrand.innerHTML = state.lang === 'ur' ? 'گلوٹن فری<br>پاکستان' : 'Gluten Free<br>Pakistan';
+  const splashTagline = document.querySelector('.splash-tagline');
+  if (splashTagline) splashTagline.textContent = t('splashTagline');
+  document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
   if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
