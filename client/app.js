@@ -172,7 +172,11 @@ const wBadge = () => `<span class="badge s-withdrawn"><span class="ic" aria-hidd
 function productRetailerLinks(item) {
   const byCity = item.retailer_links || {};
   const links = state.city ? (byCity[state.city] || []) : Object.values(byCity).flat();
-  return links.filter(x => x && typeof x.url === 'string' && x.url.startsWith('https://'));
+  const seen = new Set();
+  return links.filter(x => {
+    if (!x || typeof x.url !== 'string' || !/^https:\/\//i.test(x.url) || seen.has(x.url)) return false;
+    seen.add(x.url); return true;
+  });
 }
 function productPrimaryLink(item) {
   const links = productRetailerLinks(item);
@@ -251,7 +255,10 @@ function detailView(item) {
   const sourceMeta = meta.source_sheet ? `<p class="muted">${esc(t('sourceSheet'))}: ${esc(meta.source_sheet)} · ${esc(t('sourceLabel'))}: ${esc(meta.source_label || t('notRecorded'))}</p>` : '';
   const sourceLinks = (meta.sources || []).length ? `<h3>${esc(t('sources'))}</h3><ul class="plain">${meta.sources.map(u => { const label = Array.isArray(u) ? u[0] : u, url = Array.isArray(u) ? u[1] : u; return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`; }).join('')}</ul>` : '';
   const retailerLinks = productRetailerLinks(item);
-  const retailerSection = retailerLinks.length ? `<h3>Buy in ${esc(state.city ? (state.db.cities[state.city]?.name_en || "Pakistan") : "Pakistan")}</h3><ul class="plain">${retailerLinks.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></li>`).join("")}</ul>` : (item.retailer_links ? `<p class="muted">No retailer link confirmed for the selected city yet.</p>` : "");
+  const retailerCity = state.city ? nm(state.db.cities[state.city] || {name_en:state.city}) : '';
+  const retailerHeading = state.city ? t('buyInCity').replace('{city}', retailerCity) : t('buyInPakistan');
+  const retailerFallback = state.city ? t('noRetailerCity').replace('{city}', retailerCity) : t('noRetailerPakistan');
+  const retailerSection = item.retailer_links ? `<h3>${esc(retailerHeading)}</h3>${retailerLinks.length ? `<ul class="plain">${retailerLinks.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></li>`).join("")}</ul><p class="muted">${esc(t('retailerDeliveryNote'))}</p>` : `<p class="muted">${esc(retailerFallback)}</p>`}` : "";
   const verdict = status === 'verified_gf' ? '✓ Verified Gluten-Free' : statusLabel;
   return `<button class="linkbtn" data-back>← ${esc(t('back'))}</button>
     <section class="product-detail-hero"><div class="detail-photo-wrap">${photo}</div><div class="detail-title-block"><h2>${productPrimaryLink(item) ? `<a class="product-link" href="${esc(productPrimaryLink(item))}" target="_blank" rel="noopener noreferrer">${esc(nm(item))}</a>` : esc(nm(item))}</h2><p class="muted">${esc(brand?.name || t('notRecorded'))} · ${esc(pack || '')}</p><span class="detail-verdict ${status === 'verified_gf' ? 'verified' : ''}">${status === 'verified_gf' ? '✓' : '•'} ${esc(verdict)}</span></div></section>
