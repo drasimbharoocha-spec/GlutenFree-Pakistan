@@ -707,6 +707,14 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
+// Product cards use role=button for their full-card click target; preserve keyboard activation too.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest?.('.product-card[data-open]');
+  if (!card || e.target.closest('[data-product-link]')) return;
+  e.preventDefault();
+  location.hash = '#/item/' + encodeURIComponent(card.dataset.open);
+});
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
 $('#view').addEventListener('change', e => { if (e.target.id === 'eatCitySel') { state.city = e.target.value; renderView(); savePrefs(); } });
