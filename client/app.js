@@ -681,6 +681,17 @@ async function sync() {
 
 const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack });
 
+// Explicitly toggle learning-guide disclosures in a delegated capture handler.
+ // This keeps the whole summary row and the visible plus/minus affordance responsive
+ // in Android WebView versions where native <details>/<summary> activation is flaky.
+document.addEventListener('click', e => {
+  const summary = e.target.closest?.('.guide-accordion > summary');
+  if (!summary) return;
+  e.preventDefault();
+  const details = summary.parentElement;
+  details.open = !details.open;
+}, true);
+
 // ---------- events ----------
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-product-link]')) return;
