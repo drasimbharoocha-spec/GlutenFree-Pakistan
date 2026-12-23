@@ -52,6 +52,9 @@ def brand_logo_for(label):
         (("fresh basket", "baker street"), "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?height=628&pad_color=fff&v=1685652033&width=1200"),
         (("nutri gluten",), "https://ttt.com.pk/wp-content/uploads/2021/10/Nutri-Gluten-Logo.png"),
         (("lals",), "https://i.pinimg.com/736x/53/4e/5f/534e5ffb07505a6376cb1b7e034cccc1.jpg"),
+        (("getz pharma",), "https://i.brecorder.com/primary/2021/11/619d733c3062f.jpg"),
+        (("searle",), "https://cshpharmagroup.com/wp-content/uploads/2025/07/Searle-Round-Logo.png"),
+        (("haleon",), "https://www.pharmacy.biz/media-library/image.png?coordinates=133%2C0%2C133%2C0&height=1500&id=54516152&width=2000"),
     ]
     for names, url in known:
         if any(norm(name) in key for name in names):
