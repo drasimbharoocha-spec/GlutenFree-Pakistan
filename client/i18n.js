@@ -1,7 +1,7 @@
 // English and Urdu interface strings. The app is an informational reference; see the in-app disclaimer.
 export const STR = {
   en: {
-    app:'Gluten Free Pakistan', tagline:'Pakistan · Your gluten-free companion', dir:'ltr', otherLang:'اردو',
+    app:'Gluten Free Pakistan', calculatorTitle:'Kitchen Converter', tagline:'Pakistan · Your gluten-free companion', dir:'ltr', otherLang:'اردو',
     sectionFood:'Food & Grocery Products', sectionOutlets:'Restaurants & Outlets', sectionStreet:'Street Food & Market Food',
     sectionMeds:'Medicines & Personal Care', sectionScan:'Product Scanner & Search', sectionLearn:'Learning & Recipes',
     sectionNews:'News & Updates', sectionLife:'My Gluten-Free Life',
@@ -130,7 +130,7 @@ export const STR = {
     c_PK:'Pakistan', c_MY:'Malaysia', c_US:'USA', c_IN:'India', c_GB:'UK'
   },
   ur: {
-    app:'گلوٹن فری پاکستان', tagline:'پاکستان · آپ کا گلوٹن فری ساتھی', dir:'rtl', otherLang:'English',
+    app:'گلوٹن فری پاکستان', calculatorTitle:'کچن کنورٹر', tagline:'پاکستان · آپ کا گلوٹن فری ساتھی', dir:'rtl', otherLang:'English',
     sectionFood:'خوراک اور گروسری کی اشیا', sectionOutlets:'ریستوران اور آؤٹ لیٹس', sectionStreet:'اسٹریٹ فوڈ اور بازار کا کھانا',
     sectionMeds:'ادویات اور ذاتی نگہداشت', sectionScan:'پراڈکٹ اسکینر اور تلاش', sectionLearn:'سیکھیں اور پکائیں',
     sectionNews:'خبریں اور اپ ڈیٹس', sectionLife:'میری گلوٹن فری زندگی',
