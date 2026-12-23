@@ -447,7 +447,7 @@ function learnView() {
     </section>
     <section class="recipe-library">
       <div class="section-heading"><div><p class="eyebrow">PAKISTANI GLUTEN-FREE KITCHEN</p><h2>Everyday Recipes</h2></div></div>
-      <p class="muted">Original kitchen recipes for this app. These are not copied from or endorsed by a brand. Use only ingredients whose current packs and cross-contact controls you have checked.</p>
+      ${state.lang === 'ur' ? `<p class="banner">${esc(t('englishOnly'))}: Recipe instructions are currently in English only. If any step is unclear, do not guess; switch to English before cooking.</p>` : `<p class="muted">Original kitchen recipes for this app. These are not copied from or endorsed by a brand. Use only ingredients whose current packs and cross-contact controls you have checked.</p>`}
       <details class="guide-accordion"><summary><strong>Rice-flour chapati (چاول کی روٹی)</strong><span>Soft, simple stovetop flatbread · 4 small rotis</span></summary>
         <div class="guide-body"><p><strong>Ingredients:</strong> 150 g labelled gluten-free rice flour, ¼ tsp salt, 1 tsp oil, about 160–190 ml hot water. Optional: 1 tsp psyllium husk powder for better flexibility.</p>
         <p><strong>Method:</strong> Mix flour, salt and optional psyllium. Add hot water gradually and stir with a spoon. Rest 5 minutes, knead while warm until smooth. Divide into four balls; roll between two sheets of baking paper. Cook on a clean, dedicated tawa over medium heat, turning gently until cooked and lightly spotted. Brush lightly with oil if desired.</p>
