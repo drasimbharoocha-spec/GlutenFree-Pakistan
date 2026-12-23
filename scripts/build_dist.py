@@ -67,8 +67,27 @@ def build_catalogue_records(brands):
     merged = [(r, True) for r in load_source_records()] + [(r, False) for r in load_legacy_records()]
     imported = skipped = 0
 
+    brochure_duplicates = {
+        "biscuits", "bread", "cake rusk", "choco creamer", "choco lava balls",
+        "coffo biscuits", "lemon creamer", "strawberry creamer",
+        "namak paray", "shakar paray", "bread crumbs"
+    }
     for r, is_workbook in merged:
-        rid, name = r.get("id"), r.get("name")
+        name = r.get("name")
+        note_text = str(r.get("note") or "")
+        # The old brochure has generic headings for products that now have
+        # exact, individually named manufacturer catalogue records. Keep the
+        # named records; do not publish a second ambiguous generic card.
+        if (is_workbook and norm(name) in brochure_duplicates
+                and "Syed Flour Mills product-range brochure" in note_text):
+            skipped += 1
+            continue
+        # The brochure's generic "Biscuits" row is not a distinct product;
+        # the manufacturer identifies this 250g pack as Almond & Peanut Crunch.
+        if (is_workbook and norm(name) == "syed diet biscuits — almond & peanut crunch"
+                and not r.get("pack")):
+            r["pack"] = "250g"
+        rid = r.get("id")
         if not rid or not name:
             raise ValueError("catalogue record requires id and name")
         itype = r.get("type") or "food_product"
