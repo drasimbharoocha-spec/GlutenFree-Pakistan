@@ -51,6 +51,7 @@ def brand_logo_for(label):
         (("almarai",), "https://www.mrcastingksa.com/images/almarai.jpg"),
         (("fresh basket", "baker street"), "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?height=628&pad_color=fff&v=1685652033&width=1200"),
         (("nutri gluten",), "https://ttt.com.pk/wp-content/uploads/2021/10/Nutri-Gluten-Logo.png"),
+        (("lals",), "https://i.pinimg.com/736x/53/4e/5f/534e5ffb07505a6376cb1b7e034cccc1.jpg"),
     ]
     for names, url in known:
         if any(norm(name) in key for name in names):
