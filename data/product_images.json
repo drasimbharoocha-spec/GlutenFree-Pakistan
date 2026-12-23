@@ -918,5 +918,25 @@
     "image_url": "https://belcochocolates.com/cdn/shop/files/DSC01357.jpg?v=1794834554&width=1200",
     "source_url": "https://belcochocolates.com/collections/chocolate-bar",
     "note": "Official Belco Bridal Shower Sugar-Free Bar photo from the manufacturer's Chocolate Bar collection."
+  },
+  "cand_940d16a47d8c": {
+    "image_url": "https://nazarjanssupermarket.com/cdn/shop/files/GHIZA_GLUTEN_FREE_BESAN_1KG.png?v=1760353139",
+    "source_url": "https://nazarjanssupermarket.com/products/ghiza-gluten-free-besan-1kg",
+    "note": "Exact Ghiza Gluten Free Besan 1kg pack photo; front label explicitly says GLUTEN FREE."
+  },
+  "wb_ghiza_multigrain_atta_gluten_free_1kg": {
+    "image_url": "https://media.naheed.pk/catalog/product/cache/ff36c7bc52e2e5dbc63cd67fba513679/1/0/ghiza-multigrain-atta-1kg.jpg",
+    "source_url": "https://www.naheed.pk/ghiza-multigrain-gluten-free-atta-1kg",
+    "note": "Ghiza Multigrain Atta gluten-free 1kg product page; verify URL rendering during build."
+  },
+  "cand_bakeparlor_rice_flour_500g": {
+    "image_url": "https://static.wixstatic.com/media/caf46b_ffd97d2473354a949462c5a028feba8f~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/caf46b_ffd97d2473354a949462c5a028feba8f~mv2.jpg",
+    "source_url": "https://www.bakeparlorflours.com/product-page/chaawal-ka-atta-500g",
+    "note": "Exact Bake Parlor Chaawal Ka Atta (Rice Flour) 500g pack photo from manufacturer."
+  },
+  "cand_bakeparlor_besan_500g": {
+    "image_url": "https://arysahulatbazar.pk/wp-content/uploads/2024/10/bake_parlor_besan_500g.png",
+    "source_url": "https://www.bakeparlorflours.com/product-page/besan-500g",
+    "note": "Exact Bake Parlor Besan 500g pack photo; product listing confirmed by manufacturer."
   }
 }
