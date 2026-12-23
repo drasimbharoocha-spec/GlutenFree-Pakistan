@@ -32,7 +32,9 @@ class CatalogueBuildTests(unittest.TestCase):
 
     def test_workbook_catalogue_is_imported_with_five_statuses(self):
         items = build_dist.build_catalogue_records({})
-        self.assertGreaterEqual(len(items), 480)
+        self.assertGreaterEqual(len(items), 478)
+        names = {x['name_en'] for x in items.values()}
+        self.assertFalse(names.intersection({'Gold Flour Blend (Rice, Corn, Split Chickpeas)', 'Platinum Flour Blend (White Rice, Quinoa, Sorghum)', 'Silk Flour (Sorghum)', 'Salanty'}))
         statuses = {x["assessment"]["status"] for x in items.values()}
         self.assertTrue(statuses.issubset(build_dist.STATUSES))
         self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
