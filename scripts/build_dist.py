@@ -51,6 +51,7 @@ def brand_logo_for(label):
         (("almarai",), "https://www.mrcastingksa.com/images/almarai.jpg"),
         (("fresh basket", "baker street"), "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?height=628&pad_color=fff&v=1685652033&width=1200"),
         (("nutri gluten",), "https://ttt.com.pk/wp-content/uploads/2021/10/Nutri-Gluten-Logo.png"),
+        (("syed diet", "syed flour mills"), "https://syeddietproducts.pk/wp-content/uploads/2023/11/syed-diet-logo.png"),
         (("lals",), "https://i.pinimg.com/736x/53/4e/5f/534e5ffb07505a6376cb1b7e034cccc1.jpg"),
         (("getz pharma",), "https://i.brecorder.com/primary/2021/11/619d733c3062f.jpg"),
         (("searle",), "https://cshpharmagroup.com/wp-content/uploads/2025/07/Searle-Round-Logo.png"),
@@ -200,6 +201,32 @@ def build_catalogue_records(brands):
         if brand_id:
             item["brand_id"] = brand_id
         catalogue_sources = list(r.get("sources") or [])
+        # Syed Diet product-specific guidance and official recipe/tutorial sources.
+        if norm(brand_name) in {"syed diet", "syed flour mills", "syed flour & oil mills"} or "syed diet" in norm(brand_name):
+            catalogue_sources.extend([
+                ["Syed Diet official product catalogue", "https://syeddietproducts.pk/product-category/gluten-free-products/"],
+                ["Syed Diet cooking tutorials (bread, pizza, cake, cake rusk, spaghetti and flour use)", "https://syeddietproducts.pk/cooking-tutorials/"],
+                ["Syed Diet gluten-free FAQ and Pakistani cooking guidance", "https://syeddietproducts.pk/frequently-asked-questions/"],
+                ["Syed Diet official manufacturer information", "https://syeddietproducts.pk/about-us/"]
+            ])
+            pname = norm(name)
+            use = ""
+            if any(k in pname for k in ("gold flour", "platinum atta", "titanium flour", "silk atta", "multigrain flour", "chapati")):
+                use = "Manufacturer-listed uses include roti/chapati and paratha; some blends also list puri, samosa, pita or wraps. Follow the exact pack's preparation instructions."
+            elif any(k in pname for k in ("bread flour", "bread mix")):
+                use = "Manufacturer tutorials cover bread, pizza dough, cake rusk and cake. Follow the recipe for this exact mix; do not substitute gram-for-gram without testing."
+            elif any(k in pname for k in ("rice flour", "crystal flour")):
+                use = "Manufacturer-listed uses include chapati, paratha, dosa and pancakes. Batter hydration and binding may need adjustment compared with wheat flour."
+            elif any(k in pname for k in ("gram flour", "besan")):
+                use = "Manufacturer-listed uses include besan chapati, pakora, paratha and besan halwa. Keep shared oil, utensils and preparation surfaces free from wheat contamination."
+            elif any(k in pname for k in ("spaghetti", "pasta")):
+                use = "Use the manufacturer's spaghetti cooking tutorial; cook in fresh water and avoid shared colanders or utensils contaminated with wheat pasta."
+            elif any(k in pname for k in ("brownie", "cake", "biscuit", "rusk", "bread", "bun", "wrap")):
+                use = "Use as directed on the pack. The manufacturer's cooking tutorials include recipes for several bakery products; check the linked tutorial before adapting."
+            if use:
+                item["description"] = (item.get("description") or use)
+                note = (note + " " if note else "") + use
+
         photo = image_map.get(rid) or {}
         if photo.get("source_url"):
             catalogue_sources.append(["Product photo source", photo["source_url"]])
