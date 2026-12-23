@@ -444,12 +444,84 @@ function learnView() {
       </div>
     </section>
     <section class="card static learning-map">
-      <h3>${esc(t('pakistanKitchen'))}</h3><p class="muted">${esc(t('pakistanKitchenIntro'))}</p>
-      <ul class="plain"><li>${esc(t('kitchenFlours'))}</li><li>${esc(t('kitchenBreads'))}</li><li>${esc(t('kitchenDesserts'))}</li><li>${esc(t('kitchenSpices'))}</li><li>${esc(t('kitchenStreetFood'))}</li><li>${esc(t('kitchenEatingOut'))}</li></ul>
+      <p class="eyebrow">PAKISTANI FOOD, MADE PRACTICAL</p>
+      <h3>${esc(t('pakistanKitchen'))}</h3>
+      <p class="muted">${esc(t('pakistanKitchenIntro'))}</p>
+      <article class="local-topic">
+        <h4>1. Atta, maida, suji and flour replacements</h4>
+        <p><strong>What to know:</strong> Regular wheat atta, maida, suji (semolina) and dalia (broken wheat) contain gluten and are not suitable for a gluten-free diet. Barley flour and rye flour are also unsuitable.</p>
+        <p><strong>Practical swaps:</strong> Use labelled gluten-free rice flour, maize flour (makai), certified gluten-free besan, millet (bajra) flour or sorghum (jowar) flour where the recipe suits them. These flours behave differently; rice flour alone usually makes a more fragile roti, while besan has a strong savoury flavour.</p>
+        <p><strong>Buying rule:</strong> “Naturally gluten-free” is not the same as safe in a shared mill. Ask whether the grain was milled, packed and stored separately from wheat, and check the current pack every time. Avoid loose flour from an unverified chakki.</p>
+        <p class="muted">Do not assume “corn flour” means the same thing everywhere: in Pakistan it may mean fine maize starch or maize flour depending on the seller. Check the ingredient and intended use.</p>
+      </article>
+      <article class="local-topic">
+        <h4>2. Roti, paratha and everyday breads</h4>
+        <p><strong>Roti:</strong> Try a purpose-made gluten-free flour blend or a rice-and-millet blend with a binder such as psyllium, if tolerated. Roll between baking paper and cook on a clean, dedicated tawa. Expect a different texture from wheat chapati.</p>
+        <p><strong>Paratha:</strong> Use a tested gluten-free dough and a clean pan with fresh oil or ghee. Do not use the family atta container, rolling board, rolling pin or flour-dusted surface.</p>
+        <p><strong>Commercial breads:</strong> Check the full ingredient list and allergen statement. “Multigrain”, “brown”, “bran”, “healthy” and “gluten-friendly” do not mean gluten-free. Bakery counters and shared toasters are high cross-contact risks.</p>
+      </article>
+      <article class="local-topic">
+        <h4>3. Cakes, brownies, halwa and desserts</h4>
+        <p><strong>Usually adaptable:</strong> Some recipes can use rice flour, maize starch, besan or a labelled gluten-free baking blend. Choose the flour for the recipe; a one-for-one swap does not always work.</p>
+        <p><strong>Check carefully:</strong> Suji halwa is wheat-based. Many bakery cakes, biscuits, rusks, brownies and pastries use maida or shared equipment. Traditional desserts may contain wheat-based vermicelli (seviyan), suji, biscuit crumbs or contaminated nuts.</p>
+        <p><strong>At sweet shops:</strong> Ask for the complete ingredients and whether separate utensils, trays, oil and preparation surfaces are used. If staff cannot confirm, treat it as unknown rather than safe.</p>
+      </article>
+      <article class="local-topic">
+        <h4>4. Pakistani masalas, whole spices and blended seasonings</h4>
+        <p><strong>Whole spices:</strong> Single-ingredient whole spices are a simpler starting point, but check for added ingredients and contamination during grinding or packing. Wash or sort only when appropriate for the product; do not rely on washing to remove gluten from flour contamination.</p>
+        <p><strong>Blended masalas:</strong> Read every ingredient. Check for wheat flour, maida, suji, malt, hydrolysed wheat protein, seasoning carriers and vague “starch” or flavouring declarations where the source is unclear. Contact the manufacturer if the label does not answer the question.</p>
+        <p><strong>Kitchen tip:</strong> Keep verified spices in closed, clearly marked containers. Never dip a flour-dusted spoon back into a shared spice jar.</p>
+      </article>
+      <article class="local-topic">
+        <h4>5. Street food and market snacks</h4>
+        <p><strong>Common traps:</strong> Samosa and roll wrappers, naan, bread crumbs, papri, some chaat mixtures, battered pakoras, bakery snacks and shared fryer oil can introduce wheat. Chaat masala and chutneys also need ingredient checks.</p>
+        <p><strong>Ask before ordering:</strong> Is the batter or coating made with wheat? Is the same oil used for samosas or other wheat-coated foods? Are the tongs, counter, chopping board and serving plate shared? Can the food be prepared from sealed, verified ingredients in a clean area?</p>
+        <p><strong>Reality check:</strong> Removing the visible bread or asking for “no maida” does not make a contaminated dish safe. If the vendor cannot explain preparation and shared equipment, choose another option.</p>
+      </article>
+      <article class="local-topic">
+        <h4>6. Restaurant orders and shared preparation</h4>
+        <p>Explain that this is a medical gluten-free requirement, not a preference. Ask the staff to check sauces, marinades, stock cubes, spice mixes, coatings and thickening agents. Confirm a clean pan, utensils, preparation surface and separate oil or water.</p>
+        <p>Ask the person preparing the food—not only the server. If the restaurant cannot answer clearly or cannot prevent contact with wheat flour, do not rely on the dish being safe. A plain-looking meal is not proof.</p>
+        <a href="https://www.beyondceliac.org/gluten-free-diet/eating-out/" target="_blank" rel="noopener noreferrer">Beyond Celiac: eating out ↗</a>
+      </article>
+      <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">NIDDK: celiac disease diet and nutrition ↗</a>
     </section>
     <section class="card static learning-map">
-      <h3>${esc(t('everydayLiving'))}</h3><p class="muted">${esc(t('everydayLivingIntro'))}</p>
-      <ul class="plain"><li>${esc(t('livingLabels'))}</li><li>${esc(t('livingCrossContact'))}</li><li>${esc(t('livingKitchen'))}</li><li>${esc(t('livingSchoolTravel'))}</li><li>${esc(t('livingExposure'))}</li><li>${esc(t('livingFollowUp'))}</li></ul>
+      <p class="eyebrow">DAILY ROUTINES AND SAFETY</p>
+      <h3>${esc(t('everydayLiving'))}</h3>
+      <p class="muted">${esc(t('everydayLivingIntro'))}</p>
+      <article class="local-topic">
+        <h4>1. Reading ingredient and allergen labels</h4>
+        <p>Read the entire ingredient list every time, including small print and allergen statements. Look for wheat, barley, rye, malt, semolina/suji, durum, couscous and ordinary oats. Ingredients and manufacturing can change, so do not rely on an old photograph or a previous purchase.</p>
+        <p>“Wheat-free” does not automatically mean gluten-free: barley and rye may still be present. If a label uses an unclear starch, flavouring or processing aid, ask the manufacturer. If the answer is not clear, leave the product unverified.</p>
+      </article>
+      <article class="local-topic">
+        <h4>2. Hidden gluten and cross-contact</h4>
+        <p>Gluten can enter food through shared fryers, toaster slots, sieves, colanders, wooden boards, rolling pins, flour dust, butter or jam jars with crumb-covered knives, and shared serving spoons.</p>
+        <p>Use clean equipment and separate spreads, condiments and storage. A quick wipe is not a substitute for proper cleaning. Keep gluten-free food covered and prepare it away from airborne wheat flour.</p>
+      </article>
+      <article class="local-topic">
+        <h4>3. Kitchen setup and family pantry</h4>
+        <p>Create a clearly marked gluten-free shelf and keep sealed ingredients separate from wheat flour. Store gluten-free food above wheat-containing food to reduce spills and crumbs. Use dedicated or thoroughly cleaned toaster, colander, chopping board, rolling pin and utensils.</p>
+        <p>Agree simple household rules: clean hands and surfaces, no double-dipping, separate butter and spreads, and never use a flour-covered cloth or sponge on gluten-free equipment.</p>
+      </article>
+      <article class="local-topic">
+        <h4>4. School, travel and social events</h4>
+        <p>Pack a reliable snack and a backup meal. Tell the host, school or organiser exactly which ingredients and preparation risks matter. For travel, carry sealed familiar foods and check airline, hotel and destination arrangements in advance.</p>
+        <p>Do not assume “vegetarian”, “halal”, “homemade” or “healthy” means gluten-free. Ask about ingredients and shared preparation every time.</p>
+      </article>
+      <article class="local-topic">
+        <h4>5. Accidental exposure: what to do</h4>
+        <p>Stop eating the suspected food and note what was eaten and when. Symptoms vary; some people have delayed or no obvious symptoms. Drink fluids if needed and follow the care plan given by your clinician.</p>
+        <p>There is no proven home remedy that removes gluten or reverses the immune reaction. Do not induce vomiting or start medicines or supplements just to “flush it out”. Seek urgent medical care for severe symptoms such as difficulty breathing, fainting or signs of significant dehydration.</p>
+      </article>
+      <article class="local-topic">
+        <h4>6. Nutrition, follow-up testing and dietitian support</h4>
+        <p>A gluten-free diet can become low in fibre, iron, folate, B vitamins or other nutrients if it relies heavily on refined starches and packaged substitutes. Include a varied mix of naturally gluten-free foods such as pulses, vegetables, fruit, dairy or alternatives, eggs, meat, fish and suitable whole grains.</p>
+        <p>People with diagnosed coeliac disease should discuss follow-up blood tests, symptoms, bone health and nutritional assessment with their treating clinician. A dietitian familiar with coeliac disease can help plan a balanced diet. Do not use symptom improvement alone as proof that the intestine has healed.</p>
+        <a href="https://www.coeliac.org.uk/information-and-support/your-gluten-free-hub/health-and-wellbeing/follow-up-appointments/" target="_blank" rel="noopener noreferrer">Coeliac UK: follow-up care ↗</a>
+      </article>
+      <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener noreferrer">NIDDK: diet and nutrition ↗</a>
     </section>
     <section class="recipe-library">
       <div class="section-heading"><div><p class="eyebrow">PAKISTANI GLUTEN-FREE KITCHEN</p><h2>Everyday Recipes</h2></div></div>
