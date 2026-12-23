@@ -438,7 +438,17 @@
       body { background: #fff; padding: 0; }
       .card { box-shadow: none; border: 1px solid #ccc; }
     }
-  </style>
+  
+    html[dir="rtl"] body { direction: rtl; text-align: start; }
+    html[dir="rtl"] .pill-btn { text-align: start; }
+    html[dir="rtl"] .tray-card ul,
+    html[dir="rtl"] #tips-list { padding-left: 0 !important; padding-right: 18px !important; }
+    html[dir="rtl"] th,
+    html[dir="rtl"] td { text-align: start; }
+    html[dir="rtl"] input[type="number"],
+    html[dir="rtl"] input[type="text"] { direction: ltr; text-align: right; }
+    html[dir="rtl"] .table-wrap { direction: rtl; }
+</style>
 </head>
 <body>
   <header class="topbar">
