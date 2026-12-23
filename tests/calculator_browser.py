@@ -17,7 +17,7 @@ with sync_playwright() as p:
     initial_hydration = page.locator("#hydration-ml").inner_text()
 
     # Run the calculator's own mathematical and persistence checks in a real browser.
-    page.get_by_role("button", name="Reference & Tests").click()
+    page.locator("#tab-ref").click()
     page.get_by_role("button", name="Run Tests").click()
     summary = page.locator("#test-summary").inner_text()
     rows = page.locator("#test-results .test-row").all_inner_texts()
