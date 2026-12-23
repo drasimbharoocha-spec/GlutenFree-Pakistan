@@ -42,6 +42,21 @@ def brand_mark_data_uri(label):
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 
 
+def brand_logo_for(label):
+    """Return a sourced company/brand logo where one is available; otherwise a neutral generated wordmark."""
+    key = norm(label)
+    known = [
+        (("adam's", "adams", "adam milk"), "https://www.adamsestore.com/cdn/shop/t/3/assets/h3_logo1.png?v=95275665631375361801595494051"),
+        (("malka",), "https://media.licdn.com/dms/image/v2/C4D05AQEFtk8eb_IgvQ/videocover-high/videocover-high/0/1655908618392?e=2147483647&t=0xdjp880THKU_oVHCM8u2v2NwjLjVE1rVQoKOGZ11vo&v=beta"),
+        (("almarai",), "https://www.mrcastingksa.com/images/almarai.jpg"),
+        (("fresh basket", "baker street"), "https://cdn.shopify.com/s/files/1/0742/6591/9805/files/Fb-Logo-250x150.png?height=628&pad_color=fff&v=1685652033&width=1200"),
+    ]
+    for names, url in known:
+        if any(norm(name) in key for name in names):
+            return url
+    return brand_mark_data_uri(label)
+
+
 def status_from_label(label, explicit=None):
     if explicit in STATUSES:
         return explicit
@@ -183,7 +198,7 @@ def build_catalogue_records(brands):
         # Every catalogue card gets a renderable image: retain exact pack photos
         # where sourced, otherwise use a locally embedded brand-wordmark fallback.
         brand_mark_label = brand_name or name or category.replace("_", " ").title()
-        brand_mark = brand_mark_data_uri(brand_mark_label)
+        brand_mark = brand_logo_for(brand_mark_label)
         item["brand_logo_url"] = brand_mark
         if not image:
             image = brand_mark
