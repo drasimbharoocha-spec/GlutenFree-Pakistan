@@ -1628,15 +1628,11 @@
   if (words[key]) { node.nodeValue=raw.replace(key,words[key]); return; }
   // Translate known English fragments inside dynamic text such as "200g • Psyllium • 104ml".
   let translated=raw;
-  Object.keys(words).sort((a,b)=>b.length-a.length).forEach(source=>{
-   if(!translated.includes(source)) return;
-   if(source.length<=3){
-    const escaped=source.replace(/[.*+?^${}()|[\]\\]/g,'\\  Object.keys(words).sort((a,b)=>b.length-a.length).forEach(source=>{
-   if(source.length>1 && translated.includes(source)) translated=translated.split(source).join(words[source]);
-  });');
-    translated=translated.replace(new RegExp('(^|[^A-Za-z])'+escaped+'(?=$|[^A-Za-z])','g'),(m,prefix)=>prefix+words[source]);
-   } else translated=translated.split(source).join(words[source]);
+  Object.keys(words).filter(source=>source.length>3).sort((a,b)=>b.length-a.length).forEach(source=>{
+   if(translated.includes(source)) translated=translated.split(source).join(words[source]);
   });
+  translated=translated.replace(/(\\d+(?:\\.\\d+)?)\\s*g\\b/gi,'$1 گرام').replace(/(\\d+(?:\\.\\d+)?)\\s*ml\\b/gi,'$1 ملی لیٹر');
+  translated=translated.replace(/(^|[^A-Za-z])tsp(?=$|[^A-Za-z])/gi,'$1چائے کے چمچ').replace(/(^|[^A-Za-z])tbsp(?=$|[^A-Za-z])/gi,'$1کھانے کے چمچ');
   if(translated!==raw){node.nodeValue=translated;return;}
   if (node.parentElement?.id === 'tray-count' && /^\\d+$/.test(key)) {
    node.nodeValue=key.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]); return;
