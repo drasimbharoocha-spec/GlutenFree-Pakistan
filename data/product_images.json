@@ -388,5 +388,21 @@
     "image_url": "https://alfatah.pk/cdn/shop/files/AFP-000383130-1000.png?v=1690222782",
     "source_url": "https://alfatah.pk/products/nutri-gluten-free-cake-rusk-plain-165-gm",
     "note": "Exact front-of-pack image for Nutri Gluten Plain Cake Rusk, 165 g / 8 pack; matched to catalogue entry Cake Rusk - Original, 165g (8-pk)."
+  },
+  "cand_beanies_very_vanilla_50g": {
+    "image_url": "https://www.caffeine.pk/cdn/shop/files/Beanies_Very_Vanilla.jpg?v=1759231598&width=750",
+    "source_url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g",
+    "product_url": "https://www.caffeine.pk/products/beanies-very-vanilla-instant-coffee-50g",
+    "note": "Exact Beanies Very Vanilla 50g jar thumbnail from the Pakistan product listing; thumbnail resolution is sufficient for the catalogue card."
+  },
+  "cand_beanies_double_chocolate_50g": {
+    "source_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
+    "product_url": "https://www.caffeine.pk/products/beanies-double-chocolate-instant-coffee-50g",
+    "note": "Exact Pakistan product page. Product thumbnail not yet extracted."
+  },
+  "cand_beanies_barista_mocha_50g": {
+    "source_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
+    "product_url": "https://www.caffeine.pk/products/beanies-barista-mocha-instant-coffee-50g",
+    "note": "Exact Pakistan product page. Product thumbnail not yet extracted."
   }
 }
