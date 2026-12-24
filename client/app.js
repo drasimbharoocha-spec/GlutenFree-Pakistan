@@ -864,7 +864,7 @@ document.addEventListener('change', e => {
   if (e.target?.id === 'citySel' || e.target?.id === 'eatCitySel') {
     state.city = e.target.value || '';
     savePrefs();
-    render();
+    renderView();
   }
 }, true);
 addEventListener('hashchange', renderView);
