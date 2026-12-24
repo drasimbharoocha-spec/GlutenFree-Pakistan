@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "brand_or_product_terms": [
+    "Shezan",
+    "Mashmoom",
+    "Pran"
+  ],
+  "matching": "case-insensitive substring in product name, brand, or aliases",
+  "note": "Excluded at build time from the published product catalogue. Do not alter other catalogue records or statuses."
+}
