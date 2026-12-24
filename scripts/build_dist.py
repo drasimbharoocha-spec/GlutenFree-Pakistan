@@ -77,7 +77,7 @@ def status_from_label(label, explicit=None):
     s = norm(label)
     if s in {"unsafe / avoid", "unsafe", "contains gluten", "contains wheat", "not gluten free"}:
         return "contains_gluten"
-    if s in {"dedicated gf", "labeled gf", "labelled gf", "explicitly gf", "certified gf", "gluten free"}:
+    if s in {"dedicated gf", "labeled gf", "labelled gf", "label gf", "explicitly gf", "certified gf", "gluten free", "gf claim (source only)", "naheed gluten-free product listings"}:
         return "considered_gf"
     if s in {"naturally gf", "naturally gluten free", "conditional", "likely gf"}:
         return "conditional"
