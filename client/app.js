@@ -614,7 +614,7 @@ function recipeDataCards() {
     const badgeClass = recipe.status === 'source_only' ? 's-unverified' : 's-conditional';
     const ingredientHtml = ingredients.length ? '<p><strong>' + tr('Ingredients:', 'اجزاء:') + '</strong></p><ul class="plain">' + ingredients.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
     const methodHtml = method.length ? '<p><strong>' + tr('Method:', 'ترکیب:') + '</strong></p><ol class="plain">' + method.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '';
-    const sourceHtml = (recipe.source_urls || []).filter(url => /^https:\\/\\//i.test(url)).map((url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
+    const sourceHtml = (recipe.source_urls || []).filter(url => typeof url === 'string' && url.startsWith('https://')).map((url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
     return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(title || '') + '</strong><span>' + esc(recipe.chef || '') + ' · <span class="badge ' + badgeClass + '">' + esc(status) + '</span></span></div><div class="guide-body">' +
       (summary ? '<p>' + esc(summary) + '</p>' : '') + (ingredientHtml || methodHtml ? ingredientHtml + methodHtml : '<p>' + tr('The source does not expose the complete recipe text.', 'اصل ماخذ پر مکمل ترکیب دستیاب نہیں۔') + '</p>') +
       '<p class="muted">' + esc(safety || '') + '</p>' + sourceHtml + '</div></div>';
