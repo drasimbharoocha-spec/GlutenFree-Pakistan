@@ -333,7 +333,7 @@ def build_catalogue_records(brands):
             if item is None:
                 continue
             label = override.get("sheet_label") or ""
-            status = status_from_label(label)
+            status = override.get("status") if override.get("status") in STATUSES else status_from_label(label)
             assessment = item.get("assessment") or {}
             assessment["status"] = status
             assessment["rationale"] = override.get("note") or assessment.get("rationale")
@@ -353,7 +353,7 @@ def build_catalogue_records(brands):
             if rid in items:
                 continue
             label = med.get("sheet_label") or ""
-            status = status_from_label(label)
+            status = med.get("status") if med.get("status") in STATUSES else status_from_label(label)
             items[rid] = {
                 "id":rid,"item_type":"medicine","category":"medicine","version":1,
                 "name_en":med["name"],"name_ur":None,"aliases":[],"description":"",
