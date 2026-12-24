@@ -87,6 +87,54 @@
       "status": "official_profile",
       "relevance_ur": "ہسپتال کے پروفائل میں سیلیک بیماری ان کی طبی دلچسپیوں میں شامل ہے۔",
       "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_muhammad_salman_khoso",
+      "name": "Dr Muhammad Salman Khoso",
+      "city": "Karachi",
+      "specialty": "Consultant Paediatric Gastroenterologist",
+      "specialty_ur": "بچوں کے معدے، جگر اور غذائیت کے ماہر",
+      "affiliation": "Aga Khan University Hospital (AKUH); Paediatrics and Child Health",
+      "relevance": "AKUH profile explicitly lists celiac disease among conditions treated in children.",
+      "relevance_ur": "اے کے یو ایچ کے پروفائل میں بچوں کی سیلیک بیماری ان کے زیرِ علاج امراض میں واضح طور پر درج ہے۔",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/27ef60ac-5f4d-4750-b34d-8ae6b1de819b",
+      "status": "official_profile"
+    },
+    {
+      "id": "prof_arit_parkash",
+      "name": "Prof Dr Arit Parkash",
+      "city": "Karachi",
+      "specialty": "Professor of Paediatric Gastroenterology, Hepatology & Nutrition",
+      "specialty_ur": "بچوں کے معدے، جگر اور غذائیت کے پروفیسر",
+      "affiliation": "National Institute of Child Health (NICH) / Jinnah Sindh Medical University; GILP",
+      "relevance": "Established paediatric gastroenterology and endoscopy specialist. The linked profile does not explicitly list celiac disease, so confirm suitability for celiac assessment.",
+      "relevance_ur": "بچوں کے معدے اور اینڈوسکوپی کے ماہر۔ منسلک پروفائل میں سیلیک بیماری واضح طور پر درج نہیں، اس لیے سیلیک کی تشخیص کے لیے موزونیت کی تصدیق کریں۔",
+      "url": "https://kidneycentre.com/staff/prof-dr-arit-parkash/",
+      "status": "specialty_profile"
+    },
+    {
+      "id": "dr_muhammad_ali_gandapur",
+      "name": "Dr Muhammad Ali Gandapur",
+      "city": "Lahore",
+      "specialty": "Consultant Paediatric Gastroenterologist & Hepatologist",
+      "specialty_ur": "بچوں کے معدے اور جگر کے کنسلٹنٹ",
+      "affiliation": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "relevance": "Official PKLI profile lists paediatric gastroenterology and hepatology. Celiac-specific experience is not stated on the linked page; confirm before booking for celiac care.",
+      "relevance_ur": "پی کے ایل آئی کے سرکاری پروفائل میں بچوں کے معدے اور جگر کے امراض کی تخصص درج ہے۔ منسلک صفحے پر سیلیک کی مخصوص مہارت درج نہیں؛ اپائنٹمنٹ سے پہلے تصدیق کریں۔",
+      "url": "https://pkli.org.pk/dr-ali-gadnapur/",
+      "status": "official_profile"
+    },
+    {
+      "id": "dr_hooria_rehman",
+      "name": "Dr Hooria Rehman",
+      "city": "Lahore",
+      "specialty": "Consultant Paediatric Gastroenterologist & Hepatologist",
+      "specialty_ur": "بچوں کے معدے اور جگر کی کنسلٹنٹ",
+      "affiliation": "Shaukat Memorial Hospital, Lahore",
+      "relevance": "Hospital department page lists paediatric gastroenterology, hepatology and nutrition services. Celiac-specific experience is not stated on the linked page.",
+      "relevance_ur": "ہسپتال کے شعبے کے صفحے پر بچوں کے معدے، جگر اور غذائیت کی خدمات درج ہیں۔ منسلک صفحے پر سیلیک کی مخصوص مہارت درج نہیں۔",
+      "url": "https://smh.org.pk/departments/paediatrics-neonatology/",
+      "status": "official_profile"
     }
   ],
   "hospitals": [
@@ -129,6 +177,16 @@
       "contact_url": "https://shaukatkhanum.org.pk/",
       "status": "official_test_catalogue",
       "services_ur": "پیتھالوجی سروس میں اینٹی ٹشو ٹرانس گلوٹامینیز IgA اور IgG ٹیسٹ درج ہیں۔ موجودہ دستیابی اور کلیکشن سینٹر کی تصدیق کریں۔"
+    },
+    {
+      "id": "liaquat_national",
+      "name": "Liaquat National Hospital (LNH)",
+      "city": "Karachi",
+      "services": "Paediatric Gastroenterology, Hepatology & Nutrition clinic; the official clinic page explicitly lists celiac disease management.",
+      "services_ur": "بچوں کے معدے، جگر اور غذائیت کا کلینک؛ ہسپتال کے سرکاری صفحے پر سیلیک بیماری کی نگہداشت واضح طور پر درج ہے۔",
+      "url": "https://www.lnh.edu.pk/specialty-clinics/paediatric-gastroenterology-hepatology-nutrition",
+      "contact_url": "https://www.lnh.edu.pk/",
+      "status": "official_clinic_page"
     }
   ],
   "labs": [
