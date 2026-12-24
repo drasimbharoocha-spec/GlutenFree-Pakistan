@@ -48,3 +48,18 @@ def test_build_and_app_include_new_content():
     assert "function recipeDataCards()" in app
     assert "function healthView()" in app
     assert "state.tab === 'health'" in app
+
+def test_owner_excluded_brands_are_absent_from_built_product_catalogue():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_dist
+
+    exclusions = read_json("data/catalogue_exclusions.json")
+    terms = [x.casefold() for x in exclusions["brand_or_product_terms"]]
+    brands = {}
+    items = build_dist.build_catalogue_records(brands)
+    for item in items.values():
+        brand = (brands.get(item.get("brand_id")) or {}).get("name", "")
+        identity = [item.get("name_en", ""), brand, *(item.get("aliases") or [])]
+        assert not any(term in str(value).casefold() for value in identity for term in terms), identity
+    assert not any(any(term in str(b.get("name", "")).casefold() for term in terms) for b in brands.values())
