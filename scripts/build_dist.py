@@ -338,7 +338,10 @@ def build_catalogue_records(brands):
             assessment["status"] = status
             assessment["rationale"] = override.get("note") or assessment.get("rationale")
             assessment["conditions"] = override.get("note") if status == "conditional" else None
-            assessment["evidence"] = ([{"type":"other","title":f"Project owner's finalised workbook label: {label}. Source label is preserved; it is not independent certification.","url":None}] if status != "unverified" else [])
+            if status != "unverified":
+                assessment["evidence"] = assessment.get("evidence") or [{"type":"other","title":f"Project owner's finalised workbook label: {label}. Source label is preserved; it is not independent certification.","url":None}]
+            else:
+                assessment["evidence"] = []
             item["assessment"] = assessment
             item.setdefault("catalogue", {})["source_label"] = label
             if override.get("note"):
