@@ -103,6 +103,20 @@ def load_legacy_records():
             records.append(dict(zip(payload.get("columns", default_cols), raw)) if isinstance(raw, list) else raw)
     return records
 
+def load_catalogue_exclusions():
+    path = ROOT / "data/catalogue_exclusions.json"
+    if not path.exists():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return [norm(term) for term in doc.get("brand_or_product_terms", []) if norm(term)]
+
+def is_excluded_catalogue_record(record, terms):
+    identity = [record.get("name"), record.get("brand")]
+    aliases = record.get("aliases") or []
+    if isinstance(aliases, list):
+        identity.extend(aliases)
+    return any(term in norm(value) for value in identity if value for term in terms)
+
 def build_catalogue_records(brands):
     categories, _, _ = gc_build.taxonomy()
     type_fallback = {"food_product":"food", "menu_item":"restaurant", "street_food":"street_food",
@@ -113,7 +127,8 @@ def build_catalogue_records(brands):
     image_path = ROOT / "data/product_images.json"
     image_map = json.loads(image_path.read_text(encoding="utf-8")) if image_path.exists() else {}
     merged = [(r, True) for r in load_source_records()] + [(r, False) for r in load_legacy_records()]
-    imported = skipped = 0
+    imported = skipped = excluded = 0
+    exclusion_terms = load_catalogue_exclusions()
 
     brochure_duplicates = {
         "biscuits", "bread", "cake rusk", "choco creamer", "choco lava balls",
@@ -125,6 +140,9 @@ def build_catalogue_records(brands):
     }
     for r, is_workbook in merged:
         name = r.get("name")
+        if is_excluded_catalogue_record(r, exclusion_terms):
+            excluded += 1
+            continue
         note_text = str(r.get("note") or "")
         # The old brochure has generic headings for products that now have
         # exact, individually named manufacturer catalogue records. Keep the
@@ -302,7 +320,7 @@ def build_catalogue_records(brands):
                 item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")
             applied += 1
         print(f"Applied {applied} latest-workbook status corrections.")
-    print(f"Loaded {imported} source catalogue records; skipped {skipped} duplicates; total items {len(items)}.")
+    print(f"Loaded {imported} source catalogue records; excluded {excluded} records by owner request; skipped {skipped} duplicates; total items {len(items)}.")
     return items
 
 def main(argv=None):
