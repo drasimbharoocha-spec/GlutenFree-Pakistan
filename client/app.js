@@ -728,7 +728,7 @@ function renderView() {
     const items = sectionItems(state.tab);
     const cityName = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('cityKarachi');
     const photoFor = item => item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(nm(item))}" loading="lazy">` : `<div class="outlet-art outlet-art-${item.category === 'street_food' ? 'street' : 'cafe'}" aria-hidden="true"><span>${item.category === 'street_food' ? '🥘' : '🍽️'}</span><small>${esc(t('localFood'))}</small></div>`;
-    v.innerHTML = `<section class="outlet-heading"><p class="eyebrow">${esc(t('outletEyebrow'))}</p><h2>${esc(t(state.tab === 'street' ? 'sectionStreet' : 'sectionOutlets'))}</h2><p>${esc(t('outletIntro'))}</p><label class="outlet-city">⌖ <select id="eatCitySel" aria-label="${esc(t('chooseCity'))}">${Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('')}</select></label></section>
+    v.innerHTML = `<section class="outlet-heading"><p class="eyebrow">${esc(t('outletEyebrow'))}</p><h2>${esc(t(state.tab === 'street' ? 'sectionStreet' : 'sectionOutlets'))}</h2><p>${esc(t('outletIntro'))}</p><label class="outlet-city">⌖ <select id="eatCitySel" aria-label="${esc(t('chooseCity'))}">`<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('')</select></label></section>
       <div class="chips outlet-filters">${categoryChips(state.tab)}</div>
       <div class="outlet-grid">${items.length ? items.map(item => `<button class="outlet-card" data-open="${esc(item.id)}"><div class="outlet-photo">${photoFor(item)}</div><div class="outlet-copy"><strong>${esc(nm(item))}</strong><span class="outlet-safe-note">${esc(t('outletSafeNote'))}</span><small>⌖ ${esc(item.outlet?.branch || cityName)}</small></div></button>`).join('') : `<div class="empty">${esc(t('outletEmpty'))}</div>`}</div>`;
     return;
@@ -860,7 +860,13 @@ document.addEventListener('keydown', e => {
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
 $('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
-$('#view').addEventListener('change', e => { if (e.target.id === 'eatCitySel') { state.city = e.target.value; renderView(); savePrefs(); } });
+document.addEventListener('change', e => {
+  if (e.target?.id === 'citySel' || e.target?.id === 'eatCitySel') {
+    state.city = e.target.value || '';
+    savePrefs();
+    render();
+  }
+}, true);
 addEventListener('hashchange', renderView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
 addEventListener('pagehide', () => stopBarcodeScan(false));
