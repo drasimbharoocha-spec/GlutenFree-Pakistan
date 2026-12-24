@@ -552,6 +552,7 @@ function learnView() {
         <a href="https://syeddietproducts.pk/cooking-tutorials/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet official cooking tutorials", "Syed Diet کی آفیشل کوکنگ ویڈیوز")} ↗</a>
         <a href="https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-bread-flour-mix/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet bread flour mix: ingredients and pack details", "Syed Diet بریڈ فلور مکس: اجزاء اور پیک کی تفصیل")} ↗</a></div></div>
     </section>
+    ${recipeDataCards()}
     <div class="banner">${esc(t('substitutionNote'))}</div>
     <div class="banner">${esc(t('ocrRule'))}</div>
     <h3>${esc(t('emergencyInfo'))}</h3><p>${esc(t('emergencyInfoText'))}</p>`;
@@ -596,6 +597,31 @@ function newsView() {
     </section>`;
 }
 
+function recipeDataCards() {
+  const recipes = state.db.recipes || [];
+  if (!recipes.length) return '';
+  const notice = state.lang === 'ur' ? (state.db.recipes_notice_ur || state.db.recipes_notice_en || '') : (state.db.recipes_notice_en || '');
+  const cards = recipes.map(recipe => {
+    const ur = state.lang === 'ur';
+    const title = ur ? (recipe.title_ur || recipe.title_en) : recipe.title_en;
+    const summary = ur ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en;
+    const ingredients = (ur ? recipe.ingredients_ur : recipe.ingredients_en) || recipe.ingredients_en || [];
+    const method = (ur ? recipe.method_ur : recipe.method_en) || recipe.method_en || [];
+    const safety = ur ? (recipe.safety_ur || recipe.safety_en) : recipe.safety_en;
+    const status = recipe.status === 'source_only' ? tr('Source link only — full recipe not retrieved', 'صرف اصل لنک — مکمل ترکیب دستیاب نہیں')
+      : recipe.status === 'conditional' ? tr('Conditional — checks / substitutions required', 'مشروط — تصدیق یا متبادل ضروری')
+      : tr('Potentially gluten-free — verify ingredients', 'ممکنہ گلوٹن فری — اجزاء کی تصدیق کریں');
+    const badgeClass = recipe.status === 'source_only' ? 's-unverified' : 's-conditional';
+    const ingredientHtml = ingredients.length ? '<p><strong>' + tr('Ingredients:', 'اجزاء:') + '</strong></p><ul class="plain">' + ingredients.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+    const methodHtml = method.length ? '<p><strong>' + tr('Method:', 'ترکیب:') + '</strong></p><ol class="plain">' + method.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '';
+    const sourceHtml = (recipe.source_urls || []).filter(url => /^https:\\/\\//i.test(url)).map((url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
+    return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(title || '') + '</strong><span>' + esc(recipe.chef || '') + ' · <span class="badge ' + badgeClass + '">' + esc(status) + '</span></span></div><div class="guide-body">' +
+      (summary ? '<p>' + esc(summary) + '</p>' : '') + (ingredientHtml || methodHtml ? ingredientHtml + methodHtml : '<p>' + tr('The source does not expose the complete recipe text.', 'اصل ماخذ پر مکمل ترکیب دستیاب نہیں۔') + '</p>') +
+      '<p class="muted">' + esc(safety || '') + '</p>' + sourceHtml + '</div></div>';
+  }).join('');
+  return '<section class="recipe-library"><div class="section-heading"><div><p class="eyebrow">' + tr('RECIPE COLLECTION', 'ترکیبوں کا مجموعہ') + '</p><h2>' + tr('Recipes from Pakistani cooking shows', 'پاکستانی کوکنگ شوز کی تراکیب') + '</h2></div></div><p class="muted">' + esc(notice) + '</p>' + cards + '</section>';
+}
+
 function healthView() {
   const d = state.db.health_directory || {};
   const link = (url, label) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>' : '';
@@ -624,7 +650,7 @@ function moreView() {
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
     ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-list">${g.items.map(([tab,title,desc,icon]) => `<button class="more-row" data-tab="${tab}"><span class="more-row-icon" aria-hidden="true">${icon}</span><span class="more-row-copy"><strong>${esc(t(title))}</strong><small>${esc(t(desc))}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button>`).join('')}</div></section>`).join('')}
-    <section class="more-group"><h3>\${tr("Health services", "طبی سہولیات")}</h3><div class="more-list"><button class="more-row" data-tab="health"><span class="more-row-icon" aria-hidden="true">🏥</span><span class="more-row-copy"><strong>\${tr("Doctors, hospitals & tests", "ڈاکٹر، ہسپتال اور ٹیسٹ")}</strong><small>\${tr("Gastroenterology contacts and celiac testing", "معدے کے ماہرین اور سیلیک ٹیسٹ")}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button></div></section>
+    <section class="more-group"><h3>${tr("Health services", "طبی سہولیات")}</h3><div class="more-list"><button class="more-row" data-tab="health"><span class="more-row-icon" aria-hidden="true">🏥</span><span class="more-row-copy"><strong>${tr("Doctors, hospitals & tests", "ڈاکٹر، ہسپتال اور ٹیسٹ")}</strong><small>${tr("Gastroenterology contacts and celiac testing", "معدے کے ماہرین اور سیلیک ٹیسٹ")}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button></div></section>
     <div class="more-skyline" aria-hidden="true"><svg viewBox="0 0 420 125"><path d="M0 116H420" stroke="#6d9c64" stroke-width="2"/><g fill="#5e9561"><path d="M18 116V67h9V52h5v15h9v49ZM65 116V76h8V61h5v15h8v40ZM115 116V68h12V50h7V68h12v48ZM178 116V83h13V63h7V83h13v33ZM237 116V71h10V54h6v17h10v45ZM291 116V64h11V47h6v17h11v52ZM348 116V75h10V57h7v18h10v41Z"/></g><path d="M140 116V80q23-37 46 0v36M145 80h36M149 94h28M152 107h22" fill="none" stroke="#f7f5e9" stroke-width="3"/><path d="M285 116V82q18-27 36 0v34" fill="none" stroke="#f7f5e9" stroke-width="3"/></svg></div>`;
 }
 
@@ -734,7 +760,7 @@ function renderChrome() {
   if (splashTagline) splashTagline.textContent = t('splashTagline');
   document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
-  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['health','healthDirectoryTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
+  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
