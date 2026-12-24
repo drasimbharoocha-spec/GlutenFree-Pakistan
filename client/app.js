@@ -859,7 +859,6 @@ document.addEventListener('keydown', e => {
   location.hash = '#/item/' + encodeURIComponent(card.dataset.open);
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
-$('#citySel').addEventListener('change', e => { state.city = e.target.value; renderView(); savePrefs(); });
 document.addEventListener('change', e => {
   if (e.target?.id === 'citySel' || e.target?.id === 'eatCitySel') {
     state.city = e.target.value || '';
