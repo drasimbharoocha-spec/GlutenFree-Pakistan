@@ -728,7 +728,7 @@ function renderView() {
     const items = sectionItems(state.tab);
     const cityName = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('cityKarachi');
     const photoFor = item => item.image_url ? `<img src="${esc(item.image_url)}" alt="${esc(nm(item))}" loading="lazy">` : `<div class="outlet-art outlet-art-${item.category === 'street_food' ? 'street' : 'cafe'}" aria-hidden="true"><span>${item.category === 'street_food' ? '🥘' : '🍽️'}</span><small>${esc(t('localFood'))}</small></div>`;
-    v.innerHTML = `<section class="outlet-heading"><p class="eyebrow">${esc(t('outletEyebrow'))}</p><h2>${esc(t(state.tab === 'street' ? 'sectionStreet' : 'sectionOutlets'))}</h2><p>${esc(t('outletIntro'))}</p><label class="outlet-city">⌖ <select id="eatCitySel" aria-label="${esc(t('chooseCity'))}"><option value="">${esc(t('allPk'))}</option>${Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('')}</select></label></section>
+    v.innerHTML = `<section class="outlet-heading"><p class="eyebrow">${esc(t('outletEyebrow'))}</p><h2>${esc(t(state.tab === 'street' ? 'sectionStreet' : 'sectionOutlets'))}</h2><p>${esc(t('outletIntro'))}</p></section>
       <div class="chips outlet-filters">${categoryChips(state.tab)}</div>
       <div class="outlet-grid">${items.length ? items.map(item => `<button class="outlet-card" data-open="${esc(item.id)}"><div class="outlet-photo">${photoFor(item)}</div><div class="outlet-copy"><strong>${esc(nm(item))}</strong><span class="outlet-safe-note">${esc(t('outletSafeNote'))}</span><small>⌖ ${esc(item.outlet?.branch || cityName)}</small></div></button>`).join('') : `<div class="empty">${esc(t('outletEmpty'))}</div>`}</div>`;
     return;
@@ -754,6 +754,7 @@ function renderChrome() {
   $('#overflowBtn').setAttribute('aria-label', t('moreOptionsAria'));
   $('#q').setAttribute('aria-label', t('searchAria'));
   $('#citySel').setAttribute('aria-label', t('cityAria'));
+  $('#citySel').textContent = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('allPk');
   const splashBrand = document.querySelector('.splash-brand strong');
   if (splashBrand) splashBrand.innerHTML = state.lang === 'ur' ? 'گلوٹن فری<br>پاکستان' : 'Gluten Free<br>Pakistan';
   const splashTagline = document.querySelector('.splash-tagline');
@@ -762,7 +763,7 @@ function renderChrome() {
   const overflow = $('#overflowMenu');
   if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
-  $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
+  $('#citySel').textContent = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('allPk');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
   const navIcons = { home:'⌂', food:'▣', outlets:'♨', scan:'⌗', more:'☰' };
   $('#tabs').innerHTML = SECTION_TABS.map(([k,l]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${primaryTab === k}"><span class="tab-icon" aria-hidden="true">${navIcons[k]}</span><span class="tab-label">${esc(t(l))}</span></button>`).join('');
@@ -859,22 +860,35 @@ document.addEventListener('keydown', e => {
   location.hash = '#/item/' + encodeURIComponent(card.dataset.open);
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
-function applyCitySelection(select) {
-  if (!select || !['citySel', 'eatCitySel'].includes(select.id)) return;
-  const nextCity = select.value || '';
-  if (nextCity === state.city) return;
-  state.city = nextCity;
-  // Keep both selectors in sync without replacing the control currently being used.
-  for (const other of [$('#citySel'), $('#eatCitySel')]) {
-    if (other && other !== select) other.value = nextCity;
-  }
-  savePrefs();
-  renderView();
+function openCityPicker() {
+  const existing = $('#cityPicker');
+  if (existing) existing.remove();
+  const options = [{id:'', name:t('allPk')}, ...Object.values(state.db.cities).map(city => ({id:city.id, name:nm(city)}))];
+  const layer = document.createElement('div');
+  layer.id = 'cityPicker';
+  layer.className = 'city-picker-overlay';
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-modal', 'true');
+  layer.setAttribute('aria-label', t('chooseCity'));
+  layer.innerHTML = '<div class="city-picker-sheet"><div class="city-picker-head"><strong>' + esc(t('chooseCity')) + '</strong><button type="button" class="city-picker-close" data-city-close aria-label="Close">×</button></div><div class="city-picker-options">' +
+    options.map(option => '<button type="button" class="city-picker-option' + (option.id === state.city ? ' is-selected' : '') + '" data-city-choice="' + esc(option.id) + '"' + (option.id === state.city ? ' aria-current="true"' : '') + '><span>' + esc(option.name) + '</span><span aria-hidden="true">' + (option.id === state.city ? '✓' : '') + '</span></button>').join('') +
+    '</div></div>';
+  document.body.appendChild(layer);
+  layer.addEventListener('click', event => {
+    if (event.target === layer || event.target.closest('[data-city-close]')) { layer.remove(); return; }
+    const choice = event.target.closest('[data-city-choice]');
+    if (!choice) return;
+    state.city = choice.dataset.cityChoice || '';
+    layer.remove();
+    savePrefs();
+    render();
+  });
+  layer.querySelector('[data-city-choice]')?.focus();
 }
-document.addEventListener('change', e => applyCitySelection(e.target), true);
-document.addEventListener('input', e => {
-  if (e.target?.matches?.('select#citySel, select#eatCitySel')) applyCitySelection(e.target);
-}, true);
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('#citySel');
+  if (trigger) { event.preventDefault(); openCityPicker(); }
+});
 addEventListener('hashchange', renderView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
 addEventListener('pagehide', () => stopBarcodeScan(false));
