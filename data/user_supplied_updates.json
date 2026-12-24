@@ -1848,7 +1848,7 @@
       "sheet_label": "GF claim (source only)",
       "pack": "85g",
       "note": "Naheed listing; pack and current formulation review pending",
-      "status": "unverified"
+      "status": "considered_gf"
     },
     {
       "id": "wba_a57790d23ffc",
@@ -1884,7 +1884,7 @@
       "sheet_label": "Naheed gluten-free product listings",
       "pack": "variant dependent",
       "note": "Lead to verify exact items/variant; do not infer brand-wide GF status",
-      "status": "unverified"
+      "status": "considered_gf"
     },
     {
       "id": "wb_lindt_lindor_extra_dark_chocolate_lindt_daraz_100g",
