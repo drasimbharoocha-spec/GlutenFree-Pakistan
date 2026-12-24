@@ -231,11 +231,9 @@
       "id": "total_iga",
       "name": "Total Serum IgA",
       "purpose": "Often measured alongside tTG-IgA to identify IgA deficiency that can make an IgA-based screening test falsely reassuring.",
-      "providers": [
-        "idc"
-      ],
-      "source_url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
-      "note": "Ask the clinician whether it should be included with the initial serology."
+      "providers": [],
+      "source_url": null,
+      "note": "Ask the clinician and laboratory whether total serum IgA is included with the ordered celiac serology panel."
     },
     {
       "id": "duodenal_biopsy",
