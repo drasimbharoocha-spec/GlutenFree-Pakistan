@@ -88,3 +88,19 @@ def test_finalised_workbook_statuses_and_outlet_directory_are_imported():
     assert "GreenO" in outlets
     assert "Meta Boost Juice Bar" in outlets
     assert all(x["assessment"]["status"] in {"considered_gf", "conditional", "unverified"} for x in outlets.values())
+
+
+def test_label_gf_is_not_unverified_and_city_selectors_are_touch_enabled():
+    import json
+    import re
+    updates = json.loads((ROOT / "data/user_supplied_updates.json").read_text(encoding="utf-8"))
+    labelled = [x for x in updates["products"] if str(x.get("sheet_label", "")).strip().casefold() in {"label gf", "labeled gf", "labelled gf"}]
+    assert len(labelled) >= 200
+    assert all(x["status"] == "considered_gf" for x in labelled)
+
+    app = (ROOT / "client/app.js").read_text(encoding="utf-8")
+    css = (ROOT / "client/styles.css").read_text(encoding="utf-8")
+    assert "applyCitySelection(e.target)" in app
+    assert "select#citySel, select#eatCitySel" in app
+    assert "#citySel{" in css and "pointer-events:auto" in css
+    assert ".outlet-city select{" in css and "-webkit-appearance:menulist" in css
