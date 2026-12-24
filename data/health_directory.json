@@ -334,6 +334,66 @@
       "note": "This is a clinician-directed procedure, not a self-requested screening test. Confirm endoscopy and histopathology arrangements with the hospital.",
       "purpose_ur": "معدے کا ماہر تشخیص کی تصدیق کے لیے اوپری اینڈوسکوپی کے ساتھ چھوٹی آنت کے ابتدائی حصے کے بایوپسی نمونے تجویز کر سکتا ہے۔ فیصلہ عمر، خون کے ٹیسٹ اور طبی رہنما اصولوں پر منحصر ہے۔",
       "note_ur": "یہ ڈاکٹر کے مشورے سے کیا جانے والا طریقہ ہے، خود سے کروانے والا اسکریننگ ٹیسٹ نہیں۔"
+    },
+    {
+      "id": "ema_iga",
+      "name": "Endomysial Antibody IgA (EMA-IgA)",
+      "purpose": "An additional celiac antibody test that may be used in selected diagnostic situations; it is not required for every patient.",
+      "purpose_ur": "سیلیک کی ایک اضافی اینٹی باڈی جانچ، جو مخصوص تشخیصی صورتوں میں استعمال ہو سکتی ہے؛ ہر مریض کے لیے لازمی نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Local provider availability was not confirmed in the linked public test catalogues. Ask the gastroenterologist and laboratory.",
+      "note_ur": "منسلک عوامی ٹیسٹ فہرستوں میں مقامی دستیابی کی تصدیق نہیں ہوئی۔ معدے کے ماہر اور لیبارٹری سے پوچھیں۔"
+    },
+    {
+      "id": "hla_dq2_dq8",
+      "name": "HLA-DQ2 / HLA-DQ8 typing",
+      "purpose": "Genetic testing used in selected cases; it is not a routine first-line screening test and a positive result does not diagnose celiac disease.",
+      "purpose_ur": "منتخب صورتوں میں جینیاتی جانچ؛ یہ معمول کا ابتدائی اسکریننگ ٹیسٹ نہیں اور مثبت نتیجہ اکیلا سیلیک بیماری کی تشخیص نہیں کرتا۔",
+      "providers": [],
+      "source_url": null,
+      "note": "No Pakistan provider listing was verified for this directory. Specialist referral is needed.",
+      "note_ur": "اس فہرست کے لیے پاکستان میں کسی فراہم کنندہ کی تصدیق نہیں ہوئی۔ ماہر ڈاکٹر سے رجوع کریں۔"
+    },
+    {
+      "id": "cbc",
+      "name": "Complete Blood Count (CBC)",
+      "purpose": "A supportive baseline or follow-up blood test that may help assess anaemia; it does not diagnose celiac disease.",
+      "purpose_ur": "خون کی کمی جانچنے کے لیے ابتدائی یا فالو اَپ کا معاون خون ٹیسٹ؛ یہ سیلیک بیماری کی تشخیص نہیں کرتا۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Order only when indicated by the treating clinician.",
+      "note_ur": "صرف معالج کے مشورے پر کروائیں۔"
+    },
+    {
+      "id": "ferritin_iron",
+      "name": "Ferritin / Iron Studies",
+      "purpose": "May be used to assess iron deficiency, which can occur with untreated celiac disease; not a celiac-specific diagnostic test.",
+      "purpose_ur": "آئرن کی کمی جانچنے کے لیے استعمال ہو سکتا ہے؛ غیر علاج شدہ سیلیک میں کمی ہو سکتی ہے، مگر یہ سیلیک کی مخصوص تشخیصی جانچ نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "The clinician decides which iron studies are appropriate.",
+      "note_ur": "کون سے آئرن ٹیسٹ ضروری ہیں، اس کا فیصلہ ڈاکٹر کرتا ہے۔"
+    },
+    {
+      "id": "b12_folate",
+      "name": "Vitamin B12 and Folate",
+      "purpose": "Nutritional assessment tests that may be considered when malabsorption or deficiency is suspected; not celiac-specific.",
+      "purpose_ur": "غذائی کمی یا جذب میں خرابی کے شبہے پر وٹامن کی سطح جانچنے کے معاون ٹیسٹ؛ سیلیک کے مخصوص ٹیسٹ نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Clinician-directed according to symptoms and nutritional history.",
+      "note_ur": "علامات اور غذائی تاریخ کے مطابق ڈاکٹر کے مشورے سے۔"
+    },
+    {
+      "id": "vitamin_d_calcium",
+      "name": "25-OH Vitamin D, Calcium and Bone-Health Tests",
+      "purpose": "May be considered to assess vitamin D and bone health depending on symptoms, risk factors and clinical assessment.",
+      "purpose_ur": "علامات، خطرے کے عوامل اور طبی معائنے کے مطابق وٹامن ڈی اور ہڈیوں کی صحت جانچنے کے لیے کیے جا سکتے ہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Not a diagnostic test for celiac disease; ask the clinician whether it is needed.",
+      "note_ur": "یہ سیلیک بیماری کی تشخیصی جانچ نہیں؛ ڈاکٹر سے پوچھیں کہ آیا اس کی ضرورت ہے۔"
     }
   ],
   "support": [
