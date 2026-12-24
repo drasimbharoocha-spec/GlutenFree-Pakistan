@@ -526,7 +526,7 @@ function learnView() {
     </section>
     <section class="recipe-library">
       <div class="section-heading"><div><p class="eyebrow">${tr("PAKISTANI GLUTEN-FREE KITCHEN", "پاکستانی گلوٹن فری باورچی خانہ")}</p><h2>${tr("Everyday Recipes", "روزمرہ کی ترکیبیں")}</h2></div></div>
-      ${state.lang === 'ur' ? `<p class="banner">${esc(t('englishOnly'))}: Recipe instructions are currently in English only. If any step is unclear, do not guess; switch to English before cooking.</p>` : `<p class="muted">${tr("Original kitchen recipes for this app. These are not copied from or endorsed by a brand. Use only ingredients whose current packs and cross-contact controls you have checked.", "اس ایپ کے لیے تیار کردہ گھریلو ترکیبیں۔ یہ کسی برانڈ سے نقل شدہ یا اس کی توثیق شدہ نہیں۔ صرف ایسے اجزاء استعمال کریں جن کے موجودہ پیک اور باہمی ملاوٹ سے بچاؤ کی تصدیق آپ نے کی ہو۔")}</p>`}
+      <p class="muted">${tr("This collection combines original app recipes and linked recipes from external sources. Every item is marked as potential, conditional or source-only; verify ingredient labels and cross-contact before cooking.", "اس مجموعے میں ایپ کی اپنی اور بیرونی حوالوں سے منسلک تراکیب شامل ہیں۔ ہر ترکیب کو ممکنہ، مشروط یا صرف حوالہ کے طور پر نشان زد کیا گیا ہے؛ پکانے سے پہلے اجزاء اور ملاوٹ سے بچاؤ کی تصدیق کریں۔")}</p>
       <div class="guide-accordion"><div class="recipe-heading"><strong>Rice-flour chapati (چاول کی روٹی)</strong><span>${tr("Soft, simple stovetop flatbread · 4 small rotis", "نرم اور سادہ توے کی روٹی · ۴ چھوٹی روٹیاں")}</span></div>
         <div class="guide-body"><p><strong>${tr("Ingredients:", "اجزاء:")}</strong> ${tr("150 g labelled gluten-free rice flour, ¼ tsp salt, 1 tsp oil, about 160–190 ml hot water. Optional: 1 tsp psyllium husk powder for better flexibility.", "۱۵۰ گرام لیبل شدہ گلوٹن فری چاول کا آٹا، چوتھائی چائے کا چمچ نمک، ایک چائے کا چمچ تیل، تقریباً ۱۶۰ تا ۱۹۰ ملی لیٹر گرم پانی۔ اختیاری: لچک بہتر بنانے کے لیے ایک چائے کا چمچ اسبغول کا چھلکا پاؤڈر۔")}</p>
         <p><strong>${tr("Method:", "ترکیب:")}</strong> ${tr("Mix flour, salt and optional psyllium. Add hot water gradually and stir with a spoon. Rest 5 minutes, knead while warm until smooth. Divide into four balls; roll between two sheets of baking paper. Cook on a clean, dedicated tawa over medium heat, turning gently until cooked and lightly spotted. Brush lightly with oil if desired.", "آٹا، نمک اور اگر استعمال کر رہے ہوں تو اسبغول ملا لیں۔ گرم پانی تھوڑا تھوڑا ڈال کر چمچ سے ملائیں۔ پانچ منٹ ڈھانپ کر رکھیں، پھر نیم گرم حالت میں نرم ہونے تک گوندھیں۔ چار پیڑے بنائیں اور بیکنگ پیپر کی دو شیٹوں کے درمیان بیلیں۔ صاف اور مخصوص توے پر درمیانی آنچ پر دونوں طرف سے پکائیں۔ چاہیں تو ہلکا سا تیل لگا لیں۔")}</p>
@@ -552,6 +552,7 @@ function learnView() {
         <a href="https://syeddietproducts.pk/cooking-tutorials/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet official cooking tutorials", "Syed Diet کی آفیشل کوکنگ ویڈیوز")} ↗</a>
         <a href="https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-bread-flour-mix/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet bread flour mix: ingredients and pack details", "Syed Diet بریڈ فلور مکس: اجزاء اور پیک کی تفصیل")} ↗</a></div></div>
     </section>
+    ${recipeDataCards()}
     <div class="banner">${esc(t('substitutionNote'))}</div>
     <div class="banner">${esc(t('ocrRule'))}</div>
     <h3>${esc(t('emergencyInfo'))}</h3><p>${esc(t('emergencyInfoText'))}</p>`;
@@ -596,6 +597,51 @@ function newsView() {
     </section>`;
 }
 
+function recipeDataCards() {
+  const recipes = state.db.recipes || [];
+  if (!recipes.length) return '';
+  const notice = state.lang === 'ur' ? (state.db.recipes_notice_ur || state.db.recipes_notice_en || '') : (state.db.recipes_notice_en || '');
+  const cards = recipes.map(recipe => {
+    const ur = state.lang === 'ur';
+    const title = ur ? (recipe.title_ur || recipe.title_en) : recipe.title_en;
+    const summary = ur ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en;
+    const ingredients = (ur ? recipe.ingredients_ur : recipe.ingredients_en) || recipe.ingredients_en || [];
+    const method = (ur ? recipe.method_ur : recipe.method_en) || recipe.method_en || [];
+    const safety = ur ? (recipe.safety_ur || recipe.safety_en) : recipe.safety_en;
+    const status = recipe.status === 'source_only' ? tr('Source link only — full recipe not retrieved', 'صرف اصل لنک — مکمل ترکیب دستیاب نہیں')
+      : recipe.status === 'conditional' ? tr('Conditional — checks / substitutions required', 'مشروط — تصدیق یا متبادل ضروری')
+      : tr('Potentially gluten-free — verify ingredients', 'ممکنہ گلوٹن فری — اجزاء کی تصدیق کریں');
+    const badgeClass = recipe.status === 'source_only' ? 's-unverified' : 's-conditional';
+    const ingredientHtml = ingredients.length ? '<p><strong>' + tr('Ingredients:', 'اجزاء:') + '</strong></p><ul class="plain">' + ingredients.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+    const methodHtml = method.length ? '<p><strong>' + tr('Method:', 'ترکیب:') + '</strong></p><ol class="plain">' + method.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '';
+    const sourceHtml = (recipe.source_urls || []).filter(url => typeof url === 'string' && url.startsWith('https://')).map((url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
+    return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(title || '') + '</strong><span>' + esc(recipe.chef || '') + ' · <span class="badge ' + badgeClass + '">' + esc(status) + '</span></span></div><div class="guide-body">' +
+      (summary ? '<p>' + esc(summary) + '</p>' : '') + (ingredientHtml || methodHtml ? ingredientHtml + methodHtml : '<p>' + tr('The source does not expose the complete recipe text.', 'اصل ماخذ پر مکمل ترکیب دستیاب نہیں۔') + '</p>') +
+      '<p class="muted">' + esc(safety || '') + '</p>' + sourceHtml + '</div></div>';
+  }).join('');
+  return '<section class="recipe-library"><div class="section-heading"><div><p class="eyebrow">' + tr('RECIPE COLLECTION', 'ترکیبوں کا مجموعہ') + '</p><h2>' + tr('Recipes from Pakistani cooking shows', 'پاکستانی کوکنگ شوز کی تراکیب') + '</h2></div></div><p class="muted">' + esc(notice) + '</p>' + cards + '</section>';
+}
+
+function healthView() {
+  const d = state.db.health_directory || {};
+  const link = (url, label) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>' : '';
+  const doctors = (d.doctors || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.city) + ' · ' + esc(state.lang === 'ur' ? (x.specialty_ur || x.specialty) : x.specialty) + '</span></div><div class="guide-body"><p><strong>' + tr('Affiliation:', 'وابستگی:') + '</strong> ' + esc(state.lang === 'ur' ? (x.affiliation_ur || x.affiliation || '') : (x.affiliation || '')) + '</p><p>' + esc(state.lang === 'ur' ? (x.relevance_ur || x.relevance || '') : (x.relevance || '')) + '</p>' + link(x.url, tr('Profile / source', 'پروفائل / حوالہ')) + '</div></div>').join('');
+  const hospitals = (d.hospitals || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.city) + '</span></div><div class="guide-body"><p>' + esc(state.lang === 'ur' ? (x.services_ur || x.services || '') : (x.services || '')) + '</p>' + link(x.url, tr('Service information', 'سروس کی معلومات')) + ' ' + link(x.contact_url, tr('Hospital website', 'ہسپتال کی ویب سائٹ')) + '</div></div>').join('');
+  const labs = (d.labs || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.cities || '') + '</span></div><div class="guide-body"><p><strong>' + tr('Listed tests:', 'درج ٹیسٹ:') + '</strong> ' + esc((x.tests || []).join(', ')) + '</p><p>' + esc(state.lang === 'ur' ? (x.note_ur || x.note || '') : (x.note || '')) + '</p>' + link(x.url, tr('Test details / source', 'ٹیسٹ کی تفصیل / حوالہ')) + ' ' + link(x.additional_url, tr('Additional test', 'اضافی ٹیسٹ')) + ' ' + link(x.contact_url, tr('Lab website', 'لیبارٹری کی ویب سائٹ')) + '</div></div>').join('');
+  const tests = (d.tests || []).map(x => {
+    const names = (x.providers || []).map(id => (d.labs || []).find(l => l.id === id)?.name).filter(Boolean);
+    return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(names.length ? names.join(' · ') : tr('Ask your gastroenterologist about availability', 'دستیابی کے لیے معدے کے ماہر سے پوچھیں')) + '</span></div><div class="guide-body"><p>' + esc(state.lang === 'ur' ? (x.purpose_ur || x.purpose || '') : (x.purpose || '')) + '</p><p class="muted">' + esc(x.note || '') + '</p>' + link(x.source_url, tr('Test information', 'ٹیسٹ کی معلومات')) + '</div></div>';
+  }).join('');
+  const support = (d.support || []).map(x => '<div class="card static"><strong>' + esc(x.name) + '</strong><p>' + esc(state.lang === 'ur' ? (x.scope_ur || x.scope || '') : (x.scope || '')) + '</p>' + link(x.url, tr('Open resource', 'حوالہ کھولیں')) + '</div>').join('');
+  return '<section class="page-intro"><p class="eyebrow">' + tr('CLINICAL DIRECTORY', 'طبی رہنمائی') + '</p><h2>' + tr('Doctors, hospitals and tests', 'ڈاکٹر، ہسپتال اور ٹیسٹ') + '</h2><p>' + tr('A practical directory of gastroenterology contacts and diagnostic services in Pakistan.', 'پاکستان میں معدے کے ماہرین اور تشخیصی سہولیات کی عملی فہرست۔') + '</p></section>' +
+    '<div class="banner">' + esc(state.lang === 'ur' ? (d.notice_ur || d.notice_en || '') : (d.notice_en || '')) + '</div>' +
+    '<section class="guide-library"><h3>' + tr('Gastroenterologists and clinical contacts', 'معدے کے ماہرین اور طبی رابطے') + '</h3><p class="muted">' + tr('Profiles and affiliations are linked to their published sources. Confirm current clinic schedules and suitability before booking.', 'پروفائل اور وابستگیاں شائع شدہ حوالوں سے منسلک ہیں۔ اپائنٹمنٹ سے پہلے موجودہ اوقات اور موزونیت کی تصدیق کریں۔') + '</p>' + doctors +
+    '<h3>' + tr('Hospitals and specialist centres', 'ہسپتال اور خصوصی مراکز') + '</h3>' + hospitals +
+    '<h3>' + tr('Diagnostic laboratories', 'تشخیصی لیبارٹریاں') + '</h3>' + labs +
+    '<h3>' + tr('Celiac tests and investigations', 'سیلیک کے ٹیسٹ اور تحقیقات') + '</h3><p class="muted">' + tr('Test choice depends on age, symptoms, gluten intake and clinical history. These are not instructions to self-order a panel.', 'ٹیسٹ کا انتخاب عمر، علامات، گلوٹن کے استعمال اور طبی تاریخ پر منحصر ہے۔ یہ خود سے ٹیسٹ کروانے کی ہدایات نہیں ہیں۔') + '</p>' + tests +
+    '<h3>' + tr('Patient support and community resources', 'مریضوں کی مدد اور کمیونٹی وسائل') + '</h3>' + support + '</section>';
+}
+
 function moreView() {
   const groups = [
     { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc','🥘'],['meds','moreMedsTitle','moreMedsDesc','💊']] },
@@ -604,6 +650,7 @@ function moreView() {
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
     ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-list">${g.items.map(([tab,title,desc,icon]) => `<button class="more-row" data-tab="${tab}"><span class="more-row-icon" aria-hidden="true">${icon}</span><span class="more-row-copy"><strong>${esc(t(title))}</strong><small>${esc(t(desc))}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button>`).join('')}</div></section>`).join('')}
+    <section class="more-group"><h3>${tr("Health services", "طبی سہولیات")}</h3><div class="more-list"><button class="more-row" data-tab="health"><span class="more-row-icon" aria-hidden="true">🏥</span><span class="more-row-copy"><strong>${tr("Doctors, hospitals & tests", "ڈاکٹر، ہسپتال اور ٹیسٹ")}</strong><small>${tr("Gastroenterology contacts and celiac testing", "معدے کے ماہرین اور سیلیک ٹیسٹ")}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button></div></section>
     <div class="more-skyline" aria-hidden="true"><svg viewBox="0 0 420 125"><path d="M0 116H420" stroke="#6d9c64" stroke-width="2"/><g fill="#5e9561"><path d="M18 116V67h9V52h5v15h9v49ZM65 116V76h8V61h5v15h8v40ZM115 116V68h12V50h7V68h12v48ZM178 116V83h13V63h7V83h13v33ZM237 116V71h10V54h6v17h10v45ZM291 116V64h11V47h6v17h11v52ZM348 116V75h10V57h7v18h10v41Z"/></g><path d="M140 116V80q23-37 46 0v36M145 80h36M149 94h28M152 107h22" fill="none" stroke="#f7f5e9" stroke-width="3"/><path d="M285 116V82q18-27 36 0v34" fill="none" stroke="#f7f5e9" stroke-width="3"/></svg></div>`;
 }
 
@@ -669,6 +716,7 @@ function renderView() {
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
+  if (state.tab === 'health') { v.innerHTML = healthView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }

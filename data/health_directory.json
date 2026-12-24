@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-24",
+  "notice_en": "This is a referral and testing directory, not an endorsement or a guarantee of current availability. Confirm the doctor's current clinic, appointment schedule, age group served, test availability, price and sample requirements directly before travelling. A gastroenterologist should guide diagnosis. Do not start a gluten-free diet before diagnostic testing unless your clinician tells you to; it can affect test accuracy.",
+  "notice_ur": "یہ رہنمائی اور ٹیسٹ مراکز کی فہرست ہے، کسی ڈاکٹر یا ادارے کی ضمانت یا توثیق نہیں۔ جانے سے پہلے ڈاکٹر کی موجودہ کلینک، وقت، مریضوں کی عمر، ٹیسٹ کی دستیابی، قیمت اور نمونے کی شرائط براہِ راست معلوم کریں۔ تشخیص کے لیے معدے کے ماہر سے رجوع کریں۔ ڈاکٹر کے مشورے کے بغیر ٹیسٹ سے پہلے گلوٹن فری غذا شروع نہ کریں، اس سے نتائج متاثر ہو سکتے ہیں۔",
+  "doctors": [
+    {
+      "id": "dr_syedda_ayesha_aku",
+      "name": "Dr Syedda Ayesha",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University Hospital (AKUH), Main Campus; Clifton Medical Services",
+      "relevance": "AKUH profile explicitly lists celiac disease among conditions treated.",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/38c81e65-a47a-4310-8d6b-af8e18074bf6",
+      "status": "official_profile",
+      "relevance_ur": "اے کے یو ایچ کے پروفائل میں سیلیک بیماری ان کے زیرِ علاج امراض میں شامل ہے۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_aimun_raees_aku",
+      "name": "Dr Aimun Raees",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University Hospital (AKUH)",
+      "relevance": "AKUH profile explicitly lists celiac disease and gluten allergy among conditions treated.",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/a54f56bd-0503-4416-94d0-0240cb58ca0a",
+      "status": "official_profile",
+      "relevance_ur": "اے کے یو ایچ کے پروفائل میں سیلیک بیماری اور گلوٹن الرجی ان کے زیرِ علاج امراض میں درج ہیں۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_faisal_wasim_ismail",
+      "name": "Dr Faisal Wasim Ismail",
+      "city": "Karachi",
+      "specialty": "Associate Professor, Gastroenterology",
+      "affiliation": "Aga Khan University; Medical Advisor, Karachi Celiac Society",
+      "relevance": "Karachi Celiac Society identifies him as its Medical Advisor and describes his gastroenterology role.",
+      "url": "https://www.karachiceliacsociety.org/",
+      "status": "society_profile",
+      "relevance_ur": "کراچی سیلیک سوسائٹی انہیں اپنا طبی مشیر بتاتی ہے اور ان کا معدے کے امراض کا شعبہ درج کرتی ہے۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_nazish_butt_aku",
+      "name": "Dr Nazish Butt",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University",
+      "relevance": "AKU faculty profile lists celiac disease among her research interests; this is a research-interest listing, not a claim of a dedicated celiac clinic.",
+      "url": "https://www.aku.edu/mcpk/faculty/Pages/profile.aspx?Name=Nazish+Butt&ProfileID=139",
+      "status": "official_faculty_profile",
+      "relevance_ur": "اے کے یو کے فیکلٹی پروفائل میں سیلیک بیماری ان کی تحقیقی دلچسپیوں میں شامل ہے؛ یہ مخصوص سیلیک کلینک کی ضمانت نہیں۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_bilal_ahmad_shoukat_pkli",
+      "name": "Dr Bilal Ahmad Shoukat",
+      "city": "Lahore",
+      "specialty": "Consultant Gastroenterologist and Transplant Hepatologist",
+      "affiliation": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "relevance": "PKLI profile lists celiac disease among his clinical interests.",
+      "url": "https://pkli.org.pk/dr-bilal-ahmad-shoukat/",
+      "status": "official_profile",
+      "relevance_ur": "پی کے ایل آئی کے پروفائل میں سیلیک بیماری ان کی طبی دلچسپیوں میں درج ہے۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_omer_hassaan_aftab_ahmad",
+      "name": "Dr Omer Hassaan Aftab Ahmad",
+      "city": "Islamabad / Rawalpindi",
+      "specialty": "Gastroenterologist and Hepatologist",
+      "affiliation": "Liver & Gastrocare",
+      "relevance": "Clinic page specifically describes celiac disease diagnosis and management; confirm current clinic details directly.",
+      "url": "https://liverandgastrocare.pk/celiac-disease/",
+      "status": "provider_page",
+      "relevance_ur": "کلینک کا صفحہ سیلیک بیماری کی تشخیص اور نگہداشت کا ذکر کرتا ہے؛ موجودہ کلینک کی تفصیل براہِ راست معلوم کریں۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_aafaq_ahmad_nwgh",
+      "name": "Dr Aafaq Ahmad",
+      "city": "Peshawar",
+      "specialty": "Gastroenterologist and Hepatologist",
+      "affiliation": "Northwest General Hospital & Research Centre",
+      "relevance": "Hospital profile lists celiac disease among his clinical interests.",
+      "url": "https://www.nwgh.pk/doctorprofile/dr-aafaq-ahmad/",
+      "status": "official_profile",
+      "relevance_ur": "ہسپتال کے پروفائل میں سیلیک بیماری ان کی طبی دلچسپیوں میں شامل ہے۔",
+      "specialty_ur": "معدے اور جگر کے امراض کے ماہر"
+    },
+    {
+      "id": "dr_muhammad_salman_khoso",
+      "name": "Dr Muhammad Salman Khoso",
+      "city": "Karachi",
+      "specialty": "Consultant Paediatric Gastroenterologist",
+      "specialty_ur": "بچوں کے معدے، جگر اور غذائیت کے ماہر",
+      "affiliation": "Aga Khan University Hospital (AKUH); Paediatrics and Child Health",
+      "relevance": "AKUH profile explicitly lists celiac disease among conditions treated in children.",
+      "relevance_ur": "اے کے یو ایچ کے پروفائل میں بچوں کی سیلیک بیماری ان کے زیرِ علاج امراض میں واضح طور پر درج ہے۔",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/27ef60ac-5f4d-4750-b34d-8ae6b1de819b",
+      "status": "official_profile"
+    },
+    {
+      "id": "prof_arit_parkash",
+      "name": "Prof Dr Arit Parkash",
+      "city": "Karachi",
+      "specialty": "Professor of Paediatric Gastroenterology, Hepatology & Nutrition",
+      "specialty_ur": "بچوں کے معدے، جگر اور غذائیت کے پروفیسر",
+      "affiliation": "National Institute of Child Health (NICH) / Jinnah Sindh Medical University; GILP",
+      "relevance": "Established paediatric gastroenterology and endoscopy specialist. The linked profile does not explicitly list celiac disease, so confirm suitability for celiac assessment.",
+      "relevance_ur": "بچوں کے معدے اور اینڈوسکوپی کے ماہر۔ منسلک پروفائل میں سیلیک بیماری واضح طور پر درج نہیں، اس لیے سیلیک کی تشخیص کے لیے موزونیت کی تصدیق کریں۔",
+      "url": "https://kidneycentre.com/staff/prof-dr-arit-parkash/",
+      "status": "specialty_profile"
+    },
+    {
+      "id": "dr_muhammad_ali_gandapur",
+      "name": "Dr Muhammad Ali Gandapur",
+      "city": "Lahore",
+      "specialty": "Consultant Paediatric Gastroenterologist & Hepatologist",
+      "specialty_ur": "بچوں کے معدے اور جگر کے کنسلٹنٹ",
+      "affiliation": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "relevance": "Official PKLI profile lists paediatric gastroenterology and hepatology. Celiac-specific experience is not stated on the linked page; confirm before booking for celiac care.",
+      "relevance_ur": "پی کے ایل آئی کے سرکاری پروفائل میں بچوں کے معدے اور جگر کے امراض کی تخصص درج ہے۔ منسلک صفحے پر سیلیک کی مخصوص مہارت درج نہیں؛ اپائنٹمنٹ سے پہلے تصدیق کریں۔",
+      "url": "https://pkli.org.pk/dr-ali-gadnapur/",
+      "status": "official_profile"
+    },
+    {
+      "id": "dr_hooria_rehman",
+      "name": "Dr Hooria Rehman",
+      "city": "Lahore",
+      "specialty": "Consultant Paediatric Gastroenterologist & Hepatologist",
+      "specialty_ur": "بچوں کے معدے اور جگر کی کنسلٹنٹ",
+      "affiliation": "Shaukat Memorial Hospital, Lahore",
+      "relevance": "Hospital department page lists paediatric gastroenterology, hepatology and nutrition services. Celiac-specific experience is not stated on the linked page.",
+      "relevance_ur": "ہسپتال کے شعبے کے صفحے پر بچوں کے معدے، جگر اور غذائیت کی خدمات درج ہیں۔ منسلک صفحے پر سیلیک کی مخصوص مہارت درج نہیں۔",
+      "url": "https://smh.org.pk/departments/paediatrics-neonatology/",
+      "status": "official_profile"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "aku_hospital",
+      "name": "Aga Khan University Hospital (AKUH)",
+      "city": "Karachi",
+      "services": "Gastroenterology service; specialist profiles list celiac disease; clinical laboratory test information available.",
+      "url": "https://hospitals.aku.edu/pakistan/Health-Services/department-of-medicine/gastroenterology/Pages/default.aspx",
+      "contact_url": "https://hospitals.aku.edu/pakistan/Pages/default.aspx",
+      "status": "official_service_page",
+      "services_ur": "معدے کے امراض کا شعبہ؛ ماہرین کے پروفائل میں سیلیک بیماری درج ہے؛ کلینیکل لیبارٹری کی ٹیسٹ معلومات بھی دستیاب ہیں۔"
+    },
+    {
+      "id": "pkli_lahore",
+      "name": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "city": "Lahore",
+      "services": "Gastroenterology / Hepatology service; consultant profile lists celiac disease among clinical interests.",
+      "url": "https://pkli.org.pk/dr-bilal-ahmad-shoukat/",
+      "contact_url": "https://pkli.org.pk/",
+      "status": "official_profile",
+      "services_ur": "معدے اور جگر کے امراض کی سروس؛ کنسلٹنٹ کے پروفائل میں سیلیک بیماری طبی دلچسپی کے طور پر درج ہے۔"
+    },
+    {
+      "id": "northwest_general",
+      "name": "Northwest General Hospital & Research Centre",
+      "city": "Peshawar",
+      "services": "Gastroenterology service; hospital profile lists celiac disease expertise and its molecular biology laboratory lists anti-tTG IgA and IgG.",
+      "url": "https://www.nwgh.pk/doctorprofile/dr-aafaq-ahmad/",
+      "contact_url": "https://www.nwgh.pk/",
+      "status": "official_profile",
+      "services_ur": "معدے کے امراض کی سروس؛ ڈاکٹر کے پروفائل میں سیلیک بیماری درج ہے اور مالیکیولر بائیولوجی لیب tTG IgA اور IgG ٹیسٹ درج کرتی ہے۔"
+    },
+    {
+      "id": "shaukat_khanum",
+      "name": "Shaukat Khanum Memorial Cancer Hospital & Research Centres",
+      "city": "Lahore (with other collection locations)",
+      "services": "Pathology service lists anti-tissue transglutaminase IgA and IgG tests. Confirm collection location and current availability.",
+      "url": "https://shaukatkhanum.org.pk/patients-families/non-cancer-services/pathology/",
+      "contact_url": "https://shaukatkhanum.org.pk/",
+      "status": "official_test_catalogue",
+      "services_ur": "پیتھالوجی سروس میں اینٹی ٹشو ٹرانس گلوٹامینیز IgA اور IgG ٹیسٹ درج ہیں۔ موجودہ دستیابی اور کلیکشن سینٹر کی تصدیق کریں۔"
+    },
+    {
+      "id": "liaquat_national",
+      "name": "Liaquat National Hospital (LNH)",
+      "city": "Karachi",
+      "services": "Paediatric Gastroenterology, Hepatology & Nutrition clinic; the official clinic page explicitly lists celiac disease management.",
+      "services_ur": "بچوں کے معدے، جگر اور غذائیت کا کلینک؛ ہسپتال کے سرکاری صفحے پر سیلیک بیماری کی نگہداشت واضح طور پر درج ہے۔",
+      "url": "https://www.lnh.edu.pk/specialty-clinics/paediatric-gastroenterology-hepatology-nutrition",
+      "contact_url": "https://www.lnh.edu.pk/",
+      "status": "official_clinic_page"
+    }
+  ],
+  "labs": [
+    {
+      "id": "chughtai_lab",
+      "name": "Chughtai Lab",
+      "cities": "Lahore, Karachi and other listed collection locations",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "Official test pages describe both tests. The tTG-IgA page advises continuing gluten-containing food before testing; follow your clinician's instructions.",
+      "url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/",
+      "additional_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/",
+      "contact_url": "https://chughtailab.com/",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    },
+    {
+      "id": "idc",
+      "name": "Islamabad Diagnostic Centre (IDC)",
+      "cities": "Islamabad and additional cities listed by IDC",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG",
+        "DGP-IgA",
+        "DGP-IgG"
+      ],
+      "note": "IDC describes a celiac serology profile including tTG and DGP antibodies. Confirm exact panel, branch and sample collection before booking.",
+      "url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
+      "contact_url": "https://idc.net.pk/",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    },
+    {
+      "id": "essa_lab",
+      "name": "Dr Essa Laboratory & Diagnostic Centre",
+      "cities": "Karachi and other cities listed by the laboratory",
+      "tests": [
+        "tTG-IgA"
+      ],
+      "note": "The public test page lists transglutaminase IgA. Confirm whether IgG or other celiac tests are currently available.",
+      "url": "https://dressalab.com/products/transglutaminase-iga",
+      "contact_url": "https://dressalab.com/",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    },
+    {
+      "id": "northwest_lab",
+      "name": "Northwest General Hospital Molecular Biology Laboratory",
+      "cities": "Peshawar",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "The hospital's molecular biology page lists Anti-TtG IgA and Anti-TtG IgG.",
+      "url": "https://www.nwgh.pk/molecular-biology/",
+      "contact_url": "https://www.nwgh.pk/",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    },
+    {
+      "id": "shaukat_khanum_lab",
+      "name": "Shaukat Khanum Pathology Services",
+      "cities": "Lahore and listed collection centres",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "The pathology catalogue lists both anti-tissue transglutaminase tests. Confirm collection location and current availability.",
+      "url": "https://shaukatkhanum.org.pk/patients-families/non-cancer-services/pathology/",
+      "contact_url": "https://shaukatkhanum.org.pk/",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    },
+    {
+      "id": "aku_lab",
+      "name": "Aga Khan University Hospital Clinical Laboratories",
+      "cities": "Karachi and listed collection points",
+      "tests": [
+        "tTG-IgA"
+      ],
+      "note": "AKUH laboratory manual documents Tissue Transglutaminase IgA testing. Confirm current branch availability.",
+      "url": "https://hospitals.aku.edu/pakistan/medical-and-diagnostics/clinical-labs/laboratory-manual/chemistry/Documents/Tissue%20Transglutaminase%20IgA.pdf",
+      "contact_url": "https://hospitals.aku.edu/pakistan/Pages/default.aspx",
+      "note_ur": "ٹیسٹ، برانچ، نمونے کی شرائط اور موجودہ دستیابی بکنگ سے پہلے براہِ راست لیبارٹری سے تصدیق کریں۔"
+    }
+  ],
+  "tests": [
+    {
+      "id": "ttg_iga",
+      "name": "Tissue Transglutaminase IgA (tTG-IgA)",
+      "purpose": "Common first-line blood test used when celiac disease is suspected. Usually interpreted with total serum IgA and clinical history.",
+      "providers": [
+        "chughtai_lab",
+        "idc",
+        "essa_lab",
+        "northwest_lab",
+        "shaukat_khanum_lab",
+        "aku_lab"
+      ],
+      "source_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/",
+      "note": "Do not start a gluten-free diet before testing unless your clinician instructs you to; reduced gluten intake can affect results.",
+      "purpose_ur": "سیلیک بیماری کے شبہے میں عام طور پر پہلے کیے جانے والے خون کے ٹیسٹوں میں سے ایک۔ اسے عموماً ٹوٹل سیرم IgA اور طبی تاریخ کے ساتھ سمجھا جاتا ہے۔",
+      "note_ur": "ڈاکٹر کے مشورے کے بغیر ٹیسٹ سے پہلے گلوٹن فری غذا شروع نہ کریں؛ گلوٹن کم ہونے سے نتیجہ متاثر ہو سکتا ہے۔"
+    },
+    {
+      "id": "ttg_igg",
+      "name": "Tissue Transglutaminase IgG (tTG-IgG)",
+      "purpose": "May be used in selected cases, particularly when IgA deficiency is present or suspected; clinician-directed.",
+      "providers": [
+        "chughtai_lab",
+        "idc",
+        "northwest_lab",
+        "shaukat_khanum_lab"
+      ],
+      "source_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/",
+      "note": "Not a universal replacement for tTG-IgA; the clinician chooses the appropriate panel.",
+      "purpose_ur": "منتخب صورتوں میں استعمال ہو سکتا ہے، خاص طور پر جب IgA کی کمی موجود ہو یا اس کا شبہ ہو؛ ڈاکٹر کے مشورے سے۔",
+      "note_ur": "یہ ہر مریض کے لیے tTG-IgA کا متبادل نہیں؛ مناسب ٹیسٹ کا انتخاب ڈاکٹر کرتا ہے۔"
+    },
+    {
+      "id": "dgp",
+      "name": "Deamidated Gliadin Peptide antibodies (DGP-IgA / DGP-IgG)",
+      "purpose": "Additional celiac serology used in selected diagnostic situations; the exact antibody class depends on the clinical context.",
+      "providers": [
+        "idc"
+      ],
+      "source_url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
+      "note": "Ask the laboratory which exact DGP tests are included in the ordered panel.",
+      "purpose_ur": "اضافی سیلیک اینٹی باڈی ٹیسٹ، جو مخصوص تشخیصی حالات میں استعمال ہوتے ہیں۔ درست قسم کا انتخاب طبی صورتِ حال کے مطابق ہوتا ہے۔",
+      "note_ur": "لیبارٹری سے معلوم کریں کہ آرڈر کیے گئے پینل میں DGP کی کون سی اقسام شامل ہیں۔"
+    },
+    {
+      "id": "total_iga",
+      "name": "Total Serum IgA",
+      "purpose": "Often measured alongside tTG-IgA to identify IgA deficiency that can make an IgA-based screening test falsely reassuring.",
+      "providers": [],
+      "source_url": null,
+      "note": "Ask the clinician and laboratory whether total serum IgA is included with the ordered celiac serology panel.",
+      "purpose_ur": "tTG-IgA کے ساتھ ٹوٹل سیرم IgA کیا جا سکتا ہے تاکہ IgA کی کمی معلوم ہو، جس سے IgA پر مبنی ٹیسٹ کے نتیجے پر اثر پڑ سکتا ہے۔",
+      "note_ur": "ڈاکٹر اور لیبارٹری سے پوچھیں کہ آیا آرڈر کیے گئے سیلیک پینل میں ٹوٹل سیرم IgA شامل ہے۔"
+    },
+    {
+      "id": "duodenal_biopsy",
+      "name": "Upper GI endoscopy with duodenal biopsies",
+      "purpose": "May be recommended by a gastroenterologist to confirm diagnosis; the decision depends on age, serology and applicable clinical guidelines.",
+      "providers": [],
+      "source_url": "https://hospitals.aku.edu/pakistan/Health-Services/department-of-medicine/gastroenterology/Pages/default.aspx",
+      "note": "This is a clinician-directed procedure, not a self-requested screening test. Confirm endoscopy and histopathology arrangements with the hospital.",
+      "purpose_ur": "معدے کا ماہر تشخیص کی تصدیق کے لیے اوپری اینڈوسکوپی کے ساتھ چھوٹی آنت کے ابتدائی حصے کے بایوپسی نمونے تجویز کر سکتا ہے۔ فیصلہ عمر، خون کے ٹیسٹ اور طبی رہنما اصولوں پر منحصر ہے۔",
+      "note_ur": "یہ ڈاکٹر کے مشورے سے کیا جانے والا طریقہ ہے، خود سے کروانے والا اسکریننگ ٹیسٹ نہیں۔"
+    },
+    {
+      "id": "ema_iga",
+      "name": "Endomysial Antibody IgA (EMA-IgA)",
+      "purpose": "An additional celiac antibody test that may be used in selected diagnostic situations; it is not required for every patient.",
+      "purpose_ur": "سیلیک کی ایک اضافی اینٹی باڈی جانچ، جو مخصوص تشخیصی صورتوں میں استعمال ہو سکتی ہے؛ ہر مریض کے لیے لازمی نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Local provider availability was not confirmed in the linked public test catalogues. Ask the gastroenterologist and laboratory.",
+      "note_ur": "منسلک عوامی ٹیسٹ فہرستوں میں مقامی دستیابی کی تصدیق نہیں ہوئی۔ معدے کے ماہر اور لیبارٹری سے پوچھیں۔"
+    },
+    {
+      "id": "hla_dq2_dq8",
+      "name": "HLA-DQ2 / HLA-DQ8 typing",
+      "purpose": "Genetic testing used in selected cases; it is not a routine first-line screening test and a positive result does not diagnose celiac disease.",
+      "purpose_ur": "منتخب صورتوں میں جینیاتی جانچ؛ یہ معمول کا ابتدائی اسکریننگ ٹیسٹ نہیں اور مثبت نتیجہ اکیلا سیلیک بیماری کی تشخیص نہیں کرتا۔",
+      "providers": [],
+      "source_url": null,
+      "note": "No Pakistan provider listing was verified for this directory. Specialist referral is needed.",
+      "note_ur": "اس فہرست کے لیے پاکستان میں کسی فراہم کنندہ کی تصدیق نہیں ہوئی۔ ماہر ڈاکٹر سے رجوع کریں۔"
+    },
+    {
+      "id": "cbc",
+      "name": "Complete Blood Count (CBC)",
+      "purpose": "A supportive baseline or follow-up blood test that may help assess anaemia; it does not diagnose celiac disease.",
+      "purpose_ur": "خون کی کمی جانچنے کے لیے ابتدائی یا فالو اَپ کا معاون خون ٹیسٹ؛ یہ سیلیک بیماری کی تشخیص نہیں کرتا۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Order only when indicated by the treating clinician.",
+      "note_ur": "صرف معالج کے مشورے پر کروائیں۔"
+    },
+    {
+      "id": "ferritin_iron",
+      "name": "Ferritin / Iron Studies",
+      "purpose": "May be used to assess iron deficiency, which can occur with untreated celiac disease; not a celiac-specific diagnostic test.",
+      "purpose_ur": "آئرن کی کمی جانچنے کے لیے استعمال ہو سکتا ہے؛ غیر علاج شدہ سیلیک میں کمی ہو سکتی ہے، مگر یہ سیلیک کی مخصوص تشخیصی جانچ نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "The clinician decides which iron studies are appropriate.",
+      "note_ur": "کون سے آئرن ٹیسٹ ضروری ہیں، اس کا فیصلہ ڈاکٹر کرتا ہے۔"
+    },
+    {
+      "id": "b12_folate",
+      "name": "Vitamin B12 and Folate",
+      "purpose": "Nutritional assessment tests that may be considered when malabsorption or deficiency is suspected; not celiac-specific.",
+      "purpose_ur": "غذائی کمی یا جذب میں خرابی کے شبہے پر وٹامن کی سطح جانچنے کے معاون ٹیسٹ؛ سیلیک کے مخصوص ٹیسٹ نہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Clinician-directed according to symptoms and nutritional history.",
+      "note_ur": "علامات اور غذائی تاریخ کے مطابق ڈاکٹر کے مشورے سے۔"
+    },
+    {
+      "id": "vitamin_d_calcium",
+      "name": "25-OH Vitamin D, Calcium and Bone-Health Tests",
+      "purpose": "May be considered to assess vitamin D and bone health depending on symptoms, risk factors and clinical assessment.",
+      "purpose_ur": "علامات، خطرے کے عوامل اور طبی معائنے کے مطابق وٹامن ڈی اور ہڈیوں کی صحت جانچنے کے لیے کیے جا سکتے ہیں۔",
+      "providers": [],
+      "source_url": null,
+      "note": "Not a diagnostic test for celiac disease; ask the clinician whether it is needed.",
+      "note_ur": "یہ سیلیک بیماری کی تشخیصی جانچ نہیں؛ ڈاکٹر سے پوچھیں کہ آیا اس کی ضرورت ہے۔"
+    }
+  ],
+  "support": [
+    {
+      "id": "karachi_celiac_society",
+      "name": "Karachi Celiac Society",
+      "scope": "Community education and support; its website identifies a medical advisor.",
+      "url": "https://www.karachiceliacsociety.org/",
+      "scope_ur": "کمیونٹی کی تعلیم اور معاونت؛ ویب سائٹ پر طبی مشیر کا تعارف موجود ہے۔"
+    },
+    {
+      "id": "pakistan_celiac_society",
+      "name": "Pakistan Celiac Society",
+      "scope": "National celiac information and community resource.",
+      "url": "https://www.facebook.com/PakistanCeliacSociety/",
+      "scope_ur": "پاکستان میں سیلیک بیماری سے متعلق معلومات اور کمیونٹی کا حوالہ۔"
+    }
+  ]
+}

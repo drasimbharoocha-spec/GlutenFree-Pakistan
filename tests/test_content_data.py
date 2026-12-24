@@ -1,0 +1,50 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def read_json(path):
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+def test_recipe_collection_is_bilingual_and_sourced():
+    doc = read_json("data/recipes.json")
+    recipes = doc.get("recipes", [])
+    assert doc.get("schema_version") == 1
+    assert len(recipes) >= 15
+    ids = {r["id"] for r in recipes}
+    assert len(ids) == len(recipes)
+    for recipe in recipes:
+        assert recipe.get("title_en") and recipe.get("title_ur")
+        assert recipe.get("source_urls")
+        assert all(url.startswith("https://") for url in recipe["source_urls"])
+        assert recipe.get("status") in {"potential", "conditional", "source_only"}
+        if recipe["status"] == "source_only":
+            assert not recipe.get("method_en")
+        else:
+            assert recipe.get("ingredients_en") and recipe.get("method_en")
+            assert recipe.get("ingredients_ur") and recipe.get("method_ur")
+        assert recipe.get("safety_en") and recipe.get("safety_ur")
+
+def test_health_directory_is_sourced_and_cross_referenced():
+    doc = read_json("data/health_directory.json")
+    assert doc.get("schema_version") == 1
+    assert len(doc.get("doctors", [])) >= 6
+    assert len(doc.get("hospitals", [])) >= 3
+    assert len(doc.get("labs", [])) >= 5
+    assert len(doc.get("tests", [])) >= 4
+    lab_ids = {x["id"] for x in doc["labs"]}
+    for section in ("doctors", "hospitals", "labs"):
+        for entry in doc[section]:
+            assert entry.get("url", "").startswith("https://")
+    for test in doc["tests"]:
+        assert test.get("name") and test.get("purpose")
+        assert all(provider in lab_ids for provider in test.get("providers", []))
+    assert doc.get("notice_en") and doc.get("notice_ur")
+
+def test_build_and_app_include_new_content():
+    build = (ROOT / "scripts/build_dist.py").read_text(encoding="utf-8")
+    app = (ROOT / "client/app.js").read_text(encoding="utf-8")
+    assert 'bundle["recipes"]' in build and 'bundle["health_directory"]' in build
+    assert "function recipeDataCards()" in app
+    assert "function healthView()" in app
+    assert "state.tab === 'health'" in app

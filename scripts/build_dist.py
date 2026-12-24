@@ -358,6 +358,18 @@ def main(argv=None):
     for service in bundle["services"]:
         service.pop("price_pkr", None)
 
+    # Curated bilingual recipe cards and a sourced Pakistan celiac referral/testing directory.
+    # Keep these as content data so the visual layer can remain stable.
+    recipes_path = ROOT / "data/recipes.json"
+    recipes_doc = json.loads(recipes_path.read_text(encoding="utf-8")) if recipes_path.exists() else {"recipes": []}
+    bundle["recipes"] = recipes_doc.get("recipes", [])
+    bundle["recipes_notice_en"] = recipes_doc.get("notice_en", "")
+    bundle["recipes_notice_ur"] = recipes_doc.get("notice_ur", "")
+    health_path = ROOT / "data/health_directory.json"
+    bundle["health_directory"] = json.loads(health_path.read_text(encoding="utf-8")) if health_path.exists() else {
+        "doctors": [], "hospitals": [], "labs": [], "tests": [], "support": []
+    }
+
     out = Path(a.out)
     if out.exists():
         shutil.rmtree(out)

@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-24",
+  "notice_en": "All entries are potential candidates, not clinically certified recipes. Check every current ingredient label and prevent cross-contact. Never infer safety from a recipe title or the word flourless.",
+  "notice_ur": "تمام تراکیب ممکنہ امیدوار ہیں، طبی طور پر تصدیق شدہ نہیں۔ ہر موجودہ اجزاء کا لیبل چیک کریں اور گلوٹن کی ملاوٹ سے بچائیں۔ صرف عنوان یا بغیر آٹے کے ہونے سے حفاظت ثابت نہیں ہوتی۔",
+  "recipes": [
+    {
+      "id": "tahini_choc_oat_cookies",
+      "title_en": "Tahini Chocolate Chunk Cookies",
+      "title_ur": "تاہینی اور چاکلیٹ چنکس والی کوکیز",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=3sML_4-08yw",
+        "https://www.youtube.com/watch?v=EOEXWR3ue8c"
+      ],
+      "summary_en": "Chewy cookies made with tahini, certified gluten-free oat flour, almonds, dates and dark chocolate. This is the buttery homemade cookie video recipe.",
+      "summary_ur": "تاہینی، تصدیق شدہ گلوٹن فری جئی کے آٹے، بادام، کھجور اور ڈارک چاکلیٹ سے نرم کوکیز۔",
+      "ingredients_en": [
+        "Tahini: ½ cup",
+        "Maple syrup or honey: ⅓ cup",
+        "Vanilla essence: 1 tsp",
+        "Cinnamon: ½ tsp",
+        "Salt: ½ tsp",
+        "Oats ground into flour: 1 cup (certified gluten-free oats only)",
+        "Ground almonds: 3 tbsp",
+        "Dark chocolate, chopped: 4 oz",
+        "Pitted dates, chopped: 3–4"
+      ],
+      "ingredients_ur": [
+        "تاہینی: آدھا کپ",
+        "میپل سیرپ یا شہد: ایک تہائی کپ",
+        "ونیلا ایسنس: ایک چائے کا چمچ",
+        "دارچینی: آدھا چائے کا چمچ",
+        "نمک: آدھا چائے کا چمچ",
+        "جئی پیس کر آٹا: ایک کپ (صرف تصدیق شدہ گلوٹن فری جئی)",
+        "پسے بادام: تین کھانے کے چمچ",
+        "باریک کٹی ڈارک چاکلیٹ: چار اونس",
+        "گٹھلی نکال کر کٹی کھجوریں: تین سے چار"
+      ],
+      "method_en": [
+        "Mix tahini, maple syrup and vanilla; add liquids gradually.",
+        "Add oat flour, almonds, salt and cinnamon. Fold in dates and chocolate until a sticky dough forms.",
+        "Chill for about 10 minutes. Scoop into balls on a lined tray and flatten slightly.",
+        "Bake at 180°C for 10–12 minutes until the edges are golden. Keep the centres soft; do not overbake."
+      ],
+      "method_ur": [
+        "تاہینی، میپل سیرپ اور ونیلا ملائیں؛ مائع اجزاء تھوڑے تھوڑے شامل کریں۔",
+        "جئی کا آٹا، بادام، نمک اور دارچینی ملائیں۔ کھجور اور چاکلیٹ شامل کر کے چپکنے والا آٹا بنا لیں۔",
+        "تقریباً دس منٹ فریج میں رکھیں۔ بیکنگ پیپر لگی ٹرے پر گولیاں رکھ کر ہلکا سا چپٹا کریں۔",
+        "180°C پر 10 سے 12 منٹ بیک کریں، کنارے سنہری ہوں تو نکال لیں۔ درمیان نرم رہنے دیں اور زیادہ نہ پکائیں۔"
+      ],
+      "safety_en": "Use certified gluten-free oats and verify tahini, chocolate and vanilla. Shared oat milling and baking trays can cause cross-contact.",
+      "safety_ur": "تصدیق شدہ گلوٹن فری جئی استعمال کریں۔ تاہینی، چاکلیٹ اور ونیلا کا لیبل دیکھیں۔ مشترکہ چکی یا بیکنگ ٹرے سے گلوٹن کی ملاوٹ ہو سکتی ہے."
+    },
+    {
+      "id": "portuguese_chicken_rice",
+      "title_en": "Portuguese Chicken Rice",
+      "title_ur": "پرتگالی چکن رائس",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=EOEXWR3ue8c"
+      ],
+      "summary_en": "Spiced chicken cooked with rice, peas and a pink sauce. The stock and sauces must be verified gluten-free.",
+      "summary_ur": "مصالحے دار چکن، چاول، مٹر اور پنک ساس کے ساتھ۔ اسٹاک اور ساسز کا گلوٹن فری ہونا لازمی چیک کریں۔",
+      "ingredients_en": [
+        "Boneless chicken thighs, cubed: 500 g",
+        "Paprika: 2 tsp; garlic powder: 1 tsp; dried oregano: 1 tsp",
+        "Coriander powder: ¼ tsp; cayenne: ¼ tsp; brown sugar: 1 tbsp; salt: 1 tsp",
+        "Olive oil: 1 tbsp; lemon juice: ½ tbsp",
+        "Olive oil for rice: 2 tbsp; garlic: 2 cloves; onion: 1; red bell pepper: 1",
+        "Rice, washed and soaked: 1½ cups",
+        "Crushed red chilli: ¼ tsp; turmeric: 2 tsp; gluten-free chicken stock: 2¼ cups",
+        "Boiled peas: 1 cup; salt: ½ tsp; spring onion for garnish",
+        "Pink sauce: sour cream ¾ cup mixed with 2–3 tbsp verified gluten-free sriracha"
+      ],
+      "ingredients_ur": [
+        "بغیر ہڈی چکن ران کے ٹکڑے: 500 گرام",
+        "پاپریکا: دو چائے کے چمچ؛ لہسن پاؤڈر: ایک چائے کا چمچ؛ خشک اوریگانو: ایک چائے کا چمچ",
+        "پسا دھنیا: چوتھائی چائے کا چمچ؛ لال مرچ: چوتھائی چائے کا چمچ؛ براؤن شوگر: ایک کھانے کا چمچ؛ نمک: ایک چائے کا چمچ",
+        "زیتون کا تیل: ایک کھانے کا چمچ؛ لیموں کا رس: آدھا کھانے کا چمچ",
+        "چاول کے لیے زیتون کا تیل: دو کھانے کے چمچ؛ لہسن: دو جوے؛ پیاز: ایک؛ لال شملہ مرچ: ایک",
+        "دھو کر بھگوئے ہوئے چاول: ڈیڑھ کپ",
+        "کُٹی لال مرچ: چوتھائی چائے کا چمچ؛ ہلدی: دو چائے کے چمچ؛ تصدیق شدہ گلوٹن فری چکن اسٹاک: سوا دو کپ",
+        "ابلے مٹر: ایک کپ؛ نمک: آدھا چائے کا چمچ؛ ہری پیاز سجانے کے لیے",
+        "پنک ساس: تین چوتھائی کپ کھٹی کریم میں دو سے تین کھانے کے چمچ تصدیق شدہ گلوٹن فری سریراچا"
+      ],
+      "method_en": [
+        "Mix the marinade spices, oil and lemon juice. Coat the chicken and marinate in the refrigerator.",
+        "Heat rice oil in a pot and sear chicken until golden and about three-quarters cooked. Remove to a clean bowl.",
+        "In the same pot sauté garlic and onion. Stir in soaked rice, turmeric, chilli, salt and verified gluten-free stock.",
+        "Arrange chicken and its juices over the rice. Cover and cook on low heat until rice is tender and liquid is absorbed.",
+        "Fold in peas and red pepper; rest covered off the heat for 10 minutes. Fluff and garnish. Mix the pink sauce separately and serve."
+      ],
+      "method_ur": [
+        "میرینیڈ کے مصالحے، تیل اور لیموں کا رس ملا کر چکن پر لگائیں اور فریج میں میرینیٹ کریں۔",
+        "دیگچی میں چاول والا تیل گرم کر کے چکن سنہری اور تقریباً تین چوتھائی پکنے تک فرائی کریں۔ صاف پیالے میں نکال لیں۔",
+        "اسی دیگچی میں لہسن اور پیاز بھونیں۔ بھیگے چاول، ہلدی، مرچ، نمک اور تصدیق شدہ گلوٹن فری اسٹاک شامل کریں۔",
+        "چکن اور اس کا رس چاولوں پر رکھیں۔ ڈھکن دے کر ہلکی آنچ پر چاول گلنے اور پانی خشک ہونے تک پکائیں۔",
+        "مٹر اور شملہ مرچ ملائیں، چولہا بند کر کے دس منٹ دم دیں۔ چاول ہلکے ہاتھ سے کھولیں، ہری پیاز ڈالیں۔ پنک ساس الگ ملا کر پیش کریں۔"
+      ],
+      "safety_en": "Use only gluten-free chicken stock, sriracha and seasonings. Check all spice blends and avoid shared utensils.",
+      "safety_ur": "صرف تصدیق شدہ گلوٹن فری چکن اسٹاک، سریراچا اور مصالحے استعمال کریں۔ مصالحہ مکس اور مشترکہ برتنوں سے احتیاط کریں۔"
+    },
+    {
+      "id": "zarnak_peanut_cookies",
+      "title_en": "Peanut Butter Gluten-Free Cookies",
+      "title_ur": "پینٹ بٹر گلوٹن فری کوکیز",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=B1qgCkDcvVc"
+      ],
+      "summary_en": "Simple flourless peanut butter cookies from Food Diaries.",
+      "summary_ur": "فوڈ ڈائریز کی سادہ، بغیر آٹے کی پینٹ بٹر کوکیز۔",
+      "ingredients_en": [
+        "Egg: 1",
+        "Caster sugar: 230 g",
+        "Vanilla essence: ½ tsp",
+        "Sea salt: 1 tsp, plus a little for topping",
+        "Smooth peanut butter: 200 g",
+        "A handful of chopped roasted peanuts"
+      ],
+      "ingredients_ur": [
+        "انڈا: ایک عدد",
+        "کاسٹر شوگر: 230 گرام",
+        "ونیلا ایسنس: آدھا چائے کا چمچ",
+        "سمندری نمک: ایک چائے کا چمچ اور اوپر چھڑکنے کے لیے تھوڑا سا",
+        "ہموار پینٹ بٹر: 200 گرام",
+        "بھنی اور کٹی مونگ پھلی: ایک مٹھی"
+      ],
+      "method_en": [
+        "Whisk egg and caster sugar together.",
+        "Stir in vanilla and salt, then mix in peanut butter until a dough forms.",
+        "Rest 5–10 minutes. Shape into 12 balls and place apart on a lined tray.",
+        "Flatten lightly with a fork; sprinkle with chopped peanuts and a little salt.",
+        "Bake at 180°C for 10–13 minutes until golden. Cool on a rack for 10 minutes."
+      ],
+      "method_ur": [
+        "انڈے اور کاسٹر شوگر کو اچھی طرح پھینٹیں۔",
+        "ونیلا اور نمک ملائیں، پھر پینٹ بٹر ڈال کر آٹا بننے تک مکس کریں۔",
+        "پانچ سے دس منٹ رکھیں۔ بارہ گول پیڑے بنا کر کاغذ لگی ٹرے پر فاصلے سے رکھیں۔",
+        "کانٹے سے ہلکا دبائیں، اوپر کٹی مونگ پھلی اور تھوڑا نمک چھڑکیں۔",
+        "180°C پر 10 سے 13 منٹ سنہری ہونے تک بیک کریں۔ جالی پر دس منٹ ٹھنڈا کریں۔"
+      ],
+      "safety_en": "Check peanut butter and vanilla labels; avoid products with malt or wheat-containing additives and prevent cross-contact.",
+      "safety_ur": "پینٹ بٹر اور ونیلا کا لیبل دیکھیں۔ مالٹ یا گندم والے اضافی اجزاء سے بچیں اور گلوٹن کی ملاوٹ نہ ہونے دیں۔"
+    },
+    {
+      "id": "strawberry_cupcakes",
+      "title_en": "Strawberry Gluten-Free Cupcakes",
+      "title_ur": "اسٹرابیری گلوٹن فری کپ کیکس",
+      "chef": "Shireen Anwar",
+      "status": "potential",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=tVO4FQpXPFU"
+      ],
+      "summary_en": "Cupcakes made with a gluten-free flour blend, strawberries and cream.",
+      "summary_ur": "گلوٹن فری آٹے کے مکس، اسٹرابیری اور کریم سے تیار کپ کیکس۔",
+      "ingredients_en": [
+        "Gluten-free flour blend: 150 g",
+        "Xanthan gum: 0.5 g (or 1 tsp as stated on air)",
+        "Gluten-free baking powder: 6 g; salt: ¼ tsp",
+        "Unsalted butter: 110 g; granulated sugar: 150 g",
+        "Large eggs: 2; vanilla essence: a few drops",
+        "Whole milk: 120 ml; chopped strawberries: 100–150 g",
+        "Verified gluten-free strawberry whipping cream and strawberry sauce for topping"
+      ],
+      "ingredients_ur": [
+        "گلوٹن فری آٹے کا مکس: 150 گرام",
+        "زینتھن گم: 0.5 گرام (یا پروگرام میں بتائے گئے مطابق ایک چائے کا چمچ)",
+        "گلوٹن فری بیکنگ پاؤڈر: 6 گرام؛ نمک: چوتھائی چائے کا چمچ",
+        "بغیر نمک مکھن: 110 گرام؛ دانے دار چینی: 150 گرام",
+        "بڑے انڈے: دو عدد؛ ونیلا ایسنس: چند قطرے",
+        "فل کریم دودھ: 120 ملی لیٹر؛ کٹی اسٹرابیری: 100 سے 150 گرام",
+        "اوپر لگانے کے لیے تصدیق شدہ گلوٹن فری اسٹرابیری وہپنگ کریم اور ساس"
+      ],
+      "method_en": [
+        "Whisk gluten-free flour, xanthan gum, baking powder and salt together.",
+        "Beat butter and sugar until creamy. Beat in eggs one at a time, then vanilla.",
+        "Toss strawberries in the dry mixture. Fold dry ingredients and milk into the butter mixture.",
+        "Divide between 10 cupcake liners, filling about 80%. Bake at 170°C for 14–15 minutes.",
+        "Cool completely. Pipe on verified gluten-free cream, drizzle with strawberry sauce and chill for 30 minutes."
+      ],
+      "method_ur": [
+        "گلوٹن فری آٹا، زینتھن گم، بیکنگ پاؤڈر اور نمک ملا لیں۔",
+        "مکھن اور چینی پھینٹ کر کریمی کریں۔ ایک ایک کر کے انڈے اور پھر ونیلا شامل کریں۔",
+        "اسٹرابیری کو خشک آمیزے میں ملائیں۔ خشک اجزاء اور دودھ کو مکھن والے آمیزے میں فولڈ کریں۔",
+        "دس کپ کیک لائنرز میں تقریباً 80 فیصد تک آمیزہ ڈالیں۔ 170°C پر 14 سے 15 منٹ بیک کریں۔",
+        "مکمل ٹھنڈا ہونے دیں۔ تصدیق شدہ گلوٹن فری کریم اور ساس لگائیں، پھر 30 منٹ فریج میں رکھیں۔"
+      ],
+      "safety_en": "Verify the flour blend, baking powder, xanthan gum, whipping cream and strawberry sauce. The gingerbread recipe in the same episode uses wheat flour and is excluded.",
+      "safety_ur": "آٹے کے مکس، بیکنگ پاؤڈر، زینتھن گم، وہپنگ کریم اور اسٹرابیری ساس کی تصدیق کریں۔ اسی پروگرام کی جنجربریڈ میں گندم کا آٹا ہے، اس لیے اسے شامل نہیں کیا گیا۔"
+    },
+    {
+      "id": "flourless_chocolate_cake",
+      "title_en": "Flourless Chocolate Cake",
+      "title_ur": "بغیر آٹے کا چاکلیٹ کیک",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/flourless-cake-recipe/"
+      ],
+      "summary_en": "Flourless chocolate cake using eggs, chocolate, butter and cocoa.",
+      "summary_ur": "انڈوں، چاکلیٹ، مکھن اور کوکو سے تیار بغیر آٹے کا کیک۔",
+      "ingredients_en": [
+        "Eggs: 3",
+        "Caster sugar: ¾ cup",
+        "Vanilla essence: 1 tsp",
+        "Chocolate: ⅓ cup",
+        "Butter: ½ cup",
+        "Cocoa powder: ½ cup"
+      ],
+      "ingredients_ur": [
+        "انڈے: تین عدد",
+        "کاسٹر شوگر: تین چوتھائی کپ",
+        "ونیلا ایسنس: ایک چائے کا چمچ",
+        "چاکلیٹ: ایک تہائی کپ",
+        "مکھن: آدھا کپ",
+        "کوکو پاؤڈر: آدھا کپ"
+      ],
+      "method_en": [
+        "Melt chocolate in a heatproof bowl over simmering water.",
+        "Remove from heat; add butter, sugar and vanilla and stir until sugar dissolves.",
+        "Beat in eggs one at a time. Fold in sifted cocoa until smooth.",
+        "Pour into a 6-inch tin and bake at 160°C for 20–25 minutes."
+      ],
+      "method_ur": [
+        "ہیٹ پروف پیالے میں ابلتے پانی کے اوپر چاکلیٹ پگھلائیں۔",
+        "چولہے سے اتار کر مکھن، چینی اور ونیلا ملائیں، چینی حل ہونے تک ہلائیں۔",
+        "ایک ایک کر کے انڈے شامل کریں۔ چھنا ہوا کوکو ڈال کر ہموار کریں۔",
+        "چھ انچ کے سانچے میں ڈالیں اور 160°C پر 20 سے 25 منٹ بیک کریں۔"
+      ],
+      "safety_en": "Flourless does not guarantee gluten-free. Verify chocolate, cocoa and vanilla, and prevent cross-contact.",
+      "safety_ur": "بغیر آٹے کا ہونا گلوٹن فری ہونے کی ضمانت نہیں۔ چاکلیٹ، کوکو اور ونیلا کا لیبل چیک کریں اور ملاوٹ سے بچائیں۔"
+    },
+    {
+      "id": "flourless_fudge_cake",
+      "title_en": "Flourless Fudge Cake",
+      "title_ur": "بغیر آٹے کا فج کیک",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/flourless-fudge-cake-recipe/"
+      ],
+      "summary_en": "Rich chocolate fudge cake with hazelnuts.",
+      "summary_ur": "ہیزل نٹس کے ساتھ گاڑھا چاکلیٹی فج کیک۔",
+      "ingredients_en": [
+        "Butter: 1 cup",
+        "Chopped chocolate: 8 oz",
+        "Sugar: 1¼ cups",
+        "Eggs: 6",
+        "Almond essence: 1 tsp",
+        "Cocoa powder: 1 cup",
+        "Hazelnuts: 2 tbsp",
+        "Whipped cream for serving"
+      ],
+      "ingredients_ur": [
+        "مکھن: ایک کپ",
+        "کٹی چاکلیٹ: آٹھ اونس",
+        "چینی: ایک اور چوتھائی کپ",
+        "انڈے: چھ عدد",
+        "بادام ایسنس: ایک چائے کا چمچ",
+        "کوکو پاؤڈر: ایک کپ",
+        "ہیزل نٹس: دو کھانے کے چمچ",
+        "پیش کرنے کے لیے وہپڈ کریم"
+      ],
+      "method_en": [
+        "Melt butter and chocolate together; cool slightly.",
+        "Stir in sugar, then whisk in eggs one at a time.",
+        "Mix in almond essence, cocoa and hazelnuts.",
+        "Pour into a greased, lined 9-inch pan. Bake at 180°C for 25–28 minutes until just set.",
+        "Cool completely; dust with cocoa and serve with whipped cream."
+      ],
+      "method_ur": [
+        "مکھن اور چاکلیٹ ایک ساتھ پگھلا کر تھوڑا ٹھنڈا کریں۔",
+        "چینی ملائیں، پھر ایک ایک کر کے انڈے پھینٹ کر شامل کریں۔",
+        "بادام ایسنس، کوکو اور ہیزل نٹس ملائیں۔",
+        "چکنائی لگے اور بٹر پیپر والے نو انچ کے سانچے میں ڈالیں۔ 180°C پر 25 سے 28 منٹ بیک کریں۔",
+        "مکمل ٹھنڈا کریں، اوپر کوکو چھڑکیں اور وہپڈ کریم کے ساتھ پیش کریں۔"
+      ],
+      "safety_en": "Check chocolate, cocoa, almond essence and cream labels. Use clean equipment.",
+      "safety_ur": "چاکلیٹ، کوکو، بادام ایسنس اور کریم کے لیبل چیک کریں۔ صاف برتن استعمال کریں۔"
+    },
+    {
+      "id": "flourless_brownie_cookies",
+      "title_en": "Flourless Brownie Cookies",
+      "title_ur": "بغیر آٹے کی براؤنی کوکیز",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/flourless-brownie-cookies-recipe/"
+      ],
+      "summary_en": "Glossy, crackled cocoa and walnut cookies without conventional flour.",
+      "summary_ur": "کوکو اور اخروٹ کی چمکدار، دراڑوں والی کوکیز، بغیر روایتی آٹے کے۔",
+      "ingredients_en": [
+        "Caster sugar: 1½ cups",
+        "Cocoa powder: 6 tbsp",
+        "Salt: a pinch",
+        "Egg whites: up to 3 (start with 2)",
+        "Oil: 2 tbsp",
+        "Vanilla essence: 2 tsp",
+        "Walnuts: 1 cup, plus extra for topping"
+      ],
+      "ingredients_ur": [
+        "کاسٹر شوگر: ڈیڑھ کپ",
+        "کوکو پاؤڈر: چھ کھانے کے چمچ",
+        "نمک: ایک چٹکی",
+        "انڈے کی سفیدی: زیادہ سے زیادہ تین (پہلے دو استعمال کریں)",
+        "تیل: دو کھانے کے چمچ",
+        "ونیلا ایسنس: دو چائے کے چمچ",
+        "اخروٹ: ایک کپ، اوپر لگانے کے لیے مزید"
+      ],
+      "method_en": [
+        "Mix sugar, cocoa and salt. Add 2 egg whites, oil and vanilla; the batter should be very thick.",
+        "If too dry, add the remaining egg white a tablespoon at a time. Fold in walnuts and rest 15 minutes.",
+        "Scoop spaced mounds onto a lined baking sheet and add walnut pieces on top.",
+        "Bake at 180°C for 10–12 minutes until glossy and crackled. Cool completely before lifting."
+      ],
+      "method_ur": [
+        "چینی، کوکو اور نمک ملائیں۔ دو انڈوں کی سفیدی، تیل اور ونیلا شامل کریں؛ آمیزہ بہت گاڑھا ہونا چاہیے۔",
+        "اگر خشک ہو تو باقی سفیدی ایک ایک کھانے کے چمچ کے حساب سے شامل کریں۔ اخروٹ ملائیں اور 15 منٹ رکھیں۔",
+        "بیکنگ پیپر لگی ٹرے پر فاصلے سے چھوٹے حصے رکھیں اور اوپر اخروٹ لگائیں۔",
+        "180°C پر 10 سے 12 منٹ بیک کریں، اوپر چمک اور دراڑیں آئیں تو نکالیں۔ اٹھانے سے پہلے مکمل ٹھنڈا کریں۔"
+      ],
+      "safety_en": "Use verified gluten-free cocoa and vanilla. Flourless is not the same as certified gluten-free.",
+      "safety_ur": "تصدیق شدہ گلوٹن فری کوکو اور ونیلا استعمال کریں۔ بغیر آٹے کی ترکیب لازماً سرٹیفائیڈ گلوٹن فری نہیں ہوتی۔"
+    },
+    {
+      "id": "dailymotion_flourless_pb_cookies",
+      "title_en": "Flourless Peanut Butter Cookies",
+      "title_ur": "بغیر آٹے کی پینٹ بٹر کوکیز",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://www.dailymotion.com/video/x7mnl66"
+      ],
+      "summary_en": "Peanut butter cookies finished with chocolate kisses.",
+      "summary_ur": "پینٹ بٹر کی کوکیز جن کے درمیان چاکلیٹ کس لگائی جاتی ہے۔",
+      "ingredients_en": [
+        "Creamy peanut butter: 1 cup",
+        "Caster sugar: ½ cup",
+        "Brown sugar: ½ cup",
+        "Egg: 1",
+        "Salt: ¼ tsp",
+        "Vanilla essence: ½ tsp",
+        "Sugar for coating",
+        "Chocolate kisses, as required"
+      ],
+      "ingredients_ur": [
+        "کریمی پینٹ بٹر: ایک کپ",
+        "کاسٹر شوگر: آدھا کپ",
+        "براؤن شوگر: آدھا کپ",
+        "انڈا: ایک عدد",
+        "نمک: چوتھائی چائے کا چمچ",
+        "ونیلا ایسنس: آدھا چائے کا چمچ",
+        "کوٹنگ کے لیے چینی",
+        "چاکلیٹ کسز: حسبِ ضرورت"
+      ],
+      "method_en": [
+        "Mix all ingredients except chocolate kisses. Form a ball, wrap and chill for 30 minutes.",
+        "Shape into 1-inch balls, roll in sugar and place on a lined tray. Press the centre lightly.",
+        "Bake at 180°C for about 7 minutes until lightly golden but still soft.",
+        "Press a chocolate kiss into each cookie. Cool briefly on the tray, then transfer to a rack."
+      ],
+      "method_ur": [
+        "چاکلیٹ کسز کے علاوہ تمام اجزاء ملائیں۔ گول گیند بنا کر لپیٹیں اور 30 منٹ فریج میں رکھیں۔",
+        "ایک انچ کی گولیاں بنائیں، چینی میں رول کریں اور بیکنگ ٹرے پر رکھ کر درمیان ہلکا دبائیں۔",
+        "180°C پر تقریباً سات منٹ بیک کریں، کنارے ہلکے سنہری ہوں مگر کوکی نرم رہے۔",
+        "ہر کوکی کے درمیان چاکلیٹ کس دبائیں۔ ٹرے پر تھوڑا ٹھنڈا کر کے جالی پر رکھیں۔"
+      ],
+      "safety_en": "Check peanut butter, vanilla and chocolate kisses. Avoid shared equipment contaminated by wheat.",
+      "safety_ur": "پینٹ بٹر، ونیلا اور چاکلیٹ کسز کی تصدیق کریں۔ گندم سے آلودہ مشترکہ سامان استعمال نہ کریں۔"
+    },
+    {
+      "id": "gluten_free_brownies",
+      "title_en": "Gluten-Free Brownies",
+      "title_ur": "گلوٹن فری براؤنیز",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/grilled-chicken-sandwich-recipe-food-diaries/"
+      ],
+      "summary_en": "Almond-flour brownies from a Food Diaries page that also contains a separate wheat-bread sandwich recipe.",
+      "summary_ur": "بادام کے آٹے سے براؤنیز؛ اسی صفحے پر موجود بریڈ والا سینڈوچ اس ترکیب کا حصہ نہیں۔",
+      "ingredients_en": [
+        "Almond flour: 2 cups",
+        "Brown sugar: ¾ cup",
+        "Gluten-free baking powder: 1 tsp",
+        "Salt: ¼ tsp",
+        "Eggs: 3",
+        "Oil: ½ cup",
+        "Vanilla essence: 1 tsp",
+        "Cocoa powder: ½ cup",
+        "Chocolate chips: ½ cup",
+        "Melted chocolate: 50 g"
+      ],
+      "ingredients_ur": [
+        "بادام کا آٹا: دو کپ",
+        "براؤن شوگر: تین چوتھائی کپ",
+        "گلوٹن فری بیکنگ پاؤڈر: ایک چائے کا چمچ",
+        "نمک: چوتھائی چائے کا چمچ",
+        "انڈے: تین عدد",
+        "تیل: آدھا کپ",
+        "ونیلا ایسنس: ایک چائے کا چمچ",
+        "کوکو پاؤڈر: آدھا کپ",
+        "چاکلیٹ چپس: آدھا کپ",
+        "پگھلی چاکلیٹ: 50 گرام"
+      ],
+      "method_en": [
+        "Mix eggs, oil and sugar. Add melted chocolate, cocoa and vanilla.",
+        "Add almond flour, baking powder and salt; fold in chocolate chips.",
+        "Spread in a baking pan and bake at 180°C for 20–25 minutes.",
+        "Cool completely before slicing."
+      ],
+      "method_ur": [
+        "انڈے، تیل اور چینی ملائیں۔ پگھلی چاکلیٹ، کوکو اور ونیلا شامل کریں۔",
+        "بادام کا آٹا، بیکنگ پاؤڈر اور نمک ملائیں، پھر چاکلیٹ چپس فولڈ کریں۔",
+        "بیکنگ پین میں پھیلا کر 180°C پر 20 سے 25 منٹ بیک کریں۔",
+        "کاٹنے سے پہلے مکمل ٹھنڈا کریں۔"
+      ],
+      "safety_en": "Use certified gluten-free almond flour, baking powder, cocoa, vanilla and chocolate. The sandwich recipe on the same page contains wheat bread and is excluded.",
+      "safety_ur": "تصدیق شدہ گلوٹن فری بادام کا آٹا، بیکنگ پاؤڈر، کوکو، ونیلا اور چاکلیٹ استعمال کریں۔ اسی صفحے کا سینڈوچ گندم کی بریڈ سے بنتا ہے، اسے شامل نہیں کیا گیا۔"
+    },
+    {
+      "id": "daal_moong_pakora",
+      "title_en": "Daal Moong Pakora",
+      "title_ur": "دال مونگ کے پکوڑے",
+      "chef": "Samina Jalil",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/daal-moong-pakora-recipe/"
+      ],
+      "summary_en": "Yellow lentil fritters with rice flour.",
+      "summary_ur": "چاول کے آٹے کے ساتھ پیلی دال کے پکوڑے۔",
+      "ingredients_en": [
+        "Soaked yellow lentils: 1 cup",
+        "Rice flour: 1 tbsp",
+        "Chopped onion: 1 large",
+        "Chopped coriander and green chilli: ½ cup",
+        "Crushed coriander and cumin: 1 tbsp",
+        "Curry leaves: 8–10",
+        "Crushed red chilli: 1 tbsp",
+        "Turmeric: ½ tsp",
+        "Baking soda: 2 pinches",
+        "Fresh oil for frying"
+      ],
+      "ingredients_ur": [
+        "بھیگی ہوئی پیلی دال: ایک کپ",
+        "چاول کا آٹا: ایک کھانے کا چمچ",
+        "کٹی پیاز: ایک بڑی",
+        "کٹا ہرا دھنیا اور ہری مرچ: آدھا کپ",
+        "کُٹا دھنیا اور زیرہ: ایک کھانے کا چمچ",
+        "کڑی پتے: آٹھ سے دس",
+        "کُٹی لال مرچ: ایک کھانے کا چمچ",
+        "ہلدی: آدھا چائے کا چمچ",
+        "کھانے کا سوڈا: دو چٹکیاں",
+        "تلنے کے لیے تازہ تیل"
+      ],
+      "method_en": [
+        "Grind the soaked lentils.",
+        "Mix in all remaining ingredients and rest for 10 minutes.",
+        "Drop spoonfuls into hot fresh oil and fry until golden and cooked through.",
+        "Drain and serve with verified gluten-free chutney."
+      ],
+      "method_ur": [
+        "بھیگی ہوئی دال کو پیس لیں۔",
+        "باقی تمام اجزاء ملا کر دس منٹ رکھ دیں۔",
+        "چمچ سے آمیزہ گرم تازہ تیل میں ڈالیں اور سنہری ہونے اور اندر تک پکنے تک تلیں۔",
+        "تیل جذب کرنے والے صاف کاغذ پر نکالیں اور تصدیق شدہ گلوٹن فری چٹنی کے ساتھ پیش کریں۔"
+      ],
+      "safety_en": "Use uncontaminated rice flour, spices and baking soda. Never use shared fryer oil previously used for wheat batter.",
+      "safety_ur": "ملاوٹ سے پاک چاول کا آٹا، مصالحے اور کھانے کا سوڈا استعمال کریں۔ وہ تیل ہرگز استعمال نہ کریں جس میں گندم کے بیٹر والی چیزیں تلی گئی ہوں۔"
+    },
+    {
+      "id": "cheesy_onion_pakora",
+      "title_en": "Cheesy Onion Pakoray",
+      "title_ur": "چیزی پیاز کے پکوڑے",
+      "chef": "Zarnak Sidhwa",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/cheesy-onion-pakoray-recipe/"
+      ],
+      "summary_en": "Onion and cheese fritters using gram flour and rice flour.",
+      "summary_ur": "بیسن اور چاول کے آٹے میں پیاز اور پنیر کے پکوڑے۔",
+      "ingredients_en": [
+        "Sliced onion: 2 cups",
+        "Turmeric: ½ tsp; red chilli powder: 2 tsp; carom seeds: ½ tsp",
+        "Chopped ginger: 1 tsp; green chilli: 1; salt to taste",
+        "Gram flour: ½ cup; rice flour: ¼ cup; water: 5 tbsp",
+        "Cheese cubes: 3–4; fresh oil for frying"
+      ],
+      "ingredients_ur": [
+        "کٹی پیاز: دو کپ",
+        "ہلدی: آدھا چائے کا چمچ؛ لال مرچ پاؤڈر: دو چائے کے چمچ؛ اجوائن: آدھا چائے کا چمچ",
+        "کٹا ادرک: ایک چائے کا چمچ؛ ہری مرچ: ایک؛ نمک حسبِ ذائقہ",
+        "بیسن: آدھا کپ؛ چاول کا آٹا: چوتھائی کپ؛ پانی: پانچ کھانے کے چمچ",
+        "پنیر کے کیوب: تین سے چار؛ تلنے کے لیے تازہ تیل"
+      ],
+      "method_en": [
+        "Mix onion, turmeric, chilli, carom seeds, ginger, green chilli and salt.",
+        "Add gram flour, rice flour and water to make a thick batter.",
+        "Coat cheese cubes in the batter and deep-fry in fresh oil until crisp and brown.",
+        "Drain and serve with verified gluten-free chutney."
+      ],
+      "method_ur": [
+        "پیاز، ہلدی، لال مرچ، اجوائن، ادرک، ہری مرچ اور نمک ملائیں۔",
+        "بیسن، چاول کا آٹا اور پانی ڈال کر گاڑھا بیٹر بنائیں۔",
+        "پنیر کے کیوب بیٹر میں لپیٹ کر تازہ تیل میں سنہری اور خستہ ہونے تک تلیں۔",
+        "صاف کاغذ پر نکالیں اور تصدیق شدہ گلوٹن فری چٹنی کے ساتھ پیش کریں۔"
+      ],
+      "safety_en": "Check gram flour, rice flour, cheese and spices. Use a dedicated fryer or fresh oil.",
+      "safety_ur": "بیسن، چاول کے آٹے، پنیر اور مصالحوں کی تصدیق کریں۔ الگ فرائیر یا تازہ تیل استعمال کریں۔"
+    },
+    {
+      "id": "kurkuri_kaleji",
+      "title_en": "Kurkuri Kaleji",
+      "title_ur": "کُرکُری کلیجی",
+      "chef": "Rida Aftab",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/kurkuri-kaleji/"
+      ],
+      "summary_en": "Crisp chicken liver coated with rice flour and corn flour.",
+      "summary_ur": "چاول اور مکئی کے آٹے میں لپٹی خستہ چکن کلیجی۔",
+      "ingredients_en": [
+        "Chicken liver: ½ kg",
+        "Rice flour: ½ cup; corn flour: 2 tbsp",
+        "Crushed red chilli: 2 tsp; cumin: 2 tsp",
+        "Crushed garlic: 1 tbsp; salt: 1 tsp; crushed carom seeds: 1 tsp",
+        "Fresh oil for frying"
+      ],
+      "ingredients_ur": [
+        "چکن کلیجی: آدھا کلو",
+        "چاول کا آٹا: آدھا کپ؛ کارن فلور: دو کھانے کے چمچ",
+        "کُٹی لال مرچ: دو چائے کے چمچ؛ زیرہ: دو چائے کے چمچ",
+        "کُٹا لہسن: ایک کھانے کا چمچ؛ نمک: ایک چائے کا چمچ؛ کُٹی اجوائن: ایک چائے کا چمچ",
+        "تلنے کے لیے تازہ تیل"
+      ],
+      "method_en": [
+        "Cut liver into small pieces. Mix with chilli, cumin, garlic, salt and carom seeds; marinate 30 minutes.",
+        "Add rice flour and corn flour and coat evenly.",
+        "Fry in hot fresh oil until cooked through and crisp. Drain and serve."
+      ],
+      "method_ur": [
+        "کلیجی کے چھوٹے ٹکڑے کریں۔ مرچ، زیرہ، لہسن، نمک اور اجوائن ملا کر 30 منٹ میرینیٹ کریں۔",
+        "چاول کا آٹا اور کارن فلور ڈال کر اچھی طرح لپیٹیں۔",
+        "گرم تازہ تیل میں اندر تک پکنے اور خستہ ہونے تک تلیں۔ تیل نتھار کر پیش کریں۔"
+      ],
+      "safety_en": "Confirm the corn flour is pure maize starch/flour and verify packaged spices. Avoid shared oil.",
+      "safety_ur": "کارن فلور خالص مکئی کا نشاستہ یا آٹا ہو، اس کی تصدیق کریں۔ پیک شدہ مصالحے اور مشترکہ تیل سے احتیاط کریں۔"
+    },
+    {
+      "id": "kurkuri_bhindi",
+      "title_en": "Kurkuri Bhindi",
+      "title_ur": "کُرکُری بھنڈی",
+      "chef": "Rida Aftab",
+      "status": "potential",
+      "source_urls": [
+        "https://masala.tv/kurkuri-bhindi-recipe/"
+      ],
+      "summary_en": "Crispy okra coated in gram flour and rice flour.",
+      "summary_ur": "بیسن اور چاول کے آٹے میں لپٹی خستہ بھنڈی۔",
+      "ingredients_en": [
+        "Okra: ½ kg",
+        "Gram flour: ½ cup; rice flour: 2 tbsp",
+        "Caraway seeds: ½ tsp; red chilli powder: 1 tsp",
+        "Green chillies: 2; crushed cumin: 2 tsp; crushed coriander: 1 tsp",
+        "Allspice powder: ½ tsp; salt: 1 tsp",
+        "Garlic: 1 tsp; ginger: 2 tsp; curry leaves: 7–8",
+        "Water: 3–4 tbsp; fresh oil for frying"
+      ],
+      "ingredients_ur": [
+        "بھنڈی: آدھا کلو",
+        "بیسن: آدھا کپ؛ چاول کا آٹا: دو کھانے کے چمچ",
+        "اجوائن نما زیرہ (کاراوے): آدھا چائے کا چمچ؛ لال مرچ: ایک چائے کا چمچ",
+        "ہری مرچ: دو عدد؛ کُٹا زیرہ: دو چائے کے چمچ؛ کُٹا دھنیا: ایک چائے کا چمچ",
+        "گرم مصالحہ: آدھا چائے کا چمچ؛ نمک: ایک چائے کا چمچ",
+        "لہسن: ایک چائے کا چمچ؛ ادرک: دو چائے کے چمچ؛ کڑی پتے: سات سے آٹھ",
+        "پانی: تین سے چار کھانے کے چمچ؛ تلنے کے لیے تازہ تیل"
+      ],
+      "method_en": [
+        "Mix gram flour, rice flour, spices, garlic, ginger, curry leaves and water into a coating mixture.",
+        "Add sliced okra and coat evenly.",
+        "Fry in hot fresh oil until crisp and golden. Drain and serve hot."
+      ],
+      "method_ur": [
+        "بیسن، چاول کا آٹا، مصالحے، لہسن، ادرک، کڑی پتے اور پانی ملا کر کوٹنگ کا آمیزہ بنائیں۔",
+        "کٹی بھنڈی شامل کر کے اچھی طرح لپیٹیں۔",
+        "گرم تازہ تیل میں خستہ اور سنہری ہونے تک تلیں۔ تیل نتھار کر گرم پیش کریں۔"
+      ],
+      "safety_en": "Use verified gram flour, rice flour and spice blends. Shared frying oil is unsafe if used for wheat-battered foods.",
+      "safety_ur": "تصدیق شدہ بیسن، چاول کا آٹا اور مصالحے استعمال کریں۔ گندم کے بیٹر والی چیزوں کے لیے استعمال شدہ مشترکہ تیل محفوظ نہیں۔"
+    },
+    {
+      "id": "crispy_onion_rings",
+      "title_en": "Crispy Onion Rings",
+      "title_ur": "خستہ پیاز کے رنگز",
+      "chef": "Rida Aftab",
+      "status": "conditional",
+      "source_urls": [
+        "https://masala.tv/crispy-onion-rings-recipe/"
+      ],
+      "summary_en": "Gram, corn and rice flour batter. The original recipe uses soy sauce, so a certified gluten-free tamari/soy sauce substitution is mandatory.",
+      "summary_ur": "بیسن، مکئی اور چاول کے آٹے کا بیٹر۔ اصل ترکیب میں سویا ساس ہے، اس لیے تصدیق شدہ گلوٹن فری تماری/سویا ساس لازمی استعمال کریں۔",
+      "ingredients_en": [
+        "Large onions: 4",
+        "Gram flour: ½ cup; corn flour: ½ cup; rice flour: ½ cup",
+        "Cumin: 1 tsp; red chilli powder: 1 tsp; chilli flakes: 1 tsp",
+        "Baking soda: ¼ tsp; salt: ½ tsp; chaat masala as needed",
+        "Chilli sauce: 1 tsp; certified gluten-free soy sauce or tamari: 1 tsp",
+        "Fresh oil for frying; verified gluten-free ketchup for serving"
+      ],
+      "ingredients_ur": [
+        "بڑی پیاز: چار عدد",
+        "بیسن: آدھا کپ؛ کارن فلور: آدھا کپ؛ چاول کا آٹا: آدھا کپ",
+        "زیرہ: ایک چائے کا چمچ؛ لال مرچ پاؤڈر: ایک چائے کا چمچ؛ کُٹی مرچ: ایک چائے کا چمچ",
+        "کھانے کا سوڈا: چوتھائی چائے کا چمچ؛ نمک: آدھا چائے کا چمچ؛ چاٹ مصالحہ حسبِ ضرورت",
+        "چلی ساس: ایک چائے کا چمچ؛ تصدیق شدہ گلوٹن فری سویا ساس یا تماری: ایک چائے کا چمچ",
+        "تلنے کے لیے تازہ تیل؛ پیش کرنے کے لیے تصدیق شدہ گلوٹن فری کیچپ"
+      ],
+      "method_en": [
+        "Mix gram flour, corn flour, rice flour, cumin, chilli powder, chilli flakes, baking soda, salt and verified gluten-free sauces.",
+        "Add water gradually to make a thick batter.",
+        "Separate onion rings and coat in batter.",
+        "Fry in hot fresh oil until golden and crisp. Sprinkle with verified gluten-free chaat masala and serve."
+      ],
+      "method_ur": [
+        "بیسن، کارن فلور، چاول کا آٹا، زیرہ، لال مرچ، کُٹی مرچ، کھانے کا سوڈا، نمک اور تصدیق شدہ گلوٹن فری ساسز ملائیں۔",
+        "تھوڑا تھوڑا پانی ڈال کر گاڑھا بیٹر بنائیں۔",
+        "پیاز کے حلقے الگ کر کے بیٹر میں لپیٹیں۔",
+        "گرم تازہ تیل میں سنہری اور خستہ ہونے تک تلیں۔ تصدیق شدہ گلوٹن فری چاٹ مصالحہ چھڑک کر پیش کریں۔"
+      ],
+      "safety_en": "Do not use ordinary soy sauce: it commonly contains wheat. Verify chilli sauce, chaat masala and ketchup; otherwise this recipe is not gluten-free.",
+      "safety_ur": "عام سویا ساس استعمال نہ کریں؛ اس میں عموماً گندم ہوتی ہے۔ چلی ساس، چاٹ مصالحہ اور کیچپ بھی چیک کریں، ورنہ یہ ترکیب گلوٹن فری نہیں۔"
+    },
+    {
+      "id": "punjabi_mix_sabzi_rice_roti",
+      "title_en": "Punjabi Mix Sabzi with Rice-Flour Roti",
+      "title_ur": "پنجابی مکس سبزی اور چاول کے آٹے کی روٹی",
+      "chef": "Chef Jamali",
+      "status": "potential",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=iOnxsjl_16s"
+      ],
+      "summary_en": "Mixed vegetable curry served with plain rice-flour roti.",
+      "summary_ur": "ملی جلی سبزی کی ترکاری، سادہ چاول کے آٹے کی روٹی کے ساتھ۔",
+      "ingredients_en": [
+        "Potatoes: 250 g; cauliflower: 1; carrots: 2; peas: 250 g",
+        "Tomatoes: 250 g; onions: 2",
+        "Cumin seeds: 1 tsp; red chilli powder: 1 tsp; dried fenugreek: 1 tsp",
+        "Fresh coriander and green chillies as required; salt to taste",
+        "Oil: 200 g; desi butter: 100 g",
+        "Rice flour, warm water and salt for plain rice-flour rotis"
+      ],
+      "ingredients_ur": [
+        "آلو: 250 گرام؛ پھول گوبھی: ایک؛ گاجر: دو؛ مٹر: 250 گرام",
+        "ٹماٹر: 250 گرام؛ پیاز: دو عدد",
+        "زیرہ: ایک چائے کا چمچ؛ لال مرچ پاؤڈر: ایک چائے کا چمچ؛ قصوری میتھی: ایک چائے کا چمچ",
+        "ہرا دھنیا اور ہری مرچ حسبِ ضرورت؛ نمک حسبِ ذائقہ",
+        "تیل: 200 گرام؛ دیسی مکھن: 100 گرام",
+        "سادہ چاول کی روٹی کے لیے چاول کا آٹا، نیم گرم پانی اور نمک"
+      ],
+      "method_en": [
+        "Heat oil and sauté onions and cumin.",
+        "Add chopped potatoes, cauliflower, carrots and peas; fry briefly.",
+        "Add tomatoes, green chillies, red chilli, salt and dried fenugreek. Cover and cook on low heat until vegetables are tender.",
+        "Finish with desi butter and fresh herbs; steam on dum for a few minutes.",
+        "For the roti, knead rice flour with warm water and salt, shape carefully and cook on a clean dedicated tawa."
+      ],
+      "method_ur": [
+        "تیل گرم کر کے پیاز اور زیرہ بھونیں۔",
+        "کٹے آلو، پھول گوبھی، گاجر اور مٹر ڈال کر ہلکا فرائی کریں۔",
+        "ٹماٹر، ہری مرچ، لال مرچ، نمک اور قصوری میتھی شامل کریں۔ ڈھک کر ہلکی آنچ پر سبزی گلنے تک پکائیں۔",
+        "دیسی مکھن اور ہرا دھنیا ڈال کر چند منٹ دم دیں۔",
+        "روٹی کے لیے چاول کے آٹے میں نیم گرم پانی اور نمک ڈال کر گوندھیں، احتیاط سے روٹی بنائیں اور صاف مخصوص توے پر پکائیں۔"
+      ],
+      "safety_en": "Use rice flour from a source protected from wheat cross-contact. Check spices and use a clean dedicated tawa.",
+      "safety_ur": "ایسا چاول کا آٹا استعمال کریں جو گندم سے الگ پیسا اور محفوظ کیا گیا ہو۔ مصالحے چیک کریں اور صاف مخصوص توّا استعمال کریں۔"
+    },
+    {
+      "id": "banana_bread_link",
+      "title_en": "Gluten-Free Banana Bread",
+      "title_ur": "گلوٹن فری بنانا بریڈ",
+      "chef": "Chef Mehboob Khan",
+      "status": "source_only",
+      "source_urls": [
+        "https://masala.tv/gluten-free-banana-bread-recipe-by-chef-mehboob-khan/"
+      ],
+      "summary_en": "Masala TV identifies this as a gluten-free banana bread recipe, but the accessible page did not expose the complete ingredient list and method.",
+      "summary_ur": "مسالا ٹی وی اسے گلوٹن فری بنانا بریڈ کہتا ہے، لیکن دستیاب صفحے پر مکمل اجزاء اور ترکیب موجود نہیں تھے۔",
+      "ingredients_en": [],
+      "ingredients_ur": [],
+      "method_en": [],
+      "method_ur": [],
+      "safety_en": "Open the original recipe and verify every ingredient before preparing. This entry is a source link, not a complete recipe card.",
+      "safety_ur": "بنانے سے پہلے اصل ترکیب میں تمام اجزاء کی تصدیق کریں۔ یہ صرف اصل صفحے کا لنک ہے، مکمل ترکیب نہیں۔"
+    },
+    {
+      "id": "iranian_rice_cookies_link",
+      "title_en": "Iranian Rice Cookies",
+      "title_ur": "ایرانی چاول کے بسکٹ",
+      "chef": "Zarnak Sidhwa",
+      "status": "source_only",
+      "source_urls": [
+        "https://masala.tv/iranian-rice-cookies-recipe-by-chef-zarnak-sidhwa-16-april-2018/"
+      ],
+      "summary_en": "Food Diaries recipe page identifies Iranian rice cookies; full ingredient details were not exposed in the retrieved page text.",
+      "summary_ur": "فوڈ ڈائریز کے صفحے پر ایرانی رائس کوکیز درج ہیں؛ دستیاب متن میں مکمل اجزاء نہیں ملے۔",
+      "ingredients_en": [],
+      "ingredients_ur": [],
+      "method_en": [],
+      "method_ur": [],
+      "safety_en": "Do not assume the recipe uses rice flour exclusively. Check the full ingredients for wheat flour and cross-contact.",
+      "safety_ur": "یہ فرض نہ کریں کہ اس میں صرف چاول کا آٹا ہے۔ گندم کے آٹے اور ملاوٹ کے امکان کے لیے مکمل اجزاء دیکھیں۔"
+    },
+    {
+      "id": "masala_fb_cookies_link",
+      "title_en": "Gluten-Free Cookies (Masala TV Facebook Video)",
+      "title_ur": "گلوٹن فری کوکیز (مسالا ٹی وی فیس بک ویڈیو)",
+      "chef": "Masala TV",
+      "status": "source_only",
+      "source_urls": [
+        "https://www.facebook.com/MasalaTv/videos/-crispy-buttery-and-irresistibly-deliciousthese-gluten-free-cookies-are-the-perf/2141055953114247/"
+      ],
+      "summary_en": "The video title describes gluten-free cookies, but the video ingredients and method could not be extracted as text.",
+      "summary_ur": "ویڈیو کے عنوان میں گلوٹن فری کوکیز درج ہیں، لیکن اجزاء اور ترکیب کا متن حاصل نہیں ہو سکا۔",
+      "ingredients_en": [],
+      "ingredients_ur": [],
+      "method_en": [],
+      "method_ur": [],
+      "safety_en": "Treat this as an unverified source lead until the full ingredient list and preparation method are reviewed.",
+      "safety_ur": "مکمل اجزاء اور تیاری کا طریقہ دیکھنے تک اسے غیر تصدیق شدہ حوالہ سمجھیں۔"
+    }
+  ]
+}
