@@ -79,8 +79,10 @@ def status_from_label(label, explicit=None):
         return "contains_gluten"
     if s in {"dedicated gf", "labeled gf", "labelled gf", "explicitly gf", "certified gf", "gluten free"}:
         return "considered_gf"
-    if s in {"naturally gf", "naturally gluten free", "conditional"}:
+    if s in {"naturally gf", "naturally gluten free", "conditional", "likely gf"}:
         return "conditional"
+    if s in {"official brand listing says gluten-free", "seller listing claims gf", "daraz listing claims gf", "retailer category listing", "explicitly gf", "certified gf", "dedicated gf", "labeled gf", "labelled gf", "gluten free"}:
+        return "considered_gf"
     return "unverified"
 
 def load_source_records():
@@ -320,6 +322,82 @@ def build_catalogue_records(brands):
                 item["catalogue"]["note"] = override.get("note") or item["catalogue"].get("note", "")
             applied += 1
         print(f"Applied {applied} latest-workbook status corrections.")
+
+    # Apply the user's finalised workbook statuses by stable repository item ID.
+    updates_path = ROOT / "data/user_supplied_updates.json"
+    if updates_path.exists():
+        updates = json.loads(updates_path.read_text(encoding="utf-8"))
+        status_applied = 0
+        for override in updates.get("products", []) + updates.get("medicines", []):
+            item = items.get(override.get("id"))
+            if item is None:
+                continue
+            label = override.get("sheet_label") or ""
+            status = status_from_label(label)
+            assessment = item.get("assessment") or {}
+            assessment["status"] = status
+            assessment["rationale"] = override.get("note") or assessment.get("rationale")
+            assessment["conditions"] = override.get("note") if status == "conditional" else None
+            assessment["evidence"] = ([{"type":"other","title":f"Project owner's finalised workbook label: {label}. Source label is preserved; it is not independent certification.","url":None}] if status != "unverified" else [])
+            item["assessment"] = assessment
+            item.setdefault("catalogue", {})["source_label"] = label
+            if override.get("note"):
+                item["catalogue"]["note"] = override["note"]
+            status_applied += 1
+
+        # Nine legacy medicine names in the finalised workbook had no repository IDs.
+        # Add them as unverified/conditional reference records without inventing brands or packs.
+        additions = 0
+        for med in updates.get("medicine_additions", []):
+            rid = med["id"]
+            if rid in items:
+                continue
+            label = med.get("sheet_label") or ""
+            status = status_from_label(label)
+            items[rid] = {
+                "id":rid,"item_type":"medicine","category":"medicine","version":1,
+                "name_en":med["name"],"name_ur":None,"aliases":[],"description":"",
+                "assessment":{"id":"a_"+rid,"version":1,"status":status,
+                    "rationale":"Workbook source label: "+label+". Exact formulation and excipients must be checked; this is not a clinical clearance.",
+                    "conditions":"Confirm exact manufacturer, formulation and excipients." if status == "conditional" else None,
+                    "limitations":None,"reviewed_at":None,"next_review_at":None,"evidence":[]},
+                "variants":[],"catalogue":{"pack":"","source_sheet":"Medicines","source_label":label,
+                    "note":"Legacy medicine entry from the user's finalised workbook; no brand or formulation was supplied."}
+            }
+            additions += 1
+
+        # Add all 31 businesses from the separate Pakistan eateries directory.
+        city_ids = {"karachi":"c_karachi","lahore":"c_lahore","islamabad":"c_islamabad",
+                    "rawalpindi":"c_rawalpindi","faisalabad":"c_faisalabad","multan":"c_multan",
+                    "peshawar":"c_peshawar","hyderabad":"c_hyderabad","quetta":"c_quetta"}
+        outlet_added = 0
+        for outlet in updates.get("outlets", []):
+            rid = "outlet_" + re.sub(r"[^a-z0-9]+", "_", norm(outlet["name"])).strip("_")
+            if rid in items:
+                continue
+            city_text = norm(outlet.get("city_text"))
+            cities = list(city_ids.values()) if "nationwide delivery" in city_text else [v for k,v in city_ids.items() if k in city_text]
+            shared = "shared kitchen" in norm(outlet.get("category_text")) or "shared blender" in norm(outlet.get("category_text"))
+            dedicated = "dedicated gluten-free" in norm(outlet.get("category_text"))
+            status = "conditional" if shared else "considered_gf" if dedicated else "unverified"
+            label = outlet.get("category_text") or "Outlet listing"
+            item = {
+                "id":rid,"item_type":"menu_item","category":"restaurant","version":1,
+                "name_en":outlet["name"],"name_ur":None,"aliases":[],"description":label,
+                "assessment":{"id":"a_"+rid,"version":1,"status":status,
+                    "rationale":"Directory listing only. "+("Shared kitchen/blender is stated; ask about dedicated utensils, surfaces and preparation." if shared else "The business is listed as dedicated gluten-free; confirm current operations and the exact item before ordering." if dedicated else "Confirm current menu and preparation with the business."),
+                    "conditions":"Shared kitchen or blender: cross-contact must be assessed before ordering." if shared else None,
+                    "limitations":None,"reviewed_at":None,"next_review_at":None,
+                    "evidence":[{"type":"other","title":"User-supplied Pakistan eateries directory listing","url":outlet.get("url")}]},
+                "variants":[],"cities":cities,
+                "outlet":{"business":outlet["name"],"branch":"","address":"","shared_equipment":True if shared else None},
+                "catalogue":{"pack":"","source_sheet":"gluten_free_eateries_pakistan.xlsx","source_label":label,
+                    "note":"Directory entry, not a guarantee of current menu availability or celiac-safe preparation.",
+                    "sources":[["Business listing",outlet.get("url")]]}
+            }
+            items[rid] = item
+            outlet_added += 1
+        print(f"Applied finalised workbook statuses: {status_applied}; added legacy medicines: {additions}; added Pakistan outlets: {outlet_added}.")
     print(f"Loaded {imported} source catalogue records; excluded {excluded} records by owner request; skipped {skipped} duplicates; total items {len(items)}.")
     return items
 
