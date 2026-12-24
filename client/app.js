@@ -859,12 +859,21 @@ document.addEventListener('keydown', e => {
   location.hash = '#/item/' + encodeURIComponent(card.dataset.open);
 });
 $('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
-document.addEventListener('change', e => {
-  if (e.target?.id === 'citySel' || e.target?.id === 'eatCitySel') {
-    state.city = e.target.value || '';
-    savePrefs();
-    renderView();
+function applyCitySelection(select) {
+  if (!select || !['citySel', 'eatCitySel'].includes(select.id)) return;
+  const nextCity = select.value || '';
+  if (nextCity === state.city) return;
+  state.city = nextCity;
+  // Keep both selectors in sync without replacing the control currently being used.
+  for (const other of [$('#citySel'), $('#eatCitySel')]) {
+    if (other && other !== select) other.value = nextCity;
   }
+  savePrefs();
+  renderView();
+}
+document.addEventListener('change', e => applyCitySelection(e.target), true);
+document.addEventListener('input', e => {
+  if (e.target?.matches?.('select#citySel, select#eatCitySel')) applyCitySelection(e.target);
 }, true);
 addEventListener('hashchange', renderView);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
