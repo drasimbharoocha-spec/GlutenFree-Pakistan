@@ -596,6 +596,26 @@ function newsView() {
     </section>`;
 }
 
+function healthView() {
+  const d = state.db.health_directory || {};
+  const link = (url, label) => url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>' : '';
+  const doctors = (d.doctors || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.city) + ' · ' + esc(x.specialty) + '</span></div><div class="guide-body"><p><strong>' + tr('Affiliation:', 'وابستگی:') + '</strong> ' + esc(x.affiliation || '') + '</p><p>' + esc(x.relevance || '') + '</p>' + link(x.url, tr('Profile / source', 'پروفائل / حوالہ')) + '</div></div>').join('');
+  const hospitals = (d.hospitals || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.city) + '</span></div><div class="guide-body"><p>' + esc(x.services || '') + '</p>' + link(x.url, tr('Service information', 'سروس کی معلومات')) + ' ' + link(x.contact_url, tr('Hospital website', 'ہسپتال کی ویب سائٹ')) + '</div></div>').join('');
+  const labs = (d.labs || []).map(x => '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(x.cities || '') + '</span></div><div class="guide-body"><p><strong>' + tr('Listed tests:', 'درج ٹیسٹ:') + '</strong> ' + esc((x.tests || []).join(', ')) + '</p><p>' + esc(x.note || '') + '</p>' + link(x.url, tr('Test details / source', 'ٹیسٹ کی تفصیل / حوالہ')) + ' ' + link(x.additional_url, tr('Additional test', 'اضافی ٹیسٹ')) + ' ' + link(x.contact_url, tr('Lab website', 'لیبارٹری کی ویب سائٹ')) + '</div></div>').join('');
+  const tests = (d.tests || []).map(x => {
+    const names = (x.providers || []).map(id => (d.labs || []).find(l => l.id === id)?.name).filter(Boolean);
+    return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(x.name) + '</strong><span>' + esc(names.length ? names.join(' · ') : tr('Ask your gastroenterologist about availability', 'دستیابی کے لیے معدے کے ماہر سے پوچھیں')) + '</span></div><div class="guide-body"><p>' + esc(x.purpose || '') + '</p><p class="muted">' + esc(x.note || '') + '</p>' + link(x.source_url, tr('Test information', 'ٹیسٹ کی معلومات')) + '</div></div>';
+  }).join('');
+  const support = (d.support || []).map(x => '<div class="card static"><strong>' + esc(x.name) + '</strong><p>' + esc(x.scope || '') + '</p>' + link(x.url, tr('Open resource', 'حوالہ کھولیں')) + '</div>').join('');
+  return '<section class="page-intro"><p class="eyebrow">' + tr('CLINICAL DIRECTORY', 'طبی رہنمائی') + '</p><h2>' + tr('Doctors, hospitals and tests', 'ڈاکٹر، ہسپتال اور ٹیسٹ') + '</h2><p>' + tr('A practical directory of gastroenterology contacts and diagnostic services in Pakistan.', 'پاکستان میں معدے کے ماہرین اور تشخیصی سہولیات کی عملی فہرست۔') + '</p></section>' +
+    '<div class="banner">' + esc(state.lang === 'ur' ? (d.notice_ur || d.notice_en || '') : (d.notice_en || '')) + '</div>' +
+    '<section class="guide-library"><h3>' + tr('Gastroenterologists and clinical contacts', 'معدے کے ماہرین اور طبی رابطے') + '</h3><p class="muted">' + tr('Profiles and affiliations are linked to their published sources. Confirm current clinic schedules and suitability before booking.', 'پروفائل اور وابستگیاں شائع شدہ حوالوں سے منسلک ہیں۔ اپائنٹمنٹ سے پہلے موجودہ اوقات اور موزونیت کی تصدیق کریں۔') + '</p>' + doctors +
+    '<h3>' + tr('Hospitals and specialist centres', 'ہسپتال اور خصوصی مراکز') + '</h3>' + hospitals +
+    '<h3>' + tr('Diagnostic laboratories', 'تشخیصی لیبارٹریاں') + '</h3>' + labs +
+    '<h3>' + tr('Celiac tests and investigations', 'سیلیک کے ٹیسٹ اور تحقیقات') + '</h3><p class="muted">' + tr('Test choice depends on age, symptoms, gluten intake and clinical history. These are not instructions to self-order a panel.', 'ٹیسٹ کا انتخاب عمر، علامات، گلوٹن کے استعمال اور طبی تاریخ پر منحصر ہے۔ یہ خود سے ٹیسٹ کروانے کی ہدایات نہیں ہیں۔') + '</p>' + tests +
+    '<h3>' + tr('Patient support and community resources', 'مریضوں کی مدد اور کمیونٹی وسائل') + '</h3>' + support + '</section>';
+}
+
 function moreView() {
   const groups = [
     { title: t('moreFoodTitle'), items: [['street','moreStreetTitle','moreStreetDesc','🥘'],['meds','moreMedsTitle','moreMedsDesc','💊']] },
@@ -604,6 +624,7 @@ function moreView() {
   ];
   return `<section class="page-intro"><p class="eyebrow">${esc(t('moreEyebrow'))}</p><h2>${esc(t('moreTitle'))}</h2><p>${esc(t('moreIntro'))}</p></section>
     ${groups.map(g => `<section class="more-group"><h3>${esc(g.title)}</h3><div class="more-list">${g.items.map(([tab,title,desc,icon]) => `<button class="more-row" data-tab="${tab}"><span class="more-row-icon" aria-hidden="true">${icon}</span><span class="more-row-copy"><strong>${esc(t(title))}</strong><small>${esc(t(desc))}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button>`).join('')}</div></section>`).join('')}
+    <section class="more-group"><h3>\${tr("Health services", "طبی سہولیات")}</h3><div class="more-list"><button class="more-row" data-tab="health"><span class="more-row-icon" aria-hidden="true">🏥</span><span class="more-row-copy"><strong>\${tr("Doctors, hospitals & tests", "ڈاکٹر، ہسپتال اور ٹیسٹ")}</strong><small>\${tr("Gastroenterology contacts and celiac testing", "معدے کے ماہرین اور سیلیک ٹیسٹ")}</small></span><span class="more-row-arrow" aria-hidden="true">›</span></button></div></section>
     <div class="more-skyline" aria-hidden="true"><svg viewBox="0 0 420 125"><path d="M0 116H420" stroke="#6d9c64" stroke-width="2"/><g fill="#5e9561"><path d="M18 116V67h9V52h5v15h9v49ZM65 116V76h8V61h5v15h8v40ZM115 116V68h12V50h7V68h12v48ZM178 116V83h13V63h7V83h13v33ZM237 116V71h10V54h6v17h10v45ZM291 116V64h11V47h6v17h11v52ZM348 116V75h10V57h7v18h10v41Z"/></g><path d="M140 116V80q23-37 46 0v36M145 80h36M149 94h28M152 107h22" fill="none" stroke="#f7f5e9" stroke-width="3"/><path d="M285 116V82q18-27 36 0v34" fill="none" stroke="#f7f5e9" stroke-width="3"/></svg></div>`;
 }
 
@@ -669,6 +690,7 @@ function renderView() {
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
+  if (state.tab === 'health') { v.innerHTML = healthView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
@@ -712,7 +734,7 @@ function renderChrome() {
   if (splashTagline) splashTagline.textContent = t('splashTagline');
   document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
-  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
+  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['health','healthDirectoryTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').innerHTML = `<option value="">${esc(t('allPk'))}</option>` + Object.values(db.cities).map(c => `<option value="${esc(c.id)}"${state.city === c.id ? ' selected' : ''}>${esc(nm(c))}</option>`).join('');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
