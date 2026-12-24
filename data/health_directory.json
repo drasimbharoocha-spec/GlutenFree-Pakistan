@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-24",
+  "notice_en": "This is a referral and testing directory, not an endorsement or a guarantee of current availability. Confirm the doctor's current clinic, appointment schedule, age group served, test availability, price and sample requirements directly before travelling. A gastroenterologist should guide diagnosis. Do not start a gluten-free diet before diagnostic testing unless your clinician tells you to; it can affect test accuracy.",
+  "notice_ur": "یہ رہنمائی اور ٹیسٹ مراکز کی فہرست ہے، کسی ڈاکٹر یا ادارے کی ضمانت یا توثیق نہیں۔ جانے سے پہلے ڈاکٹر کی موجودہ کلینک، وقت، مریضوں کی عمر، ٹیسٹ کی دستیابی، قیمت اور نمونے کی شرائط براہِ راست معلوم کریں۔ تشخیص کے لیے معدے کے ماہر سے رجوع کریں۔ ڈاکٹر کے مشورے کے بغیر ٹیسٹ سے پہلے گلوٹن فری غذا شروع نہ کریں، اس سے نتائج متاثر ہو سکتے ہیں۔",
+  "doctors": [
+    {
+      "id": "dr_syedda_ayesha_aku",
+      "name": "Dr Syedda Ayesha",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University Hospital (AKUH), Main Campus; Clifton Medical Services",
+      "relevance": "AKUH profile explicitly lists celiac disease among conditions treated.",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/38c81e65-a47a-4310-8d6b-af8e18074bf6",
+      "status": "official_profile"
+    },
+    {
+      "id": "dr_aimun_raees_aku",
+      "name": "Dr Aimun Raees",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University Hospital (AKUH)",
+      "relevance": "AKUH profile explicitly lists celiac disease and gluten allergy among conditions treated.",
+      "url": "https://hospitals.aku.edu/pakistan/doctor/a54f56bd-0503-4416-94d0-0240cb58ca0a",
+      "status": "official_profile"
+    },
+    {
+      "id": "dr_faisal_wasim_ismail",
+      "name": "Dr Faisal Wasim Ismail",
+      "city": "Karachi",
+      "specialty": "Associate Professor, Gastroenterology",
+      "affiliation": "Aga Khan University; Medical Advisor, Karachi Celiac Society",
+      "relevance": "Karachi Celiac Society identifies him as its Medical Advisor and describes his gastroenterology role.",
+      "url": "https://www.karachiceliacsociety.org/",
+      "status": "society_profile"
+    },
+    {
+      "id": "dr_nazish_butt_aku",
+      "name": "Dr Nazish Butt",
+      "city": "Karachi",
+      "specialty": "Consultant Gastroenterologist",
+      "affiliation": "Aga Khan University",
+      "relevance": "AKU faculty profile lists celiac disease among her research interests; this is a research-interest listing, not a claim of a dedicated celiac clinic.",
+      "url": "https://www.aku.edu/mcpk/faculty/Pages/profile.aspx?Name=Nazish+Butt&ProfileID=139",
+      "status": "official_faculty_profile"
+    },
+    {
+      "id": "dr_bilal_ahmad_shoukat_pkli",
+      "name": "Dr Bilal Ahmad Shoukat",
+      "city": "Lahore",
+      "specialty": "Consultant Gastroenterologist and Transplant Hepatologist",
+      "affiliation": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "relevance": "PKLI profile lists celiac disease among his clinical interests.",
+      "url": "https://pkli.org.pk/dr-bilal-ahmad-shoukat/",
+      "status": "official_profile"
+    },
+    {
+      "id": "dr_omer_hassaan_aftab_ahmad",
+      "name": "Dr Omer Hassaan Aftab Ahmad",
+      "city": "Islamabad / Rawalpindi",
+      "specialty": "Gastroenterologist and Hepatologist",
+      "affiliation": "Liver & Gastrocare",
+      "relevance": "Clinic page specifically describes celiac disease diagnosis and management; confirm current clinic details directly.",
+      "url": "https://liverandgastrocare.pk/celiac-disease/",
+      "status": "provider_page"
+    },
+    {
+      "id": "dr_aafaq_ahmad_nwgh",
+      "name": "Dr Aafaq Ahmad",
+      "city": "Peshawar",
+      "specialty": "Gastroenterologist and Hepatologist",
+      "affiliation": "Northwest General Hospital & Research Centre",
+      "relevance": "Hospital profile lists celiac disease among his clinical interests.",
+      "url": "https://www.nwgh.pk/doctorprofile/dr-aafaq-ahmad/",
+      "status": "official_profile"
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "aku_hospital",
+      "name": "Aga Khan University Hospital (AKUH)",
+      "city": "Karachi",
+      "services": "Gastroenterology service; specialist profiles list celiac disease; clinical laboratory test information available.",
+      "url": "https://hospitals.aku.edu/pakistan/Health-Services/department-of-medicine/gastroenterology/Pages/default.aspx",
+      "contact_url": "https://hospitals.aku.edu/pakistan/Pages/default.aspx",
+      "status": "official_service_page"
+    },
+    {
+      "id": "pkli_lahore",
+      "name": "Pakistan Kidney and Liver Institute & Research Centre (PKLI&RC)",
+      "city": "Lahore",
+      "services": "Gastroenterology / Hepatology service; consultant profile lists celiac disease among clinical interests.",
+      "url": "https://pkli.org.pk/dr-bilal-ahmad-shoukat/",
+      "contact_url": "https://pkli.org.pk/",
+      "status": "official_profile"
+    },
+    {
+      "id": "northwest_general",
+      "name": "Northwest General Hospital & Research Centre",
+      "city": "Peshawar",
+      "services": "Gastroenterology service; hospital profile lists celiac disease expertise and its molecular biology laboratory lists anti-tTG IgA and IgG.",
+      "url": "https://www.nwgh.pk/doctorprofile/dr-aafaq-ahmad/",
+      "contact_url": "https://www.nwgh.pk/",
+      "status": "official_profile"
+    },
+    {
+      "id": "shaukat_khanum",
+      "name": "Shaukat Khanum Memorial Cancer Hospital & Research Centres",
+      "city": "Lahore (with other collection locations)",
+      "services": "Pathology service lists anti-tissue transglutaminase IgA and IgG tests. Confirm collection location and current availability.",
+      "url": "https://shaukatkhanum.org.pk/patients-families/non-cancer-services/pathology/",
+      "contact_url": "https://shaukatkhanum.org.pk/",
+      "status": "official_test_catalogue"
+    }
+  ],
+  "labs": [
+    {
+      "id": "chughtai_lab",
+      "name": "Chughtai Lab",
+      "cities": "Lahore, Karachi and other listed collection locations",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "Official test pages describe both tests. The tTG-IgA page advises continuing gluten-containing food before testing; follow your clinician's instructions.",
+      "url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/",
+      "additional_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/",
+      "contact_url": "https://chughtailab.com/"
+    },
+    {
+      "id": "idc",
+      "name": "Islamabad Diagnostic Centre (IDC)",
+      "cities": "Islamabad and additional cities listed by IDC",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG",
+        "DGP-IgA",
+        "DGP-IgG"
+      ],
+      "note": "IDC describes a celiac serology profile including tTG and DGP antibodies. Confirm exact panel, branch and sample collection before booking.",
+      "url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
+      "contact_url": "https://idc.net.pk/"
+    },
+    {
+      "id": "essa_lab",
+      "name": "Dr Essa Laboratory & Diagnostic Centre",
+      "cities": "Karachi and other cities listed by the laboratory",
+      "tests": [
+        "tTG-IgA"
+      ],
+      "note": "The public test page lists transglutaminase IgA. Confirm whether IgG or other celiac tests are currently available.",
+      "url": "https://dressalab.com/products/transglutaminase-iga",
+      "contact_url": "https://dressalab.com/"
+    },
+    {
+      "id": "northwest_lab",
+      "name": "Northwest General Hospital Molecular Biology Laboratory",
+      "cities": "Peshawar",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "The hospital's molecular biology page lists Anti-TtG IgA and Anti-TtG IgG.",
+      "url": "https://www.nwgh.pk/molecular-biology/",
+      "contact_url": "https://www.nwgh.pk/"
+    },
+    {
+      "id": "shaukat_khanum_lab",
+      "name": "Shaukat Khanum Pathology Services",
+      "cities": "Lahore and listed collection centres",
+      "tests": [
+        "tTG-IgA",
+        "tTG-IgG"
+      ],
+      "note": "The pathology catalogue lists both anti-tissue transglutaminase tests. Confirm collection location and current availability.",
+      "url": "https://shaukatkhanum.org.pk/patients-families/non-cancer-services/pathology/",
+      "contact_url": "https://shaukatkhanum.org.pk/"
+    },
+    {
+      "id": "aku_lab",
+      "name": "Aga Khan University Hospital Clinical Laboratories",
+      "cities": "Karachi and listed collection points",
+      "tests": [
+        "tTG-IgA"
+      ],
+      "note": "AKUH laboratory manual documents Tissue Transglutaminase IgA testing. Confirm current branch availability.",
+      "url": "https://hospitals.aku.edu/pakistan/medical-and-diagnostics/clinical-labs/laboratory-manual/chemistry/Documents/Tissue%20Transglutaminase%20IgA.pdf",
+      "contact_url": "https://hospitals.aku.edu/pakistan/Pages/default.aspx"
+    }
+  ],
+  "tests": [
+    {
+      "id": "ttg_iga",
+      "name": "Tissue Transglutaminase IgA (tTG-IgA)",
+      "purpose": "Common first-line blood test used when celiac disease is suspected. Usually interpreted with total serum IgA and clinical history.",
+      "providers": [
+        "chughtai_lab",
+        "idc",
+        "essa_lab",
+        "northwest_lab",
+        "shaukat_khanum_lab",
+        "aku_lab"
+      ],
+      "source_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-iga/",
+      "note": "Do not start a gluten-free diet before testing unless your clinician instructs you to; reduced gluten intake can affect results."
+    },
+    {
+      "id": "ttg_igg",
+      "name": "Tissue Transglutaminase IgG (tTG-IgG)",
+      "purpose": "May be used in selected cases, particularly when IgA deficiency is present or suspected; clinician-directed.",
+      "providers": [
+        "chughtai_lab",
+        "idc",
+        "northwest_lab",
+        "shaukat_khanum_lab"
+      ],
+      "source_url": "https://chughtailab.com/tests/serum-anti-tissue-transglutaminase-igg/",
+      "note": "Not a universal replacement for tTG-IgA; the clinician chooses the appropriate panel."
+    },
+    {
+      "id": "dgp",
+      "name": "Deamidated Gliadin Peptide antibodies (DGP-IgA / DGP-IgG)",
+      "purpose": "Additional celiac serology used in selected diagnostic situations; the exact antibody class depends on the clinical context.",
+      "providers": [
+        "idc"
+      ],
+      "source_url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
+      "note": "Ask the laboratory which exact DGP tests are included in the ordered panel."
+    },
+    {
+      "id": "total_iga",
+      "name": "Total Serum IgA",
+      "purpose": "Often measured alongside tTG-IgA to identify IgA deficiency that can make an IgA-based screening test falsely reassuring.",
+      "providers": [
+        "idc"
+      ],
+      "source_url": "https://idc.net.pk/celiac-disease-testing-at-idc-comprehensive-serological-diagnosis-using-advanced-clia-technology/",
+      "note": "Ask the clinician whether it should be included with the initial serology."
+    },
+    {
+      "id": "duodenal_biopsy",
+      "name": "Upper GI endoscopy with duodenal biopsies",
+      "purpose": "May be recommended by a gastroenterologist to confirm diagnosis; the decision depends on age, serology and applicable clinical guidelines.",
+      "providers": [],
+      "source_url": "https://hospitals.aku.edu/pakistan/Health-Services/department-of-medicine/gastroenterology/Pages/default.aspx",
+      "note": "This is a clinician-directed procedure, not a self-requested screening test. Confirm endoscopy and histopathology arrangements with the hospital."
+    }
+  ],
+  "support": [
+    {
+      "id": "karachi_celiac_society",
+      "name": "Karachi Celiac Society",
+      "scope": "Community education and support; its website identifies a medical advisor.",
+      "url": "https://www.karachiceliacsociety.org/"
+    },
+    {
+      "id": "pakistan_celiac_society",
+      "name": "Pakistan Celiac Society",
+      "scope": "National celiac information and community resource.",
+      "url": "https://www.facebook.com/PakistanCeliacSociety/"
+    }
+  ]
+}
