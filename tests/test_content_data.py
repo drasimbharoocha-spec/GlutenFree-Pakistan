@@ -63,3 +63,28 @@ def test_owner_excluded_brands_are_absent_from_built_product_catalogue():
         identity = [item.get("name_en", ""), brand, *(item.get("aliases") or [])]
         assert not any(term in str(value).casefold() for value in identity for term in terms), identity
     assert not any(any(term in str(b.get("name", "")).casefold() for term in terms) for b in brands.values())
+
+
+def test_finalised_workbook_statuses_and_outlet_directory_are_imported():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_dist
+
+    updates = read_json("data/user_supplied_updates.json")
+    brands = {}
+    items = build_dist.build_catalogue_records(brands)
+
+    for record in updates.get("products", []) + updates.get("medicines", []):
+        item = items.get(record["id"])
+        assert item is not None, f"missing finalised workbook item: {record['id']} / {record['name']}"
+        assert item["assessment"]["status"] == record["status"], record["name"]
+
+    medicine_names = {x["name_en"] for x in items.values() if x.get("item_type") == "medicine"}
+    expected_medicines = [x["name"] for x in updates.get("medicines", []) + updates.get("medicine_additions", [])]
+    assert all(name in medicine_names for name in expected_medicines), sorted(set(expected_medicines) - medicine_names)
+
+    outlets = {x["name_en"]: x for x in items.values() if x.get("id", "").startswith("outlet_")}
+    assert len(outlets) == 31
+    assert "GreenO" in outlets
+    assert "Meta Boost Juice Bar" in outlets
+    assert all(x["assessment"]["status"] in {"considered_gf", "conditional", "unverified"} for x in outlets.values())
