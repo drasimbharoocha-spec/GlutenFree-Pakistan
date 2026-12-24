@@ -1,0 +1,3913 @@
+{
+  "schema_version": 1,
+  "source_files": [
+    "finalised list.xlsx",
+    "gluten_free_eateries_pakistan.xlsx"
+  ],
+  "products": [
+    {
+      "id": "wb_aamrite_gofy_sprinto_chocolate_cereal_bar_aamrite_da",
+      "name": "Aamrite Gofy Sprinto Chocolate Cereal Bar",
+      "brand": "Aamrite (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "30-pack",
+      "note": "Verify cereal base"
+    },
+    {
+      "id": "wb_adam_s_cheddar_cheese_adam_s_1kg",
+      "name": "Adam's Cheddar Cheese",
+      "brand": "Adam's",
+      "sheet_label": "Verify Label",
+      "pack": "1kg",
+      "note": "Block cheese"
+    },
+    {
+      "id": "wb_adam_s_mozzarella_cheese_adam_s_1kg",
+      "name": "Adam's Mozzarella Cheese",
+      "brand": "Adam's",
+      "sheet_label": "Verify Label",
+      "pack": "1kg",
+      "note": "Block cheese"
+    },
+    {
+      "id": "wb_ahmias_gf_intense_dark_chocolate_80_ahmias_delivero_",
+      "name": "Ahmias GF Intense Dark Chocolate 80%",
+      "brand": "Ahmias (Delivero.pk)",
+      "sheet_label": "Explicitly GF",
+      "pack": "Bar",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_ahmias_gf_milk_chocolate_ahmias_delivero_pk_bar",
+      "name": "Ahmias GF Milk Chocolate",
+      "brand": "Ahmias (Delivero.pk)",
+      "sheet_label": "Explicitly GF",
+      "pack": "Bar",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_almarai_juice_orange_almarai_140ml",
+      "name": "Almarai Juice - Orange",
+      "brand": "Almarai",
+      "sheet_label": "Verify Label",
+      "pack": "140ml",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_ambrosi_grana_padano_cheese_ambrosi_150g",
+      "name": "Ambrosi Grana Padano Cheese",
+      "brand": "Ambrosi",
+      "sheet_label": "Naturally GF",
+      "pack": "150g",
+      "note": "Imported hard cheese"
+    },
+    {
+      "id": "wb_ambrosi_pecorino_romano_cheese_ambrosi_200g",
+      "name": "Ambrosi Pecorino Romano Cheese",
+      "brand": "Ambrosi",
+      "sheet_label": "Naturally GF",
+      "pack": "200g",
+      "note": "Imported hard cheese"
+    },
+    {
+      "id": "wb_bahawalpur_gluten_free_atta_bahawalpur_gf_daraz_1kg",
+      "name": "Bahawalpur Gluten Free Atta",
+      "brand": "Bahawalpur GF (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "1kg",
+      "note": "Marketed for celiac/wheat allergy"
+    },
+    {
+      "id": "wb_bahawalpur_gluten_free_flour_bahawalpur_gf_daraz_2kg",
+      "name": "Bahawalpur Gluten Free Flour",
+      "brand": "Bahawalpur GF (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "2kg",
+      "note": "Marketed for celiac/wheat allergy"
+    },
+    {
+      "id": "cand_bakeparlor_besan_500g",
+      "name": "Bake Parlor Besan (Gram Flour)",
+      "brand": "Bake Parlor",
+      "sheet_label": "Unverified",
+      "pack": "500g",
+      "note": "Besan is made from chickpeas, but the manufacturer also mills wheat flour. No dedicated gluten-free production or cross-contact controls verified; do not treat as celiac-safe without confirmation."
+    },
+    {
+      "id": "cand_bakeparlor_rice_flour_500g",
+      "name": "Bake Parlor Chaawal Ka Atta (Rice Flour)",
+      "brand": "Bake Parlor",
+      "sheet_label": "Unverified",
+      "pack": "500g",
+      "note": "Rice flour is naturally gluten-free, but the manufacturer also mills wheat flour. No dedicated gluten-free production or cross-contact controls verified; do not treat as celiac-safe without confirmation."
+    },
+    {
+      "id": "wb_almond_cookies_gluten_free_baker_street_fresh_basket",
+      "name": "Almond Cookies Gluten Free",
+      "brand": "Baker Street (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "N/A",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wba_3c225d84e410",
+      "name": "Bare Baked Simply Banana Chips",
+      "brand": "Bare Baked (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Imported listing; confirm actual pack and importer\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "cand_beanies_barista_mocha_50g",
+      "name": "Beanies Barista Mocha Instant Coffee",
+      "brand": "Beanies",
+      "sheet_label": "Labeled GF",
+      "pack": "50g jar",
+      "note": "Manufacturer states Beanies flavoured coffee is gluten, wheat and dairy free. Cross-contact controls for this exact pack are not independently documented."
+    },
+    {
+      "id": "cand_beanies_double_chocolate_50g",
+      "name": "Beanies Double Chocolate Instant Coffee",
+      "brand": "Beanies",
+      "sheet_label": "Labeled GF",
+      "pack": "50g jar",
+      "note": "Manufacturer states Beanies flavoured coffee is gluten, wheat and dairy free. Cross-contact controls for this exact pack are not independently documented."
+    },
+    {
+      "id": "cand_beanies_very_vanilla_50g",
+      "name": "Beanies Very Vanilla Instant Coffee",
+      "brand": "Beanies",
+      "sheet_label": "Labeled GF",
+      "pack": "50g jar",
+      "note": "Manufacturer states Beanies flavoured coffee is gluten, wheat and dairy free. Cross-contact controls for this exact pack are not independently documented."
+    },
+    {
+      "id": "wb_begood_lemon_chilli_fox_nuts_makhana_begood_daraz_50",
+      "name": "BeGood Lemon Chilli Fox Nuts (Makhana)",
+      "brand": "BeGood (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "50g",
+      "note": "Keto & GF"
+    },
+    {
+      "id": "wba_84138f1dc235",
+      "name": "Belco 55% Cocoa Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_8edd6547c3c1",
+      "name": "Belco 70% Cocoa Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_93c82a5f10cc",
+      "name": "Belco Bridal Shower 70% Cocoa Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "Not listed",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_330d271534aa",
+      "name": "Belco Bridal Shower Sugar-Free Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "Not listed",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_6ecaad3f57c2",
+      "name": "Belco Signature Chocolate Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "60g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_c2f57dd747ca",
+      "name": "Belco Signature Chocolate Bar",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "100g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_cecc5ede3e2a",
+      "name": "Belco Signature Chocolate Bar with Roasted Almonds",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "60g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_716f986ceaf6",
+      "name": "Belco Signature Chocolate Bar with Roasted Almonds",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "100g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_a20dba7facb4",
+      "name": "Belco Sugar Free Bar — Dark Chocolate",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "28g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wba_070ae1ec5577",
+      "name": "Belco Sugar Free Bar — Milk Chocolate",
+      "brand": "Belco Chocolates",
+      "sheet_label": "Unverified",
+      "pack": "28g",
+      "note": "Belco's product disclaimer says handcrafted chocolates may come into contact with gluten. Listed for reference only; not labelled GF.\nSource: https://belcochocolates.com/collections/chocolate-bar"
+    },
+    {
+      "id": "wb_best_day_peanut_butter_super_creamy_best_day_naheed_",
+      "name": "Best Day Peanut Butter Super Creamy",
+      "brand": "Best Day (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "227g",
+      "note": "Explicitly labeled GF"
+    },
+    {
+      "id": "wb_best_day_peanut_butter_super_crunchy_best_day_naheed",
+      "name": "Best Day Peanut Butter Super Crunchy",
+      "brand": "Best Day (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "227g",
+      "note": "Explicitly labeled GF"
+    },
+    {
+      "id": "wb_cadbury_dairy_milk_cadbury_delivero_pk_35g_212g",
+      "name": "Cadbury Dairy Milk",
+      "brand": "Cadbury (Delivero.pk)",
+      "sheet_label": "Check Label",
+      "pack": "35g-212g",
+      "note": "Varies by origin"
+    },
+    {
+      "id": "wba_3b0af5c27df3",
+      "name": "Candyland Fruit Snacks Candy",
+      "brand": "Candyland",
+      "sheet_label": "Labeled GF",
+      "pack": "116g pouch",
+      "note": "Naheed's product listing explicitly labels this SKU Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1494"
+    },
+    {
+      "id": "wb_chabaa_100_valencia_orange_juice_chabaa_1l",
+      "name": "Chabaa 100% Valencia Orange Juice",
+      "brand": "Chabaa",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "100% juice"
+    },
+    {
+      "id": "wb_chabaa_coco_100_coconut_water_chabaa_1l",
+      "name": "Chabaa Coco 100% Coconut Water",
+      "brand": "Chabaa",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "Coconut water"
+    },
+    {
+      "id": "wb_chabaa_strawberry_fruit_jam_chabaa_240g",
+      "name": "Chabaa Strawberry Fruit Jam",
+      "brand": "Chabaa",
+      "sheet_label": "Verify Label",
+      "pack": "240g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_choco_world_pk_dark_chocolate_slab_choco_world_pk_da",
+      "name": "Choco World PK Dark Chocolate Slab",
+      "brand": "Choco World PK (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "200g/1kg",
+      "note": "659 for 1kg"
+    },
+    {
+      "id": "wba_285f6f545a6f",
+      "name": "Daali Bajra Atta",
+      "brand": "Daali (Daraz)",
+      "sheet_label": "Unverified",
+      "pack": "500g",
+      "note": "Listing says gluten-free but also contains wheat flour-based copy; hold pending conflict resolution\nSource: https://reana.pk/products/pastery-4-pcs\nConflicting listing text mentions wheat flour; exact pack must be reconciled.\nConflicting listing text mentions wheat flour; exact pack must be reconciled."
+    },
+    {
+      "id": "wb_daali_bajra_flour_gf_daali_fresh_basket_500g",
+      "name": "Daali Bajra Flour GF",
+      "brand": "Daali (Fresh Basket)",
+      "sheet_label": "Dedicated GF",
+      "pack": "500g",
+      "note": "Millet flour"
+    },
+    {
+      "id": "wb_vital_wheat_gluten_powder_daraz_gf_search_tags_1kg",
+      "name": "Vital Wheat Gluten Powder",
+      "brand": "Daraz (GF search tags)",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "1kg",
+      "note": "Pure concentrated wheat gluten"
+    },
+    {
+      "id": "wb_dayfresh_full_cream_milk_dayfresh_1l",
+      "name": "Dayfresh Full Cream Milk",
+      "brand": "Dayfresh",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_dayfresh_low_fat_yogurt_dayfresh_400g",
+      "name": "Dayfresh Low Fat Yogurt",
+      "brand": "Dayfresh",
+      "sheet_label": "Naturally GF",
+      "pack": "400g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_deen_s_cheddar_cheese_deen_s_907g",
+      "name": "Deen's Cheddar Cheese",
+      "brand": "Deen's",
+      "sheet_label": "Verify Label",
+      "pack": "907g",
+      "note": "Block cheese"
+    },
+    {
+      "id": "wb_kitkat_twix_kunafa_chocolate_delivero_foodpanda_bar",
+      "name": "KitKat / Twix / Kunafa Chocolate",
+      "brand": "Delivero / Foodpanda",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "Bar",
+      "note": "Wafer, biscuit, or kunafa pastry"
+    },
+    {
+      "id": "wb_deva_organic_banana_apple_yoghurt_6m_deva_190g",
+      "name": "Deva Organic Banana, Apple & Yoghurt (6m+)",
+      "brand": "Deva",
+      "sheet_label": "Verify Label",
+      "pack": "190g",
+      "note": "Fruit/yogurt puree"
+    },
+    {
+      "id": "wb_deva_organic_kiwi_banana_apple_6m_deva_190g",
+      "name": "Deva Organic Kiwi, Banana & Apple (6m+)",
+      "brand": "Deva",
+      "sheet_label": "Verify Label",
+      "pack": "190g",
+      "note": "Fruit puree"
+    },
+    {
+      "id": "wb_deva_organic_pear_apple_6m_deva_190g",
+      "name": "Deva Organic Pear & Apple (6m+)",
+      "brand": "Deva",
+      "sheet_label": "Verify Label",
+      "pack": "190g",
+      "note": "Fruit puree"
+    },
+    {
+      "id": "wba_4af0ca13078c",
+      "name": "Dipitt Apple Cider Vinegar",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "800ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/apple-cider-vinegar-800-ml"
+    },
+    {
+      "id": "wba_bae19a9f4a66",
+      "name": "Dipitt Habanero Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "60ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/habanero-sauce-60-ml"
+    },
+    {
+      "id": "wba_4c10231693a8",
+      "name": "Dipitt Hot Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "60ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/hot-sauce-60-ml"
+    },
+    {
+      "id": "wba_142c84770087",
+      "name": "Dipitt Khatti Meethi Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "300ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/khatti-meethi-sauce-300ml"
+    },
+    {
+      "id": "wba_46d04c1e1d80",
+      "name": "Dipitt Korean Hot Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "60ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/korean-hot-sauce-60-ml"
+    },
+    {
+      "id": "wba_a27f18ba3813",
+      "name": "Dipitt Mango Habanero Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "320g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/mango-habanero-sauce-320-g"
+    },
+    {
+      "id": "wba_48a243f61a87",
+      "name": "Dipitt Nacho Cheese Dip",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/dipitt-nacho-cheese-dip-300g"
+    },
+    {
+      "id": "wba_b090b829e065",
+      "name": "Dipitt Pizza Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/pizza-sauce-300-g"
+    },
+    {
+      "id": "wba_8ba049052b62",
+      "name": "Dipitt Smokey BBQ Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/smokey-bbq-sauce-400-g"
+    },
+    {
+      "id": "wba_51db665ea618",
+      "name": "Dipitt Soy Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "310g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/soy-sauce-310-g"
+    },
+    {
+      "id": "wba_1fedae4aafb3",
+      "name": "Dipitt Soy Sauce",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "60ml",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/soy-sauce-60-ml"
+    },
+    {
+      "id": "wba_84c59da049b3",
+      "name": "Dipitt Thousand Island",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/thousand-island-400-g"
+    },
+    {
+      "id": "wba_555ccedc96e9",
+      "name": "Dipitt Tomato Ketchup",
+      "brand": "Dipitt",
+      "sheet_label": "Labeled GF",
+      "pack": "800g",
+      "note": "Dipitt's product page displays a Gluten Free badge for this exact SKU.\nSource: https://www.dipitt.com/products/tomato-ketchup-800-g"
+    },
+    {
+      "id": "wba_54d7602f9b05",
+      "name": "Eco Global Foods Self-Rising Flour",
+      "brand": "Eco Global Foods (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "700g",
+      "note": "Confirm exact ingredients and seller pack\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_emco_gf_granola_duo_chocolate_emco_fresh_basket_340g",
+      "name": "Emco GF Granola - Duo Chocolate",
+      "brand": "Emco (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "340g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_emco_gf_granola_hazelnut_honey_emco_fresh_basket_340",
+      "name": "Emco GF Granola - Hazelnut & Honey",
+      "brand": "Emco (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "340g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_gluten_free_bread_keto_loaf_fb_bakes_fresh_basket_1_",
+      "name": "Gluten Free Bread Keto Loaf",
+      "brand": "FB Bakes (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "1 loaf",
+      "note": "Karachi"
+    },
+    {
+      "id": "wb_ff_gluten_free_biscuits_ff_al_fatah_225g",
+      "name": "FF Gluten Free Biscuits",
+      "brand": "FF (Al-Fatah)",
+      "sheet_label": "Labeled GF",
+      "pack": "225g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_ff_gluten_free_cake_rusk_ff_al_fatah_n_a",
+      "name": "FF Gluten Free Cake Rusk",
+      "brand": "FF (Al-Fatah)",
+      "sheet_label": "Labeled GF",
+      "pack": "N/A",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_fini_crocodiles_cup_jelly_fini_daraz_200g",
+      "name": "Fini Crocodiles Cup Jelly",
+      "brand": "Fini (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Explicitly labeled GF"
+    },
+    {
+      "id": "wba_1bb73b36ad1c",
+      "name": "Food Rite Rice Flour",
+      "brand": "Food Rite (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Exact pack, milling and packing environment review pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_fresh_street_salted_butter_fresh_street_200g",
+      "name": "Fresh Street Salted Butter",
+      "brand": "Fresh Street",
+      "sheet_label": "Naturally GF",
+      "pack": "200g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_fresh_street_shredded_cheddar_fresh_street_200g",
+      "name": "Fresh Street Shredded Cheddar",
+      "brand": "Fresh Street",
+      "sheet_label": "Check Label",
+      "pack": "200g",
+      "note": "Check anti-caking agent"
+    },
+    {
+      "id": "wb_fresh_street_un_salted_butter_fresh_street_200g",
+      "name": "Fresh Street Un-Salted Butter",
+      "brand": "Fresh Street",
+      "sheet_label": "Naturally GF",
+      "pack": "200g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_galaxy_smooth_dark_chocolate_galaxy_daraz_5x40g",
+      "name": "Galaxy Smooth Dark Chocolate",
+      "brand": "Galaxy (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "5x40g",
+      "note": "Check cross-contact"
+    },
+    {
+      "id": "wb_galaxy_smooth_milk_chocolate_galaxy_delivero_pk_30g",
+      "name": "Galaxy Smooth Milk Chocolate",
+      "brand": "Galaxy (Delivero.pk)",
+      "sheet_label": "Verify Label",
+      "pack": "30g",
+      "note": "Check cross-contact"
+    },
+    {
+      "id": "cand_ghiza_gluten_free_besan_1kg",
+      "name": "Ghiza Gluten Free Besan",
+      "brand": "Ghiza",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer/retailer pack explicitly marked GLUTEN FREE; exact package and current lot should still be checked."
+    },
+    {
+      "id": "wb_ghiza_multigrain_atta_gf_ghiza_fresh_basket_1kg",
+      "name": "Ghiza Multigrain Atta GF",
+      "brand": "Ghiza (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_glutenless_gf_chapati_flour_glutenless_daraz_1kg",
+      "name": "Glutenless GF Chapati Flour",
+      "brand": "Glutenless (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_glutenless_gf_chapati_flour_glutenless_daraz_2kg",
+      "name": "Glutenless GF Chapati Flour",
+      "brand": "Glutenless (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "2kg",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_godiva_milk_chocolate_bar_godiva_daraz_30g",
+      "name": "Godiva Milk Chocolate Bar",
+      "brand": "Godiva (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "30g",
+      "note": "Check wheat/malt"
+    },
+    {
+      "id": "wb_happy_cow_regular_slices_happy_cow_200g_10_pk",
+      "name": "Happy Cow Regular Slices",
+      "brand": "Happy Cow",
+      "sheet_label": "Verify Label",
+      "pack": "200g (10-pk)",
+      "note": "Processed slices"
+    },
+    {
+      "id": "wb_herbanuts_quinoa_seeds_cert_gf_herbanuts_daraz_100g",
+      "name": "Herbanuts Quinoa Seeds (Cert. GF)",
+      "brand": "Herbanuts (Daraz)",
+      "sheet_label": "Certified GF",
+      "pack": "100g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_hero_blueberry_jam_hero_350g",
+      "name": "Hero Blueberry Jam",
+      "brand": "Hero",
+      "sheet_label": "Verify Label",
+      "pack": "350g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_hero_raspberry_jam_light_hero_320g",
+      "name": "Hero Raspberry Jam Light",
+      "brand": "Hero",
+      "sheet_label": "Verify Label",
+      "pack": "320g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "cand_1e85dd1f4c51",
+      "name": "Homemade Cuisine Classic Nimko",
+      "brand": "Homemade Cuisine (Daraz)",
+      "sheet_label": "Seller listing claims GF",
+      "pack": "200g",
+      "note": "Match exact seller pack against HMC official product"
+    },
+    {
+      "id": "cand_35fc689af4ec",
+      "name": "Homemade Cuisine Double Chocolate Biscuits",
+      "brand": "Homemade Cuisine (Daraz)",
+      "sheet_label": "Daraz listing claims GF",
+      "pack": "pack size varies",
+      "note": "Cross-check current bakery pack and lot"
+    },
+    {
+      "id": "cand_3b248e4f1159",
+      "name": "Homemade Cuisine Premium Nimko",
+      "brand": "Homemade Cuisine (Daraz)",
+      "sheet_label": "Seller listing claims GF",
+      "pack": "250g",
+      "note": "Match exact seller pack against HMC official product"
+    },
+    {
+      "id": "wb_classic_nimko_gf_besan_homemade_cuisine_hmc_200g",
+      "name": "Classic Nimko (GF Besan)",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "200g",
+      "note": "Trace dairy/soy/corn"
+    },
+    {
+      "id": "wb_gf_burger_buns_homemade_cuisine_hmc_pack_of_2",
+      "name": "GF Burger Buns",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 2",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_cake_rusk_homemade_cuisine_hmc_320g",
+      "name": "GF Cake Rusk",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "320g",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_chipotle_sauce_dip_homemade_cuisine_hmc_1_pack",
+      "name": "GF Chipotle Sauce Dip",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_gf_chocolate_brownie_homemade_cuisine_hmc_1_pc",
+      "name": "GF Chocolate Brownie",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_double_chocolate_biscuits_homemade_cuisine_hmc_32",
+      "name": "GF Double Chocolate Biscuits",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "320g",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_jalebi_homemade_cuisine_hmc_varies",
+      "name": "GF Jalebi",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "Varies",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_paratha_half_cooked_homemade_cuisine_hmc_pack_of_",
+      "name": "GF Paratha (half-cooked)",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 5",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_gf_ranch_sauce_dip_homemade_cuisine_hmc_1_pack",
+      "name": "GF Ranch Sauce Dip",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_gf_roti_chapati_half_cooked_homemade_cuisine_hmc_pac",
+      "name": "GF Roti / Chapati (half-cooked)",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 5",
+      "note": "Dedicated GF bakery"
+    },
+    {
+      "id": "wb_hmc_all_purpose_flour_for_roti_homemade_cuisine_hmc_",
+      "name": "HMC All Purpose Flour (for Roti)",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1kg",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_hmc_basic_flour_homemade_cuisine_hmc_1kg",
+      "name": "HMC Basic Flour",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1kg",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_hmc_chocolate_toffee_homemade_cuisine_hmc_1_pc",
+      "name": "HMC Chocolate Toffee",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_hmc_gf_suji_sooji_daal_moong_flour_homemade_cuisine_",
+      "name": "HMC GF Suji / Sooji / Daal Moong Flour",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "500g",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_hmc_gluten_free_pizza_cheese_homemade_cuisine_hmc_50",
+      "name": "HMC Gluten Free Pizza Cheese",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "500g",
+      "note": "Select cities only"
+    },
+    {
+      "id": "wb_hmc_milk_star_chocolate_candy_homemade_cuisine_hmc_p",
+      "name": "HMC Milk Star Chocolate Candy",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_hmc_milky_toffee_homemade_cuisine_hmc_1_pc_bulk",
+      "name": "HMC Milky Toffee",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc-bulk",
+      "note": "Up to 2,700 bulk"
+    },
+    {
+      "id": "wb_hmc_tapioca_starch_homemade_cuisine_hmc_125g",
+      "name": "HMC Tapioca Starch",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "125g",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_noms_nachos_cheddar_jalapeno_homemade_cuisine_hmc_1_",
+      "name": "Noms Nachos - Cheddar Jalapeno",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_noms_nachos_himalayan_pink_salt_pepper_homemade_cuis",
+      "name": "Noms Nachos - Himalayan Pink Salt & Pepper",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_noms_nachos_sour_cream_onion_homemade_cuisine_hmc_1_",
+      "name": "Noms Nachos - Sour Cream & Onion",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_noms_nachos_thai_chilli_lemon_homemade_cuisine_hmc_1",
+      "name": "Noms Nachos - Thai Chilli Lemon",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_noms_nachos_thai_sweet_chilli_homemade_cuisine_hmc_1",
+      "name": "Noms Nachos - Thai Sweet Chilli",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_peanut_chikki_homemade_cuisine_hmc_1_pack",
+      "name": "Peanut Chikki",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pack",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_premium_gf_bread_homemade_cuisine_hmc_1_loaf",
+      "name": "Premium GF Bread",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 loaf",
+      "note": "Out-of-city shipping at own risk"
+    },
+    {
+      "id": "wb_premium_nimko_homemade_cuisine_hmc_200g",
+      "name": "Premium Nimko",
+      "brand": "Homemade Cuisine (HMC)",
+      "sheet_label": "Dedicated GF",
+      "pack": "200g",
+      "note": "Dedicated GF store"
+    },
+    {
+      "id": "wb_if_100_natural_coconut_water_if_350ml",
+      "name": "If 100% Natural Coconut Water",
+      "brand": "If",
+      "sheet_label": "Naturally GF",
+      "pack": "350ml",
+      "note": "Coconut water"
+    },
+    {
+      "id": "wb_assorted_sample_pack_420g_infinite_gluten_free_420g",
+      "name": "Assorted Sample Pack (420g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "420g",
+      "note": "All 4 kinds of frozen chicken"
+    },
+    {
+      "id": "wb_banana_bread_mix_makes_9_loaf_infinite_gluten_free_4",
+      "name": "Banana Bread Mix (Makes 9\" loaf)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "440g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_chocolate_chip_single_infinite_gluten_free_",
+      "name": "Brookies - Chocolate Chip (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_cinnamon_cream_cheese_single_infinite_glute",
+      "name": "Brookies - Cinnamon Cream Cheese (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_date_nut_cookie_single_infinite_gluten_free",
+      "name": "Brookies - Date Nut Cookie (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "No added sugar, dairy free | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_double_chocolate_single_infinite_gluten_fre",
+      "name": "Brookies - Double Chocolate (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_hazelnut_chocolate_chip_single_infinite_glu",
+      "name": "Brookies - Hazelnut Chocolate Chip (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_oat_walnut_chocolate_chip_single_infinite_g",
+      "name": "Brookies - Oat & Walnut Chocolate Chip (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brookies_peanut_butter_double_chocolate_single_infin",
+      "name": "Brookies - Peanut Butter Double Chocolate (Single)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "Baked on order | WA: 03219833933"
+    },
+    {
+      "id": "wb_brownie_bites_cup_infinite_gluten_free_75g_cup",
+      "name": "Brownie Bites (Cup)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "75g Cup",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_brownie_bites_pouch_infinite_gluten_free_250g_pouch",
+      "name": "Brownie Bites (Pouch)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "250g Pouch",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_brownie_mug_cake_makes_1_serving_infinite_gluten_fre",
+      "name": "Brownie Mug Cake (Makes 1 serving)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "120g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_brownie_trifle_infinite_gluten_free_1_serving",
+      "name": "Brownie Trifle",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 serving",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_burger_buns_infinite_gluten_free_pack_of_2",
+      "name": "Burger Buns",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 2",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_burnt_basque_cheesecake_infinite_gluten_free_1_lb",
+      "name": "Burnt Basque Cheesecake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 lb",
+      "note": "Optional Hazelnut Fudge Sauce: 800 | WA: 03219833933"
+    },
+    {
+      "id": "wb_buttery_brioche_buns_infinite_gluten_free_pack_of_2",
+      "name": "Buttery Brioche Buns",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 2",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_caramel_spiced_biscuits_lotus_biscoff_styled_infinit",
+      "name": "Caramel Spiced Biscuits (Lotus Biscoff styled)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "125g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_cheddar_herb_crackers_infinite_gluten_free_100g",
+      "name": "Cheddar & Herb Crackers",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "100g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_chewy_cookies_box_mixed_flavors_infinite_gluten_free",
+      "name": "Chewy Cookies (Box / Mixed Flavors)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "450g Box",
+      "note": "Also available in Mixed Flavors | WA: 03219833933"
+    },
+    {
+      "id": "wb_chewy_cookies_caramel_choc_chip_double_choc_infinite",
+      "name": "Chewy Cookies (Caramel Choc Chip / Double Choc)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "200g Pouch",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_chewy_cookies_caramel_choc_chip_double_choc_infinite_2",
+      "name": "Chewy Cookies (Caramel Choc Chip / Double Choc)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g Pouch",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_bread_infinite_gluten_free_1_pc",
+      "name": "Chicken Bread",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_burger_patties_infinite_gluten_free_pack_of_",
+      "name": "Chicken Burger Patties",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 2",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_cheese_balls_300g_infinite_gluten_free_300g",
+      "name": "Chicken Cheese Balls (300g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_cheese_balls_600g_infinite_gluten_free_600g",
+      "name": "Chicken Cheese Balls (600g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "600g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_crispers_300g_infinite_gluten_free_300g",
+      "name": "Chicken Crispers (300g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_crispers_600g_infinite_gluten_free_600g",
+      "name": "Chicken Crispers (600g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "600g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_nuggets_300g_infinite_gluten_free_300g",
+      "name": "Chicken Nuggets (300g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_nuggets_600g_infinite_gluten_free_600g",
+      "name": "Chicken Nuggets (600g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "600g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_shami_kebab_infinite_gluten_free_pack_of_6",
+      "name": "Chicken Shami Kebab",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 6",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chicken_thigh_fillets_600g_infinite_gluten_free_600g",
+      "name": "Chicken Thigh Fillets (600g)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "600g",
+      "note": "Frozen | WA: 03219833933"
+    },
+    {
+      "id": "wb_chocolate_cake_mix_makes_7_or_8_cupcakes_infinite_gl",
+      "name": "Chocolate Cake Mix (Makes 7\" or 8 cupcakes)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Rs. 1,100 on outside-Lahore sheet"
+    },
+    {
+      "id": "wb_chocolate_mousse_infinite_gluten_free_1_serving",
+      "name": "Chocolate Mousse",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 serving",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_cookie_drops_caramel_chocolate_chip_cup_infinite_glu",
+      "name": "Cookie Drops - Caramel Chocolate Chip (Cup)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 cup",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_cookie_drops_double_chocolate_cup_infinite_gluten_fr",
+      "name": "Cookie Drops - Double Chocolate (Cup)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 cup",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_double_chocolate_bread_roll_infinite_gluten_free_1_p",
+      "name": "Double Chocolate Bread Roll",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_everyday_cake_classic_chocolate_cake_infinite_gluten",
+      "name": "Everyday Cake - Classic Chocolate Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5 pound",
+      "note": "Home-style | WA: 03219833933"
+    },
+    {
+      "id": "wb_everyday_cake_dark_choc_banana_bread_infinite_gluten",
+      "name": "Everyday Cake - Dark Choc Banana Bread",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5 pound",
+      "note": "Home-style | WA: 03219833933"
+    },
+    {
+      "id": "wb_everyday_cake_date_walnut_cake_infinite_gluten_free_",
+      "name": "Everyday Cake - Date Walnut Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5 pound",
+      "note": "Home-style | WA: 03219833933"
+    },
+    {
+      "id": "wb_everyday_cake_hazelnut_chocolate_cake_infinite_glute",
+      "name": "Everyday Cake - Hazelnut Chocolate Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5 pound",
+      "note": "Home-style | WA: 03219833933"
+    },
+    {
+      "id": "wb_everyday_cake_lemon_zest_cake_infinite_gluten_free_1",
+      "name": "Everyday Cake - Lemon Zest Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5 pound",
+      "note": "Home-style | WA: 03219833933"
+    },
+    {
+      "id": "wb_family_variety_pack_1_5kg_infinite_gluten_free_1_5kg",
+      "name": "Family Variety Pack (1.5kg)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1.5kg",
+      "note": "Crispers 300g, Nuggets 300g, Cheese Balls 300g, Thigh Fillets 600g"
+    },
+    {
+      "id": "wb_fudge_brownie_outside_lahore_infinite_gluten_free_18",
+      "name": "Fudge Brownie (Outside Lahore)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "180g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_fudgy_brownie_mix_makes_8_x8_pan_infinite_gluten_fre",
+      "name": "Fudgy Brownie Mix (Makes 8\"x8\" pan)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "440g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_fudgy_brownie_mix_pouch_infinite_gluten_free_450g",
+      "name": "Fudgy Brownie Mix (Pouch)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "450g",
+      "note": "Rice/corn/tapioca/potato starch blend"
+    },
+    {
+      "id": "wb_hazelnut_brownie_infinite_gluten_free_1_pc_75g",
+      "name": "Hazelnut Brownie",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc / 75g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_hazelnut_fudge_sauce_optional_add_on_infinite_gluten",
+      "name": "Hazelnut Fudge Sauce (Optional Add-on)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Add-on",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_hazelnut_sundae_infinite_gluten_free_1_serving",
+      "name": "Hazelnut Sundae",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 serving",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_hot_chocolate_mix_makes_3_servings_infinite_gluten_f",
+      "name": "Hot Chocolate Mix (Makes 3 servings)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "81g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_mini_cheese_pizza_5_infinite_gluten_free_5_inch",
+      "name": "Mini Cheese Pizza (5\")",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "5 inch",
+      "note": "Ready to bake & baked | WA: 03219833933"
+    },
+    {
+      "id": "wb_mini_chicken_pizza_6_baked_infinite_gluten_free_6_in",
+      "name": "Mini Chicken Pizza (6\" - Baked)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "6 inch",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_mini_chocolate_loaf_infinite_gluten_free_100g",
+      "name": "Mini Chocolate Loaf",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "100g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_mini_lemon_loaf_infinite_gluten_free_100g",
+      "name": "Mini Lemon Loaf",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "100g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_mudslide_fudge_cake_dark_choc_hazelnut_infinite_glut",
+      "name": "Mudslide Fudge Cake (Dark Choc / Hazelnut)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 serving",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_naan_ready_to_cook_infinite_gluten_free_pack_of_4",
+      "name": "Naan (Ready to Cook)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 4",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_original_bread_roll_infinite_gluten_free_1_pc",
+      "name": "Original Bread Roll",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_pancake_mix_makes_20_infinite_gluten_free_500g",
+      "name": "Pancake Mix (Makes 20)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "500g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_pizza_bases_medium_9_infinite_gluten_free_pack_of_2",
+      "name": "Pizza Bases - Medium (9\")",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 2",
+      "note": "Half baked | WA: 03219833933"
+    },
+    {
+      "id": "wb_pizza_bases_small_4_infinite_gluten_free_pack_of_4",
+      "name": "Pizza Bases - Small (4\")",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "Pack of 4",
+      "note": "Half baked | WA: 03219833933"
+    },
+    {
+      "id": "wb_pizza_crust_mix_makes_4_med_pizzas_infinite_gluten_f",
+      "name": "Pizza Crust Mix (Makes 4 med pizzas)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "600g",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_raisin_date_bread_roll_infinite_gluten_free_1_pc",
+      "name": "Raisin & Date Bread Roll",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 pc",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_salted_caramel_sundae_infinite_gluten_free_1_serving",
+      "name": "Salted Caramel Sundae",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 serving",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_sandwich_bread_infinite_gluten_free_1_loaf",
+      "name": "Sandwich Bread",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "1 loaf",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_signature_cake_chocolate_fudge_cake_infinite_gluten_",
+      "name": "Signature Cake - Chocolate Fudge Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2 pound",
+      "note": "Frosted | WA: 03219833933"
+    },
+    {
+      "id": "wb_signature_cake_hazelnut_choc_fudge_cake_infinite_glu",
+      "name": "Signature Cake - Hazelnut Choc Fudge Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2 pound",
+      "note": "Frosted | WA: 03219833933"
+    },
+    {
+      "id": "wb_signature_cake_mocca_fudge_cake_infinite_gluten_free",
+      "name": "Signature Cake - Mocca Fudge Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2 pound",
+      "note": "Frosted | WA: 03219833933"
+    },
+    {
+      "id": "wb_signature_cake_salted_caramel_cake_infinite_gluten_f",
+      "name": "Signature Cake - Salted Caramel Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2 pound",
+      "note": "Frosted | WA: 03219833933"
+    },
+    {
+      "id": "wb_signature_cake_sticky_toffee_date_cake_infinite_glut",
+      "name": "Signature Cake - Sticky Toffee Date Cake",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2 pound",
+      "note": "Frosted | WA: 03219833933"
+    },
+    {
+      "id": "wb_smoked_chicken_pizza_9_infinite_gluten_free_9_inch",
+      "name": "Smoked Chicken Pizza (9\")",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "9 inch",
+      "note": "WA: 03219833933"
+    },
+    {
+      "id": "wb_ultimate_stock_pack_2_1kg_infinite_gluten_free_2_1kg",
+      "name": "Ultimate Stock Pack (2.1kg)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "2.1kg",
+      "note": "Crispers 600g, Nuggets 600g, Cheese Balls 300g, Thigh Fillets 600g"
+    },
+    {
+      "id": "wb_vanilla_cake_mix_makes_7_or_8_cupcakes_infinite_glut",
+      "name": "Vanilla Cake Mix (Makes 7\" or 8 cupcakes)",
+      "brand": "Infinite Gluten Free",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Rs. 950 on outside-Lahore sheet"
+    },
+    {
+      "id": "wba_d9094da351f4",
+      "name": "Italiano Corn Flour G/FREE",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Italiano's official product catalogue marks this exact cornflour/cornstarch pack G/FREE.\nSource: https://order.italiano.com.pk/?p=2892"
+    },
+    {
+      "id": "wba_484d753bd823",
+      "name": "Italiano Corn Flour G/FREE",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Italiano's official product catalogue marks this exact cornflour/cornstarch pack G/FREE.\nSource: https://order.italiano.com.pk/?p=2892"
+    },
+    {
+      "id": "wba_9e97f7e2be13",
+      "name": "Italiano Corn Flour G/FREE",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "900g",
+      "note": "Italiano's official product catalogue marks this exact cornflour/cornstarch pack G/FREE.\nSource: https://order.italiano.com.pk/?p=2892"
+    },
+    {
+      "id": "wba_150a3b55d1c6",
+      "name": "Italiano Cornstarch G/FREE",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "135g",
+      "note": "Italiano's official product catalogue marks this exact cornflour/cornstarch pack G/FREE.\nSource: https://order.italiano.com.pk/?p=2892"
+    },
+    {
+      "id": "wba_9f0344ce503c",
+      "name": "Italiano Mix Herbs",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "30g",
+      "note": "Product-specific listing describes this seasoning as suitable for a gluten-free diet.\nSource: https://mydukaan.io/skardu1/products/italiano-mix-herbs-30g"
+    },
+    {
+      "id": "wba_73edc6a9b55a",
+      "name": "Italiano Paprika Powder",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific listing explicitly describes this pack as Gluten-Free & Non-GMO.\nSource: https://mydukaan.io/arifwala/products/italiano-paprika-powder-40g"
+    },
+    {
+      "id": "wba_70b783e1d78e",
+      "name": "Italiano Paprika Powder",
+      "brand": "Italiano",
+      "sheet_label": "Labeled GF",
+      "pack": "85g",
+      "note": "Product-specific listing explicitly describes this pack as Gluten-Free & Non-GMO.\nSource: https://mydukaan.io/arifwala/products/italiano-paprika-powder-40g"
+    },
+    {
+      "id": "wb_italiano_smooth_milk_cooking_chocolate_italiano_deli",
+      "name": "Italiano Smooth Milk Cooking Chocolate",
+      "brand": "Italiano (Delivero.pk)",
+      "sheet_label": "Verify Label",
+      "pack": "200g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wba_8676b20d1758",
+      "name": "Jazaa Authentic Sindhi Biryani Mix",
+      "brand": "Jazaa Global",
+      "sheet_label": "Labeled GF",
+      "pack": "120g",
+      "note": "Product-specific retailer listing identifies this masala mix as gluten-free.\nSource: https://gcc.luluhypermarket.com/en-bh/jazaa-sindhi-biryani-mix-120-g/p/1833215/"
+    },
+    {
+      "id": "wba_553f04e2ab14",
+      "name": "Jazaa Butter Chicken Masala",
+      "brand": "Jazaa Global",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Product-specific retailer listing identifies this Pakistan-origin masala as Gluten Free.\nSource: https://gcc.luluhypermarket.com/en-sa/jazaa-butter-chicken-masala-100-g/p/2012553/"
+    },
+    {
+      "id": "wba_2d2591de8bd5",
+      "name": "Jazaa Corn Flour",
+      "brand": "Jazaa Global",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Jazaa product page describes this corn flour as a gluten-free option.\nSource: https://order.jazaaglobal.com/products/jazaa-corn-flour-250gm"
+    },
+    {
+      "id": "wb_ketofy_keto_flour_gf_ketofy_daraz_500g",
+      "name": "Ketofy Keto Flour GF",
+      "brand": "Ketofy (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "500g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wba_44fee4b18680",
+      "name": "Kingjees Banana Chips - Peri Peri",
+      "brand": "Kingjees Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Seasoned flavour; assess seasoning and shared fryer\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_83532058ee79",
+      "name": "Kingjees Banana Chips - Salt & Pepper",
+      "brand": "Kingjees Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Seasoned flavour; assess seasoning and shared fryer\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_a5a9698bfb65",
+      "name": "Kingjees Banana Chips - Smoky BBQ",
+      "brand": "Kingjees Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Seasoned flavour; assess seasoning and shared fryer\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_c65f05112abc",
+      "name": "Kingjees Banana Chips - Sweet Chilli",
+      "brand": "Kingjees Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Seasoned flavour; assess seasoning and shared fryer\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_kiri_spreadable_cream_cheese_6_pk_kiri_100g",
+      "name": "Kiri Spreadable Cream Cheese (6-pk)",
+      "brand": "Kiri",
+      "sheet_label": "Verify Label",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_kraft_original_cheese_slices_kraft_200g_10_pk",
+      "name": "Kraft Original Cheese Slices",
+      "brand": "Kraft",
+      "sheet_label": "Verify Label",
+      "pack": "200g (10-pk)",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_lakanto_monk_fruit_sweetener_lakanto_daraz_200g",
+      "name": "Lakanto Monk Fruit Sweetener",
+      "brand": "Lakanto (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "200g",
+      "note": "Natural sweetener"
+    },
+    {
+      "id": "wba_a5328e75741a",
+      "name": "Lals Chocolate - Almond Milk",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Labeled GF",
+      "pack": "90g",
+      "note": "Naheed title/description disagree on cocoa percentage; verify exact SKU\nSource: https://reana.pk/products/pastery-4-pcs\nLals' own product/bar-set page explicitly states 'No gluten'.\nSource: https://www.lalschocolates.com/collections/im-sorry-gifts/products/almond-milk-56"
+    },
+    {
+      "id": "wba_8d9ed3b1eb7e",
+      "name": "Lals Chocolate - Orange Dark 56%",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Labeled GF",
+      "pack": "90g",
+      "note": "Naheed listing; pack and current formulation review pending\nSource: https://reana.pk/products/pastery-4-pcs\nLals' own product/bar-set page explicitly states 'No gluten'.\nSource: https://www.lalschocolates.com/collections/small-box/products/orange-dark-56"
+    },
+    {
+      "id": "wba_622ada657552",
+      "name": "Lals Chocolate - Pink Salt 56%",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Labeled GF",
+      "pack": "85g / 80g / 47g",
+      "note": "Naheed listing; pack and current formulation review pending\nSource: https://reana.pk/products/pastery-4-pcs\nLals' own product/bar-set page explicitly states 'No gluten'.\nSource: https://www.lalschocolates.com/collections/chocolate-bars/products/pink-salt-dark-56"
+    },
+    {
+      "id": "cand_0ed6d31e265b",
+      "name": "Lals Chocolate - Pink Salt 56%",
+      "brand": "Lals Chocolates",
+      "sheet_label": "GF claim (source only)",
+      "pack": "85g",
+      "note": "Naheed listing; pack and current formulation review pending"
+    },
+    {
+      "id": "wba_a57790d23ffc",
+      "name": "Lals Chocolate - Pure Dark 56%",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Verified GF",
+      "pack": "85g",
+      "note": "The project owner has confirmed this exact Lals Pure Dark 56% 85g product as gluten-free. Lals' official product page states no gluten; check the current pack and cross-contact statement before use."
+    },
+    {
+      "id": "wba_64cf0119033c",
+      "name": "Lals Intense Dark 70% (Raw Organic Dark)",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Labeled GF",
+      "pack": "85g",
+      "note": "Lals' own product/bar-set page explicitly states 'No gluten'.\nSource: https://www.lalschocolates.com/collections/small-box/products/raw-organic-dark-70"
+    },
+    {
+      "id": "wba_a487a16527e3",
+      "name": "Lals Smooth Milk Chocolate",
+      "brand": "Lals Chocolates",
+      "sheet_label": "Labeled GF",
+      "pack": "85g",
+      "note": "Lals' own product/bar-set page explicitly states 'No gluten'.\nSource: https://www.lalschocolates.com/products/milk-chocolate-bar-set"
+    },
+    {
+      "id": "cand_aa320dbe219f",
+      "name": "Lals Chocolates - product range (retailer lead)",
+      "brand": "Lals Chocolates (Naheed)",
+      "sheet_label": "Naheed gluten-free product listings",
+      "pack": "variant dependent",
+      "note": "Lead to verify exact items/variant; do not infer brand-wide GF status"
+    },
+    {
+      "id": "wb_lindt_lindor_extra_dark_chocolate_lindt_daraz_100g",
+      "name": "Lindt Lindor Extra Dark Chocolate",
+      "brand": "Lindt (Daraz)",
+      "sheet_label": "Check Label",
+      "pack": "100g",
+      "note": "Barley malt risk in Lindor"
+    },
+    {
+      "id": "wb_lindt_lindor_pistachio_chocolate_lindt_naheed_200g",
+      "name": "Lindt Lindor Pistachio Chocolate",
+      "brand": "Lindt (Naheed)",
+      "sheet_label": "Check Label",
+      "pack": "200g",
+      "note": "Barley malt risk in Lindor"
+    },
+    {
+      "id": "wb_magic_gf_paratha_flour_mix_magic_daraz_907g",
+      "name": "Magic GF Paratha Flour Mix",
+      "brand": "Magic (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "907g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wba_f15ed206c4ba",
+      "name": "Afghani Seekh Kabab Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_00ed22d83e27",
+      "name": "Badshahi Haleem Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_ec22c6385283",
+      "name": "Bihari Kabab Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_3f6d7e3d8eb4",
+      "name": "Bombay Biryani Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_75813b50ade2",
+      "name": "Chaat Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_d6f615af9f85",
+      "name": "Chapli Kabab Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_997d9ce1732c",
+      "name": "Chicken 65 Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_bb03db0a9d50",
+      "name": "Chicken Angara Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_c8bc7494519d",
+      "name": "Chicken Curry Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_3380e3ec4a92",
+      "name": "Chicken Lollipop Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_fed424ef67f9",
+      "name": "Chicken Tikka Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_e02c5d3ff1e3",
+      "name": "Creamy Butter Chicken Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_ed813236128b",
+      "name": "Curry Powder",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_360651d1e71b",
+      "name": "Daal Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_724cb32d7e4d",
+      "name": "Delhi Nihari Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_a40a8147fd2c",
+      "name": "Fish Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_1bf0d377a29f",
+      "name": "Hyderabadi Achar Gosht Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_5ace8c5c677a",
+      "name": "Lahori Paya Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_437f933deedb",
+      "name": "Lucknowi Biryani Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_963f592abf0c",
+      "name": "Malka Biryani Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_764fd24707c0",
+      "name": "Mughlai Pulao Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_9f8e48fe043b",
+      "name": "Murgh Cholay Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_16f5ed63993b",
+      "name": "Peshawari / Karahi Gosht Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_823f689afcba",
+      "name": "Shahi Korma Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_0829b0f03877",
+      "name": "Shami Kabab Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_d1439d1cee0b",
+      "name": "Sindhi Biryani Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_fa8ea372dd11",
+      "name": "Special White Karahi Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_a28d1eeacde5",
+      "name": "Tandoori Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wba_975b31f37242",
+      "name": "Tikka Boti Masala",
+      "brand": "Malka Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g (varies)",
+      "note": "Malka's company profile states its recipe mixes are gluten-free. Product title and pack size vary by range; confirm exact pack.\nSource: https://www.malkafoods.com/products/recipe-mix/\nhttps://www.malkafoods.com/sitepages/topic/1"
+    },
+    {
+      "id": "wb_nestle_milkpak_full_cream_milk_milkpak_1l",
+      "name": "Nestle MilkPak Full Cream Milk",
+      "brand": "MilkPak",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "Rs. 395 Foodpanda"
+    },
+    {
+      "id": "wb_mitchell_s_chunky_strawberry_jam_mitchell_s_410g",
+      "name": "Mitchell's Chunky Strawberry Jam",
+      "brand": "Mitchell's",
+      "sheet_label": "Verify Label",
+      "pack": "410g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_mitchell_s_strawberry_jelly_mitchell_s_200g",
+      "name": "Mitchell's Strawberry Jelly",
+      "brand": "Mitchell's",
+      "sheet_label": "Verify Label",
+      "pack": "200g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_mogu_mogu_strawberry_mogu_mogu_1l",
+      "name": "Mogu Mogu Strawberry",
+      "brand": "Mogu Mogu",
+      "sheet_label": "Verify Label",
+      "pack": "1L",
+      "note": "Nata de coco drink"
+    },
+    {
+      "id": "wba_c7ab268d2ac4",
+      "name": "MomdiPur Banana Chips",
+      "brand": "MomdiPur",
+      "sheet_label": "Labeled GF",
+      "pack": "200g / 400g",
+      "note": "Naturally dehydrated; confirm current packaging\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_blanched_almond_flour_my_healthy_home_daraz_200g",
+      "name": "Blanched Almond Flour",
+      "brand": "My Healthy Home (Daraz)",
+      "sheet_label": "Naturally GF",
+      "pack": "200g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_barbican_lemon_malt_tropical_malt_naheed_can_bottle",
+      "name": "Barbican Lemon Malt & Tropical Malt",
+      "brand": "Naheed",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "Can/Bottle",
+      "note": "Contains barley malt"
+    },
+    {
+      "id": "wb_heinz_farley_s_rusks_naheed_box",
+      "name": "Heinz Farley's Rusks",
+      "brand": "Naheed",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "Box",
+      "note": "Contains wheat flour"
+    },
+    {
+      "id": "wb_lotus_biscoff_crunchy_biscuit_spread_naheed_jar",
+      "name": "Lotus Biscoff Crunchy Biscuit Spread",
+      "brand": "Naheed",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "Jar",
+      "note": "Contains wheat biscuits"
+    },
+    {
+      "id": "wb_nestle_cerelac_wheat_multigrain_naheed_tin_pouch",
+      "name": "Nestle Cerelac Wheat / Multigrain",
+      "brand": "Naheed",
+      "sheet_label": "Unsafe / Avoid",
+      "pack": "Tin/Pouch",
+      "note": "Contains wheat/gluten"
+    },
+    {
+      "id": "wb_national_orange_marmalade_national_foods_440g",
+      "name": "National Orange Marmalade",
+      "brand": "National Foods",
+      "sheet_label": "Verify Label",
+      "pack": "440g",
+      "note": "Naturally GF fruit/sugar"
+    },
+    {
+      "id": "wb_nestle_cerelac_rice_nestle_175g",
+      "name": "Nestle Cerelac Rice",
+      "brand": "Nestle",
+      "sheet_label": "Not Gluten Free",
+      "pack": "175g",
+      "note": "Verify wheat cross-contact"
+    },
+    {
+      "id": "cand_bfc437f04292",
+      "name": "Noms Nachos - Cheddar Jalapeño",
+      "brand": "Noms",
+      "sheet_label": "Official brand listing says gluten-free",
+      "pack": "32g / 64g",
+      "note": "Current brand spelling; original workbook Cheddar Jalapeno entry preserved as separate source candidate"
+    },
+    {
+      "id": "wba_ee63d0b3d84d",
+      "name": "Noms Nachos - Chilli Lemon",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "32g / 64g",
+      "note": "Current brand range candidate; old workbook calls this Thai Chilli Lemon; reconcile pack\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_5468d83a6ee2",
+      "name": "Noms Nachos - Smoky BBQ",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "32g / 64g",
+      "note": "Current brand range candidate; pack and current label review pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_729b941e82f5",
+      "name": "Noms Nachos - Sour Cream & Herb",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "32g / 64g",
+      "note": "Newer flavour name; workbook has Sour Cream & Onion: keep both until label reconciliation\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "cand_25de590bca86",
+      "name": "Noms Nachos - Thai Sweet Chilli",
+      "brand": "Noms",
+      "sheet_label": "Official brand listing says gluten-free",
+      "pack": "32g / 64g",
+      "note": "Current brand range candidate; pack and current label review pending"
+    },
+    {
+      "id": "wba_ed524ccaac94",
+      "name": "Noms PopChips - Cheese & Dill",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Separate Noms snack line; package details pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_b1e36ce2ea1c",
+      "name": "Noms PopChips - Chimichurri",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Separate Noms snack line; package details pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_614c45618bd4",
+      "name": "Noms PopChips - Roasted Cumin",
+      "brand": "Noms",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Separate Noms snack line; package details pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_f85f067a159b",
+      "name": "Nu Treat No Added Sugar Milk Chocolate",
+      "brand": "Nu Treat (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Naheed listing; exact packaging review pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_nurpur_full_cream_milk_nurpur_1l",
+      "name": "Nurpur Full Cream Milk",
+      "brand": "Nurpur",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g",
+      "name": "Apple & Cinnamon Cookies",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Wheat-free, labeled GF"
+    },
+    {
+      "id": "wb_brownie_chocochip_nutri_gluten_naheed_100g_3_pk",
+      "name": "Brownie - Chocochip",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g (3-pk)",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_brownie_plain_nutri_gluten_naheed_100g_3_pk",
+      "name": "Brownie - Plain",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g (3-pk)",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_cake_rusk_cardamom_nutri_gluten_naheed_165g_8_pk",
+      "name": "Cake Rusk - Cardamom",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "165g (8-pk)",
+      "note": "Dedicated SKU"
+    },
+    {
+      "id": "wb_cake_rusk_original_nutri_gluten_naheed_165g_8_pk",
+      "name": "Cake Rusk - Original",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "165g (8-pk)",
+      "note": "Dedicated SKU"
+    },
+    {
+      "id": "wb_chocochip_cookies_nutri_gluten_naheed_100g",
+      "name": "Chocochip Cookies",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Wheat-free, labeled GF"
+    },
+    {
+      "id": "wb_coconut_cookies_nutri_gluten_naheed_100g",
+      "name": "Coconut Cookies",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Wheat-free, labeled GF"
+    },
+    {
+      "id": "wb_double_chocochip_cookies_nutri_gluten_naheed_100g",
+      "name": "Double Chocochip Cookies",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Rs. 1,385 on Daraz"
+    },
+    {
+      "id": "wb_honey_cookies_nutri_gluten_naheed_100g",
+      "name": "Honey Cookies",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Wheat-free, labeled GF"
+    },
+    {
+      "id": "wb_muffin_cakes_banana_nutri_gluten_naheed_100g",
+      "name": "Muffin Cakes - Banana",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_muffin_cakes_blueberry_nutri_gluten_naheed_100g",
+      "name": "Muffin Cakes - Blueberry",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_muffin_cakes_carrot_nutri_gluten_naheed_100g",
+      "name": "Muffin Cakes - Carrot",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_muffin_cakes_chocochip_nutri_gluten_naheed_100g",
+      "name": "Muffin Cakes - Chocochip",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_muffin_cakes_coconut_nutri_gluten_naheed_100g",
+      "name": "Muffin Cakes - Coconut",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_muffin_cakes_double_chocochip_nutri_gluten_naheed_10",
+      "name": "Muffin Cakes - Double Chocochip",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_pound_cake_banana_nutri_gluten_naheed_200g",
+      "name": "Pound Cake - Banana",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_pound_cake_chocolate_chip_nutri_gluten_naheed_200g",
+      "name": "Pound Cake - Chocolate Chip",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Rs. 1,999 on Daraz/Shopaholic"
+    },
+    {
+      "id": "wb_pound_cake_vanilla_nutri_gluten_naheed_200g",
+      "name": "Pound Cake - Vanilla",
+      "brand": "Nutri Gluten (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Rs. 1,999 on Shopaholic"
+    },
+    {
+      "id": "wba_4816d9f3db62",
+      "name": "Nutrilov Almond Cappuccino Granola Bar",
+      "brand": "Nutrilov",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Manufacturer ingredient panel warns 'may contain traces of wheat'. No Gluten Free claim found; do not treat as a GF-labelled product.\nSource: https://nutrilov.com/products/nutrilov-almond-cappuccino-granola-bar"
+    },
+    {
+      "id": "wba_18f459dc5450",
+      "name": "Nutrilov Chocolate Brownie Granola Bar",
+      "brand": "Nutrilov",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Manufacturer ingredient panel warns 'may contain traces of wheat'. No Gluten Free claim found; do not treat as a GF-labelled product.\nSource: https://nutrilov.com/products/nutrilov-chocolate-brownie-granola-bar-single"
+    },
+    {
+      "id": "wba_27d34240bca4",
+      "name": "Nutrilov Chocolate Chip & Coconut Granola Bar",
+      "brand": "Nutrilov",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Manufacturer ingredient panel warns 'may contain traces of wheat'. No Gluten Free claim found; do not treat as a GF-labelled product.\nSource: https://nutrilov.com/products/nutrilov-chocolate-chip-coconut-granola-bar-single"
+    },
+    {
+      "id": "wba_58a290b8dc4d",
+      "name": "Nutrilov Peanut Butter & Raisin Granola Bar",
+      "brand": "Nutrilov",
+      "sheet_label": "Unverified",
+      "pack": "40g",
+      "note": "Manufacturer ingredient panel warns 'may contain traces of wheat'. No Gluten Free claim found; do not treat as a GF-labelled product.\nSource: https://nutrilov.com/collections/energy-bar/products/nutrilov-peanut-butter-raisin-granola-bar-single"
+    },
+    {
+      "id": "wb_nutroactive_keto_atta_gf_nutroactive_daraz_1kg",
+      "name": "NutroActive Keto Atta GF",
+      "brand": "NutroActive (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_olper_s_badam_zafran_flavoured_milk_olper_s_180ml",
+      "name": "Olper's Badam Zafran Flavoured Milk",
+      "brand": "Olper's",
+      "sheet_label": "Verify Label",
+      "pack": "180ml",
+      "note": "Check flavorings"
+    },
+    {
+      "id": "wb_olper_s_chocolate_flavoured_milk_olper_s_180ml",
+      "name": "Olper's Chocolate Flavoured Milk",
+      "brand": "Olper's",
+      "sheet_label": "Check Label",
+      "pack": "180ml",
+      "note": "Check cocoa/malt"
+    },
+    {
+      "id": "wb_olper_s_full_cream_milk_olper_s_1_5l",
+      "name": "Olper's Full Cream Milk",
+      "brand": "Olper's",
+      "sheet_label": "Naturally GF",
+      "pack": "1.5L",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_olper_s_uht_full_cream_milk_olper_s_250ml",
+      "name": "Olper's UHT Full Cream Milk",
+      "brand": "Olper's",
+      "sheet_label": "Naturally GF",
+      "pack": "250ml",
+      "note": "Rs. 99 pouch at FreshBox"
+    },
+    {
+      "id": "wb_olper_s_uht_full_cream_milk_olper_s_1l",
+      "name": "Olper's UHT Full Cream Milk",
+      "brand": "Olper's",
+      "sheet_label": "Naturally GF",
+      "pack": "1L",
+      "note": "Rs. 380 at Esajee's"
+    },
+    {
+      "id": "wb_one_degree_sprouted_rolled_oats_gf_one_degree_organi",
+      "name": "One Degree Sprouted Rolled Oats GF",
+      "brand": "One Degree Organic (Daraz)",
+      "sheet_label": "Certified GF",
+      "pack": "500g",
+      "note": "Verify seal on pack"
+    },
+    {
+      "id": "wb_one_degree_sprouted_rolled_oats_gf_one_degree_organi_2",
+      "name": "One Degree Sprouted Rolled Oats GF",
+      "brand": "One Degree Organic (Daraz)",
+      "sheet_label": "Certified GF",
+      "pack": "1kg",
+      "note": "Verify seal on pack"
+    },
+    {
+      "id": "wb_organic_gluten_free_flour_organic_reana_foods_daraz_",
+      "name": "Organic+ Gluten Free Flour",
+      "brand": "Organic+ / Reana Foods (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Rs. 865 at Fresh Basket"
+    },
+    {
+      "id": "wb_paysan_breton_l_emmental_cheese_paysan_breton_220g",
+      "name": "Paysan Breton L'Emmental Cheese",
+      "brand": "Paysan Breton",
+      "sheet_label": "Naturally GF",
+      "pack": "220g",
+      "note": "Imported hard cheese"
+    },
+    {
+      "id": "wb_philadelphia_light_cheese_spread_philadelphia_280g",
+      "name": "Philadelphia Light Cheese Spread",
+      "brand": "Philadelphia",
+      "sheet_label": "Verify Label",
+      "pack": "280g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_prema_low_fat_yogurt_prema_375g",
+      "name": "Prema Low Fat Yogurt",
+      "brand": "Prema",
+      "sheet_label": "Verify Label",
+      "pack": "375g",
+      "note": "Confirm plain ingredients"
+    },
+    {
+      "id": "wb_puck_cubes_feta_cheese_puck_430g",
+      "name": "Puck Cubes Feta Cheese",
+      "brand": "Puck",
+      "sheet_label": "Verify Label",
+      "pack": "430g",
+      "note": "Brined feta"
+    },
+    {
+      "id": "wba_c0a28b7ccbaf",
+      "name": "Reana Foods Swiss Pastry Rolls",
+      "brand": "Reana Foods",
+      "sheet_label": "Labeled GF",
+      "pack": "4 pcs",
+      "note": "Manufacturer page states GF; label and production line review pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_organic_gf_choco_chip_cookies_reana_foods_fresh_bask",
+      "name": "Organic GF Choco Chip Cookies",
+      "brand": "Reana Foods (Fresh Basket)",
+      "sheet_label": "Dedicated GF",
+      "pack": "310g",
+      "note": "Dedicated GF brand"
+    },
+    {
+      "id": "wb_organic_gf_morocco_cookies_reana_foods_fresh_basket_",
+      "name": "Organic GF Morocco Cookies",
+      "brand": "Reana Foods (Fresh Basket)",
+      "sheet_label": "Dedicated GF",
+      "pack": "300g",
+      "note": "Dedicated GF brand"
+    },
+    {
+      "id": "wb_reana_foods_gf_baking_flour_reana_foods_fresh_basket",
+      "name": "Reana Foods GF Baking Flour",
+      "brand": "Reana Foods (Fresh Basket)",
+      "sheet_label": "Dedicated GF",
+      "pack": "1kg",
+      "note": "Dedicated GF production"
+    },
+    {
+      "id": "wba_d15c0144254f",
+      "name": "Reload Granola Bar — Coffee & Almond",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "wba_9a0b021b6579",
+      "name": "Reload Granola Bar — Cranberry & Almond",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "wba_e6e497e8ad10",
+      "name": "Reload Granola Bar — Dark Chocolate & Nuts",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "wba_271f685f09a3",
+      "name": "Reload Granola Bar — Honey Cardamom & Almond",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "wba_85ac8046e710",
+      "name": "Reload Granola Bar — Peanut Butter & Nuts",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "wba_d41f27f9beec",
+      "name": "Reload Granola Bar — Salted Caramel & Almond",
+      "brand": "Reload",
+      "sheet_label": "Labeled GF",
+      "pack": "40g",
+      "note": "Product-specific Naheed listing explicitly states Gluten Free.\nSource: https://www.naheed.pk/allproducts/?manufacturer=1714"
+    },
+    {
+      "id": "cand_2d7867c8a1ae",
+      "name": "Reload Granola Bars - assorted",
+      "brand": "Reload (Naheed)",
+      "sheet_label": "Retailer category listing",
+      "pack": "pack size varies",
+      "note": "Naheed GF category candidate; exact SKUs and current labels to be resolved"
+    },
+    {
+      "id": "wb_salmans_citrus_marmalade_salmans_200g",
+      "name": "Salmans Citrus Marmalade",
+      "brand": "Salmans",
+      "sheet_label": "Verify Label",
+      "pack": "200g",
+      "note": "450g at Rs. 389"
+    },
+    {
+      "id": "wb_samina_s_fresh_paneer_cottage_cheese_samina_s_150g",
+      "name": "Samina's Fresh Paneer Cottage Cheese",
+      "brand": "Samina's",
+      "sheet_label": "Naturally GF",
+      "pack": "150g",
+      "note": "Plain paneer"
+    },
+    {
+      "id": "wb_samina_s_sour_cream_samina_s_180g",
+      "name": "Samina's Sour Cream",
+      "brand": "Samina's",
+      "sheet_label": "Verify Label",
+      "pack": "180g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_prep_up_vegetables_rice_milk_8m_searle_175g",
+      "name": "Prep-Up Vegetables & Rice Milk (8m+)",
+      "brand": "Searle",
+      "sheet_label": "Check Label",
+      "pack": "175g",
+      "note": "Verify cross-contact"
+    },
+    {
+      "id": "wba_981bd70abe96",
+      "name": "Shafaf Foods Besan",
+      "brand": "Shafaf Foods (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "500g",
+      "note": "Check milling and cross-contact; label verification pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_35de9cae18b5",
+      "name": "Shangrila Classic Yellow Mustard Sauce",
+      "brand": "Shangrila",
+      "sheet_label": "Labeled GF",
+      "pack": "227g",
+      "note": "Shangrila's own mustard-sauce page explicitly states the mustard sauce is gluten-free; both variants are listed as 227g.\nSource: https://www.shangrila.com.pk/mustard-sauce/index.php"
+    },
+    {
+      "id": "wba_326d533b671f",
+      "name": "Shangrila Honey Mustard Sauce",
+      "brand": "Shangrila",
+      "sheet_label": "Labeled GF",
+      "pack": "227g",
+      "note": "Shangrila's own mustard-sauce page explicitly states the mustard sauce is gluten-free; both variants are listed as 227g.\nSource: https://www.shangrila.com.pk/mustard-sauce/index.php"
+    },
+    {
+      "id": "wba_8dd562762828",
+      "name": "Sheeza Organics Dried Banana",
+      "brand": "Sheeza Organics",
+      "sheet_label": "Labeled GF",
+      "pack": "100g / 250g / 500g / 1kg",
+      "note": "Plain dried banana with coconut oil; review label and facility control\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wba_eaa4623ea5a9",
+      "name": "South Indian Bites Classic Salted Banana Chips",
+      "brand": "South Indian Bites",
+      "sheet_label": "Labeled GF",
+      "pack": "50g / 100g / 200g",
+      "note": "Check frying oil and facility\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "cand_c5bd18c69913",
+      "name": "Vegan Gluten-Free Bakery and Foods Range (market lead)",
+      "brand": "Springs Supermarket",
+      "sheet_label": "Retailer research target",
+      "pack": "varies",
+      "note": "Retailer search target only; exact SKU/source not yet established"
+    },
+    {
+      "id": "wb_sunbeam_popcorn_kernel_seeds_sunbeam_daraz_200g",
+      "name": "Sunbeam Popcorn Kernel Seeds",
+      "brand": "Sunbeam (Daraz)",
+      "sheet_label": "Naturally GF",
+      "pack": "200g",
+      "note": "Plain kernels"
+    },
+    {
+      "id": "wb_suree_rice_stick_noodles_5mm_gf_suree_daraz_400g",
+      "name": "Suree Rice Stick Noodles 5mm GF",
+      "brand": "Suree (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_suree_rice_sticks_noodles_3mm_gf_suree_daraz_400g",
+      "name": "Suree Rice Sticks Noodles 3mm GF",
+      "brand": "Suree (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wb_suree_rice_vermicelli_noodles_gf_suree_daraz_400g",
+      "name": "Suree Rice Vermicelli Noodles GF",
+      "brand": "Suree (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Online listing"
+    },
+    {
+      "id": "wba_3bddc8d6c1f6",
+      "name": "Basil Seeds",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "100g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_8936ea450db3",
+      "name": "Black Tea",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "160g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_2c74264c4433",
+      "name": "Brownie",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Bakery & cookies. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_735ac35bcc85",
+      "name": "Chia Seeds",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "100g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_f05aa44cc390",
+      "name": "Choco Delight",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Bakery & cookies. White symbol shown: Yes; yellow symbol shown: Yes. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_c1351e622f1d",
+      "name": "Coconut Oil (Cold Press)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "250ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_f15c605ae9b1",
+      "name": "Diet Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "2.5kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_f274129cd4e4",
+      "name": "Gram Flour (Split Chickpeas)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_09ec32bcc26f",
+      "name": "Himalayan Pink Salt",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_ddb7dc0d27eb",
+      "name": "Honey",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "400g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_72ed39c76ac0",
+      "name": "Lupin Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_93e568db9b37",
+      "name": "Masala",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "150g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_5bd0dc378b07",
+      "name": "Moringa Oil (Cold Press)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "30ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_951a2b887270",
+      "name": "Moringa Powder",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "100g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_a15ed5448729",
+      "name": "Multi Grain Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_02cf06b6ff32",
+      "name": "Mustard Oil (Cold Press)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "250ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_2de342e374b0",
+      "name": "Mustard Oil (Regular)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "500ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_f30669da83b6",
+      "name": "Mustard Oil (Regular)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "1000ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_fc18d1e85262",
+      "name": "Neem Oil (Cold Press)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "30ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_bc7fdd3c204e",
+      "name": "Nikhar Oil (Face)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "10ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_a9159adf30cd",
+      "name": "Olive Oil (Cold Press)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "250ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_1e2f89a26e65",
+      "name": "Opal Flour (Yellow Corn)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_348213f8b4cb",
+      "name": "Organic Barley Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Contains gluten",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. Wheat or barley is named in the product; kept in the warning category.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_aa1b3c4f21e0",
+      "name": "Organic Barley Porridge",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Contains gluten",
+      "pack": "500g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Porridges. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. Wheat or barley is named in the product; kept in the warning category.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_a4e0a68e1c47",
+      "name": "Organic Wheat Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Contains gluten",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. Wheat or barley is named in the product; kept in the warning category.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_07e5f977f038",
+      "name": "Organic Wheat Porridge",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Contains gluten",
+      "pack": "500g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Porridges. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. Wheat or barley is named in the product; kept in the warning category.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_59294ca1ae65",
+      "name": "Pearl Millet Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_d392761b00cb",
+      "name": "Plain Cake",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Bakery & cookies. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_e0c114a03dc7",
+      "name": "Psyllium Husk",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "80g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_be8176d12a75",
+      "name": "Rahat Oil (Pain)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "10ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_756d96253888",
+      "name": "Saltish Biscuits",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Bakery & cookies. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_c2d1a68dae75",
+      "name": "Soyabean Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_d22f0f7c3056",
+      "name": "Stevia",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "20g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_dd04368307d1",
+      "name": "Super Special Flour",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_cfb4149ddd07",
+      "name": "Tilismati Oil (Hair)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "100ml",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Oils & herbal oils. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_7ac3fb7671b5",
+      "name": "Titanium Flour Blend (White Rice, Brown Rice, Corn)",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Flours & pancake mixes. White symbol shown: Yes; yellow symbol shown: No. The brochure does not include an icon legend. The brochure marks this as part of its gluten-free range.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_5fc46d5c98a5",
+      "name": "Tomato Ketchup",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Unverified",
+      "pack": "275g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: General items. White symbol shown: Yes; yellow symbol shown: Yes. The brochure does not include an icon legend. No clear gluten-free status could be established from the brochure.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_f7342bc66c55",
+      "name": "Wheat Porridge",
+      "brand": "Syed Diet Products / Syed Flour Mills",
+      "sheet_label": "Contains gluten",
+      "pack": "250g",
+      "note": "Transcribed from the Syed Flour Mills product-range brochure supplied in this conversation. Product group: Porridges. White symbol shown: No; yellow symbol shown: No. The brochure does not include an icon legend. Wheat or barley is named in the product; kept in the warning category.\nSource: User-supplied Syed Flour Mills brochure photo (21 Dec 2026)"
+    },
+    {
+      "id": "wba_75a4f1a5ccdb",
+      "name": "Gluten Free Finger Millet Flour (Ragi Ka Atta)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_107fef4661f9",
+      "name": "Sugar Free Gluten Free Halawa with Stevia",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_8c59f38ce301",
+      "name": "Syed Diet Almond Bites",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "75g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_8e39a8bb8149",
+      "name": "Syed Diet Almond Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "500g",
+      "note": "Manufacturer's Gluten Free Flour category identifies this as Gluten Free.\nSource: https://syeddietproducts.pk/product-category/gluten-free-flour-pakistan/page/2/"
+    },
+    {
+      "id": "wba_ba98cf5af551",
+      "name": "Syed Diet Baqarkhani",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "180g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_fbdb727d1e52",
+      "name": "Syed Diet Biscuits — Almond & Peanut Crunch",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer product page describes these as crunchy gluten-free rice-and-corn biscuits.\nSource: https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-biscuits/"
+    },
+    {
+      "id": "wba_880d7d754c00",
+      "name": "Syed Diet Buckwheat Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_f0f5be79f26c",
+      "name": "Syed Diet Burger Buns",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "240g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_58a300debb62",
+      "name": "Syed Diet Choco Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_bc5927dbc1de",
+      "name": "Syed Diet Choco Cake",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_cf968e10ce65",
+      "name": "Syed Diet Choco Creamer Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_354e34ef3aa9",
+      "name": "Syed Diet Choco Lava Balls",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "80g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_d6d631d589c9",
+      "name": "Syed Diet Choco Pancake Mix",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "500g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_22be1c1a83d4",
+      "name": "Syed Diet Coco Crunch Bites",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_c19fcc6171ec",
+      "name": "Syed Diet Coconut Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's Gluten Free Flour category identifies this as Gluten Free.\nSource: https://syeddietproducts.pk/product-category/gluten-free-flour-pakistan/page/2/"
+    },
+    {
+      "id": "wba_6d03e4a54faa",
+      "name": "Syed Diet Coconut Pancake Mix",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "500g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_164c22c271b4",
+      "name": "Syed Diet Coffo Coffee Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_416ef6dc162c",
+      "name": "Syed Diet Corn Porridge",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_58b91100109f",
+      "name": "Syed Diet Crystal Flour (White Rice)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's Gluten Free Flour category identifies this as Gluten Free.\nSource: https://syeddietproducts.pk/product-category/gluten-free-flour-pakistan/page/2/"
+    },
+    {
+      "id": "wba_2616d6ec0e7b",
+      "name": "Syed Diet Diamond Flour (White Corn)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/6/"
+    },
+    {
+      "id": "wba_84e133f1b906",
+      "name": "Syed Diet Flaxseed Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's Gluten Free Flour category identifies this as Gluten Free.\nSource: https://syeddietproducts.pk/product-category/gluten-free-flour-pakistan/page/2/"
+    },
+    {
+      "id": "wba_beb50846cb00",
+      "name": "Syed Diet Gluten Free Bread",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "600g",
+      "note": "Manufacturer product page states Gluten Free; ingredients shown as brown rice flour, white rice flour and corn flour.\nSource: https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-bread/"
+    },
+    {
+      "id": "wba_419b9aa0fc42",
+      "name": "Syed Diet Gluten Free Bread Crumbs",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "300g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_8880597fa084",
+      "name": "Syed Diet Gluten Free Bread Flour Mix",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "475g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/5/"
+    },
+    {
+      "id": "wba_405e25ac5af9",
+      "name": "Syed Diet Gluten Free Nankhatai",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/5/"
+    },
+    {
+      "id": "wba_ca5cf6f679c3",
+      "name": "Syed Diet Gluten Free Pizza Crust",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "380g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_137e22ef2a51",
+      "name": "Syed Diet Gluten Free Rusk",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "110g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_51c624ba9b34",
+      "name": "Syed Diet Gluten Free Spaghetti",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_978d1a6c66c4",
+      "name": "Syed Diet Gluten Free Strawberry Cake",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_c9cfccb29a48",
+      "name": "Syed Diet Gluten Free Tortilla Wrap",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "600g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_aa57551fe885",
+      "name": "Syed Diet Gold Flour (Rice, Corn & Chickpea)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/5/"
+    },
+    {
+      "id": "wba_60f09d082136",
+      "name": "Syed Diet High Protein Soya Flour (Gluten & Wheat Free)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_8309f736a665",
+      "name": "Syed Diet Jam Flower Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_5438301bfe19",
+      "name": "Syed Diet Lemon Creamer Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_9ae6f6d86069",
+      "name": "Syed Diet Macaroni",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "400g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_4102fe7f392d",
+      "name": "Syed Diet Marble Cake",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_636ca11b6d8d",
+      "name": "Syed Diet Moringa Leaf Powder",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_8406d28d81fa",
+      "name": "Syed Diet Multigrain Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_2968d632d8fd",
+      "name": "Syed Diet Multigrain Flour (Rice, Quinoa & Chickpea)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_f8f17277e375",
+      "name": "Syed Diet Namak Paray",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "150g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_caa12f39bde8",
+      "name": "Syed Diet Opal Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_34f74968768e",
+      "name": "Syed Diet Pearl Flour (Black Eyed Peas)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/5/"
+    },
+    {
+      "id": "wba_6aa3a005f160",
+      "name": "Syed Diet Pearl Millet Flour (Bajrey Ka Atta)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_f0a58a8d1e31",
+      "name": "Syed Diet Platinum Atta",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_25cea3f11a84",
+      "name": "Syed Diet Quinoa Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_59cab133029f",
+      "name": "Syed Diet Quinoa Porridge",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_80b7e1bd4303",
+      "name": "Syed Diet Salanty",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "200g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_1f1674e85be2",
+      "name": "Syed Diet Shakar Paray",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "150g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_93693f7ec994",
+      "name": "Syed Diet Silk Atta (Sorghum Flour)",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_0b493aee1cbf",
+      "name": "Syed Diet Slim & Trim Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "Not listed",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_419a5b1e4d28",
+      "name": "Syed Diet Sorghum Porridge",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_e6c8cbd9b683",
+      "name": "Syed Diet Strawberry Creamer Biscuits",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_9ba3ee8c3e65",
+      "name": "Syed Diet Sugar Free Choco Delight Cake Bars",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/2/"
+    },
+    {
+      "id": "wba_5172f7b858d6",
+      "name": "Syed Diet Titanium Flour",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "1kg",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/4/"
+    },
+    {
+      "id": "wba_18caf2a1924b",
+      "name": "Syed Diet Tomato Ketchup Stevia",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "275g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/page/3/"
+    },
+    {
+      "id": "wba_b90fe49697cc",
+      "name": "Syed's Chutney",
+      "brand": "Syed Flour Mills / Syed Diet Products",
+      "sheet_label": "Labeled GF",
+      "pack": "280g",
+      "note": "Manufacturer's live Gluten Free Products catalogue. Listed as Gluten Free by Syed Diet Products.\nSource: https://syeddietproducts.pk/product-category/gluten-free-products/"
+    },
+    {
+      "id": "wba_db0ef74fda6c",
+      "name": "TERRA Banana Chips Salted",
+      "brand": "TERRA",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Market availability and pack origin pending\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_bunties_the_chocolate_lab_500_gm",
+      "name": "Bunties",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "500 gm",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_choco_paste_the_chocolate_lab_1_kg_pouch",
+      "name": "Choco Paste",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pouch",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_chocolate_chip_dark_white_the_chocolate_lab_1_kg_pac",
+      "name": "Chocolate Chip (Dark & White)",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pack",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_liquid_chocolate_couverture_the_chocolate_lab_1_kg_p",
+      "name": "Liquid Chocolate Couverture",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pouch",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_magnum_chocolate_couverture_the_chocolate_lab_1_kg_p",
+      "name": "Magnum Chocolate Couverture",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pouch",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_premium_bitter_chocolate_the_chocolate_lab_2_kg_bloc",
+      "name": "Premium Bitter Chocolate",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "2 kg Block",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_premium_chocolate_dark_milky_white_the_chocolate_lab",
+      "name": "Premium Chocolate (Dark, Milky & White)",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "2 kg Block",
+      "note": "Available in 3 flavors; locally manufactured"
+    },
+    {
+      "id": "wb_premium_cocoa_powder_gluten_free_the_chocolate_lab_1",
+      "name": "Premium Cocoa Powder (Gluten Free)",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pouch",
+      "note": "Locally manufactured | WA: 03122771746"
+    },
+    {
+      "id": "wb_standard_low_cost_cocoa_powder_the_chocolate_lab_1_k",
+      "name": "Standard Low Cost Cocoa Powder",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Pouch",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_topping_and_filling_imported_2_flavors_the_chocolate",
+      "name": "Topping and Filling (Imported, 2 Flavors)",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "1 kg Bucket",
+      "note": "Locally manufactured / imported range"
+    },
+    {
+      "id": "wb_vermicelli_sprinkles_the_chocolate_lab_500_gm",
+      "name": "Vermicelli Sprinkles",
+      "brand": "The Chocolate Lab",
+      "sheet_label": "Labeled GF",
+      "pack": "500 gm",
+      "note": "Locally manufactured"
+    },
+    {
+      "id": "wb_baking_powder_gluten_free_the_earth_s_fresh_basket_2",
+      "name": "Baking Powder Gluten Free",
+      "brand": "the earth's (Fresh Basket)",
+      "sheet_label": "Labeled GF",
+      "pack": "250g",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wba_2fa7dc7117ed",
+      "name": "The Earth's Flax Seeds",
+      "brand": "The Earth's (Naheed)",
+      "sheet_label": "Labeled GF",
+      "pack": "pack size varies",
+      "note": "Retail listing candidate; check pack and milling/packing cross-contact\nSource: https://reana.pk/products/pastery-4-pcs"
+    },
+    {
+      "id": "wb_toren_dark_chocolate_6_pk_toren_daraz_6x45g",
+      "name": "Toren Dark Chocolate (6-pk)",
+      "brand": "Toren (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "6x45g",
+      "note": "Check wheat/cross-contact"
+    },
+    {
+      "id": "wb_torras_zero_sugar_dark_coffee_torras_delivero_pk_75g",
+      "name": "Torras Zero Sugar Dark & Coffee",
+      "brand": "Torras (Delivero.pk)",
+      "sheet_label": "Check Label",
+      "pack": "75g",
+      "note": "Check GF mark on pack"
+    },
+    {
+      "id": "wb_torras_zero_sugar_strawberry_dark_torras_delivero_pk",
+      "name": "Torras Zero Sugar Strawberry Dark",
+      "brand": "Torras (Delivero.pk)",
+      "sheet_label": "Check Label",
+      "pack": "75g",
+      "note": "Check GF mark on pack"
+    },
+    {
+      "id": "wb_valor_dark_chocolate_70_stevia_valor_daraz_100g",
+      "name": "Valor Dark Chocolate 70% Stevia",
+      "brand": "Valor (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "100g",
+      "note": "Verify pack"
+    },
+    {
+      "id": "wb_valor_dark_chocolate_82_supreme_valor_daraz_100g",
+      "name": "Valor Dark Chocolate 82% Supreme",
+      "brand": "Valor (Daraz)",
+      "sheet_label": "Verify Label",
+      "pack": "100g",
+      "note": "Verify cross-contact"
+    },
+    {
+      "id": "wb_valor_70_cacao_with_raspberry_gf_valor_shams_100g",
+      "name": "Valor 70% Cacao With Raspberry GF",
+      "brand": "Valor (Shams)",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Explicitly labeled GF"
+    },
+    {
+      "id": "wb_vimto_mixed_fruit_drink_vimto_330ml",
+      "name": "Vimto Mixed Fruit Drink",
+      "brand": "Vimto",
+      "sheet_label": "Verify Label",
+      "pack": "330ml",
+      "note": "Retail listing"
+    },
+    {
+      "id": "wb_virsa_gf_chapati_flour_atta_virsa_daraz_n_a",
+      "name": "Virsa GF Chapati Flour (Atta)",
+      "brand": "Virsa (Daraz)",
+      "sheet_label": "Labeled GF",
+      "pack": "N/A",
+      "note": "Online listing"
+    },
+    {
+      "id": "wba_8197e9a90766",
+      "name": "WeNamkeen Banana Chips",
+      "brand": "WeNamkeen",
+      "sheet_label": "Labeled GF",
+      "pack": "100g",
+      "note": "Verify ingredients and shared fryer\nSource: https://reana.pk/products/pastery-4-pcs"
+    }
+  ],
+  "medicines": [
+    {
+      "id": "cand_e313da96d0a2",
+      "name": "Prospan Cough Syrup",
+      "brand": "Prospan / Engelhard (Pakistan packer: Route 2 Health)",
+      "sheet_label": "labeled GF",
+      "pack": "120ml",
+      "note": "Packer-hosted leaflet lists syrup as gluten-free; exact pack/version and medical review pending"
+    },
+    {
+      "id": "cand_21b6a6df8c0f",
+      "name": "Panadol Plain Paracetamol Tablets",
+      "brand": "Panadol / Haleon",
+      "sheet_label": "labeled GF",
+      "pack": "500mg tablets",
+      "note": "Non-NSAID analgesic candidate; exact excipient and medical review pending"
+    },
+    {
+      "id": "cand_515b4ee6c540",
+      "name": "Peditral ORS Sachet",
+      "brand": "Peditral / Searle",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Oral rehydration salts candidate; exact formulation/excipients review pending"
+    },
+    {
+      "id": "cand_6b7ae4d0a3c2",
+      "name": "Osmolar ORS Sachet",
+      "brand": "Osmolar / Atco",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Oral rehydration salts candidate; exact formulation/excipients review pending"
+    },
+    {
+      "id": "cand_0bf389a17b1d",
+      "name": "Getz ORS Lemon",
+      "brand": "Getz Pharma",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Oral rehydration salts candidate; exact formulation review pending"
+    },
+    {
+      "id": "cand_21d23b47fe9c",
+      "name": "Sudolyt ORS",
+      "brand": "Sudolyt",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Oral rehydration salts candidate; exact formulation review pending"
+    },
+    {
+      "id": "cand_b63e24caeb18",
+      "name": "Rehydramin ORS",
+      "brand": "Rehydramin / Atco",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Oral rehydration salts candidate; exact formulation review pending"
+    },
+    {
+      "id": "cand_e6a37c3fb4e8",
+      "name": "Orapro ORS + Zinc + Probiotics",
+      "brand": "Orapro / Matrix Pharma",
+      "sheet_label": "naturally GF",
+      "pack": "Sachet",
+      "note": "Combination hydration product; exact contents and medical review pending"
+    },
+    {
+      "id": "cand_f6b2d0508c9b",
+      "name": "Zincat OD Solution",
+      "brand": "Zincat OD / Atco",
+      "sheet_label": "naturally GF",
+      "pack": "60ml",
+      "note": "Zinc supplement candidate; adjunct listing only, exact pack/excipients review pending"
+    },
+    {
+      "id": "cand_557e4dbf24ef",
+      "name": "ZincDay Syrup",
+      "brand": "ZincDay / Barrett Hodgson",
+      "sheet_label": "naturally GF",
+      "pack": "60ml",
+      "note": "Zinc supplement candidate; exact ingredients/excipients review pending"
+    },
+    {
+      "id": "cand_9145a66d26b2",
+      "name": "Diazinc Syrup",
+      "brand": "Diazinc / Searle",
+      "sheet_label": "naturally GF",
+      "pack": "Syrup",
+      "note": "Zinc supplement candidate; exact ingredients/excipients review pending"
+    },
+    {
+      "id": "cand_536ccde8ab43",
+      "name": "Racedo Racecadotril Sachet 10mg",
+      "brand": "Racedo / Curexa",
+      "sheet_label": "verify label",
+      "pack": "10mg sachet",
+      "note": "Ingredient/excipient source requires assessment; not a gluten verdict"
+    },
+    {
+      "id": "cand_c286473a299a",
+      "name": "Racedo Racecadotril Sachet 30mg",
+      "brand": "Racedo / Curexa",
+      "sheet_label": "verify label",
+      "pack": "30mg sachet",
+      "note": "Ingredient/excipient source requires assessment; not a gluten verdict"
+    },
+    {
+      "id": "cand_21c0a9ab39a5",
+      "name": "Racedo Racecadotril Capsule 100mg",
+      "brand": "Racedo / Curexa",
+      "sheet_label": "verify label",
+      "pack": "100mg capsule",
+      "note": "Capsule ingredient list includes pregelatinized starch, source needs confirmation; not a gluten verdict"
+    },
+    {
+      "id": "cand_7c1d4a2895b2",
+      "name": "Imodium Loperamide Capsules",
+      "brand": "Imodium / Aspin",
+      "sheet_label": "naturally GF",
+      "pack": "2mg capsules",
+      "note": "Exact formulation/excipients and medical review pending"
+    }
+  ],
+  "medicine_additions": [
+    {
+      "id": "med_entogermina",
+      "name": "Entogermina",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_enflor",
+      "name": "Enflor",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_ibuprofen",
+      "name": "Ibuprofen",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_calpol",
+      "name": "calpol",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_gaviscon",
+      "name": "gaviscon",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_risek",
+      "name": "risek",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_motilium",
+      "name": "motilium",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_rigix",
+      "name": "rigix",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    },
+    {
+      "id": "med_xynosine",
+      "name": "xynosine",
+      "brand": "",
+      "sheet_label": "likely GF",
+      "pack": "",
+      "note": ""
+    }
+  ],
+  "outlets": [
+    {
+      "name": "Homemade Cuisine Gluten Free",
+      "url": "https://homemadecuisine.co",
+      "city_text": "Lahore, Islamabad, Faisalabad (Nationwide delivery)",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Gluten Free Foods",
+      "url": "http://gffoodspk.com",
+      "city_text": "Karachi (Nationwide delivery)",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "AllerFree Foods",
+      "url": "https://www.instagram.com/allerfreefoods/",
+      "city_text": "Karachi (Nationwide delivery)",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "A&B Gluten Free Bakings",
+      "url": "https://www.instagram.com/a_bglutenfree_karachi/",
+      "city_text": "Karachi",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Mimi Bakes Gluten Free Home Baker",
+      "url": "https://www.facebook.com/mimibakeswithlove",
+      "city_text": "Karachi",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Gluten Free Bite",
+      "url": "https://www.instagram.com/gluten_freebite/",
+      "city_text": "Rawalpindi, Islamabad",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Infinite Gluten Free - 100% Celiac Safe",
+      "url": "http://infiniteglutenfree.com",
+      "city_text": "Lahore (Stocked in Islamabad & Faisalabad)",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Wheatless Wonders - 100% Gluten Free",
+      "url": "https://www.facebook.com/ww.glutenfree/",
+      "city_text": "Lahore",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Ruby's Gluten Free",
+      "url": "https://www.facebook.com/rubysglutenfree/",
+      "city_text": "Lahore",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Asmr Healz / ASMR.PK Gluten Free",
+      "url": "https://wa.me/c/923494949380",
+      "city_text": "Islamabad, Rawalpindi",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Gluten Free Baking (Hani Bakers)",
+      "url": "https://glutenfreehanibakers.com",
+      "city_text": "Rawalpindi, Islamabad",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Gluten Free Abuzar Brand",
+      "url": "https://abuzarbrand.store",
+      "city_text": "Islamabad",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Gluten Free MTN",
+      "url": "https://www.google.com/maps/search/?api=1&query=Gluten+Free+MTN+Multan",
+      "city_text": "Multan",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "Syed Diet Products (Syed Flour Mills)",
+      "url": "https://syeddietproducts.pk",
+      "city_text": "Lahore, Islamabad (Nationwide delivery)",
+      "category_text": "100% Dedicated Gluten-Free (Celiac-Safe)"
+    },
+    {
+      "name": "N'eco's Natural Store & Cafe",
+      "url": "http://necosnatural.com",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Evergreen Cafe",
+      "url": "http://evergreenfoods.pk",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Colette",
+      "url": "https://www.instagram.com/colettebyxanders/",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Cafe Flo",
+      "url": "https://www.instagram.com/cafeflokhi/",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Sweet Greens",
+      "url": "https://www.instagram.com/sweetgreenspk/",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "TriFuel Cafe",
+      "url": "https://www.instagram.com/trifuelcafe/",
+      "city_text": "Karachi",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "The Loaf",
+      "url": "https://theloafco.com",
+      "city_text": "Lahore",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "GoFlour - Kitchen & Table",
+      "url": "https://www.instagram.com/goflour/",
+      "city_text": "Lahore",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Baked",
+      "url": "https://www.instagram.com/baked_lahore/",
+      "city_text": "Lahore, Islamabad",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "HOUBB",
+      "url": "https://www.instagram.com/houbb.official/",
+      "city_text": "Islamabad (Nationwide delivery)",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Keto Genesis",
+      "url": "https://ketogenesis.shop",
+      "city_text": "Rawalpindi, Islamabad (Nationwide delivery)",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "Last Crumb",
+      "url": "https://www.instagram.com/lastcrumbcookiespakistan/",
+      "city_text": "Islamabad",
+      "category_text": "Cafes & Restaurants with GF Menus (Shared Kitchens)"
+    },
+    {
+      "name": "GreenO",
+      "url": "http://greenojuices.com",
+      "city_text": "Karachi, Lahore, Islamabad, Rawalpindi, Multan, Faisalabad",
+      "category_text": "Juice Bars & Smoothie Spots (Shared Blenders)"
+    },
+    {
+      "name": "Meta Boost Juice Bar",
+      "url": "https://metaboostjuices.com",
+      "city_text": "Karachi",
+      "category_text": "Juice Bars & Smoothie Spots (Shared Blenders)"
+    },
+    {
+      "name": "The Fresh Bar",
+      "url": "https://www.facebook.com/TheFreshBar/",
+      "city_text": "Karachi",
+      "category_text": "Juice Bars & Smoothie Spots (Shared Blenders)"
+    },
+    {
+      "name": "Rizz - Premium Juices & Shakes",
+      "url": "https://rizzjuices.com",
+      "city_text": "Lahore",
+      "category_text": "Juice Bars & Smoothie Spots (Shared Blenders)"
+    },
+    {
+      "name": "Redapple Juice Bar",
+      "url": "https://www.facebook.com/p/redapple-Juice-Bar-100095572863297/",
+      "city_text": "Karachi",
+      "category_text": "Juice Bars & Smoothie Spots (Shared Blenders)"
+    }
+  ]
+}
