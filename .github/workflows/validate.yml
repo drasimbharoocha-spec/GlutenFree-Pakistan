@@ -27,6 +27,7 @@ jobs:
         run: |
           python tests/test_build_gate.py
           python tests/test_android_project.py
+          python tests/test_content_data.py
       - name: Core tests and JavaScript syntax
         run: |
           node --test tests/core.test.mjs
