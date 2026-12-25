@@ -415,3 +415,19 @@ body{padding-bottom:28px}
 .home-news-dots button[aria-current="true"]{width:19px;background:var(--green)}
 .home-news-updated{margin:5px 4px}
 @media(prefers-reduced-motion:reduce){.home-news-slide.is-active{animation:none}}
+
+
+/* Neutral Pakistan / gluten-free identity: no commercial product branding */
+.home-gf-emblem{width:100%;height:100%;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:24px;background:linear-gradient(145deg,#f8f6e9,#e3eddf);color:#15583e}
+.home-gf-emblem strong{font-size:clamp(2.8rem,12vw,4.4rem);font-weight:900;letter-spacing:-.08em;line-height:1}
+.home-gf-emblem small{font-size:.64rem;letter-spacing:.18em;font-weight:850}
+.pk-flag{position:relative;display:block;width:70px;height:43px;background:#fff;border:1px solid #d8ddcf;border-radius:4px;overflow:hidden}
+.pk-flag:before{content:"";position:absolute;inset:0 0 0 19px;background:#176b50}
+.pk-flag i{position:absolute;z-index:1;left:6px;top:0;width:13px;height:100%;background:#fff}
+.pk-flag:after{content:"☾";position:absolute;z-index:2;left:35px;top:3px;color:#fff;font-size:28px;line-height:1;transform:rotate(-18deg)}
+.splash-mazaar-photo{display:block;width:min(88vw,420px);height:clamp(190px,48vw,300px);object-fit:cover;object-position:center 42%;border-radius:20px;box-shadow:0 12px 28px rgba(23,55,39,.16)}
+.splash-photo-credit{margin:5px 0 0;font-size:10px;color:#64776a;text-align:center}
+.verified-carousel-footer{justify-content:center}
+.verified-carousel-footer .verified-slide-count{margin-right:auto}
+.home-news-footer{justify-content:center}
+@media(prefers-reduced-motion:reduce){.verified-category-slide.is-active,.home-news-slide.is-active{animation:none}}
