@@ -33,6 +33,17 @@ Online label scanning lets a user photograph or select an ingredient/allergen pa
 
 The camera barcode reader uses the MIT-licensed `@zxing/browser` 0.2.1 package, loaded only when the user starts camera scanning. The app otherwise does not initialise the camera.
 
+## Online product discovery and shared contributions
+
+The scanner and search screens can query the free Open Food Facts public API for exact barcode lookups and product/ingredient text searches. Online matches are discovery leads only: they are labelled as third-party records and never change a catalogue safety status. Confirm the exact brand, variant, market and current package; missing or conflicting data remains unknown.
+
+Shared search contributions are optional and off by default. Users enable them in More → How to read the statuses → Privacy. With consent enabled, submitted search text, barcode and a small set of returned product fields may be stored in the shared contribution table. OCR photos are not submitted. The app does not intentionally attach a name, email, phone number, precise location or persistent device ID. Open Food Facts and hosting providers may process ordinary connection metadata such as IP addresses under their own policies. Turning the option off stops future contributions; it does not retract past contributions automatically.
+
+Backend setup required before shared collection is live:
+1. Apply `supabase/migrations/009_product_search_contributions.sql` after migrations 001–008.
+2. Add `supabase_url` and the public `supabase_anon_key` to `client/config.json` (the anon key is designed to be public; never put a service-role key in the app).
+3. Review rate limiting, retention and privacy-request handling before enabling public collection. This migration intentionally exposes only an insert RPC and no client read access. Search contributions are not evidence and cannot publish or change product assessments.
+
 ## News and source policy
 
 The News & Updates section is built from a source registry in `data/news_sources.json`.
