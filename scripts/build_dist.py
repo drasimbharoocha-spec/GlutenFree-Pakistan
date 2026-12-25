@@ -120,7 +120,10 @@ def load_source_records():
                 "sheet_label": "Labeled GF",
                 "note": candidate.get("note") or "Retailer-listed gluten-free candidate; check the exact current pack and cross-contact statement.",
                 "sources": [[source_title, source_url]] if source_url.startswith("https://") else [],
-                "retailer_links": candidate.get("retailer_links") or {},
+                "retailer_links": candidate.get("retailer_links") or (
+                    {"karachi": [{"label": f"{retailer} product/listing", "url": source_url}]}
+                    if source_url.startswith("https://") else {}
+                ),
                 "image_url": candidate.get("image_url") or "",
             }
             records.append(record)
