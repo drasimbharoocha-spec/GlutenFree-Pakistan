@@ -325,3 +325,18 @@ h2+.chips,.page-intro+.chips{margin-top:7px}
  .tabs{width:min(900px,100%)}
  .product-grid,.outlet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+
+/* Loading identity and city selection sheet */
+#launch-splash{position:fixed;z-index:100;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;background:linear-gradient(160deg,#f6f2e7 0%,#e9efdf 58%,#e6ebdf 100%);transition:opacity .35s ease,visibility .35s ease}
+#launch-splash.splash-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-brand{display:flex;align-items:center;gap:12px;color:var(--green);font-size:1.45rem;font-weight:950;line-height:1.12;letter-spacing:-.04em}
+.splash-mark{display:grid;place-items:center;width:55px;height:55px;border-radius:20px;background:#fffdf7;box-shadow:var(--shadow-2);font-size:1.8rem}
+.splash-tagline{margin:4px 0 0;color:#697867;text-align:center;font-size:.77rem;font-weight:750;letter-spacing:.035em;line-height:1.65}
+.splash-mazaar{width:min(100%,370px);height:auto;margin:14px 0 0;filter:drop-shadow(0 12px 17px rgba(32,62,39,.1))}
+.city-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.city-picker-head strong{font-size:1.05rem;font-weight:900}
+.city-picker-close{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--surface);font-size:1.25rem}
+.city-picker-options{display:grid;gap:6px}
+.city-picker-option{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:start;font-weight:750}
+.city-picker-option.is-selected{border-color:#c5d5c2;background:var(--green-soft);color:var(--green)}
