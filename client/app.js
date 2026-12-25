@@ -319,7 +319,6 @@ function homeView() {
         <img class="home-pakistan-flag" src="./assets/pakistan-flag.svg" alt="Pakistan flag"><img class="home-gluten-free-mark" src="./assets/gluten-free-symbol.svg" alt="Gluten-free symbol">
       </div>
     </section>
-    <div id="home-search-slot"></div>
     <div class="home-section-title"><div><p class="eyebrow">${esc(t('startWith'))}</p><h2>${esc(t('chooseNeed'))}</h2></div></div>
     <div class="home-pill-grid quick-grid" aria-label="${esc(t('startWith'))}">
       ${quick.map(([tab,key,icon,tone],index) => `<button class="home-pill home-pill-${tone}" data-tab="${tab}" type="button">
@@ -757,13 +756,15 @@ function scanView() {
 function renderView() {
   const db = state.db, v = $('#view');
   const searchRow = $('.searchrow');
-  if (!(state.tab === 'home' && !state.query.trim())) $('#tabs').before(searchRow);
+  // Keep the search input in one stable DOM position. Reparenting it on the first keystroke
+  // drops focus in Android WebView and can dismiss the soft keyboard.
+  $('#tabs').before(searchRow);
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
   const recipeId = location.hash.startsWith('#/recipe/') ? Number(location.hash.slice(9)) : null;
   if (Number.isInteger(recipeId) && db.recipes?.[recipeId]) { v.innerHTML = '<div class="product-modal-backdrop" data-recipe-close><section class="product-modal recipe-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-recipe-close aria-label="Close">×</button><div class="product-modal-content">' + recipeDetail(db.recipes[recipeId]) + '</div></section></div>'; return; }
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
-  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); startHomeVerifiedRotation(); startHomeNewsRotation(); return; }
+  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); startHomeVerifiedRotation(); startHomeNewsRotation(); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'health') { v.innerHTML = healthView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
