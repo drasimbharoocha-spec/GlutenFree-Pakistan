@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-25",
   "notice_en": "All entries are potential candidates, not clinically certified recipes. Check every current ingredient label and prevent cross-contact. Never infer safety from a recipe title or the word flourless.",
   "notice_ur": "تمام تراکیب ممکنہ امیدوار ہیں، طبی طور پر تصدیق شدہ نہیں۔ ہر موجودہ اجزاء کا لیبل چیک کریں اور گلوٹن کی ملاوٹ سے بچائیں۔ صرف عنوان یا بغیر آٹے کے ہونے سے حفاظت ثابت نہیں ہوتی۔",
   "recipes": [
@@ -732,6 +732,60 @@
       "method_ur": [],
       "safety_en": "Treat this as an unverified source lead until the full ingredient list and preparation method are reviewed.",
       "safety_ur": "مکمل اجزاء اور تیاری کا طریقہ دیکھنے تک اسے غیر تصدیق شدہ حوالہ سمجھیں۔"
+    },
+    {
+      "id": "gluten_free_rice_vermicelli_kunafa",
+      "title_en": "Gluten-Free Rice Vermicelli Kunafa",
+      "title_ur": "گلوٹن فری چاول کی سویاں کنّافہ",
+      "chef": "Gluten Free Pakistan kitchen",
+      "status": "conditional",
+      "source_urls": [],
+      "summary_en": "A home-style kunafa-inspired dessert using verified gluten-free rice vermicelli instead of conventional wheat kataifi pastry. The texture differs from traditional kunafa.",
+      "summary_ur": "گھر میں بننے والی کنّافہ جیسی مٹھائی، جس میں گندم کی روایتی کاتاِئفی کے بجائے تصدیق شدہ گلوٹن فری چاول کی سویاں استعمال ہوتی ہیں۔ اس کی ساخت روایتی کنّافہ سے کچھ مختلف ہوگی۔",
+      "ingredients_en": [
+        "Rice vermicelli: 200 g (must be made from rice only and labelled gluten-free; do not use wheat vermicelli)",
+        "Unsalted butter or ghee: 5 tbsp",
+        "Mozzarella cheese, grated: 1 cup",
+        "Thick cream: ½ cup",
+        "Ricotta or plain cream cheese: ½ cup (check the label)",
+        "Sugar: ¾ cup",
+        "Water: ½ cup",
+        "Cardamom: 2 pods, lightly crushed",
+        "Lemon juice: 1 tsp",
+        "Pistachios, finely chopped: 2 tbsp"
+      ],
+      "ingredients_ur": [
+        "چاول کی سویاں: 200 گرام (صرف چاول سے بنی ہوں اور گلوٹن فری درج ہو؛ گندم کی سویاں استعمال نہ کریں)",
+        "بغیر نمک مکھن یا گھی: 5 کھانے کے چمچ",
+        "کدوکش موزریلا چیز: ایک کپ",
+        "گاڑھی کریم: آدھا کپ",
+        "ریکوٹا یا سادہ کریم چیز: آدھا کپ (لیبل ضرور دیکھیں)",
+        "چینی: تین چوتھائی کپ",
+        "پانی: آدھا کپ",
+        "الائچی: 2 عدد، ہلکی سی کچلی ہوئی",
+        "لیموں کا رس: ایک چائے کا چمچ",
+        "باریک کٹے پستے: 2 کھانے کے چمچ"
+      ],
+      "method_en": [
+        "Break the rice vermicelli into short strands. If the packet says to soak or boil it, follow those directions, then drain very well and let it cool. Keep it slightly firm, not mushy.",
+        "Melt the butter or ghee and mix it through the drained vermicelli until evenly coated.",
+        "Mix the mozzarella, cream and ricotta or cream cheese. Check that all dairy ingredients are suitable and have no gluten-containing additions.",
+        "Grease a small oven-safe dish. Press about half the vermicelli into the base, spread the cheese filling evenly, then cover with the remaining vermicelli and press gently.",
+        "Bake at 180°C for about 20–25 minutes, until the top and edges are golden. Alternatively, cook covered in a heavy non-stick pan over very low heat, carefully turning or browning both sides.",
+        "For the syrup, simmer sugar, water and cardamom for 5–7 minutes. Stir in lemon juice and let it cool slightly.",
+        "Pour some warm syrup over the hot kunafa. Rest for 5 minutes, garnish with pistachios and serve warm."
+      ],
+      "method_ur": [
+        "چاول کی سویاں چھوٹے ٹکڑوں میں توڑ لیں۔ اگر پیکٹ پر بھگونے یا ابالنے کی ہدایت ہو تو اسی کے مطابق تیار کریں، پھر اچھی طرح پانی نکال کر ٹھنڈا ہونے دیں۔ سویاں نرم ہوں مگر بالکل گل نہ جائیں۔",
+        "مکھن یا گھی پگھلا کر سوئیوں میں اچھی طرح ملا دیں تاکہ ہر طرف چکنائی لگ جائے۔",
+        "موزریلا، کریم اور ریکوٹا یا کریم چیز ملا لیں۔ ڈیری مصنوعات کے لیبل دیکھیں کہ ان میں گلوٹن والے اجزاء شامل نہ ہوں۔",
+        "اوون میں استعمال ہونے والی چھوٹی ڈش کو چکنا کریں۔ آدھی سویاں تہہ میں دبا دیں، اوپر چیز کا آمیزہ پھیلائیں، پھر باقی سویاں ڈال کر ہلکے ہاتھ سے دبا دیں۔",
+        "180°C پر تقریباً 20 سے 25 منٹ بیک کریں، یہاں تک کہ اوپر اور کنارے سنہری ہو جائیں۔ متبادل طور پر بھاری نان اسٹک پین میں ڈھکن دے کر بہت ہلکی آنچ پر پکائیں اور احتیاط سے دونوں طرف سنہرا کر لیں۔",
+        "شربت کے لیے چینی، پانی اور الائچی کو 5 سے 7 منٹ ہلکی آنچ پر پکائیں۔ لیموں کا رس شامل کریں اور شربت کو کچھ ٹھنڈا ہونے دیں۔",
+        "گرم کنّافہ پر تھوڑا گرم شربت ڈالیں۔ 5 منٹ رکھیں، پستے چھڑکیں اور گرم پیش کریں۔"
+      ],
+      "safety_en": "Conditional recipe, not a clinically certified product. Conventional kunafa/kataifi pastry and ordinary vermicelli are usually wheat-based and contain gluten: never substitute them. Use only rice vermicelli whose exact packet confirms gluten-free status; check cheese, cream, butter/ghee and flavourings; prevent cross-contact from shared pans, strainers, utensils and worktops. If a dedicated gluten-free rice vermicelli cannot be sourced, do not assume ordinary rice noodles are safe.",
+      "safety_ur": "یہ مشروط گھریلو ترکیب ہے، طبی طور پر تصدیق شدہ پراڈکٹ نہیں۔ روایتی کنّافہ/کاتاِئفی پیسٹری اور عام سویاں عموماً گندم سے بنتی ہیں اور ان میں گلوٹن ہوتا ہے؛ انہیں ہرگز استعمال نہ کریں۔ صرف ایسا چاول کا سویاں والا پیکٹ استعمال کریں جس پر واضح طور پر گلوٹن فری درج ہو۔ چیز، کریم، مکھن یا گھی اور فلیورنگ کے لیبل بھی دیکھیں۔ مشترکہ پین، چھلنی، چمچ اور کاؤنٹر سے گلوٹن کی ملاوٹ ہو سکتی ہے۔ اگر مخصوص گلوٹن فری چاول کی سویاں نہ ملیں تو عام چاول کے نوڈلز کو خود بخود محفوظ نہ سمجھیں۔"
     }
   ]
 }
