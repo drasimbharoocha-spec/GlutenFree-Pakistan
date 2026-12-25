@@ -18,6 +18,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GC_SUPABASE_URL: ${{ secrets.GC_SUPABASE_URL }}
+      GC_SUPABASE_ANON_KEY: ${{ secrets.GC_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
