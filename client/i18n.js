@@ -162,7 +162,7 @@ category:'Category', labelDetails:'Package label details', lastChecked:'Last che
     sectionFood:'خوراک اور گروسری کی اشیا', sectionOutlets:'ریستوران اور آؤٹ لیٹس', sectionStreet:'اسٹریٹ فوڈ اور بازار کا کھانا',
     sectionMeds:'ادویات اور ذاتی نگہداشت', healthDirectoryTitle:'ڈاکٹر، ہسپتال اور ٹیسٹ', recipesTitle:'پاکستانی تراکیب', sectionScan:'پراڈکٹ اسکینر اور تلاش', sectionLearn:'سیکھیں اور پکائیں',
     sectionNews:'خبریں اور اپ ڈیٹس', sectionLife:'میری گلوٹن فری زندگی',
-    navHome:'گھر', navProducts:'پراڈکٹس', navEat:'کہاں کھائیں', navScan:'پڑھیں', navMore:'مزید',
+    navHome:'گھر', navProducts:'پراڈکٹس', navEat:'کہاں کھائیں', navScan:'اسکین', navMore:'مزید',
     heroEyebrow:'پاکستان میں گلوٹن فری زندگی', welcomePromise:'محفوظ خوراک · قابلِ اعتماد معلومات · مقامی انتخاب', chooseNeed:'اپنی ضرورت منتخب کریں', featuredVerified:'تصدیق شدہ گلوٹن فری انتخاب', featuredLals:'لالز پیور ڈارک ۵۶٪', verifiedByCategory:'تصدیق شدہ گلوٹن فری مصنوعات', verifiedCategorySlide:'منتخب گلوٹن فری مصنوعات', verifiedProducts:'تصدیق شدہ مصنوعات', goToCategorySlide:'کیٹیگری سلائیڈ پر جائیں', changesEveryFiveSeconds:'ہر ۵ سیکنڈ بعد تبدیل ہوتا ہے', homeLead:'درست پراڈکٹ تلاش کریں، شواہد دیکھیں اور سوچ سمجھ کر فیصلہ کریں۔',
     homeDesc:'درست ویریئنٹ کے مطابق پراڈکٹس تلاش کریں، کھانے کی جگہیں دیکھیں اور اجزاء و تیاری کے طریقے سمجھیں۔',
     startWith:'یہاں سے آغاز کریں', categories:'کیٹیگریز', homeFootnote:'فہرست صرف آغاز ہے، ضمانت نہیں۔ موجودہ پیک اور کھانا تیار کرنے کا طریقہ ضرور دیکھیں۔',
