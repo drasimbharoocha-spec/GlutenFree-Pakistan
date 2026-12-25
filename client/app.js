@@ -307,7 +307,9 @@ function homeView() {
     ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
     ['outlets','quickEat','♨','eat'],
-    ['learn','quickLearn','✳','learn']
+    ['learn','quickLearn','✳','learn'],
+    ['ing','ingredientGuide','🌾','learn'],
+    ['calculator','calculatorTitle','🥣','food']
   ];
   const categoryCounts = allItems.reduce((counts, item) => {
     counts[item.category] = (counts[item.category] || 0) + 1;
@@ -325,12 +327,7 @@ function homeView() {
     if (/frozen|snack|savory/.test(key)) return '🥟';
     return '🛒';
   };
-  const extras = [
-    ['meds','moreMedsTitle','💊'],
-    ['learn','moreLearnTitle','📘'],
-    ['news','moreNewsTitle','🔔'],
-    ['life','moreLifeTitle','♡']
-  ];
+
   return `<section class="welcome-panel">
       <div class="welcome-copy">
         <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
@@ -366,7 +363,6 @@ function homeView() {
     <div id="home-search-slot"></div>
     <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('chooseNeed'))}</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
     ${lals ? `<section class="featured-product compact-featured">
         <div class="section-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div></div>
         <div class="featured-product-card">${card(lals)}</div>
@@ -712,7 +708,7 @@ function renderView() {
   const searchRow = $('.searchrow');
   if (!(state.tab === 'home' && !state.query.trim())) $('#tabs').before(searchRow);
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
-  if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = detailView(db.items[decodeURIComponent(id)]); return; }
+  if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
@@ -834,6 +830,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
+  if (el.hasAttribute('data-modal-close')) { history.back(); return; }
   if (el.dataset.open) { location.hash = '#/item/' + encodeURIComponent(el.dataset.open); return; }
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
@@ -853,6 +850,7 @@ document.addEventListener('click', async e => {
 });
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && location.hash.startsWith('#/item/')) { history.back(); return; }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest?.('.product-card[data-open]');
   if (!card || e.target.closest('[data-product-link]')) return;

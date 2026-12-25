@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "retailer": "Naheed.pk",
+  "review_status": "candidate additions — not clinically verified",
+  "classification_rule": "Retailer-listed GF is not the same as app status verified_gf. Keep each item gated for current-pack, ingredient and cross-contact review.",
+  "records": [
+    {
+      "id": "cand_naheed_reload_coffee_almond_40g",
+      "name": "Reload Coffee & Almond Granola Bar",
+      "brand": "Reload",
+      "pack": "40g",
+      "category": "snacks",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify current pack label and shared-line controls."
+    },
+    {
+      "id": "cand_naheed_reload_cranberry_almond_40g",
+      "name": "Reload Cranberry & Almond Granola Bar",
+      "brand": "Reload",
+      "pack": "40g",
+      "category": "snacks",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify current pack label and shared-line controls."
+    },
+    {
+      "id": "cand_naheed_reload_salted_caramel_almond_40g",
+      "name": "Reload Salted Caramel & Almond Granola Bar",
+      "brand": "Reload",
+      "pack": "40g",
+      "category": "snacks",
+      "source": "https://www.naheed.pk/reload-salted-caramel-almond-granola-bars-40g",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify current pack label and shared-line controls."
+    },
+    {
+      "id": "cand_naheed_reload_honey_cardamom_almond_40g",
+      "name": "Reload Honey Cardamom & Almond Granola Bar",
+      "brand": "Reload",
+      "pack": "40g",
+      "category": "snacks",
+      "source": "https://www.naheed.pk/reload-honey-cardmom-almond-granola-bars-40gm",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify current pack label and shared-line controls."
+    },
+    {
+      "id": "cand_naheed_natures_hug_rolled_oats_600g",
+      "name": "Nature's Hug Organic Rolled Oats",
+      "brand": "Nature's Hug",
+      "pack": "600g",
+      "category": "grains_pulses",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Check certified GF packaging and purity protocol."
+    },
+    {
+      "id": "cand_naheed_natures_hug_quick_oats_600g",
+      "name": "Nature's Hug Organic Quick Oats",
+      "brand": "Nature's Hug",
+      "pack": "600g",
+      "category": "grains_pulses",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Check certified GF packaging and purity protocol."
+    },
+    {
+      "id": "cand_naheed_egf_potato_starch_300g",
+      "name": "EGF Gluten Free Potato Starch",
+      "brand": "Eco Global Foods",
+      "pack": "300g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Check current pack and manufacturing controls."
+    },
+    {
+      "id": "cand_naheed_egf_wholegrain_flour_700g",
+      "name": "EGF Whole Grain Gluten Free Flour",
+      "brand": "Eco Global Foods",
+      "pack": "700g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/egf-whole-grain-gluten-free-flour-700gm",
+      "claim": "Retailer product page describes certified GF",
+      "status": "Retailer-listed GF",
+      "note": "Verify current pack."
+    },
+    {
+      "id": "cand_naheed_egf_oats_flour_700g",
+      "name": "EGF Gluten Free Whole Grain Oats Flour",
+      "brand": "Eco Global Foods",
+      "pack": "700g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/egf-gluten-free-whole-grain-oats-flour-700gm",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify certified oats and current pack."
+    },
+    {
+      "id": "cand_naheed_theearths_flax_seeds_225g",
+      "name": "The Earth's Flax Seeds",
+      "brand": "The Earth's",
+      "pack": "225g",
+      "category": "grains_pulses",
+      "source": "https://www.naheed.pk/the-earth-s-flax-seeds-gluten-free-225g",
+      "claim": "Retailer product page states certified gluten-free",
+      "status": "Retailer-listed GF",
+      "note": "Exact pack page states certified gluten-free."
+    },
+    {
+      "id": "cand_naheed_theearths_flax_flour_400g",
+      "name": "The Earth's Flax Seeds Flour",
+      "brand": "The Earth's",
+      "pack": "400g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/sitemap",
+      "claim": "Retailer sitemap lists under Gluten Free",
+      "status": "Retailer-listed GF — verify SKU",
+      "note": "Confirm current product page and package before clinical approval."
+    },
+    {
+      "id": "cand_naheed_syed_diet_almond_flour_500g",
+      "name": "Syed Flour Mills Diet Almond Flour",
+      "brand": "Syed Flour Mills",
+      "pack": "500g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and cross-contact controls."
+    },
+    {
+      "id": "cand_naheed_syed_diet_platinum_atta_1kg",
+      "name": "Syed Flour Mills Diet Platinum Atta",
+      "brand": "Syed Flour Mills",
+      "pack": "1kg",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and cross-contact controls."
+    },
+    {
+      "id": "cand_naheed_syed_diet_bread_flour_mix_475g",
+      "name": "Syed Flour Mills Diet Bread Flour Mix",
+      "brand": "Syed Flour Mills",
+      "pack": "475g",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and cross-contact controls."
+    },
+    {
+      "id": "cand_naheed_syed_diet_slanty_200g",
+      "name": "Syed Flour Mills Diet Slanty",
+      "brand": "Syed Flour Mills",
+      "pack": "200g",
+      "category": "snacks",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and cross-contact controls."
+    },
+    {
+      "id": "cand_naheed_syed_diet_silk_atta_1kg",
+      "name": "Syed Flour Mills Diet Silk Atta",
+      "brand": "Syed Flour Mills",
+      "pack": "1kg",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/groceries-pets/food-staples/gluten-free",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and cross-contact controls."
+    },
+    {
+      "id": "cand_naheed_syed_diet_gold_atta_1kg",
+      "name": "Syed Flour Mills Diet Gold Atta",
+      "brand": "Syed Flour Mills",
+      "pack": "1kg",
+      "category": "flours_baking",
+      "source": "https://www.naheed.pk/syed-flour-mills-diet-gold-atta-wheat-gluten-free-1-kg",
+      "claim": "Retailer product title explicitly says Wheat & Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify exact pack and current label."
+    },
+    {
+      "id": "cand_naheed_theearths_halim_seeds_220g",
+      "name": "The Earth's Halim Seeds",
+      "brand": "The Earth's",
+      "pack": "220g",
+      "category": "grains_pulses",
+      "source": "https://www.naheed.pk/the-earth-s-halim-seeds-gluten-free-220gm",
+      "claim": "Retailer product title explicitly says Gluten Free",
+      "status": "Retailer-listed GF",
+      "note": "Verify package label."
+    }
+  ]
+}
