@@ -1,6 +1,6 @@
 // Offline shell. The shell is cached on install; data/bundle.json is cached so a cold, offline
 // first reload still works. data/changes.json (the sync feed) is NEVER served from cache.
-const VERSION = '20261226-scanner-controls-neutral-brand-v2';
+const VERSION = '20261226-online-api-fulltext-fix-v3';
 const SHELL = 'gc-shell-' + VERSION;
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'online.js', 'core.js', 'i18n.js', 'config.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'assets/pakistan-landmarks-collage.webp', 'assets/pakistan-flag.svg', 'assets/gluten-free-symbol.svg', 'assets/NotoNastaliqUrdu[wght].ttf', 'data/bundle.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
