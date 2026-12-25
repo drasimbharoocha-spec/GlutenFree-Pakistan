@@ -111,7 +111,7 @@ function editDistance(a, b) {
 }
 function findLabelIngredients(text) {
   const normalised = normaliseOcrText(text);
-  const haystack = \` \${normalised} \`;
+  const haystack = ` ${normalised} `;
   const tokens = normalised.split(' ').filter(Boolean);
   const found = [];
   for (const ingredient of Object.values(state.db?.ingredients || {})) {
@@ -121,11 +121,11 @@ function findLabelIngredients(text) {
     for (const term of [...new Set(terms)]) {
       const candidate = normaliseOcrText(term);
       if (!candidate) continue;
-      if (haystack.includes(\` \${candidate} \`)) { exact.push(term); continue; }
+      if (haystack.includes(` ${candidate} `)) { exact.push(term); continue; }
       const parts = candidate.split(' ');
       if (parts.length !== 1 || candidate.length < 6) continue;
       const near = tokens.find(token => token.length >= 5 && token[0] === candidate[0] && editDistance(token, candidate) <= (candidate.length >= 9 ? 2 : 1));
-      if (near) possible.push(\`\${term} (OCR read "\${near}")\`);
+      if (near) possible.push(`${term} (OCR read "${near}")`);
     }
     if (exact.length || possible.length) found.push({ ingredient, matches: [...new Set(exact)], possibleMatches: [...new Set(possible)] });
   }
