@@ -252,9 +252,17 @@ def main() -> int:
         source["id"] for source in sources_doc.get("sources", [])
         if source.get("delivery") == "feed" and source.get("id") not in fresh_by_source
     }
+    manual_sources = {
+        source.get("id") for source in sources_doc.get("sources", [])
+        if source.get("delivery") != "feed"
+    }
+    # Keep curated local items as well as cached items from temporarily failed feeds.
     merged = {
         item.get("id"): item for item in old_items
-        if item.get("id") and item.get("source_id") in failed_sources
+        if item.get("id") and (
+            item.get("source_id") in failed_sources
+            or item.get("source_id") in manual_sources
+        )
     }
     for items in fresh_by_source.values():
         for item in items:
