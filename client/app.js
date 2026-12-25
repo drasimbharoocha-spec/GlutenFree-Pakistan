@@ -751,7 +751,7 @@ function renderChrome() {
   let b = db.sample ? `<div class="banner sample">${esc(t('sampleBanner'))}</div>` : '';
   if (db.needs_resync) b += `<div class="banner danger">${esc(t('syncResync'))}</div>`;
   if (st.level === 'stale') b += `<div class="banner danger">${esc(t('staleWarn'))}</div>`; else if (st.level === 'aging') b += `<div class="banner">${esc(t('agingWarn'))}</div>`;
-  if (state.msg && !['syncNone','syncSnapshot'].includes(state.msg.key)) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}</div>`;
+  if (state.msg && !['syncNone','syncSnapshot'].includes(state.msg.key)) b += `<div class="banner">${esc((state.msg.n != null ? state.msg.n + ' ' : '') + t(state.msg.key))}${state.msg.reason ? `<p class="sync-reason">${esc(t('syncReason'))}: ${esc(state.msg.reason)}</p>` : ''}</div>`;
   $('#banners').innerHTML = b;
   $('#disclaimer').textContent = t('disclaimer');
   const ack = $('#ack'); ack.hidden = state.ack;
@@ -774,7 +774,7 @@ async function sync() {
     if (!snap.ok) throw new Error('http ' + snap.status);
     const remote = await snap.json();
     const chk = checkSnapshot(state.db, remote);
-    if (!chk.ok) { state.msg = { key: 'syncRejected' }; state.syncing = false; return render(); }
+    if (!chk.ok) { state.msg = { key: 'syncRejected', reason: chk.reason || 'unknown validation failure' }; state.syncing = false; return render(); }
     const m = mergeSnapshot(state.db, remote);
     state.db = m.db;
     let applied = 0, halted = null;
