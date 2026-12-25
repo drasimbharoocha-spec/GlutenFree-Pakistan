@@ -393,3 +393,25 @@ body{padding-bottom:28px}
 .verified-slide-dots button[aria-current="true"]{width:20px;background:var(--green)}
 .verified-auto-note{font-size:.67rem;color:var(--muted);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.verified-category-slide.is-active{animation:none}}
+
+
+/* Home live-news lanes: separate Pakistan and international rotating feeds */
+.home-live-news{margin:24px 0 18px}
+.home-live-news>.home-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.home-live-news .home-news-lane{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--surface, #fffdf7);box-shadow:0 5px 18px rgba(34,55,39,.045)}
+.home-news-lane-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.home-news-lane-heading h3{margin:0;color:var(--green);font-size:1rem}
+.home-news-lane-heading>span,.home-news-meta,.home-news-footer,.home-news-updated{font-size:.72rem;color:var(--muted)}
+.home-news-slide{display:none;min-height:145px}
+.home-news-slide.is-active{display:block;animation:homeNewsIn .28s ease both}
+@keyframes homeNewsIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.home-news-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.home-news-slide h4{margin:0 0 7px;color:var(--ink);font-size:1rem;line-height:1.35}
+.home-news-slide p{margin:0 0 10px;color:var(--muted);font-size:.86rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.home-news-slide>a{color:var(--green);font-size:.82rem;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.home-news-footer{display:flex;align-items:center;gap:8px;margin-top:10px}
+.home-news-dots{display:flex;justify-content:center;align-items:center;gap:5px;flex:1}
+.home-news-dots button{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:20px;background:var(--line)}
+.home-news-dots button[aria-current="true"]{width:19px;background:var(--green)}
+.home-news-updated{margin:5px 4px}
+@media(prefers-reduced-motion:reduce){.home-news-slide.is-active{animation:none}}
