@@ -6,7 +6,7 @@ const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrFileName: '', labelCameraActive: false, labelCameraStream: null, labelPhotoBlob: null, labelPhotoUrl: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrConfidence: -1, ocrQualityWarning: '', ocrFileName: '', labelCameraActive: false, labelCameraStream: null, labelPhotoBlob: null, labelPhotoUrl: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -117,7 +117,7 @@ async function startLabelCamera() {
   state.ocrError = '';
   try {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Camera access is unavailable.');
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
     state.labelCameraStream = stream;
     state.labelCameraActive = true;
     renderView();
@@ -142,7 +142,7 @@ function captureLabelPhoto() {
   const video = $('#labelCameraVideo');
   if (!video || !video.videoWidth || !video.videoHeight) { state.ocrError = t('scanCameraError'); renderView(); return; }
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1, 1800 / Math.max(video.videoWidth, video.videoHeight));
+  const scale = Math.min(1, 2400 / Math.max(video.videoWidth, video.videoHeight));
   canvas.width = Math.round(video.videoWidth * scale);
   canvas.height = Math.round(video.videoHeight * scale);
   canvas.getContext('2d', { alpha: false }).drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -155,35 +155,111 @@ function captureLabelPhoto() {
     state.ocrError = '';
     stopLabelCamera(false);
     renderView();
-  }, 'image/jpeg', 0.92);
+  }, 'image/jpeg', 0.95);
+}
+function imageToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+    reader.onerror = () => reject(new Error('Could not prepare the captured image.'));
+    reader.readAsDataURL(blob);
+  });
+}
+async function enhanceLabelImage(blob) {
+  const bitmap = await createImageBitmap(blob);
+  const scale = Math.min(2, 2400 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.filter = 'grayscale(1) contrast(1.35) brightness(1.04)';
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close?.();
+  return new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not enhance label image.')), 'image/jpeg', 0.94));
+}
+function nativeMlKitAvailable() {
+  return !!(state.native && window.gfpOcr && typeof window.gfpOcr.postMessage === 'function');
+}
+let pendingNativeOcr = null;
+if (window.gfpOcr) {
+  window.gfpOcr.onmessage = event => {
+    if (!pendingNativeOcr) return;
+    try {
+      const response = JSON.parse(event.data || '{}');
+      const pending = pendingNativeOcr;
+      pendingNativeOcr = null;
+      clearTimeout(pending.timer);
+      if (response.error) pending.reject(new Error(response.error));
+      else pending.resolve({ text: String(response.text || ''), confidence: Number(response.confidence ?? -1) });
+    } catch {
+      if (pendingNativeOcr) {
+        const pending = pendingNativeOcr;
+        pendingNativeOcr = null;
+        clearTimeout(pending.timer);
+        pending.reject(new Error('Invalid response from on-device OCR.'));
+      }
+    }
+  };
+}
+async function recognizeWithMlKit(blob) {
+  if (!nativeMlKitAvailable()) throw new Error('On-device OCR is unavailable in this app build.');
+  const image = await imageToBase64(blob);
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pendingNativeOcr = null;
+      reject(new Error('On-device OCR timed out. Try a closer, sharper photo.'));
+    }, 45000);
+    pendingNativeOcr = { resolve, reject, timer };
+    try { window.gfpOcr.postMessage(JSON.stringify({ type: 'recognize', image })); }
+    catch (error) { clearTimeout(timer); pendingNativeOcr = null; reject(error); }
+  });
+}
+function ocrTextScore(result) {
+  const words = String(result.text || '').match(/[\p{L}\p{N}]{2,}/gu) || [];
+  const confidence = Number(result.confidence);
+  return (confidence >= 0 ? confidence * 100 : 0) + Math.min(words.length, 120) * 0.25;
 }
 async function readLabelPhoto() {
   const file = state.labelPhotoBlob;
   if (!file) { state.ocrError = t('scanNoPhoto'); return renderView(); }
-  if (!navigator.onLine) { state.ocrError = t('scanNeedsInternet'); return renderView(); }
+  if (!nativeMlKitAvailable() && !navigator.onLine) { state.ocrError = t('scanNeedsInternet'); return renderView(); }
   if (file.size > 15 * 1024 * 1024) { state.ocrError = t('scanOcrError'); return renderView(); }
-  state.ocrBusy = true; state.ocrProgress = 0; state.ocrText = ''; state.ocrHits = []; state.ocrError = '';
+  state.ocrBusy = true; state.ocrProgress = 0; state.ocrText = ''; state.ocrHits = []; state.ocrError = ''; state.ocrConfidence = -1; state.ocrQualityWarning = '';
   renderView();
   let worker = null;
   try {
-    const Tesseract = await loadOcrLibrary();
-    worker = await Tesseract.createWorker('eng', 1, {
-      workerPath: OCR_WORKER, corePath: OCR_CORE, langPath: OCR_LANG,
-      logger: message => {
-        if (message.status === 'recognizing text') {
-          state.ocrProgress = Math.round((message.progress || 0) * 100);
-          const progress = $('#ocrProgress');
-          if (progress) progress.textContent = `${state.ocrProgress}%`;
+    if (nativeMlKitAvailable()) {
+      state.ocrProgress = 15; renderView();
+      const original = await recognizeWithMlKit(file);
+      state.ocrProgress = 55; renderView();
+      const enhanced = await recognizeWithMlKit(await enhanceLabelImage(file));
+      const best = ocrTextScore(enhanced) > ocrTextScore(original) ? enhanced : original;
+      state.ocrText = best.text.trim();
+      state.ocrConfidence = best.confidence;
+      const wordCount = (state.ocrText.match(/[\p{L}\p{N}]{2,}/gu) || []).length;
+      if (!state.ocrText || wordCount < 4 || (best.confidence >= 0 && best.confidence < 0.55)) state.ocrQualityWarning = t('scanLowConfidence');
+    } else {
+      const Tesseract = await loadOcrLibrary();
+      worker = await Tesseract.createWorker('eng', 1, {
+        workerPath: OCR_WORKER, corePath: OCR_CORE, langPath: OCR_LANG,
+        logger: message => {
+          if (message.status === 'recognizing text') {
+            state.ocrProgress = Math.round((message.progress || 0) * 100);
+            const progress = $('#ocrProgress');
+            if (progress) progress.textContent = \`\${state.ocrProgress}%\`;
+          }
         }
-      }
-    });
-    const result = await worker.recognize(file);
-    state.ocrText = String(result?.data?.text || '').trim();
+      });
+      const result = await worker.recognize(file);
+      state.ocrText = String(result?.data?.text || '').trim();
+      state.ocrConfidence = Number(result?.data?.confidence ?? -1) / 100;
+      if ((state.ocrText.match(/[\p{L}\p{N}]{2,}/gu) || []).length < 4) state.ocrQualityWarning = t('scanLowConfidence');
+    }
     state.ocrHits = findLabelIngredients(state.ocrText);
     if (!state.ocrText) state.ocrError = t('scanOcrError');
   } catch (error) {
     const detail = String(error?.message || error || '').trim();
-    state.ocrError = `${t('scanOcrError')}${detail ? ` (${detail.slice(0,220)})` : ''}`;
+    state.ocrError = \`\${t('scanOcrError')}\${detail ? \` (\${detail.slice(0,220)})\` : ''}\`;
   } finally {
     if (worker) { try { await worker.terminate(); } catch {} }
     state.ocrBusy = false; renderView();
@@ -835,6 +911,7 @@ function scanView() {
       ${state.ocrFileName ? `<p class="muted" role="status">${esc(state.ocrFileName)}</p>` : ''}
       ${state.ocrBusy ? `<p id="ocrProgress" class="muted">${esc(t('scanProgress'))}: ${state.ocrProgress}%</p>` : ''}
       ${state.ocrError ? `<div class="banner danger">${esc(state.ocrError)}</div>` : ''}
+      ${state.ocrQualityWarning ? `<div class="banner danger">${esc(state.ocrQualityWarning)}</div>` : ''}
       ${state.ocrText ? `<label class="scan-text-label">${esc(t('scanReview'))}<textarea id="ocrText" rows="7" dir="auto">${esc(state.ocrText)}</textarea></label><button class="btn ghost" data-check-ocr>${esc(t('scanCheckTerms'))}</button>` : ''}
       ${hits ? `<h3>${esc(t('scanMatchesTitle'))}</h3>${hits}` : (state.ocrText ? `<div class="banner">${esc(t('scanNoMatches'))}</div>` : '')}
       <div class="banner">${esc(t('scanOnlineOnly'))} ${esc(t('scanSafety'))}</div>
