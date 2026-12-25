@@ -370,13 +370,21 @@ def build_catalogue_records(brands):
             label = override.get("sheet_label") or ""
             status = override.get("status") if override.get("status") in STATUSES else status_from_label(label)
             assessment = item.get("assessment") or {}
-            assessment["status"] = status
-            assessment["rationale"] = override.get("note") or assessment.get("rationale")
-            assessment["conditions"] = override.get("note") if status == "conditional" else None
-            if status != "unverified":
-                assessment["evidence"] = assessment.get("evidence") or [{"type":"other","title":f"Project owner's finalised workbook label: {label}. Source label is preserved; it is not independent certification.","url":None}]
+            is_prospan = item.get("item_type") == "medicine" and "prospan" in norm(item.get("name_en", ""))
+            if item.get("item_type") == "medicine" and not is_prospan:
+                status = "conditional"
+                assessment["rationale"] = "The active medicinal ingredient is treated as naturally gluten-free. This is not a guarantee for every finished product: check the exact manufacturer's formulation, excipients, coatings and current pack."
+                assessment["conditions"] = "Check the exact brand, formulation and excipients on the current pack or with the manufacturer; formulations can differ."
+                assessment["evidence"] = [{"type":"other","title":"Project owner classification: naturally gluten-free active ingredient; finished formulation and excipients still require checking. Not a manufacturer-specific certification.","url":None}]
             else:
-                assessment["evidence"] = []
+                assessment["status"] = status
+                assessment["rationale"] = override.get("note") or assessment.get("rationale")
+                assessment["conditions"] = override.get("note") if status == "conditional" else None
+                if status != "unverified":
+                    assessment["evidence"] = assessment.get("evidence") or [{"type":"other","title":f"Project owner's finalised workbook label: {label}. Source label is preserved; it is not independent certification.","url":None}]
+                else:
+                    assessment["evidence"] = []
+            assessment["status"] = status
             item["assessment"] = assessment
             item.setdefault("catalogue", {})["source_label"] = label
             if override.get("note"):
@@ -392,12 +400,10 @@ def build_catalogue_records(brands):
                 continue
             label = med.get("sheet_label") or ""
             requested_status = med.get("status") if med.get("status") in STATUSES else status_from_label(label)
-            # Legacy medicine names have no manufacturer, formulation or supporting source.
-            # Preserve the workbook label as provenance, but do not publish a GF assessment
-            # until an exact product and evidence are supplied.
-            status = requested_status if med.get("evidence") else "unverified"
-            rationale = ("Workbook source label: "+label+". Exact manufacturer, formulation and excipients are unknown; no supporting source was supplied, so no gluten-free assessment is made."
-                         if status == "unverified" else "Workbook source label: "+label+". Exact formulation and excipients must be checked; this is not a clinical clearance.")
+            # The active ingredients are treated as naturally gluten-free; the exact finished
+            # medicine formulation, coatings and excipients still require pack/manufacturer checks.
+            status = "conditional"
+            rationale = "Naturally gluten-free active medicinal ingredient. This does not guarantee every finished formulation: check the exact manufacturer's excipients, coatings and current pack."
             items[rid] = {
                 "id":rid,"item_type":"medicine","category":"medicine","version":1,
                 "name_en":med["name"],"name_ur":None,"aliases":[],"description":"",
