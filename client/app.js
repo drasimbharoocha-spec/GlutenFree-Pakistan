@@ -84,6 +84,7 @@ async function startBarcodeScan() {
       }
       stopBarcodeScan(false);
       state.scan = { code: digits, hit: lookupBarcode(state.db, digits) };
+      if (state.communityOptIn) submitCommunityRecord(state.cfg, {kind:'barcode',query:digits,barcode:digits,results:[],source:'local_catalogue'}).catch(()=>{});
       state.barcodeError = '';
       renderView();
     });
@@ -483,7 +484,7 @@ function resultsList(r) {
   const products = [...r.ingredients.map(ingredientCard), ...r.items.map(x => card(x.item))];
   const other = (r.other || []).map(x => `<article class="card static search-directory-result"><div class="row"><span class="badge s-unverified">${esc(x.type)}</span></div><h3>${esc(x.title || '')}</h3>${x.subtitle ? `<p class="muted">${esc(x.subtitle)}</p>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}<div class="row">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>` : ''}<button class="linkbtn" type="button" data-tab="${esc(x.tab)}">${esc(t('openGuide'))}</button></div></article>`).join('');
   const count = products.length + (r.other || []).length;
-  return count ? `<section class="page-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p class="muted">${count} ${esc(t('itemsFound'))}</p></section>${products.length ? `<div class="product-grid">${products.join('')}</div>` : ''}<div class="guide-grid">${other}</div>` : `<div class="empty">${esc(t('noResults'))}</div>`;
+  return `<section class="page-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p class="muted">${count} ${esc(t('itemsFound'))}</p><button class="btn ghost" data-online-products ${state.onlineBusy ? 'disabled' : ''}>${esc(state.onlineBusy ? t('onlineSearching') : t('onlineProducts'))}</button></section>${products.length ? `<div class="product-grid">${products.join('')}</div>` : `<div class="empty">${esc(t('noResults'))}</div>`}<div class="guide-grid">${other}</div>${state.onlineError ? `<p class="banner danger">${esc(state.onlineError)}</p>` : ''}${state.onlineResults.length ? `<section><h3>${esc(t('onlineCandidates'))}</h3>${state.onlineResults.map(x => `<article class="card static"><strong>${esc(x.product_name || 'Unnamed product')}</strong><p>${esc([x.brands,x.quantity,x.countries].filter(Boolean).join(' · '))}</p><p>${esc((x.ingredients_text || '').slice(0,700))}</p><p class="muted">Open Food Facts · ${esc(t('onlineNotVerified'))}</p><a href="${esc(x.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(t('readSource'))}</a></article>`).join('')}</section>` : ''}`;
 }
 
 
@@ -1095,6 +1096,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
   if (el.hasAttribute('data-community-optin')) { state.communityOptIn = !!el.checked; savePrefs(); return; }
+  if (el.hasAttribute('data-online-products')) return runOnlineSearch('product', state.query || '');
   if (el.hasAttribute('data-online-barcode')) return runOnlineSearch('barcode', state.scan?.code || '');
   if (el.hasAttribute('data-online-ingredients')) return runOnlineSearch('ingredients', $('#ocrText')?.value || state.ocrText || '');
   if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
@@ -1106,7 +1108,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; state.queryDraft = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; if (state.communityOptIn && /^\\d{8,14}$/.test(code)) submitCommunityRecord(state.cfg, {kind:'barcode',query:code,barcode:code,results:[],source:'local_catalogue'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
@@ -1117,6 +1119,8 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.isComposing && !e.repeat) {
       e.preventDefault();
       state.query = String(state.queryDraft || '').trim();
+      state.onlineResults = []; state.onlineError = '';
+      if (state.communityOptIn && state.query) submitCommunityRecord(state.cfg, {kind:'product',query:state.query.slice(0,4000),barcode:null,results:[],source:'local_catalogue'}).catch(()=>{});
       if (location.hash) history.replaceState(null, '', location.pathname);
       renderView();
     } else if (e.key === 'Escape') {
