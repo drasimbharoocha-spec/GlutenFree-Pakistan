@@ -391,14 +391,20 @@ def build_catalogue_records(brands):
             if rid in items:
                 continue
             label = med.get("sheet_label") or ""
-            status = med.get("status") if med.get("status") in STATUSES else status_from_label(label)
+            requested_status = med.get("status") if med.get("status") in STATUSES else status_from_label(label)
+            # Legacy medicine names have no manufacturer, formulation or supporting source.
+            # Preserve the workbook label as provenance, but do not publish a GF assessment
+            # until an exact product and evidence are supplied.
+            status = requested_status if med.get("evidence") else "unverified"
+            rationale = ("Workbook source label: "+label+". Exact manufacturer, formulation and excipients are unknown; no supporting source was supplied, so no gluten-free assessment is made."
+                         if status == "unverified" else "Workbook source label: "+label+". Exact formulation and excipients must be checked; this is not a clinical clearance.")
             items[rid] = {
                 "id":rid,"item_type":"medicine","category":"medicine","version":1,
                 "name_en":med["name"],"name_ur":None,"aliases":[],"description":"",
                 "assessment":{"id":"a_"+rid,"version":1,"status":status,
-                    "rationale":"Workbook source label: "+label+". Exact formulation and excipients must be checked; this is not a clinical clearance.",
+                    "rationale":rationale,
                     "conditions":"Confirm exact manufacturer, formulation and excipients." if status == "conditional" else None,
-                    "limitations":None,"reviewed_at":None,"next_review_at":None,"evidence":[]},
+                    "limitations":None,"reviewed_at":None,"next_review_at":None,"evidence":med.get("evidence",[])},
                 "variants":[],"catalogue":{"pack":"","source_sheet":"Medicines","source_label":label,
                     "note":"Legacy medicine entry from the user's finalised workbook; no brand or formulation was supplied."}
             }
