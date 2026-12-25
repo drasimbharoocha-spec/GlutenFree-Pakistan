@@ -490,3 +490,26 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
   [dir="rtl"] .home-trust-line{max-width:100%;white-space:normal;line-height:1.65}
   [dir="rtl"] .home-pill{gap:7px;padding-inline:9px}
 }
+
+/* Urdu home headings: Nastaliq glyphs need taller line boxes and clearer section separation. */
+[dir="rtl"] .home-section-title{
+  align-items:flex-start;
+  gap:12px;
+  margin-block:30px 16px;
+  padding-block:5px 8px;
+}
+[dir="rtl"] .home-section-title>div{min-width:0;padding-block:2px 5px}
+[dir="rtl"] .home-section-title .eyebrow{
+  line-height:1.9;
+  margin:0 0 8px;
+  padding-block:2px;
+}
+[dir="rtl"] .home-section-title h2{
+  line-height:1.9;
+  margin:0;
+  padding-block:3px 7px;
+}
+[dir="rtl"] .home-featured-heading h2{
+  line-height:1.85;
+  padding-block:2px 6px;
+}
