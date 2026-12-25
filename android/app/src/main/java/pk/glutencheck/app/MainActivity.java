@@ -100,24 +100,24 @@ public class MainActivity extends Activity {
                     if (!isMainFrame || sourceOrigin == null
                             || !"https".equals(sourceOrigin.getScheme())
                             || !HOST.equals(sourceOrigin.getHost())) {
-                        replyProxy.postMessage("{\\"error\\":\\"Untrusted OCR request\\"}");
+                        replyProxy.postMessage("{\"error\":\"Untrusted OCR request\"}");
                         return;
                     }
                     try {
                         JSONObject request = new JSONObject(message.getData());
                         if (!"recognize".equals(request.optString("type"))) {
-                            replyProxy.postMessage("{\\"error\\":\\"Unsupported OCR request\\"}");
+                            replyProxy.postMessage("{\"error\":\"Unsupported OCR request\"}");
                             return;
                         }
                         String encoded = request.optString("image", "");
                         if (encoded.isEmpty() || encoded.length() > 12 * 1024 * 1024) {
-                            replyProxy.postMessage("{\\"error\\":\\"Image is empty or too large\\"}");
+                            replyProxy.postMessage("{\"error\":\"Image is empty or too large\"}");
                             return;
                         }
                         byte[] bytes = Base64.decode(encoded, Base64.DEFAULT);
                         Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
                         if (bitmap == null) {
-                            replyProxy.postMessage("{\\"error\\":\\"Could not decode image\\"}");
+                            replyProxy.postMessage("{\"error\":\"Could not decode image\"}");
                             return;
                         }
                         TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
                                         response.put("confidence", confidenceCount == 0 ? -1 : confidenceTotal / confidenceCount);
                                         replyProxy.postMessage(response.toString());
                                     } catch (Exception error) {
-                                        replyProxy.postMessage("{\\"error\\":\\"Could not return OCR result\\"}");
+                                        replyProxy.postMessage("{\"error\":\"Could not return OCR result\"}");
                                     } finally {
                                         recognizer.close();
                                         bitmap.recycle();
@@ -154,11 +154,11 @@ public class MainActivity extends Activity {
                                         response.put("error", error.getMessage() == null ? "On-device OCR failed" : error.getMessage());
                                         replyProxy.postMessage(response.toString());
                                     } catch (Exception ignored) {
-                                        replyProxy.postMessage("{\\"error\\":\\"On-device OCR failed\\"}");
+                                        replyProxy.postMessage("{\"error\":\"On-device OCR failed\"}");
                                     }
                                 });
                     } catch (Exception error) {
-                        replyProxy.postMessage("{\\"error\\":\\"Invalid OCR image request\\"}");
+                        replyProxy.postMessage("{\"error\":\"Invalid OCR image request\"}");
                     }
                 });
 
