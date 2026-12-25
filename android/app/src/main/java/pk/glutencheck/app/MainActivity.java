@@ -5,6 +5,17 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
+import org.json.JSONObject;
+import java.util.Collections;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+import androidx.webkit.WebViewCompat;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -80,6 +91,76 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
+
+        // A narrowly scoped, origin-locked bridge for on-device ML Kit OCR.
+        // Only the bundled app's main frame can submit a camera image.
+        WebViewCompat.addWebMessageListener(web, "gfpOcr",
+                Collections.singleton("https://" + HOST),
+                (view, message, sourceOrigin, isMainFrame, replyProxy) -> {
+                    if (!isMainFrame || sourceOrigin == null
+                            || !"https".equals(sourceOrigin.getScheme())
+                            || !HOST.equals(sourceOrigin.getHost())) {
+                        replyProxy.postMessage("{\\"error\\":\\"Untrusted OCR request\\"}");
+                        return;
+                    }
+                    try {
+                        JSONObject request = new JSONObject(message.getData());
+                        if (!"recognize".equals(request.optString("type"))) {
+                            replyProxy.postMessage("{\\"error\\":\\"Unsupported OCR request\\"}");
+                            return;
+                        }
+                        String encoded = request.optString("image", "");
+                        if (encoded.isEmpty() || encoded.length() > 12 * 1024 * 1024) {
+                            replyProxy.postMessage("{\\"error\\":\\"Image is empty or too large\\"}");
+                            return;
+                        }
+                        byte[] bytes = Base64.decode(encoded, Base64.DEFAULT);
+                        Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                        if (bitmap == null) {
+                            replyProxy.postMessage("{\\"error\\":\\"Could not decode image\\"}");
+                            return;
+                        }
+                        TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+                        recognizer.process(InputImage.fromBitmap(bitmap, 0))
+                                .addOnSuccessListener(result -> {
+                                    try {
+                                        double confidenceTotal = 0;
+                                        int confidenceCount = 0;
+                                        for (Text.TextBlock block : result.getTextBlocks()) {
+                                            for (Text.Line line : block.getLines()) {
+                                                float confidence = line.getConfidence();
+                                                if (confidence >= 0) {
+                                                    confidenceTotal += confidence;
+                                                    confidenceCount++;
+                                                }
+                                            }
+                                        }
+                                        JSONObject response = new JSONObject();
+                                        response.put("text", result.getText());
+                                        response.put("confidence", confidenceCount == 0 ? -1 : confidenceTotal / confidenceCount);
+                                        replyProxy.postMessage(response.toString());
+                                    } catch (Exception error) {
+                                        replyProxy.postMessage("{\\"error\\":\\"Could not return OCR result\\"}");
+                                    } finally {
+                                        recognizer.close();
+                                        bitmap.recycle();
+                                    }
+                                })
+                                .addOnFailureListener(error -> {
+                                    recognizer.close();
+                                    bitmap.recycle();
+                                    try {
+                                        JSONObject response = new JSONObject();
+                                        response.put("error", error.getMessage() == null ? "On-device OCR failed" : error.getMessage());
+                                        replyProxy.postMessage(response.toString());
+                                    } catch (Exception ignored) {
+                                        replyProxy.postMessage("{\\"error\\":\\"On-device OCR failed\\"}");
+                                    }
+                                });
+                    } catch (Exception error) {
+                        replyProxy.postMessage("{\\"error\\":\\"Invalid OCR image request\\"}");
+                    }
+                });
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
