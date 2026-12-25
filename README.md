@@ -42,7 +42,7 @@ Shared search contributions are optional and off by default. Users enable them i
 Backend setup required before shared collection is live:
 1. Apply `supabase/migrations/009_product_search_contributions.sql` after migrations 001–008.
 2. Add `supabase_url` and the public `supabase_anon_key` to `client/config.json` (the anon key is designed to be public; never put a service-role key in the app).
-3. Review rate limiting, retention and privacy-request handling before enabling public collection. This migration intentionally exposes only an insert RPC and no client read access. Search contributions are not evidence and cannot publish or change product assessments.
+3. Add GitHub Actions secrets `GC_SUPABASE_URL` and `GC_SUPABASE_ANON_KEY` so website/APK builds can include the public project connection settings. Never use a service-role key in the app.\n4. To apply migrations, add `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` and `SUPABASE_PROJECT_REF` as repository Actions secrets, then manually run **Apply Supabase database migrations**. Review the remote migration history first; this workflow applies all local migrations not recorded as applied.\n5. Review rate limiting, retention and privacy-request handling before enabling public collection. This migration intentionally exposes only an insert RPC and no client read access. Search contributions are not evidence and cannot publish or change product assessments.
 
 ## News and source policy
 
