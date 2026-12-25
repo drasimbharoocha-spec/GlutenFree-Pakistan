@@ -592,3 +592,9 @@ body[dir="rtl"],
 body[dir="rtl"] :where(h1,h2,h3,h4,p,span,a,button,label,input,textarea,select,.tab-label) {
   font-family:"Noto Naskh Arabic UI","Noto Naskh Arabic",Tahoma,sans-serif!important;
 }
+
+
+/* Ingredient OCR review: keep the editable label text full-width and readable on phones. */
+.scan-text-label{display:block;width:100%;margin:14px 0 10px;font-weight:750}
+.scan-text-label textarea{display:block;width:100%;min-height:155px;margin-top:8px;padding:12px;border:1px solid #bfc9b9;border-radius:12px;background:#fffefa;color:var(--ink);font-size:1rem;line-height:1.5;resize:vertical;white-space:pre-wrap}
+.scan-panel [data-check-ocr],.scan-panel [data-online-ingredients]{margin:5px 7px 5px 0}
