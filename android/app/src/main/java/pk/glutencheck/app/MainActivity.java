@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST_CODE = 41;
     private static final int CAMERA_PERMISSION_REQUEST_CODE = 42;
     private ValueCallback<Uri[]> fileChooserCallback;
+    private WebChromeClient.FileChooserParams pendingFileChooserParams;
     private PermissionRequest pendingCameraRequest;
 
     @Override
@@ -74,7 +75,9 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);          // required by the app
         s.setDomStorageEnabled(true);          // IndexedDB / saved data
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
+        // WebView must be allowed to read the content:// URI returned by Android's image picker.
+        // File-system access remains disabled.
+        s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setUserAgentString(s.getUserAgentString() + " GlutenFreePakistanAndroid/1");
 
@@ -117,13 +120,17 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
                 fileChooserCallback = callback;
-                Intent picker = params.createIntent();
-                picker.setType("image/*");
+                pendingFileChooserParams = params;
                 try {
+                    Intent picker = params.createIntent();
+                    picker.addCategory(Intent.CATEGORY_OPENABLE);
+                    picker.setType("image/*");
+                    picker.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivityForResult(Intent.createChooser(picker, "Choose label photo"), FILE_CHOOSER_REQUEST_CODE);
                     return true;
-                } catch (ActivityNotFoundException ignored) {
+                } catch (ActivityNotFoundException | RuntimeException ignored) {
                     fileChooserCallback = null;
+                    pendingFileChooserParams = null;
                     callback.onReceiveValue(null);
                     return false;
                 }
@@ -205,11 +212,30 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode != FILE_CHOOSER_REQUEST_CODE) return;
-        Uri selected = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+        Uri[] selected = null;
+        if (resultCode == RESULT_OK && data != null) {
+            try {
+                if (pendingFileChooserParams != null) {
+                    selected = pendingFileChooserParams.parseResult(resultCode, data);
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to the common single-selection and ClipData result forms below.
+            }
+            if (selected == null || selected.length == 0) {
+                Uri single = data.getData();
+                if (single != null) {
+                    selected = new Uri[]{single};
+                } else if (data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+                    Uri clipped = data.getClipData().getItemAt(0).getUri();
+                    if (clipped != null) selected = new Uri[]{clipped};
+                }
+            }
+        }
         if (fileChooserCallback != null) {
-            fileChooserCallback.onReceiveValue(selected == null ? null : new Uri[]{selected});
+            fileChooserCallback.onReceiveValue(selected);
             fileChooserCallback = null;
         }
+        pendingFileChooserParams = null;
     }
 
     @Override
