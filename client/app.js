@@ -309,67 +309,35 @@ function homeView() {
     ['outlets','quickEat','♨','eat'],
     ['learn','quickLearn','✳','learn'],
     ['ing','ingredientGuide','🌾','learn'],
-    ['calculator','quickKitchen','🥣','food']
+    ['calculator','quickKitchen','🥣','kitchen']
   ];
-  const categoryCounts = allItems.reduce((counts, item) => {
-    counts[item.category] = (counts[item.category] || 0) + 1;
-    return counts;
-  }, {});
-  const cats = Object.values(state.db.categories || {}).filter(c => categoryCounts[c.id]);
-  const categoryIcon = c => {
-    const key = (c.id + ' ' + c.name_en).toLowerCase();
-    if (/bread|bakery|flour|grain|atta|baking/.test(key)) return '🍞';
-    if (/cake|dessert|sweet|chocolate/.test(key)) return /chocolate/.test(key) ? '🍫' : '🍰';
-    if (/dairy|milk|cheese/.test(key)) return '🥛';
-    if (/drink|juice|beverage/.test(key)) return '🥤';
-    if (/spice|sauce|condiment/.test(key)) return '🫙';
-    if (/street|restaurant|outlet|fast_food/.test(key)) return '🍽️';
-    if (/frozen|snack|savory/.test(key)) return '🥟';
-    return '🛒';
-  };
-
-  return `<section class="welcome-panel">
-      <div class="welcome-copy">
+  return `<section class="home-hero">
+      <div class="home-hero-copy">
         <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
-        <h2>Assalamu Alaikum</h2>
+        <h2>${state.lang === 'ur' ? 'السلام علیکم' : 'Assalamu Alaikum'}</h2>
         <p>${esc(t('homeDesc'))}</p>
-        <span class="welcome-promise"><span aria-hidden="true">✓</span> ${esc(t('welcomePromise'))}</span>
+        <span class="home-trust-line"><span aria-hidden="true">✓</span>${esc(t('welcomePromise'))}</span>
       </div>
-      <div class="welcome-art" aria-hidden="true">
-        <svg viewBox="0 0 250 200" role="img" aria-label="Fresh strawberries and leaves">
-          <defs>
-            <radialGradient id="berrySkin" cx="30%" cy="20%" r="85%"><stop stop-color="#ffb07b"/><stop offset=".42" stop-color="#ed4c50"/><stop offset="1" stop-color="#a81f3e"/></radialGradient>
-            <linearGradient id="leafRich" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6d65c"/><stop offset=".52" stop-color="#4c9b4e"/><stop offset="1" stop-color="#176744"/></linearGradient>
-          </defs>
-          <ellipse cx="128" cy="174" rx="100" ry="13" fill="#b8d4a0" opacity=".28"/>
-          <g fill="url(#leafRich)" stroke="#367d48" stroke-width="1.1">
-            <path d="M118 126C71 120 47 83 63 43c35 7 56 32 55 65C126 70 155 43 190 55c-1 40-27 68-68 70 36-5 68 6 82 34-42 16-74 2-86-33Z"/>
-            <path d="M80 143C33 133 19 101 31 72c32 1 51 22 50 53 12-33 40-44 65-31-8 37-32 56-66 52Z" fill="#8cbd4d"/>
-            <path d="M145 117c-6-38 12-65 45-70 17 32 7 61-25 77 32-15 60-5 71 21-34 25-69 16-91-28Z" fill="#368a4d"/>
-          </g>
-          <g transform="translate(117 106) rotate(9)">
-            <path d="M24 5C45-3 69 10 69 34c0 28-27 61-42 61C10 95-13 60-8 35-4 15 7 7 24 5Z" fill="url(#berrySkin)" stroke="#b52d43" stroke-width="1.2"/>
-            <path d="M20 12 8-1 26 4 39-9 43 7 61 3 51 18 35 21Z" fill="#247b48"/>
-            <g fill="#ffe4a0"><ellipse cx="12" cy="30" rx="2" ry="3.1"/><ellipse cx="31" cy="25" rx="2" ry="3.1"/><ellipse cx="50" cy="33" rx="2" ry="3.1"/><ellipse cx="5" cy="49" rx="2" ry="3.1"/><ellipse cx="24" cy="47" rx="2" ry="3.1"/><ellipse cx="44" cy="53" rx="2" ry="3.1"/><ellipse cx="16" cy="68" rx="2" ry="3.1"/><ellipse cx="36" cy="73" rx="2" ry="3.1"/></g>
-            <path d="M7 25c5-11 15-15 22-13" fill="none" stroke="#ffd0a6" stroke-width="3" opacity=".55" stroke-linecap="round"/>
-          </g>
-          <g transform="translate(53 119) scale(.78) rotate(-12)">
-            <path d="M24 5C45-3 69 10 69 34c0 28-27 61-42 61C10 95-13 60-8 35-4 15 7 7 24 5Z" fill="url(#berrySkin)" stroke="#b52d43" stroke-width="1.2"/>
-            <path d="M20 12 8-1 26 4 39-9 43 7 61 3 51 18 35 21Z" fill="#247b48"/>
-            <g fill="#ffe4a0"><ellipse cx="12" cy="30" rx="2" ry="3.1"/><ellipse cx="31" cy="25" rx="2" ry="3.1"/><ellipse cx="50" cy="33" rx="2" ry="3.1"/><ellipse cx="5" cy="49" rx="2" ry="3.1"/><ellipse cx="24" cy="47" rx="2" ry="3.1"/><ellipse cx="44" cy="53" rx="2" ry="3.1"/><ellipse cx="16" cy="68" rx="2" ry="3.1"/></g>
-          </g>
-        </svg>
-      </div>    </section>
+      <div class="home-hero-photo" aria-hidden="true">
+        ${lals ? `<img src="${esc(lals.image_url)}" alt="" loading="eager">` : `<div class="home-food-art"><span>🥑</span><span>🥖</span><span>🍓</span><span>🌿</span></div>`}
+      </div>
+    </section>
     <div id="home-search-slot"></div>
-    <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('chooseNeed'))}</span></div>
-    <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    ${lals ? `<section class="featured-product compact-featured">
-        <div class="section-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div></div>
-        <div class="featured-product-card">${card(lals)}</div>
+    <div class="home-section-title"><div><p class="eyebrow">${esc(t('startWith'))}</p><h2>${esc(t('chooseNeed'))}</h2></div></div>
+    <div class="home-pill-grid" aria-label="${esc(t('startWith'))}">
+      ${quick.map(([tab,key,icon,tone],index) => `<button class="home-pill home-pill-${tone}" data-tab="${tab}" type="button">
+        <span class="home-pill-icon" aria-hidden="true">${icon}</span>
+        <span class="home-pill-text"><strong>${esc(t(key))}</strong><small>${esc(t(key + 'Desc'))}</small></span>
+        <span class="home-pill-chevron" aria-hidden="true">${state.lang === 'ur' ? '‹' : '›'}</span>
+      </button>`).join('')}
+    </div>
+    ${lals ? `<section class="home-featured-product">
+        <div class="home-featured-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div><span class="home-featured-mark">GF</span></div>
+        <div class="home-featured-card">${card(lals)}</div>
       </section>` : ''}
-    <p class="home-footnote">${esc(t('homeFootnote'))}</p>
-    <p><button class="linkbtn" data-tab="about">${esc(t('aboutTitle'))}</button></p>`;
+    <p class="home-footnote">${esc(t('homeFootnote'))}</p>`;
 }
+
 function sectionItems(tab) {
   return Object.values(state.db.items).filter(item => {
     if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
