@@ -1,12 +1,13 @@
 import { search, lookupBarcode, displayStatus, summarize, allAssessed, applyChanges, mergeSnapshot, checkSnapshot, groupIngredients, staleness, sortEvidence } from './core.js';
 import { STR } from './i18n.js';
+import { searchOpenFoodFacts, submitCommunityRecord } from './online.js';
 
 const $ = s => document.querySelector(s);
 const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrConfidence: -1, ocrQualityWarning: '', ocrFileName: '', labelCameraActive: false, labelCameraStream: null, labelPhotoBlob: null, labelPhotoUrl: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrConfidence: -1, ocrQualityWarning: '', ocrFileName: '', labelCameraActive: false, labelCameraStream: null, labelPhotoBlob: null, labelPhotoUrl: '', msg: null, syncing: false, storageOk: true, communityOptIn: false, onlineResults: [], onlineBusy: false, onlineError: '' };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -94,6 +95,18 @@ async function startBarcodeScan() {
       : /notfound|notavailable|device/i.test(message) ? t('scanCameraUnavailable') : t('scanCameraError');
     renderView();
   }
+}
+async function runOnlineSearch(kind, value) {
+  const query = String(value || '').trim();
+  if (!query) { state.onlineError = t('onlineNeedQuery'); return renderView(); }
+  if (!navigator.onLine) { state.onlineError = t('onlineNeedsInternet'); return renderView(); }
+  state.onlineBusy = true; state.onlineError = ''; state.onlineResults = []; renderView();
+  try {
+    const results = await searchOpenFoodFacts(kind, query); state.onlineResults = results;
+    if (state.communityOptIn) { const submitted = await submitCommunityRecord(state.cfg, { kind, query:query.slice(0,4000), barcode:kind === 'barcode' ? query : null, results:results.slice(0,8).map(x => ({code:x.code,product_name:x.product_name,brands:x.brands,ingredients_text:x.ingredients_text,allergens:x.allergens,traces:x.traces,url:x.url})), source:'open_food_facts' }); if (!submitted.ok && submitted.reason !== 'not_configured') state.onlineError = t('contributePending'); }
+    if (!results.length) state.onlineError = t('onlineNoResults');
+  } catch { state.onlineError = t('onlineFailed'); }
+  state.onlineBusy = false; renderView();
 }
 function normaliseOcrText(value) {
   return String(value || '').normalize('NFKC').toLocaleLowerCase()
@@ -428,7 +441,7 @@ function aboutView() {
   return `<h2>${esc(t('aboutTitle'))}</h2><p>${esc(t('aboutIntro'))}</p>
     ${order.map(status => `<div class="card static"><div class="row">${badge(status)}</div><p>${esc(t('def_' + status))}</p></div>`).join('')}
     <h2>${esc(t('principles'))}</h2><ul class="plain"><li>${esc(t('p1'))}</li><li>${esc(t('p2'))}</li><li>${esc(t('p4'))}</li></ul>
-    <h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p>
+    <h2>${esc(t('privacyTitle'))}</h2><p>${esc(t('privacyText'))}</p><div class="card static"><strong>${esc(t('contributeTitle'))}</strong><p>${esc(t('contributeText'))}</p><label class="row"><input type="checkbox" data-community-optin ${state.communityOptIn ? 'checked' : ''}> ${esc(t('contributeOptIn'))}</label><p class="muted">${esc(state.cfg.supabase_url && state.cfg.supabase_anon_key ? t('contributeConnected') : t('contributeNotConnected'))}</p></div><h2>${esc(t('termsTitle'))}</h2><p>${esc(t('termsText'))}</p>
     ${(() => { const m = mailto('Gluten Free Pakistan: report a problem or suggest a product', `Data version: ${state.db.version}\n\n`); return m ? `<p><a href="${esc(m)}">${esc(t('reportGeneral'))}</a></p>` : ''; })()}
     <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p>`;
 }
@@ -915,6 +928,9 @@ function scanView() {
       <p id="barcodeCameraMessage" class="muted" role="status">${esc(state.barcodeError || (state.barcodeScanning ? t('scanCameraAim') : t('scanCameraPrivacy')))}</p>
       <div class="searchrow"><input id="bc" type="text" inputmode="numeric" dir="ltr" placeholder="${esc(t('barcodePh'))}" value="${esc(sc?.code || '')}"><button class="btn" data-scan>${esc(t('scanBtn'))}</button></div>
       ${sc ? `<section class="scan-result-panel"><div class="scan-result-code"><span class="barcode-mini" aria-hidden="true"></span><strong dir="ltr">${esc(sc.code)}</strong></div>${sc.hit ? `<div class="scan-result-found"><strong>✓ Product found in our database</strong><p>${esc(sc.hit.variant.name)} · ${esc(t('madeIn'))} ${esc(country(sc.hit.variant.manufacturing_country))}</p></div>${card(sc.hit.item)}` : `<div class="scan-result-missing"><strong>✕ Not found in our database</strong><p>${esc(t('noBarcode'))}</p></div>` }<div class="scan-external-links"><a href="https://www.google.com/search?q=${encodeURIComponent(sc.code)}" target="_blank" rel="noopener noreferrer"><b>G</b> Search on Google</a><a href="https://www.bing.com/search?q=${encodeURIComponent(sc.code)}" target="_blank" rel="noopener noreferrer"><b>⌕</b> Search on Bing</a><a href="https://www.barcodelookup.com/${encodeURIComponent(sc.code)}" target="_blank" rel="noopener noreferrer"><b>▥</b> Barcode Lookup</a></div><p class="scan-external-warning">ⓘ External results are not verified by Gluten Free Pakistan. Always read the ingredient label.</p></section>` : ''}
+      ${sc ? `<button class="btn ghost" data-online-barcode ${state.onlineBusy ? 'disabled' : ''}>${esc(state.onlineBusy ? t('onlineSearching') : t('onlineBarcode'))}</button>` : ''}
+      ${state.onlineError ? `<p class="banner danger">${esc(state.onlineError)}</p>` : ''}
+      ${state.onlineResults.length ? `<div><h3>${esc(t('onlineCandidates'))}</h3>${state.onlineResults.map(x => `<article class="card static"><strong>${esc(x.product_name || 'Unnamed product')}</strong><p>${esc([x.brands,x.quantity,x.countries].filter(Boolean).join(' · '))}</p><p>${esc((x.ingredients_text || '').slice(0,700))}</p><p class="muted">Open Food Facts · ${esc(t('onlineNotVerified'))}</p><a href="${esc(x.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(t('readSource'))}</a></article>`).join('')}</div>` : ''}
     </section>
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
@@ -931,8 +947,8 @@ function scanView() {
       ${state.ocrBusy ? `<p id="ocrProgress" class="muted">${esc(t('scanProgress'))}: ${state.ocrProgress}%</p>` : ''}
       ${state.ocrError ? `<div class="banner danger">${esc(state.ocrError)}</div>` : ''}
       ${state.ocrQualityWarning ? `<div class="banner danger">${esc(state.ocrQualityWarning)}</div>` : ''}
-      ${state.ocrText ? `<label class="scan-text-label">${esc(t('scanReview'))}<textarea id="ocrText" rows="7" dir="auto">${esc(state.ocrText)}</textarea></label><button class="btn ghost" data-check-ocr>${esc(t('scanCheckTerms'))}</button>` : ''}
-      ${hits ? `<h3>${esc(t('scanMatchesTitle'))}</h3>${hits}` : (state.ocrText ? `<div class="banner">${esc(t('scanNoMatches'))}</div>` : '')}
+      ${state.ocrText ? `<label class="scan-text-label">${esc(t('scanReview'))}<textarea id="ocrText" rows="7" dir="auto">${esc(state.ocrText)}</textarea></label><button class="btn ghost" data-check-ocr>${esc(t('scanCheckTerms'))}</button><button class="btn ghost" data-online-ingredients ${state.onlineBusy ? 'disabled' : ''}>${esc(state.onlineBusy ? t('onlineSearching') : t('onlineIngredients'))}</button>` : ''}
+      ${hits ? `<h3>${esc(t('scanMatchesTitle'))}</h3>${hits}` : (state.ocrText ? `<div class="banner">${esc(t('scanNoMatches'))}</div>` : '')}${state.onlineResults.length ? `<div><h3>${esc(t('onlineCandidates'))}</h3>${state.onlineResults.map(x => `<article class="card static"><strong>${esc(x.product_name || 'Unnamed product')}</strong><p>${esc([x.brands,x.quantity,x.countries].filter(Boolean).join(' · '))}</p><p>${esc((x.ingredients_text || '').slice(0,700))}</p><p class="muted">Open Food Facts · ${esc(t('onlineNotVerified'))}</p><a href="${esc(x.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(t('readSource'))}</a></article>`).join('')}</div>` : ''}${state.onlineError ? `<p class="banner danger">${esc(state.onlineError)}</p>` : ''}
       <div class="banner">${esc(t('scanOnlineOnly'))} ${esc(t('scanSafety'))}</div>
     </section>`;
 }
@@ -1043,7 +1059,7 @@ async function sync() {
 }
 
 
-const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack });
+const savePrefs = () => kvSet('prefs', { lang: state.lang, city: state.city, saved: state.saved, shopping: state.shopping, pantry: state.pantry, savedArticles: state.savedArticles, ack: state.ack, communityOptIn: state.communityOptIn });
 
 // Direct button handler for Learning Centre disclosures. Inline binding avoids
 // event-delegation edge cases inside Android WebView's nested view containers.
@@ -1078,6 +1094,9 @@ document.addEventListener('click', async e => {
   if (el.dataset.pantry) { const i = state.pantry.indexOf(el.dataset.pantry); i < 0 ? state.pantry.push(el.dataset.pantry) : state.pantry.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
+  if (el.hasAttribute('data-community-optin')) { state.communityOptIn = !!el.checked; savePrefs(); return; }
+  if (el.hasAttribute('data-online-barcode')) return runOnlineSearch('barcode', state.scan?.code || '');
+  if (el.hasAttribute('data-online-ingredients')) return runOnlineSearch('ingredients', $('#ocrText')?.value || state.ocrText || '');
   if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
   if (el.hasAttribute('data-stop-barcode')) return stopBarcodeScan();
   if (el.hasAttribute('data-start-label-camera')) return startLabelCamera();
@@ -1087,7 +1106,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; state.queryDraft = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
@@ -1156,7 +1175,7 @@ addEventListener('pagehide', () => { stopBarcodeScan(false); stopLabelCamera(fal
 // ---------- boot (offline-first: local copy first, network only to refresh) ----------
 (async function boot() {
   idb = await openDb();
-  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], shopping: prefs.shopping || [], pantry: prefs.pantry || [], savedArticles: prefs.savedArticles || [], ack: !!prefs.ack });
+  const prefs = await kvGet('prefs'); if (prefs) Object.assign(state, { lang: prefs.lang || 'en', city: prefs.city || '', saved: prefs.saved || [], shopping: prefs.shopping || [], pantry: prefs.pantry || [], savedArticles: prefs.savedArticles || [], ack: !!prefs.ack, communityOptIn: !!prefs.communityOptIn });
   try { const r = await fetch('config.json'); if (r.ok) state.cfg = await r.json(); } catch {}
   state.db = await kvGet('db');
   if (!state.db) { state.db = await (await fetch('data/bundle.json')).json(); await kvSet('db', state.db); }
