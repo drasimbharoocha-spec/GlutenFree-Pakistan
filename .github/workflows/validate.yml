@@ -30,7 +30,7 @@ jobs:
           python tests/test_content_data.py
       - name: Core tests and JavaScript syntax
         run: |
-          node --test tests/core.test.mjs
+          node --test tests/core.test.mjs tests/online_discovery.test.mjs
           node --input-type=module --check < client/app.js
           node --input-type=module --check < client/core.js
           python -c "import re; h=open('client/calculator.html', encoding='utf-8').read(); s=re.findall(r'<script>(.*?)</script>', h, re.S); assert s, 'calculator inline script missing'; open('/tmp/calculator-inline.js','w',encoding='utf-8').write(s[-1])"
