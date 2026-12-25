@@ -40,7 +40,7 @@ class CatalogueBuildTests(unittest.TestCase):
         self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
         self.assertEqual(items["wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g"]["assessment"]["status"], "verified_gf")
         by_name = {x["name_en"]: x for x in items.values()}
-        self.assertEqual(by_name["Standard Low Cost Cocoa Powder"]["assessment"]["status"], "considered_gf")
+        self.assertEqual(by_name["Standard Low Cost Cocoa Powder"]["assessment"]["status"], "verified_gf")
         self.assertEqual(by_name["Nestle Cerelac Rice"]["assessment"]["status"], "contains_gluten")
         self.assertFalse(any("price_pkr" in (x.get("catalogue") or {}) for x in items.values()))
         self.assertEqual(items["wb_vital_wheat_gluten_powder_daraz_gf_search_tags_1kg"]["assessment"]["status"], "contains_gluten")
