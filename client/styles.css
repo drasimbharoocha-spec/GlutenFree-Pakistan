@@ -434,7 +434,7 @@ body{padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){.verified-product-slide.is-active,.home-news-slide.is-active{animation:none}}
 
 
-/* App-wide typography and text colour: English Arial; Urdu Nastaliq glyph fallback. */
+/* App-wide typography: English Arial; Urdu uses the compact Naskh UI face. */
 @font-face{
   font-family:"Noto Nastaliq Urdu";
   src:url("./assets/NotoNastaliqUrdu[wght].ttf") format("truetype");
@@ -446,7 +446,7 @@ body{padding-bottom:28px}
 :root{--app-text:#234B38}
 body,body *{
   color:var(--app-text)!important;
-  font-family:Arial,"Noto Nastaliq Urdu",sans-serif!important;
+  font-family:Arial,"Noto Naskh Arabic UI","Noto Naskh Arabic",Tahoma,sans-serif!important;
 }
 body{color:var(--app-text)!important;font-family:Arial,"Noto Nastaliq Urdu",sans-serif!important}
 body :where(input,textarea,select)::placeholder{color:var(--app-text)!important;opacity:.62}
@@ -585,7 +585,8 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
 
 /* Urdu glyph rendering: force Nastaliq only on the affected text elements.
    Do not apply this to every descendant; icons and controls keep their own fonts. */
-body[dir="rtl"] .home-hero-copy h2,
-body[dir="rtl"] .tab-label {
-  font-family:"Noto Nastaliq Urdu",serif!important;
+/* Do not force Nastaliq on selected headings or navigation labels. */
+body[dir="rtl"],
+body[dir="rtl"] :where(h1,h2,h3,h4,p,span,a,button,label,input,textarea,select,.tab-label) {
+  font-family:"Noto Naskh Arabic UI","Noto Naskh Arabic",Tahoma,sans-serif!important;
 }
