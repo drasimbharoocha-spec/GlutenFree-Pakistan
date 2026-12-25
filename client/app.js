@@ -265,7 +265,7 @@ async function readLabelPhoto() {
           if (message.status === 'recognizing text') {
             state.ocrProgress = Math.round((message.progress || 0) * 100);
             const progress = $('#ocrProgress');
-            if (progress) progress.textContent = \`\${state.ocrProgress}%\`;
+            if (progress) progress.textContent = `${state.ocrProgress}%`;
           }
         }
       });
@@ -278,7 +278,7 @@ async function readLabelPhoto() {
     if (!state.ocrText) state.ocrError = t('scanOcrError');
   } catch (error) {
     const detail = String(error?.message || error || '').trim();
-    state.ocrError = \`\${t('scanOcrError')}\${detail ? \` (\${detail.slice(0,220)})\` : ''}\`;
+    state.ocrError = `${t('scanOcrError')}${detail ? ` (${detail.slice(0,220)})` : ''}`;
   } finally {
     if (worker) { try { await worker.terminate(); } catch {} }
     state.ocrBusy = false; renderView();
