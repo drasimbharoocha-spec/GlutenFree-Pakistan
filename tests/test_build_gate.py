@@ -38,7 +38,7 @@ class CatalogueBuildTests(unittest.TestCase):
         statuses = {x["assessment"]["status"] for x in items.values()}
         self.assertTrue(statuses.issubset(build_dist.STATUSES))
         self.assertIn("wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g", items)
-        self.assertEqual(items["wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g"]["assessment"]["status"], "considered_gf")
+        self.assertEqual(items["wb_apple_cinnamon_cookies_nutri_gluten_naheed_100g"]["assessment"]["status"], "verified_gf")
         by_name = {x["name_en"]: x for x in items.values()}
         self.assertEqual(by_name["Standard Low Cost Cocoa Powder"]["assessment"]["status"], "considered_gf")
         self.assertEqual(by_name["Nestle Cerelac Rice"]["assessment"]["status"], "contains_gluten")
