@@ -300,9 +300,7 @@ function resultsList(r) {
 
 
 function homeView() {
-  const allItems = Object.values(state.db.items || {});
-  const lals = allItems.find(item => item.id === 'cand_ba1f6e7fa17a' && item.image_url)
-    || allItems.find(item => /lals.*pure dark 56/i.test(item.name_en || '') && item.image_url);
+
   const quick = [
     ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
@@ -318,7 +316,7 @@ function homeView() {
         <span class="home-trust-line"><span aria-hidden="true">✓</span>${esc(t('welcomePromise'))}</span>
       </div>
       <div class="home-hero-photo" aria-hidden="true">
-        ${lals ? `<img src="${esc(lals.image_url)}" alt="" loading="eager">` : `<div class="home-food-art"><span>🥑</span><span>🥖</span><span>🍓</span><span>🌿</span></div>`}
+        <div class="home-gf-emblem" role="img" aria-label="Pakistan gluten-free"><span class="pk-flag"><i></i></span><strong>GF</strong><small>PAKISTAN</small></div>
       </div>
     </section>
     <div id="home-search-slot"></div>
@@ -365,7 +363,7 @@ function homeVerifiedCarousel() {
         </section>`;
       }).join('')}
     </div>
-    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${slides.length}</span><div class="verified-slide-dots">${slides.map((_,i)=>`<button type="button" data-verified-go="${i}" aria-label="${esc(t('goToCategorySlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div><span class="verified-auto-note">${esc(t('changesEveryFiveSeconds'))}</span></div>
+    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${slides.length}</span><div class="verified-slide-dots">${slides.map((_,i)=>`<button type="button" data-verified-go="${i}" aria-label="${esc(t('goToCategorySlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div></div>
   </section>`;
 }
 
@@ -414,7 +412,7 @@ function homeNewsFeedSliders() {
         <p>${esc(state.lang==='ur'&&n.summary_ur?n.summary_ur:(n.summary_en||n.summary||''))}</p>
         <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>
       </article>`).join('')}</div>
-      <div class="home-news-footer"><span class="home-news-count">1 / ${items.length}</span><div class="home-news-dots">${items.map((_,i)=>`<button type="button" data-home-news-go="${track.key}-${i}" aria-label="${esc(t('goToNewsSlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div><span>${esc(t('newsAutoRefreshNote'))}</span></div>
+      <div class="home-news-footer"><span class="home-news-count">1 / ${items.length}</span><div class="home-news-dots">${items.map((_,i)=>`<button type="button" data-home-news-go="${track.key}-${i}" aria-label="${esc(t('goToNewsSlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div></div>
     </section>`;
   }).join('');
   if(!lanes)return '';
