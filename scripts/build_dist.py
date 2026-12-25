@@ -92,6 +92,38 @@ def load_source_records():
         if payload.get("schema_version") != 1:
             raise ValueError(f"{path}: unsupported workbook catalogue schema")
         records.extend(dict(zip(payload["columns"], row)) for row in payload.get("records", []))
+
+    # Retailer research is imported as exact product candidates. Retailer claims
+    # map to considered_gf (Evidence-based / Labeled GF), never verified_gf.
+    retailer_sources = [
+        ("naheed_gluten_free_additions.json", "Naheed.pk"),
+        ("springs_gluten_free_additions.json", "Springs"),
+    ]
+    for filename, retailer in retailer_sources:
+        path = ROOT / "data" / filename
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("schema_version") != 1:
+            raise ValueError(f"{path}: unsupported retailer additions schema")
+        for candidate in payload.get("records", []):
+            source_url = candidate.get("source") or ""
+            source_title = candidate.get("source_title") or f"{retailer} retailer listing"
+            record = {
+                "id": candidate["id"],
+                "name": candidate["name"],
+                "type": "food_product",
+                "category": candidate.get("category") or "food",
+                "brand": candidate.get("brand") or retailer,
+                "pack": candidate.get("pack") or "",
+                "sheet": retailer,
+                "sheet_label": "Labeled GF",
+                "note": candidate.get("note") or "Retailer-listed gluten-free candidate; check the exact current pack and cross-contact statement.",
+                "sources": [[source_title, source_url]] if source_url.startswith("https://") else [],
+                "retailer_links": candidate.get("retailer_links") or {},
+                "image_url": candidate.get("image_url") or "",
+            }
+            records.append(record)
     return records
 
 def load_legacy_records():
