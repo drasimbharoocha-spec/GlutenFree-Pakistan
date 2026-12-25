@@ -6,7 +6,7 @@ const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrFileName: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrFileName: '', labelCameraActive: false, labelCameraStream: null, labelPhotoBlob: null, labelPhotoUrl: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -112,8 +112,53 @@ function findLabelIngredients(text) {
   }
   return found.sort((a, b) => String(a.ingredient.canonical_name).localeCompare(String(b.ingredient.canonical_name)));
 }
+async function startLabelCamera() {
+  stopLabelCamera(false);
+  state.ocrError = '';
+  try {
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw new Error('Camera access is unavailable.');
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    state.labelCameraStream = stream;
+    state.labelCameraActive = true;
+    renderView();
+    const video = $('#labelCameraVideo');
+    if (!video) throw new Error('Camera preview could not be displayed.');
+    video.srcObject = stream;
+    await video.play();
+  } catch (error) {
+    stopLabelCamera(false);
+    const message = String(error?.message || '');
+    state.ocrError = /denied|permission|notallowed/i.test(message) ? t('scanCameraDenied') : t('scanCameraError');
+    renderView();
+  }
+}
+function stopLabelCamera(render = true) {
+  try { state.labelCameraStream?.getTracks?.().forEach(track => track.stop()); } catch {}
+  state.labelCameraStream = null;
+  state.labelCameraActive = false;
+  if (render && state.tab === 'scan') renderView();
+}
+function captureLabelPhoto() {
+  const video = $('#labelCameraVideo');
+  if (!video || !video.videoWidth || !video.videoHeight) { state.ocrError = t('scanCameraError'); renderView(); return; }
+  const canvas = document.createElement('canvas');
+  const scale = Math.min(1, 1800 / Math.max(video.videoWidth, video.videoHeight));
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+  canvas.getContext('2d', { alpha: false }).drawImage(video, 0, 0, canvas.width, canvas.height);
+  canvas.toBlob(blob => {
+    if (!blob) { state.ocrError = t('scanOcrError'); renderView(); return; }
+    state.labelPhotoBlob = blob;
+    if (state.labelPhotoUrl) URL.revokeObjectURL(state.labelPhotoUrl);
+    state.labelPhotoUrl = URL.createObjectURL(blob);
+    state.ocrFileName = 'Camera photo';
+    state.ocrError = '';
+    stopLabelCamera(false);
+    renderView();
+  }, 'image/jpeg', 0.92);
+}
 async function readLabelPhoto() {
-  const file = $('#labelPhoto')?.files?.[0];
+  const file = state.labelPhotoBlob;
   if (!file) { state.ocrError = t('scanNoPhoto'); return renderView(); }
   if (!navigator.onLine) { state.ocrError = t('scanNeedsInternet'); return renderView(); }
   if (file.size > 15 * 1024 * 1024) { state.ocrError = t('scanOcrError'); return renderView(); }
@@ -778,9 +823,16 @@ function scanView() {
     </section>
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
-      <label class="scan-photo"><span>${esc(t('scanPhoto'))}</span><input id="labelPhoto" type="file" accept="image/*" capture="environment"></label>
+      <div class="barcode-camera">
+        <video id="labelCameraVideo" ${state.labelCameraActive ? '' : 'hidden'} muted playsinline autoplay style="width:100%;max-height:360px;object-fit:cover;border-radius:14px"></video>
+        ${state.labelPhotoUrl && !state.labelCameraActive ? `<img src="${esc(state.labelPhotoUrl)}" alt="Captured ingredients label" style="width:100%;max-height:360px;object-fit:contain;border-radius:14px">` : ''}
+      </div>
+      <div class="row camera-actions">
+        <button class="btn" data-start-label-camera ${state.labelCameraActive ? 'disabled' : ''}>${state.lang === 'ur' ? 'کیمرہ کھولیں' : 'Open camera'}</button>
+        ${state.labelCameraActive ? `<button class="btn" data-capture-label>${state.lang === 'ur' ? 'تصویر لیں' : 'Take photo'}</button><button class="btn ghost" data-stop-label-camera>${t('scanCameraStop')}</button>` : ''}
+      </div>
+      ${state.labelPhotoUrl ? `<div class="row camera-actions"><button class="btn ghost" data-retake-label>${state.lang === 'ur' ? 'دوبارہ تصویر لیں' : 'Retake photo'}</button><button class="btn" data-ocr ${state.ocrBusy ? 'disabled' : ''}>${esc(state.ocrBusy ? t('scanReading') : t('scanRead'))}</button></div>` : ''}
       ${state.ocrFileName ? `<p class="muted" role="status">${esc(state.ocrFileName)}</p>` : ''}
-      <button class="btn" data-ocr ${state.ocrBusy ? 'disabled' : ''}>${esc(state.ocrBusy ? t('scanReading') : t('scanRead'))}</button>
       ${state.ocrBusy ? `<p id="ocrProgress" class="muted">${esc(t('scanProgress'))}: ${state.ocrProgress}%</p>` : ''}
       ${state.ocrError ? `<div class="banner danger">${esc(state.ocrError)}</div>` : ''}
       ${state.ocrText ? `<label class="scan-text-label">${esc(t('scanReview'))}<textarea id="ocrText" rows="7" dir="auto">${esc(state.ocrText)}</textarea></label><button class="btn ghost" data-check-ocr>${esc(t('scanCheckTerms'))}</button>` : ''}
@@ -915,7 +967,7 @@ window.toggleLearningGuide = function(button) {
 // ---------- events ----------
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-product-link]')) return;
-  const el = e.target.closest('[data-open],[data-recipe-open],[data-recipe-close],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-recipe-open],[data-recipe-close],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-start-label-camera],[data-capture-label],[data-stop-label-camera],[data-retake-label],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
   if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
   if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
@@ -932,6 +984,10 @@ document.addEventListener('click', async e => {
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
   if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
   if (el.hasAttribute('data-stop-barcode')) return stopBarcodeScan();
+  if (el.hasAttribute('data-start-label-camera')) return startLabelCamera();
+  if (el.hasAttribute('data-capture-label')) return captureLabelPhoto();
+  if (el.hasAttribute('data-stop-label-camera')) return stopLabelCamera();
+  if (el.hasAttribute('data-retake-label')) { state.labelPhotoBlob = null; if (state.labelPhotoUrl) URL.revokeObjectURL(state.labelPhotoUrl); state.labelPhotoUrl = ''; state.ocrText = ''; state.ocrHits = []; state.ocrError = ''; return startLabelCamera(); }
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; state.queryDraft = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
@@ -967,12 +1023,7 @@ document.addEventListener('keydown', e => {
 });
 // Keep typing separate from the submitted query. Search runs only on Enter.
 $('#q').addEventListener('input', e => { state.queryDraft = e.target.value; });
-$('#view').addEventListener('change', e => {
-  if (e.target?.id === 'labelPhoto') {
-    state.ocrFileName = e.target.files?.[0]?.name || '';
-    state.ocrError = '';
-  }
-});
+
 function openCityPicker() {
   const existing = $('#cityPicker');
   if (existing) existing.remove();
@@ -1003,8 +1054,8 @@ document.addEventListener('click', event => {
   if (trigger) { event.preventDefault(); openCityPicker(); }
 });
 addEventListener('hashchange', renderView);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopBarcodeScan(false); });
-addEventListener('pagehide', () => stopBarcodeScan(false));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stopBarcodeScan(false); stopLabelCamera(false); } });
+addEventListener('pagehide', () => { stopBarcodeScan(false); stopLabelCamera(false); });
 
 // ---------- boot (offline-first: local copy first, network only to refresh) ----------
 (async function boot() {
