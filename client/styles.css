@@ -432,3 +432,31 @@ body{padding-bottom:28px}
 .verified-carousel-footer .verified-slide-count{margin-right:auto}
 .home-news-footer{justify-content:center}
 @media(prefers-reduced-motion:reduce){.verified-product-slide.is-active,.home-news-slide.is-active{animation:none}}
+
+
+/* App-wide typography and text colour: English Arial; Urdu Nastaliq glyph fallback. */
+@font-face{
+  font-family:"Noto Nastaliq Urdu";
+  src:url("./assets/NotoNastaliqUrdu[wght].ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
+:root{--app-text:#234B38}
+body,body *{
+  color:var(--app-text)!important;
+  font-family:Arial,"Noto Nastaliq Urdu",sans-serif!important;
+}
+body{color:var(--app-text)!important;font-family:Arial,"Noto Nastaliq Urdu",sans-serif!important}
+body :where(input,textarea,select)::placeholder{color:var(--app-text)!important;opacity:.62}
+.btn{
+  color:var(--app-text)!important;
+  background:var(--green-soft)!important;
+  border-color:var(--app-text)!important;
+  box-shadow:none!important;
+}
+.btn:disabled{opacity:.58}
+[lang="ur"] body{line-height:1.9}
+[lang="ur"] body :where(button,input,select,textarea){line-height:1.8}
+[lang="ur"] body :where(.pill,.city-picker-trigger,.overflow-btn,.btn,.tab){min-height:44px}
+[lang="ur"] body :where(.searchrow input,#q,#bc){min-height:54px;padding-block:12px}
