@@ -56,7 +56,7 @@ bdi{unicode-bidi:isolate}
 .banner.sample{border-color:#cbd8c8;background:#edf2e9;color:#45634b}
 
 /* Primary navigation: fixed, thumb-friendly */
-.tabs{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:min(760px,100%);min-height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,253,247,.96);backdrop-filter:blur(20px);box-shadow:0 -8px 25px rgba(37,56,40,.055)}
+.tabs{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(760px,100%);min-height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,253,247,.96);backdrop-filter:blur(20px);box-shadow:0 -8px 25px rgba(37,56,40,.055)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:52px;padding:5px 2px;border:0;border-radius:15px;background:transparent;color:#899389;font-size:.65rem;font-weight:800}
 .tab-icon{display:grid;place-items:center;width:30px;height:27px;border-radius:10px;font-size:1.2rem;line-height:1}
 .tab-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -90,7 +90,8 @@ footer p{font-size:.72rem}
 .home-section-title{display:flex;align-items:end;justify-content:space-between;margin:22px 3px 11px}
 .home-section-title .eyebrow{margin-bottom:4px}
 .home-section-title h2{margin:0;font-size:1.32rem}
-.home-pill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-pill-grid{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.home-pill-grid .home-pill{flex:0 0 min(78%,290px);scroll-snap-align:start}
 .home-pill{position:relative;display:flex;align-items:center;gap:10px;min-height:77px;padding:11px 10px;border:1px solid transparent;border-radius:22px;text-align:start;color:var(--ink);box-shadow:var(--shadow-1);transition:transform .16s ease,box-shadow .16s ease}
 .home-pill:active{transform:scale(.98)}
 .home-pill-icon{flex:0 0 39px;display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:rgba(255,255,255,.72);font-size:1.18rem}
@@ -305,7 +306,8 @@ h2+.chips,.page-intro+.chips{margin-top:7px}
  .home-hero-photo{gap:3px}
  .home-hero-photo>.home-pakistan-flag{width:60%;max-width:104px}
  .home-hero-photo>.home-gluten-free-mark{width:40%;max-width:66px}
- .home-pill-grid,.learn-grid,.outlet-grid,.product-grid{grid-template-columns:1fr}
+ .home-pill-grid{display:flex}.home-pill-grid .home-pill{flex-basis:min(84%,290px)}
+ .learn-grid,.outlet-grid,.product-grid{grid-template-columns:1fr}
  .home-pill{min-height:68px}
  .product-thumb{height:160px}
  .product-detail-hero{grid-template-columns:100px minmax(0,1fr);gap:10px;padding:11px}
