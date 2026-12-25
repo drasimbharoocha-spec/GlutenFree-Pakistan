@@ -48,7 +48,7 @@ export const STR = {
     reportChange:'Report a product change', reportChangeHelp:'Tell us if the ingredients, allergen statement, package, country or formulation has changed. Attach a clear photo of the current label in your email.',
 
     quickScan:'Scan product', quickScanDesc:'Look up a barcode or label', quickFood:'Food & products', quickFoodDesc:'Browse the product database',
-    quickEat:'Where to eat', quickEatDesc:'Restaurants, bakeries and street food', quickLearn:'Learn and cook', quickLearnDesc:'Guides, recipes and practical advice', quickKitchen:'Kitchen Substitutions',
+    quickEat:'Where to eat', quickEatDesc:'Restaurants, bakeries and street food', quickLearn:'Learn and cook', quickLearnDesc:'Guides, recipes and practical advice', quickKitchen:'Kitchen Substitutions', quickKitchenDesc:'Practical swaps for everyday cooking',
     heroCountry:'Your gluten-free companion', heroIntro:'Find products, check sources, and keep your gluten-free life organised.',
     browseCategories:'Browse categories', datedUpdates:'Dated catalogue updates', noDatedUpdates:'No dated product changes are recorded yet.',
     learnTitle:'Learn and cook', learnIntro:'Practical guidance for shopping, cooking and managing a gluten-free diet.',
@@ -204,7 +204,7 @@ category:'Category', labelDetails:'Package label details', lastChecked:'Last che
     reportChange:'پراڈکٹ میں تبدیلی کی اطلاع دیں', reportChangeHelp:'اجزاء، الرجی کے بیان، پیک، ملک یا فارمولے میں تبدیلی کی اطلاع دیں۔ ای میل میں موجودہ لیبل کی واضح تصویر بھی منسلک کریں۔',
 
     quickScan:'پراڈکٹ اسکین کریں', quickScanDesc:'بارکوڈ یا لیبل تلاش کریں', quickFood:'خوراک اور پراڈکٹس', quickFoodDesc:'پراڈکٹ ڈیٹابیس دیکھیں',
-    quickEat:'کہاں کھائیں', quickEatDesc:'ریستوران، بیکریاں اور اسٹریٹ فوڈ', quickLearn:'سیکھیں اور پکائیں', quickLearnDesc:'رہنما مواد اور عملی مشورے', quickKitchen:'باورچی خانے میں متبادل',
+    quickEat:'کہاں کھائیں', quickEatDesc:'ریستوران، بیکریاں اور اسٹریٹ فوڈ', quickLearn:'سیکھیں اور پکائیں', quickLearnDesc:'رہنما مواد اور عملی مشورے', quickKitchen:'باورچی خانے میں متبادل', quickKitchenDesc:'روزمرہ کھانوں کے لیے عملی متبادل',
     heroCountry:'آپ کا گلوٹن فری ساتھی', heroIntro:'پراڈکٹس تلاش کریں، ذرائع دیکھیں اور اپنی گلوٹن فری زندگی منظم رکھیں۔',
     browseCategories:'کیٹیگریز دیکھیں', datedUpdates:'تاریخ کے ساتھ اپ ڈیٹس', noDatedUpdates:'ابھی کسی پراڈکٹ کی تاریخ شدہ تبدیلی درج نہیں۔',
     learnTitle:'سیکھیں اور پکائیں', learnIntro:'خریداری، کھانا پکانے اور گلوٹن فری غذا کے لیے عملی رہنمائی۔',
