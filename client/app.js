@@ -351,7 +351,6 @@ function homeVerifiedCarousel() {
     <div class="verified-carousel-track">
       ${verified.map((item,index) => `<section class="verified-product-slide${index === 0 ? ' is-active' : ''}" data-verified-slide="${index}" aria-hidden="${index !== 0}">${card(item)}</section>`).join('')}
     </div>
-    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${verified.length}</span><span class="verified-auto-note">${esc(t('changesEveryFiveSeconds'))}</span></div>
   </section>`;
 }
 
@@ -367,8 +366,6 @@ function startHomeVerifiedRotation() {
   const show = next => {
     active = (next + slides.length) % slides.length;
     slides.forEach((slide,i) => { slide.classList.toggle('is-active', i === active); slide.setAttribute('aria-hidden', String(i !== active)); });
-    const count = root.querySelector('.verified-slide-count');
-    if (count) count.textContent = (active + 1) + ' / ' + slides.length;
   };
   homeVerifiedTimer = setInterval(() => {
     if (document.hidden || !root.isConnected) return;
@@ -389,14 +386,13 @@ function homeNewsFeedSliders() {
     const items=[...track.items].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
     if(!items.length)return '';
     return `<section class="home-news-lane" data-home-news-lane="${track.key}">
-      <div class="home-news-lane-heading"><h3>${esc(t(track.label))}</h3><span>${items.length} ${esc(t('newsItems'))}</span></div>
+      <div class="home-news-lane-heading"><h3>${esc(t(track.label))}</h3></div>
       <div class="home-news-slides">${items.map((n,i)=>`<article class="home-news-slide${i===0?' is-active':''}" data-home-news-slide="${track.key}-${i}" aria-hidden="${i!==0}">
         <div class="home-news-meta"><span>${esc(n.source_name||n.source||'')}</span><time>${esc(fmtDate(n.date))}</time></div>
         <h4>${esc(state.lang==='ur'&&n.title_ur?n.title_ur:(n.title_en||n.title))}</h4>
         <p>${esc(state.lang==='ur'&&n.summary_ur?n.summary_ur:(n.summary_en||n.summary||''))}</p>
         <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>
       </article>`).join('')}</div>
-      <div class="home-news-footer"><span class="home-news-count">1 / ${items.length}</span><div class="home-news-dots">${items.map((_,i)=>`<button type="button" data-home-news-go="${track.key}-${i}" aria-label="${esc(t('goToNewsSlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div></div>
     </section>`;
   }).join('');
   if(!lanes)return '';
@@ -407,10 +403,9 @@ let homeNewsTimer=null;
 function startHomeNewsRotation(){
   if(homeNewsTimer)clearInterval(homeNewsTimer);homeNewsTimer=null;
   const root=$('.home-live-news');if(!root)return;
-  const states=[...root.querySelectorAll('[data-home-news-lane]')].map(lane=>({lane,slides:[...lane.querySelectorAll('[data-home-news-slide]')],dots:[...lane.querySelectorAll('[data-home-news-go]')],active:0}));
-  const show=(s,next)=>{if(s.slides.length<2)return;s.active=(next+s.slides.length)%s.slides.length;s.slides.forEach((x,i)=>{x.classList.toggle('is-active',i===s.active);x.setAttribute('aria-hidden',String(i!==s.active));});s.dots.forEach((x,i)=>x.setAttribute('aria-current',String(i===s.active)));const count=s.lane.querySelector('.home-news-count');if(count)count.textContent=(s.active+1)+' / '+s.slides.length;};
-  root.addEventListener('click',e=>{const dot=e.target.closest('[data-home-news-go]');if(!dot)return;const s=states.find(x=>dot.dataset.homeNewsGo.startsWith(x.lane.dataset.homeNewsLane+'-'));if(s)show(s,Number(dot.dataset.homeNewsGo.split('-').pop()));});
-  homeNewsTimer=setInterval(()=>{if(document.hidden||!root.isConnected)return;states.forEach(s=>show(s,s.active+1));},7000);
+  const states=[...root.querySelectorAll('[data-home-news-lane]')].map(lane=>({lane,slides:[...lane.querySelectorAll('[data-home-news-slide]')],active:0}));
+  const show=(s,next)=>{if(s.slides.length<2)return;s.active=(next+s.slides.length)%s.slides.length;s.slides.forEach((x,i)=>{x.classList.toggle('is-active',i===s.active);x.setAttribute('aria-hidden',String(i!==s.active));});};
+  homeNewsTimer=setInterval(()=>{if(document.hidden||!root.isConnected)return;states.forEach(s=>{if(s.slides.length<2)return;let next=Math.floor(Math.random()*(s.slides.length-1));if(next>=s.active)next+=1;show(s,next);});},5000);
 }
 
 function sectionItems(tab) {

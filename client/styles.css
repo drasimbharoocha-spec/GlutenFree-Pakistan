@@ -460,3 +460,32 @@ body :where(input,textarea,select)::placeholder{color:var(--app-text)!important;
 [lang="ur"] body :where(button,input,select,textarea){line-height:1.8}
 [lang="ur"] body :where(.pill,.city-picker-trigger,.overflow-btn,.btn,.tab){min-height:44px}
 [lang="ur"] body :where(.searchrow input,#q,#bc){min-height:54px;padding-block:12px}
+
+
+/* Keep Urdu layouts inside the device viewport; Nastaliq glyph metrics can widen flex/grid children. */
+html{width:100%;overflow-x:hidden}
+body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
+#view,main,#view>*,
+#view :where(.home-hero,.home-pill-grid,.home-pill,.home-featured-product,.home-live-news,.home-news-lane,.home-news-slides,.product-grid,.product-card,.news-card){min-width:0;max-width:100%}
+#view :where(p,h1,h2,h3,h4,small,strong,a,span){overflow-wrap:anywhere}
+#view img{max-width:100%}
+[dir="rtl"] .home-pill-grid{direction:rtl}
+[dir="rtl"] .home-news-lane-heading{direction:rtl}
+[dir="rtl"] .home-news-meta{direction:rtl}
+[dir="rtl"] .home-hero{min-width:0}
+[dir="rtl"] .home-hero-copy{min-width:0;max-width:100%}
+[dir="rtl"] .home-hero-copy>p:not(.eyebrow){max-width:100%;overflow-wrap:anywhere}
+[dir="rtl"] .home-pill-text{min-width:0}
+[dir="rtl"] .home-pill-text strong,[dir="rtl"] .home-pill-text small{overflow-wrap:anywhere}
+[dir="rtl"] .searchrow{min-width:0;max-width:100%}
+[dir="rtl"] .searchrow input{min-width:0}
+@media(max-width:420px){
+  [dir="rtl"] .home-hero{grid-template-columns:minmax(0,1fr) minmax(104px,.82fr);gap:6px;padding-inline:13px}
+  [dir="rtl"] .home-hero-photo{min-width:0;gap:3px}
+  [dir="rtl"] .home-hero-photo>.home-pakistan-flag{width:60%;max-width:104px}
+  [dir="rtl"] .home-hero-photo>.home-gluten-free-mark{width:40%;max-width:66px}
+  [dir="rtl"] .home-hero-copy h2{font-size:clamp(1.28rem,6vw,1.55rem);overflow-wrap:anywhere}
+  [dir="rtl"] .home-hero-copy>p:not(.eyebrow){font-size:.76rem;line-height:1.8}
+  [dir="rtl"] .home-trust-line{max-width:100%;white-space:normal;line-height:1.65}
+  [dir="rtl"] .home-pill{gap:7px;padding-inline:9px}
+}
