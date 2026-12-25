@@ -1,7 +1,19 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:35:47.130Z",
+  "updated_at": "2026-12-25T00:00:00Z",
   "items": [
+    {
+      "id": "pk-marham-gluten-free-2026-12-08",
+      "source_id": "marham_pk",
+      "source_name": "Marham HealthHub",
+      "category": "general",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "date": "2026-12-08",
+      "title_en": "Gluten-free eating in Pakistan: practical food choices and celiac considerations",
+      "summary_en": "A Pakistan-focused health article reviews common local foods, label checks and the importance of distinguishing celiac disease from choosing a gluten-free diet for other reasons. It advises people being assessed for celiac disease not to stop eating gluten before testing without medical advice.",
+      "url": "https://www.marham.pk/healthhub/gluten-free-diet/"
+    },
     {
       "id": "cdf-argenx-fb102-2026-10-26",
       "source_id": "cdf",
@@ -13,6 +25,18 @@
       "title_en": "argenx reports positive early results for investigational celiac treatment FB102",
       "summary_en": "The company reported positive top-line Phase 2 results for FB102, an investigational therapy being studied for celiac disease. These are preliminary trial findings, not proof of an approved treatment. FB102 remains investigational and does not replace a strict gluten-free diet.",
       "url": "https://celiac.org/2026/10/26/argenx-announces-positive-top-line-results-from-phase-2-study-of-investigational-celiac-disease-treatment/"
+    },
+    {
+      "id": "pk-dr-taj-celiac-karachi-2026-10-22",
+      "source_id": "local_clinician_pk",
+      "source_name": "Dr Muhammad Ali Taj",
+      "category": "community",
+      "region": "Pakistan · Karachi",
+      "region_key": "PK",
+      "date": "2026-10-22",
+      "title_en": "Celiac disease in Karachi: diagnosis and gluten-free living",
+      "summary_en": "A Karachi clinician's patient-education article discusses delayed recognition of celiac disease, diagnostic preparation and practical gluten avoidance in a wheat-centred food environment. It is educational content, not a substitute for an individual medical assessment.",
+      "url": "https://dralitaj.com/blog/celiac-disease-treatment-in-karachi/"
     },
     {
       "id": "cdf-shared-fryers-2026-10-20",
@@ -49,6 +73,18 @@
       "title_en": "Teva reports Phase 2a results for investigational celiac drug TEV ’408",
       "summary_en": "A small randomized Phase 2a study reported less gluten-challenge-related intestinal damage and inflammation in participants who received TEV ’408 than in the placebo group. The study was small and early-stage; the drug is investigational, not an approved way to eat gluten.",
       "url": "https://celiac.org/2026/09/03/teva-announces-positive-phase-2a-results-for-investigational-celiac-treatment/"
+    },
+    {
+      "id": "pk-celiac-meta-review-2026-07-27",
+      "source_id": "pakistan_research",
+      "source_name": "Journal of the Pakistan Medical Association / PubMed",
+      "category": "research",
+      "region": "Pakistan",
+      "region_key": "PK",
+      "date": "2026-07-27",
+      "title_en": "Systematic review examines celiac disease presentation in Pakistan",
+      "summary_en": "A 2026 systematic review and meta-analysis summarises reported clinical presentations and diagnostic findings among Pakistani patients. It highlights delayed diagnosis and nutritional deficiencies; findings should be interpreted in light of the studies included and their limitations.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42798675/"
     }
   ]
 }
