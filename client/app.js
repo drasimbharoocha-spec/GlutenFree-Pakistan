@@ -99,16 +99,35 @@ function normaliseOcrText(value) {
   return String(value || '').normalize('NFKC').toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 }
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, prev[j] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = next;
+  }
+  return prev[b.length];
+}
 function findLabelIngredients(text) {
-  const haystack = ` ${normaliseOcrText(text)} `;
+  const normalised = normaliseOcrText(text);
+  const haystack = \` \${normalised} \`;
+  const tokens = normalised.split(' ').filter(Boolean);
   const found = [];
   for (const ingredient of Object.values(state.db?.ingredients || {})) {
     const terms = [String(ingredient.canonical_name || '').replace(/_/g, ' '), ...(ingredient.aliases || [])];
-    const matches = [...new Set(terms.filter(term => {
-      const normalised = normaliseOcrText(term);
-      return normalised && haystack.includes(` ${normalised} `);
-    }))];
-    if (matches.length) found.push({ ingredient, matches });
+    const exact = [];
+    const possible = [];
+    for (const term of [...new Set(terms)]) {
+      const candidate = normaliseOcrText(term);
+      if (!candidate) continue;
+      if (haystack.includes(\` \${candidate} \`)) { exact.push(term); continue; }
+      const parts = candidate.split(' ');
+      if (parts.length !== 1 || candidate.length < 6) continue;
+      const near = tokens.find(token => token.length >= 5 && token[0] === candidate[0] && editDistance(token, candidate) <= (candidate.length >= 9 ? 2 : 1));
+      if (near) possible.push(\`\${term} (OCR read "\${near}")\`);
+    }
+    if (exact.length || possible.length) found.push({ ingredient, matches: [...new Set(exact)], possibleMatches: [...new Set(possible)] });
   }
   return found.sort((a, b) => String(a.ingredient.canonical_name).localeCompare(String(b.ingredient.canonical_name)));
 }
@@ -876,7 +895,7 @@ function scanView() {
   const hits = state.ocrHits.map(hit => {
     const ing = hit.ingredient;
     const cls = { contains_gluten: 's-contains_gluten', potential_source: 's-conditional' }[ing.gluten_relevance] || 's-unverified';
-    return `<div class="card static scan-hit"><div class="row"><strong>${esc(String(ing.canonical_name || '').replace(/_/g, ' '))}</strong><span class="badge ${cls}">${esc(t('rel_' + ing.gluten_relevance))}</span></div><p class="muted">${esc(hit.matches.join(', '))}</p><p>${esc(state.lang === 'ur' && ing.note_ur ? ing.note_ur : (ing.note || ''))}</p></div>`;
+    return `<div class="card static scan-hit"><div class="row"><strong>${esc(String(ing.canonical_name || '').replace(/_/g, ' '))}</strong><span class="badge ${cls}">${esc(t('rel_' + ing.gluten_relevance))}</span></div><p class="muted">${esc(hit.matches.join(', '))}</p>${hit.possibleMatches?.length ? `<p class="muted">${esc(t('scanPossibleMatch'))}: ${esc(hit.possibleMatches.join(', '))}</p>` : ''}<p>${esc(state.lang === 'ur' && ing.note_ur ? ing.note_ur : (ing.note || ''))}</p></div>`;
   }).join('');
   return `<section class="page-intro"><p class="eyebrow">${esc(t('scanEyebrow'))}</p><h2>${esc(t('sectionScan'))}</h2><p>${esc(t('scanIntro'))}</p></section>
     <section class="scan-reference-art" aria-label="Barcode scanning illustration">
@@ -1070,7 +1089,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
   if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
-  if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); return renderView(); }
+  if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
