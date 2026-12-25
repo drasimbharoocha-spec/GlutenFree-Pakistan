@@ -458,7 +458,73 @@ def build_catalogue_records(brands):
             }
             items[rid] = item
             outlet_added += 1
-        print(f"Applied finalised workbook statuses: {status_applied}; added legacy medicines: {additions}; added Pakistan outlets: {outlet_added}.")
+    
+    # Apply the 464-row list.xlsx comparison. Exact name + brand matches only;
+    # items absent from the spreadsheet retain their existing assessments.
+    comparison_path = ROOT / "data/user_status_comparison.json"
+    if comparison_path.exists():
+        comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
+        applied_rows = 0
+        unmatched_rows = []
+        def identity(value):
+            value = unicodedata.normalize("NFKD", str(value or "").casefold())
+            value = "".join(ch for ch in value if not unicodedata.combining(ch))
+            return re.sub(r"[^a-z0-9]+", " ", value).strip()
+        def brand_parts(value):
+            value = re.sub(r"\\([^)]*\\)", "", str(value or ""))
+            return sorted(identity(part) for part in re.split(r"[/|]", value) if identity(part))
+        for section, item_types in (("products", {"food_product"}), ("medicines", {"medicine"})):
+            for row in comparison.get(section, []):
+                wanted_name = identity(row.get("name"))
+                wanted_brand = brand_parts(row.get("brand"))
+                matches = []
+                for item in items.values():
+                    if item.get("item_type") not in item_types or identity(item.get("name_en")) != wanted_name:
+                        continue
+                    brand_name = (brands.get(item.get("brand_id")) or {}).get("name", "")
+                    current_brand = brand_parts(brand_name)
+                    same_brand = wanted_brand == current_brand or (
+                        len(wanted_brand) == 1 and len(current_brand) == 1 and
+                        (wanted_brand[0].startswith(current_brand[0]) or current_brand[0].startswith(wanted_brand[0]))
+                    )
+                    if same_brand:
+                        matches.append(item)
+                if not matches:
+                    unmatched_rows.append({"sheet":section,"name":row.get("name"),"brand":row.get("brand"),"source_label":row.get("source_label")})
+                    continue
+                for item in matches:
+                    assessment = item.get("assessment") or {}
+                    status = row.get("status") if row.get("status") in STATUSES else "unverified"
+                    existing_evidence = list(assessment.get("evidence") or [])
+                    if status == "verified_gf" and not existing_evidence:
+                        status = "considered_gf"
+                    assessment["status"] = status
+                    assessment["rationale"] = f"Latest user list label: {row.get('source_label')}. Source classification is preserved; it is not independent exact-pack certification."
+                    assessment["conditions"] = (
+                        "Check the exact current pack, ingredients, manufacturing controls and cross-contact statement. This source classification is not independent certification."
+                        if status in {"considered_gf", "conditional"} else None
+                    )
+                    if status == "unverified":
+                        assessment["evidence"] = []
+                    else:
+                        source_evidence = {"type":"other","title":f"User-supplied list status: {row.get('source_label')}. Source label preserved; exact-pack status is not independently certified.","url":None}
+                        assessment["evidence"] = existing_evidence if source_evidence in existing_evidence else existing_evidence + [source_evidence]
+                    item["assessment"] = assessment
+                    item.setdefault("catalogue", {})["source_label"] = row.get("source_label") or ""
+                applied_rows += 1
+        audit = {
+            "schema_version":1,"source":"list.xlsx",
+            "product_rows":len(comparison.get("products",[])),
+            "medicine_rows":len(comparison.get("medicines",[])),
+            "matched_source_rows":applied_rows,"unmatched_rows":unmatched_rows,
+            "app_only_items_preserved":True
+        }
+        audit_path = ROOT / "build/user_status_comparison_audit.json"
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Applied list.xlsx status rows: {applied_rows}; unmatched: {len(unmatched_rows)}.")
+
+    print(f"Applied finalised workbook statuses: {status_applied}; added legacy medicines: {additions}; added Pakistan outlets: {outlet_added}.")
     print(f"Loaded {imported} source catalogue records; excluded {excluded} records by owner request; skipped {skipped} duplicates; total items {len(items)}.")
     return items
 

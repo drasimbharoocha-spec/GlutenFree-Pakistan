@@ -316,7 +316,7 @@ function homeView() {
         <span class="home-trust-line"><span aria-hidden="true">✓</span>${esc(t('welcomePromise'))}</span>
       </div>
       <div class="home-hero-photo" aria-hidden="true">
-        <div class="home-gf-emblem" role="img" aria-label="Pakistan gluten-free"><span class="pk-flag"><i></i></span><strong>GF</strong><small>PAKISTAN</small></div>
+        <img class="home-pakistan-flag" src="./assets/pakistan-flag.svg" alt="Pakistan flag"><img class="home-gluten-free-mark" src="./assets/gluten-free-symbol.svg" alt="Gluten-free symbol">
       </div>
     </section>
     <div id="home-search-slot"></div>
