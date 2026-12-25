@@ -6,7 +6,7 @@ const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -813,7 +813,7 @@ function renderChrome() {
   document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
   if (overflow) overflow.innerHTML = [['street','moreStreetTitle'],['recipes','recipesTitle'],['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['health','healthDirectoryTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
-  $('#q').placeholder = t('search'); $('#q').value = state.query;
+  $('#q').placeholder = t('search'); $('#q').value = state.queryDraft;
   $('#citySel').textContent = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('allPk');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : state.tab === 'scan' ? 'scan' : 'home';
   const navIcons = { home:'⌂', food:'▣', outlets:'♨', scan:'⌗' };
@@ -883,7 +883,7 @@ document.addEventListener('click', async e => {
   if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
   if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
-  if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
+  if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; state.queryDraft = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
   if (el.hasAttribute('data-modal-close') || el.hasAttribute('data-recipe-close')) { history.back(); return; }
   if (el.dataset.recipeOpen !== undefined) { location.hash = '#/recipe/' + el.dataset.recipeOpen; return; }
@@ -897,7 +897,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-start-barcode')) return startBarcodeScan();
   if (el.hasAttribute('data-stop-barcode')) return stopBarcodeScan();
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
-  if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; return render(); }
+  if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; state.queryDraft = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
   if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
@@ -906,6 +906,22 @@ document.addEventListener('click', async e => {
 });
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
 document.addEventListener('keydown', e => {
+  if (e.target?.id === 'q') {
+    if (e.key === 'Enter' && !e.isComposing && !e.repeat) {
+      e.preventDefault();
+      state.query = String(state.queryDraft || '').trim();
+      if (location.hash) history.replaceState(null, '', location.pathname);
+      renderView();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      state.queryDraft = '';
+      state.query = '';
+      e.target.value = '';
+      if (location.hash) history.replaceState(null, '', location.pathname);
+      renderView();
+    }
+    return;
+  }
   if (e.key === 'Escape' && (location.hash.startsWith('#/item/') || location.hash.startsWith('#/recipe/'))) { history.back(); return; }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest?.('.product-card[data-open]');
@@ -913,7 +929,8 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   location.hash = '#/item/' + encodeURIComponent(card.dataset.open);
 });
-$('#q').addEventListener('input', e => { state.query = e.target.value; if (location.hash) history.replaceState(null, '', location.pathname); renderView(); });
+// Keep typing separate from the submitted query. Search runs only on Enter.
+$('#q').addEventListener('input', e => { state.queryDraft = e.target.value; });
 function openCityPicker() {
   const existing = $('#cityPicker');
   if (existing) existing.remove();
