@@ -416,6 +416,17 @@ def build_catalogue_records(brands):
             }
             additions += 1
 
+        # Apply the same transparent active-ingredient classification to every medicine
+        # record, including older catalogue entries. Prospan remains the explicit exception.
+        for item in items.values():
+            if item.get("item_type") != "medicine" or "prospan" in norm(item.get("name_en", "")):
+                continue
+            assessment = item.setdefault("assessment", {})
+            assessment["status"] = "conditional"
+            assessment["rationale"] = "Naturally gluten-free active medicinal ingredient. This does not guarantee every finished formulation: check the exact manufacturer's excipients, coatings and current pack."
+            assessment["conditions"] = "Check the exact brand, formulation and excipients on the current pack or with the manufacturer; formulations can differ."
+            assessment["evidence"] = [{"type":"other","title":"Project owner classification: naturally gluten-free active ingredient; finished formulation and excipients still require checking. Not a manufacturer-specific certification.","url":None}]
+
         # Add all 31 businesses from the separate Pakistan eateries directory.
         city_ids = {"karachi":"c_karachi","lahore":"c_lahore","islamabad":"c_islamabad",
                     "rawalpindi":"c_rawalpindi","faisalabad":"c_faisalabad","multan":"c_multan",
