@@ -582,3 +582,11 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
 /* Compact the Urdu home transition below search; keep Nastaliq size intact. */
 [dir=rtl] .home-section-title{margin:10px 3px 8px;align-items:flex-start}
 [dir=rtl] .home-section-title h2{line-height:1.45}
+
+
+/* Urdu glyph correction: the previous Arial-first stack prevented the bundled
+   Nastaliq font from being selected for Arabic-script glyphs in Android WebView. */
+[dir="rtl"] body,
+[dir="rtl"] body :where(*) {
+  font-family:"Noto Nastaliq Urdu",serif!important;
+}
