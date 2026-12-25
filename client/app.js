@@ -331,11 +331,69 @@ function homeView() {
         <span class="home-pill-chevron" aria-hidden="true">${state.lang === 'ur' ? '‹' : '›'}</span>
       </button>`).join('')}
     </div>
-    ${lals ? `<section class="home-featured-product">
-        <div class="home-featured-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div><span class="home-featured-mark">GF</span></div>
-        <div class="home-featured-card">${card(lals)}</div>
-      </section>` : ''}
+    ${homeVerifiedCarousel()}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>`;
+}
+
+function homeVerifiedCarousel() {
+  const verified = Object.values(state.db.items || {}).filter(item => {
+    if (item.item_type !== 'food_product') return false;
+    if (state.city && item.cities?.length && !item.cities.includes(state.city)) return false;
+    const targets = allAssessed(item).filter(row => !row.variant || row.variant.is_active !== false);
+    return targets.length > 0 && targets.every(row => displayStatus(item, row.variant).status === 'verified_gf');
+  });
+  const groups = new Map();
+  verified.forEach(item => {
+    const id = item.category || 'other';
+    if (!groups.has(id)) groups.set(id, []);
+    groups.get(id).push(item);
+  });
+  const slides = [...groups.entries()].sort((a,b) => {
+    const an = state.db.categories[a[0]] ? nm(state.db.categories[a[0]]) : a[0];
+    const bn = state.db.categories[b[0]] ? nm(state.db.categories[b[0]]) : b[0];
+    return an.localeCompare(bn);
+  });
+  if (!slides.length) return '';
+  return `<section class="home-featured-product home-verified-carousel" id="home-verified-carousel" aria-label="${esc(t('verifiedByCategory'))}">
+    <div class="home-featured-heading"><div><p class="eyebrow">${esc(t('verifiedByCategory'))}</p><h2>${esc(t('verifiedCategorySlide'))}</h2></div><span class="home-featured-mark">GF</span></div>
+    <div class="verified-carousel-track">
+      ${slides.map(([id,items],index) => {
+        const cat = state.db.categories[id];
+        return `<section class="verified-category-slide${index === 0 ? ' is-active' : ''}" data-verified-slide="${index}" aria-hidden="${index !== 0}">
+          <div class="verified-category-heading"><h3>${esc(cat ? nm(cat) : id)}</h3><span>${items.length} ${esc(t('verifiedProducts'))}</span></div>
+          <div class="verified-category-products">${items.map(card).join('')}</div>
+        </section>`;
+      }).join('')}
+    </div>
+    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${slides.length}</span><div class="verified-slide-dots">${slides.map((_,i)=>`<button type="button" data-verified-go="${i}" aria-label="${esc(t('goToCategorySlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div><span class="verified-auto-note">${esc(t('changesEveryFiveSeconds'))}</span></div>
+  </section>`;
+}
+
+let homeVerifiedTimer = null;
+function startHomeVerifiedRotation() {
+  if (homeVerifiedTimer) clearInterval(homeVerifiedTimer);
+  homeVerifiedTimer = null;
+  const root = $('#home-verified-carousel');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('[data-verified-slide]')];
+  const dots = [...root.querySelectorAll('[data-verified-go]')];
+  if (slides.length < 2) return;
+  let active = 0;
+  const show = next => {
+    active = (next + slides.length) % slides.length;
+    slides.forEach((slide,i) => { slide.classList.toggle('is-active', i === active); slide.setAttribute('aria-hidden', String(i !== active)); });
+    dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === active)));
+    const count = root.querySelector('.verified-slide-count');
+    if (count) count.textContent = (active + 1) + ' / ' + slides.length;
+  };
+  root.addEventListener('click', event => {
+    const dot = event.target.closest('[data-verified-go]');
+    if (!dot) return;
+    show(Number(dot.dataset.verifiedGo));
+  });
+  homeVerifiedTimer = setInterval(() => {
+    if (!document.hidden && root.isConnected) show(active + 1);
+  }, 5000);
 }
 
 function sectionItems(tab) {
@@ -693,7 +751,7 @@ function renderView() {
   if (Number.isInteger(recipeId) && db.recipes?.[recipeId]) { v.innerHTML = '<div class="product-modal-backdrop" data-recipe-close><section class="product-modal recipe-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-recipe-close aria-label="Close">×</button><div class="product-modal-content">' + recipeDetail(db.recipes[recipeId]) + '</div></section></div>'; return; }
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
-  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
+  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); startHomeVerifiedRotation(); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'health') { v.innerHTML = healthView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
