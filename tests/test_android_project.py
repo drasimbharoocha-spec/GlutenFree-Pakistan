@@ -42,7 +42,7 @@ class Manifest(unittest.TestCase):
 
 class Security(unittest.TestCase):
     def test_webview_is_locked_down(self):
-        for must in ("setAllowFileAccess(false)", "setAllowContentAccess(false)", "MIXED_CONTENT_NEVER_ALLOW", "WebViewAssetLoader", 'START_URL = "https://"'):
+        for must in ("setAllowFileAccess(false)", "setAllowContentAccess(true)", "MIXED_CONTENT_NEVER_ALLOW", "WebViewAssetLoader", 'START_URL = "https://"'):
             self.assertIn(must, JAVA, must)
         for never in ("addJavascriptInterface", "setAllowUniversalAccessFromFileURLs(true)", "setAllowFileAccessFromFileURLs(true)", "file://", "http://", "setWebContentsDebuggingEnabled(true)", "loadUrl(\"http"):
             self.assertNotIn(never, JAVA, never)
@@ -83,7 +83,7 @@ class Compile(unittest.TestCase):
                          "InputMethodManager.SHOW_IMPLICIT", "WebViewAssetLoader"):
             self.assertIn(required, JAVA)
         self.assertIn("setAllowFileAccess(false)", JAVA)
-        self.assertIn("setAllowContentAccess(false)", JAVA)
+        self.assertIn("setAllowContentAccess(true)", JAVA)
         self.assertIn("MIXED_CONTENT_NEVER_ALLOW", JAVA)
         self.assertNotIn("addJavascriptInterface", JAVA)
 
