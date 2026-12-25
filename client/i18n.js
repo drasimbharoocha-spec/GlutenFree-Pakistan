@@ -165,7 +165,7 @@ category:'Category', labelDetails:'Package label details', lastChecked:'Last che
     navHome:'گھر', navProducts:'پراڈکٹس', navEat:'کہاں کھائیں', navScan:'اسکین', navMore:'مزید',
     heroEyebrow:'پاکستان میں گلوٹن فری زندگی', welcomePromise:'محفوظ خوراک · قابلِ اعتماد معلومات · مقامی انتخاب', chooseNeed:'اپنی ضرورت منتخب کریں', featuredVerified:'تصدیق شدہ گلوٹن فری انتخاب', featuredLals:'لالز پیور ڈارک ۵۶٪', verifiedByCategory:'تصدیق شدہ گلوٹن فری مصنوعات', verifiedCategorySlide:'منتخب گلوٹن فری مصنوعات', verifiedProducts:'تصدیق شدہ مصنوعات', goToCategorySlide:'کیٹیگری سلائیڈ پر جائیں', changesEveryFiveSeconds:'ہر ۵ سیکنڈ بعد تبدیل ہوتا ہے', homeLead:'درست پراڈکٹ تلاش کریں، شواہد دیکھیں اور سوچ سمجھ کر فیصلہ کریں۔',
     homeDesc:'درست ویریئنٹ کے مطابق پراڈکٹس تلاش کریں، کھانے کی جگہیں دیکھیں اور اجزاء و تیاری کے طریقے سمجھیں۔',
-    startWith:'کسی کام سے شروع کریں', categories:'کیٹیگریز', homeFootnote:'فہرست صرف آغاز ہے، ضمانت نہیں۔ موجودہ پیک اور کھانا تیار کرنے کا طریقہ ضرور دیکھیں۔',
+    startWith:'یہاں سے آغاز کریں', categories:'کیٹیگریز', homeFootnote:'فہرست صرف آغاز ہے، ضمانت نہیں۔ موجودہ پیک اور کھانا تیار کرنے کا طریقہ ضرور دیکھیں۔',
     homeStatItems:'کیٹلاگ اندراجات', homeStatPhotos:'پیک کی تصاویر', homeStatCities:'شامل شہر', homeStatEntries:'آئٹمز',
     homeChooseTask:'اگلا قدم منتخب کریں', homePhotoTitle:'اصل پیک کی تصاویر', homePhotoIntro:'جہاں دستیاب ہو، عین اسی پراڈکٹ سے ملائی گئی',
     moreTitle:'گلوٹن فری پاکستان کے مزید حصے', moreIntro:'باقی رہنما مواد اور سہولتیں، آسان گروپس میں۔',
