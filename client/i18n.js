@@ -3,7 +3,7 @@ export const STR = {
   en: {
     app:'Gluten Free Pakistan', calculatorTitle:'Kitchen Converter', converterMenuTitle:'Kitchen Converter', converterMenuDesc:'Gluten-free flour substitutions, quantity scaling and baking guidance.', tagline:'Pakistan · Your gluten-free companion', dir:'ltr', otherLang:'اردو',
     sectionFood:'Food & Grocery Products', sectionOutlets:'Restaurants & Outlets', sectionStreet:'Street Food & Market Food',
-    sectionMeds:'Medicines & Personal Care', healthDirectoryTitle:'Doctors, Hospitals & Tests', sectionScan:'Product Scanner & Search', sectionLearn:'Learning & Recipes',
+    sectionMeds:'Medicines & Personal Care', healthDirectoryTitle:'Doctors, Hospitals & Tests', recipesTitle:'Pakistani Recipes', sectionScan:'Product Scanner & Search', sectionLearn:'Learning & Recipes',
     sectionNews:'News & Updates', sectionLife:'My Gluten-Free Life',
     navHome:'Home', navProducts:'Products', navEat:'Eat', navScan:'Scan', navMore:'More',
     heroEyebrow:'GLUTEN-FREE LIVING IN PAKISTAN', welcomePromise:'Safe food · Trusted information · Local choices', chooseNeed:'Choose what you need', featuredVerified:'VERIFIED GLUTEN-FREE PICK', featuredLals:'Lal’s Pure Dark 56%', homeLead:'Find the exact item. Read the evidence. Decide with care.',
@@ -159,7 +159,7 @@ category:'Category', labelDetails:'Package label details', lastChecked:'Last che
   ur: {
     app:'گلوٹن فری پاکستان', calculatorTitle:'کچن کنورٹر', converterMenuTitle:'کچن کنورٹر', converterMenuDesc:'گلوٹن فری آٹے کے متبادل، مقدار کی پیمائش اور بیکنگ کی رہنمائی۔', tagline:'پاکستان · آپ کا گلوٹن فری ساتھی', dir:'rtl', otherLang:'English',
     sectionFood:'خوراک اور گروسری کی اشیا', sectionOutlets:'ریستوران اور آؤٹ لیٹس', sectionStreet:'اسٹریٹ فوڈ اور بازار کا کھانا',
-    sectionMeds:'ادویات اور ذاتی نگہداشت', healthDirectoryTitle:'ڈاکٹر، ہسپتال اور ٹیسٹ', sectionScan:'پراڈکٹ اسکینر اور تلاش', sectionLearn:'سیکھیں اور پکائیں',
+    sectionMeds:'ادویات اور ذاتی نگہداشت', healthDirectoryTitle:'ڈاکٹر، ہسپتال اور ٹیسٹ', recipesTitle:'پاکستانی تراکیب', sectionScan:'پراڈکٹ اسکینر اور تلاش', sectionLearn:'سیکھیں اور پکائیں',
     sectionNews:'خبریں اور اپ ڈیٹس', sectionLife:'میری گلوٹن فری زندگی',
     navHome:'گھر', navProducts:'پراڈکٹس', navEat:'کہاں کھائیں', navScan:'اسکین', navMore:'مزید',
     heroEyebrow:'پاکستان میں گلوٹن فری زندگی', welcomePromise:'محفوظ خوراک · قابلِ اعتماد معلومات · مقامی انتخاب', chooseNeed:'اپنی ضرورت منتخب کریں', featuredVerified:'تصدیق شدہ گلوٹن فری انتخاب', featuredLals:'لالز پیور ڈارک ۵۶٪', homeLead:'درست پراڈکٹ تلاش کریں، شواہد دیکھیں اور سوچ سمجھ کر فیصلہ کریں۔',
