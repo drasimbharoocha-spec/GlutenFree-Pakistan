@@ -296,7 +296,7 @@ function globalSearch(query) {
   const base = search(state.db, query, { cityId: state.city || null });
   if (base.barcode) return { ...base, other: [] };
   const q = String(query || '').trim();
-  const norm = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[^\\p{L}\\p{N}]+/gu, ' ').replace(/\\s+/g, ' ').trim();
+  const norm = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').replace(/\s+/g, ' ').trim();
   const needle = norm(q);
   const has = values => values.some(value => norm(value).includes(needle));
   const other = [];
