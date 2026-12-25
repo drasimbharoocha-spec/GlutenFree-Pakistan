@@ -307,8 +307,7 @@ function homeView() {
     ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
     ['outlets','quickEat','♨','eat'],
-    ['learn','quickLearn','✳','learn'],
-    ['ing','ingredientGuide','🌾','learn'],
+    ['recipes','recipesTitle','📖','learn'],
     ['calculator','quickKitchen','🥣','kitchen']
   ];
   return `<section class="home-hero">
@@ -332,6 +331,7 @@ function homeView() {
       </button>`).join('')}
     </div>
     ${homeVerifiedCarousel()}
+    ${homeNewsFeedSliders()}
     <p class="home-footnote">${esc(t('homeFootnote'))}</p>`;
 }
 
@@ -394,6 +394,41 @@ function startHomeVerifiedRotation() {
   homeVerifiedTimer = setInterval(() => {
     if (!document.hidden && root.isConnected) show(active + 1);
   }, 5000);
+}
+
+function homeNewsFeedSliders() {
+  const news = (state.db.news || []).filter(n => n.url && (n.title_en || n.title));
+  const isPK = n => n.region_key === 'PK' || /pakistan/i.test(n.region || '');
+  const tracks = [
+    {key:'pk',label:'newsPakistan',items:news.filter(isPK)},
+    {key:'intl',label:'newsInternational',items:news.filter(n=>!isPK(n))}
+  ];
+  const lanes = tracks.map(track => {
+    const items=[...track.items].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+    if(!items.length)return '';
+    return `<section class="home-news-lane" data-home-news-lane="${track.key}">
+      <div class="home-news-lane-heading"><h3>${esc(t(track.label))}</h3><span>${items.length} ${esc(t('newsItems'))}</span></div>
+      <div class="home-news-slides">${items.map((n,i)=>`<article class="home-news-slide${i===0?' is-active':''}" data-home-news-slide="${track.key}-${i}" aria-hidden="${i!==0}">
+        <div class="home-news-meta"><span>${esc(n.source_name||n.source||'')}</span><time>${esc(fmtDate(n.date))}</time></div>
+        <h4>${esc(state.lang==='ur'&&n.title_ur?n.title_ur:(n.title_en||n.title))}</h4>
+        <p>${esc(state.lang==='ur'&&n.summary_ur?n.summary_ur:(n.summary_en||n.summary||''))}</p>
+        <a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>
+      </article>`).join('')}</div>
+      <div class="home-news-footer"><span class="home-news-count">1 / ${items.length}</span><div class="home-news-dots">${items.map((_,i)=>`<button type="button" data-home-news-go="${track.key}-${i}" aria-label="${esc(t('goToNewsSlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div><span>${esc(t('newsAutoRefreshNote'))}</span></div>
+    </section>`;
+  }).join('');
+  if(!lanes)return '';
+  const stamp=state.db.news_updated_at?`<p class="home-news-updated">${esc(t('newsUpdated'))}: ${esc(fmtDate(state.db.news_updated_at))}</p>`:'';
+  return `<section class="home-live-news"><div class="home-section-title"><div><p class="eyebrow">${esc(t('newsEyebrow'))}</p><h2>${esc(t('homeLiveNewsTitle'))}</h2></div><button class="linkbtn" type="button" data-tab="news">${esc(t('viewAllNews'))} →</button></div>${lanes}${stamp}</section>`;
+}
+let homeNewsTimer=null;
+function startHomeNewsRotation(){
+  if(homeNewsTimer)clearInterval(homeNewsTimer);homeNewsTimer=null;
+  const root=$('.home-live-news');if(!root)return;
+  const states=[...root.querySelectorAll('[data-home-news-lane]')].map(lane=>({lane,slides:[...lane.querySelectorAll('[data-home-news-slide]')],dots:[...lane.querySelectorAll('[data-home-news-go]')],active:0}));
+  const show=(s,next)=>{if(s.slides.length<2)return;s.active=(next+s.slides.length)%s.slides.length;s.slides.forEach((x,i)=>{x.classList.toggle('is-active',i===s.active);x.setAttribute('aria-hidden',String(i!==s.active));});s.dots.forEach((x,i)=>x.setAttribute('aria-current',String(i===s.active)));const count=s.lane.querySelector('.home-news-count');if(count)count.textContent=(s.active+1)+' / '+s.slides.length;};
+  root.addEventListener('click',e=>{const dot=e.target.closest('[data-home-news-go]');if(!dot)return;const s=states.find(x=>dot.dataset.homeNewsGo.startsWith(x.lane.dataset.homeNewsLane+'-'));if(s)show(s,Number(dot.dataset.homeNewsGo.split('-').pop()));});
+  homeNewsTimer=setInterval(()=>{if(document.hidden||!root.isConnected)return;states.forEach(s=>show(s,s.active+1));},7000);
 }
 
 function sectionItems(tab) {
@@ -751,7 +786,7 @@ function renderView() {
   if (Number.isInteger(recipeId) && db.recipes?.[recipeId]) { v.innerHTML = '<div class="product-modal-backdrop" data-recipe-close><section class="product-modal recipe-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-recipe-close aria-label="Close">×</button><div class="product-modal-content">' + recipeDetail(db.recipes[recipeId]) + '</div></section></div>'; return; }
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
-  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); startHomeVerifiedRotation(); return; }
+  if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); startHomeVerifiedRotation(); startHomeNewsRotation(); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'health') { v.innerHTML = healthView(); return; }
   if (state.tab === 'about') { v.innerHTML = aboutView(); return; }
