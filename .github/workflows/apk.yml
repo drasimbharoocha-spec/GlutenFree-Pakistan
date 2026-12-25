@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       KIND: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' && 'release' || 'test' }}
+    env:
+      GC_SUPABASE_URL: ${{ secrets.GC_SUPABASE_URL }}
+      GC_SUPABASE_ANON_KEY: ${{ secrets.GC_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
