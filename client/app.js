@@ -1110,7 +1110,7 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
   if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; if (state.communityOptIn && /^\\d{8,14}$/.test(code)) submitCommunityRecord(state.cfg, {kind:'barcode',query:code,barcode:code,results:[],source:'local_catalogue'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
-  if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; return renderView(); }
+  if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; if (state.communityOptIn && state.ocrText.trim()) submitCommunityRecord(state.cfg, {kind:'ingredients',query:state.ocrText.slice(0,4000),barcode:null,results:[],source:'on_device_ocr_glossary'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
