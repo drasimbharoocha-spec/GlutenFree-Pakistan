@@ -516,7 +516,7 @@ function learnView() {
         <a href="https://syeddietproducts.pk/cooking-tutorials/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet official cooking tutorials", "Syed Diet کی آفیشل کوکنگ ویڈیوز")} ↗</a>
         <a href="https://syeddietproducts.pk/shop/gluten-free-products/gluten-free-bread-flour-mix/" target="_blank" rel="noopener noreferrer">${tr("Syed Diet bread flour mix: ingredients and pack details", "Syed Diet بریڈ فلور مکس: اجزاء اور پیک کی تفصیل")} ↗</a></div></div>
     </section>
-    ${recipeDataCards()}
+    <button class="learn-card recipe-entry-card" data-tab="recipes"><strong>${tr("Pakistani recipes", "پاکستانی تراکیب")}</strong><span>${tr("Browse recipes and open each one for ingredients, method and safety notes.", "ترکیبیں دیکھیں اور اجزاء، طریقہ اور حفاظتی نوٹس کھولیں۔")}</span><span class="linkbtn">${esc(t('openGuide'))} →</span></button>
     <div class="banner">${esc(t('substitutionNote'))}</div>
     <div class="banner">${esc(t('ocrRule'))}</div>
     <h3>${esc(t('emergencyInfo'))}</h3><p>${esc(t('emergencyInfoText'))}</p>`;
@@ -561,30 +561,43 @@ function newsView() {
     </section>`;
 }
 
+function recipeDetail(recipe) {
+  const ur = state.lang === 'ur';
+  const title = ur ? (recipe.title_ur || recipe.title_en) : recipe.title_en;
+  const summary = ur ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en;
+  const ingredients = (ur ? recipe.ingredients_ur : recipe.ingredients_en) || recipe.ingredients_en || [];
+  const method = (ur ? recipe.method_ur : recipe.method_en) || recipe.method_en || [];
+  const safety = ur ? (recipe.safety_ur || recipe.safety_en) : recipe.safety_en;
+  const status = recipe.status === 'source_only' ? tr('Source link only — full recipe not retrieved', 'صرف اصل لنک — مکمل ترکیب دستیاب نہیں')
+    : recipe.status === 'conditional' ? tr('Conditional — checks / substitutions required', 'مشروط — تصدیق یا متبادل ضروری')
+    : tr('Potentially gluten-free — verify ingredients', 'ممکنہ گلوٹن فری — اجزاء کی تصدیق کریں');
+  const badgeClass = recipe.status === 'source_only' ? 's-unverified' : 's-conditional';
+  const ingredientHtml = ingredients.length ? '<h3>' + tr('Ingredients:', 'اجزاء:') + '</h3><ul class="plain">' + ingredients.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const methodHtml = method.length ? '<h3>' + tr('Method:', 'ترکیب:') + '</h3><ol class="plain">' + method.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '';
+  const sourceHtml = (recipe.source_urls || []).filter(url => typeof url === 'string' && url.startsWith('https://')).map((url, i) => '<a class="recipe-source-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
+  return '<div class="recipe-detail-head"><p class="eyebrow">' + tr('RECIPE DETAILS', 'ترکیب کی تفصیل') + '</p><h2>' + esc(title || '') + '</h2><p class="muted">' + esc(recipe.chef || '') + '</p><span class="badge ' + badgeClass + '">' + esc(status) + '</span></div>' +
+    (summary ? '<p class="recipe-summary">' + esc(summary) + '</p>' : '') + ingredientHtml + methodHtml +
+    (ingredientHtml || methodHtml ? '' : '<p>' + tr('The source does not expose the complete recipe text.', 'اصل ماخذ پر مکمل ترکیب دستیاب نہیں۔') + '</p>') +
+    '<div class="recipe-safety-note">' + esc(safety || '') + '</div>' + sourceHtml;
+}
 function recipeDataCards() {
   const recipes = state.db.recipes || [];
   if (!recipes.length) return '';
   const notice = state.lang === 'ur' ? (state.db.recipes_notice_ur || state.db.recipes_notice_en || '') : (state.db.recipes_notice_en || '');
-  const cards = recipes.map(recipe => {
-    const ur = state.lang === 'ur';
-    const title = ur ? (recipe.title_ur || recipe.title_en) : recipe.title_en;
-    const summary = ur ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en;
-    const ingredients = (ur ? recipe.ingredients_ur : recipe.ingredients_en) || recipe.ingredients_en || [];
-    const method = (ur ? recipe.method_ur : recipe.method_en) || recipe.method_en || [];
-    const safety = ur ? (recipe.safety_ur || recipe.safety_en) : recipe.safety_en;
-    const status = recipe.status === 'source_only' ? tr('Source link only — full recipe not retrieved', 'صرف اصل لنک — مکمل ترکیب دستیاب نہیں')
-      : recipe.status === 'conditional' ? tr('Conditional — checks / substitutions required', 'مشروط — تصدیق یا متبادل ضروری')
-      : tr('Potentially gluten-free — verify ingredients', 'ممکنہ گلوٹن فری — اجزاء کی تصدیق کریں');
+  const cards = recipes.map((recipe, index) => {
+    const title = state.lang === 'ur' ? (recipe.title_ur || recipe.title_en) : recipe.title_en;
+    const summary = state.lang === 'ur' ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en;
+    const status = recipe.status === 'source_only' ? tr('Source link only', 'صرف اصل لنک')
+      : recipe.status === 'conditional' ? tr('Conditional — verify', 'مشروط — تصدیق کریں')
+      : tr('Potentially gluten-free — verify', 'ممکنہ گلوٹن فری — تصدیق کریں');
     const badgeClass = recipe.status === 'source_only' ? 's-unverified' : 's-conditional';
-    const ingredientHtml = ingredients.length ? '<p><strong>' + tr('Ingredients:', 'اجزاء:') + '</strong></p><ul class="plain">' + ingredients.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
-    const methodHtml = method.length ? '<p><strong>' + tr('Method:', 'ترکیب:') + '</strong></p><ol class="plain">' + method.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '';
-    const sourceHtml = (recipe.source_urls || []).filter(url => typeof url === 'string' && url.startsWith('https://')).map((url, i) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + tr('Original recipe / video', 'اصل ترکیب / ویڈیو') + ((recipe.source_urls || []).length > 1 ? ' ' + (i + 1) : '') + ' ↗</a>').join('');
-    return '<div class="guide-accordion"><div class="recipe-heading"><strong>' + esc(title || '') + '</strong><span>' + esc(recipe.chef || '') + ' · <span class="badge ' + badgeClass + '">' + esc(status) + '</span></span></div><div class="guide-body">' +
-      (summary ? '<p>' + esc(summary) + '</p>' : '') + (ingredientHtml || methodHtml ? ingredientHtml + methodHtml : '<p>' + tr('The source does not expose the complete recipe text.', 'اصل ماخذ پر مکمل ترکیب دستیاب نہیں۔') + '</p>') +
-      '<p class="muted">' + esc(safety || '') + '</p>' + sourceHtml + '</div></div>';
+    return '<button type="button" class="recipe-list-card" data-recipe-open="' + index + '">' +
+      '<span class="recipe-list-art" aria-hidden="true">🍽️</span><span class="recipe-list-copy"><strong>' + esc(title || '') + '</strong><small>' + esc(recipe.chef || '') + '</small><span class="badge ' + badgeClass + '">' + esc(status) + '</span>' +
+      (summary ? '<span class="recipe-list-summary">' + esc(summary) + '</span>' : '') + '</span><span class="recipe-list-arrow" aria-hidden="true">›</span></button>';
   }).join('');
-  return '<section class="recipe-library"><div class="section-heading"><div><p class="eyebrow">' + tr('RECIPE COLLECTION', 'ترکیبوں کا مجموعہ') + '</p><h2>' + tr('Recipes from Pakistani cooking shows', 'پاکستانی کوکنگ شوز کی تراکیب') + '</h2></div></div><p class="muted">' + esc(notice) + '</p>' + cards + '</section>';
+  return '<section class="page-intro"><p class="eyebrow">' + tr('RECIPE COLLECTION', 'ترکیبوں کا مجموعہ') + '</p><h2>' + tr('Recipes from Pakistani cooking shows', 'پاکستانی کوکنگ شوز کی تراکیب') + '</h2><p>' + esc(notice) + '</p></section><div class="recipe-list">' + cards + '</div>';
 }
+function recipesView() { return recipeDataCards(); }
 
 function healthView() {
   const d = state.db.health_directory || {};
@@ -676,6 +689,8 @@ function renderView() {
   const searchRow = $('.searchrow');
   if (!(state.tab === 'home' && !state.query.trim())) $('#tabs').before(searchRow);
   const id = location.hash.startsWith('#/item/') ? location.hash.slice(7) : null;
+  const recipeId = location.hash.startsWith('#/recipe/') ? Number(location.hash.slice(9)) : null;
+  if (Number.isInteger(recipeId) && db.recipes?.[recipeId]) { v.innerHTML = '<div class="product-modal-backdrop" data-recipe-close><section class="product-modal recipe-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-recipe-close aria-label="Close">×</button><div class="product-modal-content">' + recipeDetail(db.recipes[recipeId]) + '</div></section></div>'; return; }
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
   if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); $('#home-search-slot').append(searchRow); return; }
@@ -685,6 +700,7 @@ function renderView() {
   if (state.tab === 'ing') { v.innerHTML = ingredientsView(); return; }
   if (state.tab === 'scan') { v.innerHTML = scanView(); return; }
   if (state.tab === 'learn') { v.innerHTML = learnView(); return; }
+  if (state.tab === 'recipes') { v.innerHTML = recipesView(); return; }
   if (state.tab === 'calculator') { v.innerHTML = `<section class="calculator-embed"><div class="calculator-embed-head"><button class="back-btn" type="button" data-tab="more">← ${esc(t('navMore'))}</button><h2>${esc(t('calculatorTitle'))}</h2></div><iframe title="Gluten-Free Substitution Calculator" src="calculator.html" loading="eager"></iframe></section>`; return; }
   if (state.tab === 'news') { v.innerHTML = newsView(); return; }
   if (state.tab === 'life') { v.innerHTML = lifeView(); return; }
@@ -725,7 +741,7 @@ function renderChrome() {
   if (splashTagline) splashTagline.textContent = t('splashTagline');
   document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
-  if (overflow) overflow.innerHTML = [['street','moreStreetTitle'],['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['health','healthDirectoryTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
+  if (overflow) overflow.innerHTML = [['street','moreStreetTitle'],['recipes','recipesTitle'],['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['health','healthDirectoryTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').textContent = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('allPk');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
@@ -792,13 +808,14 @@ window.toggleLearningGuide = function(button) {
 // ---------- events ----------
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-product-link]')) return;
-  const el = e.target.closest('[data-open],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-recipe-open],[data-recipe-close],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
   if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
   if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
   if (el.hasAttribute('data-home')) { stopBarcodeScan(false); state.tab = 'home'; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.id === 'langBtn' || el.hasAttribute('data-lang')) { stopBarcodeScan(false); state.lang = state.lang === 'en' ? 'ur' : 'en'; render(); return savePrefs(); }
-  if (el.hasAttribute('data-modal-close')) { history.back(); return; }
+  if (el.hasAttribute('data-modal-close') || el.hasAttribute('data-recipe-close')) { history.back(); return; }
+  if (el.dataset.recipeOpen !== undefined) { location.hash = '#/recipe/' + el.dataset.recipeOpen; return; }
   if (el.dataset.open) { location.hash = '#/item/' + encodeURIComponent(el.dataset.open); return; }
   if (el.hasAttribute('data-back')) { history.length > 1 ? history.back() : (location.hash = ''); return; }
   if (el.dataset.save) { const i = state.saved.indexOf(el.dataset.save); i < 0 ? state.saved.push(el.dataset.save) : state.saved.splice(i, 1); renderView(); return savePrefs(); }
@@ -818,7 +835,7 @@ document.addEventListener('click', async e => {
 });
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && location.hash.startsWith('#/item/')) { history.back(); return; }
+  if (e.key === 'Escape' && (location.hash.startsWith('#/item/') || location.hash.startsWith('#/recipe/'))) { history.back(); return; }
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const card = e.target.closest?.('.product-card[data-open]');
   if (!card || e.target.closest('[data-product-link]')) return;
