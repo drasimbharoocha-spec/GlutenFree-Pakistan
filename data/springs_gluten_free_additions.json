@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "retailer": "Springs (Karachi)",
+  "review_status": "retailer-listed candidates — not independently or clinically verified",
+  "classification_rule": "Only exact products whose retailer listing explicitly identifies them as gluten-free are included. They enter the app as considered_gf / Evidence-based-Labeled GF, never verified_gf. Recheck current package, ingredients, allergens and cross-contact before relying on them.",
+  "records": [
+    {
+      "id": "cand_springs_nestle_gofree_cornflakes_375g",
+      "name": "Nestlé GoFree Gluten Free Corn Flakes",
+      "brand": "Nestlé",
+      "pack": "375g",
+      "category": "food",
+      "source": "https://www.foodpanda.pk/shop/er8t/springs-north-nazimabad/category/c579905b-8afa-48c1-9741-72b274c4184e",
+      "source_title": "Springs North Nazimabad — Bakery & Breakfast listing (Foodpanda)",
+      "note": "Springs' accessible Foodpanda listing names this exact product as Gluten Free. Retailer listing only; confirm the current imported pack, allergen statement and cross-contact controls.",
+      "retailer_links": {
+        "karachi": [
+          {
+            "label": "Springs (Foodpanda — North Nazimabad)",
+            "url": "https://www.foodpanda.pk/shop/er8t/springs-north-nazimabad/category/c579905b-8afa-48c1-9741-72b274c4184e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cand_springs_bobs_red_mill_gf_steel_cut_oats_680g",
+      "name": "Bob's Red Mill Gluten Free Steel Cut Oats",
+      "brand": "Bob's Red Mill",
+      "pack": "680g",
+      "category": "food",
+      "source": "https://www.foodpanda.pk/shop/xhs8/springs-tipu-sultan/category/c579905b-8afa-48c1-9741-72b274c4184e",
+      "source_title": "Springs Tipu Sultan — Bakery & Breakfast listing (Foodpanda)",
+      "note": "Springs' accessible Foodpanda listing names this exact product as Gluten Free. Oats require particular attention to purity protocol and current package certification; confirm before use.",
+      "retailer_links": {
+        "karachi": [
+          {
+            "label": "Springs (Foodpanda — Tipu Sultan)",
+            "url": "https://www.foodpanda.pk/shop/xhs8/springs-tipu-sultan/category/c579905b-8afa-48c1-9741-72b274c4184e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cand_springs_walkers_gf_shortbread_140g",
+      "name": "Walkers Gluten Free Shortbread Rounds",
+      "brand": "Walkers",
+      "pack": "140g",
+      "category": "food",
+      "source": "https://www.foodpanda.pk/shop/xhs8/springs-tipu-sultan/category/c579905b-8afa-48c1-9741-72b274c4184e",
+      "source_title": "Springs Tipu Sultan — Bakery & Breakfast listing (Foodpanda)",
+      "note": "Springs' accessible Foodpanda listing names this exact product as Gluten Free. Confirm the current pack and allergen/cross-contact statement.",
+      "retailer_links": {
+        "karachi": [
+          {
+            "label": "Springs (Foodpanda — Tipu Sultan)",
+            "url": "https://www.foodpanda.pk/shop/xhs8/springs-tipu-sultan/category/c579905b-8afa-48c1-9741-72b274c4184e"
+          }
+        ]
+      }
+    }
+  ]
+}
