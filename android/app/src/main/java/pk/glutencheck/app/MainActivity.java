@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -43,6 +45,26 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         setContentView(web);
+
+        // Allow the Android soft keyboard to resize the page and ensure WebView can receive focus.
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        web.setFocusable(true);
+        web.setFocusableInTouchMode(true);
+        web.requestFocus();
+        web.setOnTouchListener((view, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                // WebView occasionally misses the IME request after a tap on an HTML input.
+                web.postDelayed(() -> web.evaluateJavascript(
+                        "(() => { const e = document.activeElement; return !!e && (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA') && !e.readOnly && !e.disabled; })()",
+                        value -> {
+                            if ("true".equals(value)) {
+                                InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                                if (imm != null) imm.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
+                            }
+                        }), 90);
+            }
+            return false;
+        });
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);          // required by the app
