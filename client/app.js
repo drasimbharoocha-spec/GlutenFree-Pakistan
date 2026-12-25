@@ -491,11 +491,11 @@ function resultsList(r) {
 function homeView() {
 
   const quick = [
-    ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
     ['outlets','quickEat','♨','eat'],
     ['recipes','recipesTitle','📖','learn'],
-    ['calculator','quickKitchen','🥣','kitchen']
+    ['calculator','quickKitchen','🥣','kitchen'],
+    ['scan','quickScan','⌗','scan']
   ];
   return `<section class="home-hero">
       <div class="home-hero-copy">
@@ -913,7 +913,7 @@ function scanView() {
   }).join('');
   return `<section class="page-intro"><p class="eyebrow">${esc(t('scanEyebrow'))}</p><h2>${esc(t('sectionScan'))}</h2><p>${esc(t('scanIntro'))}</p></section>
     <section class="scan-reference-art" aria-label="Barcode scanning illustration">
-      <div class="scan-pack"><div class="scan-pack-brand">Lal’s</div><div class="scan-pack-name">PURE DARK<br>CHOCOLATE</div><div class="scan-pack-barcode"></div><small>Scan the barcode on your pack</small></div>
+      <div class="scan-pack"><div class="scan-pack-brand">${esc(t("scanPackLabel"))}</div><div class="scan-pack-name">${esc(t("scanPackIngredients"))}</div><div class="scan-pack-barcode"></div><small>${esc(t("scanPackInstruction"))}</small></div>
       <div class="scan-frame"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
     </section>
     <section class="card static scan-panel barcode-panel">
@@ -1080,7 +1080,7 @@ window.toggleLearningGuide = function(button) {
 // ---------- events ----------
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-product-link]')) return;
-  const el = e.target.closest('[data-open],[data-recipe-open],[data-recipe-close],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-start-label-camera],[data-capture-label],[data-stop-label-camera],[data-retake-label],[data-sync],[data-ack],[data-lang],[data-home],#langBtn,#overflowBtn'); if (!el) return;
+  const el = e.target.closest('[data-open],[data-recipe-open],[data-recipe-close],[data-back],[data-save],[data-list],[data-pantry],[data-save-article],[data-news-filter],[data-tab],[data-cat],[data-category-home],[data-scan],[data-ocr],[data-check-ocr],[data-start-barcode],[data-stop-barcode],[data-start-label-camera],[data-capture-label],[data-stop-label-camera],[data-retake-label],[data-sync],[data-ack],[data-lang],[data-home],[data-online-products],[data-online-barcode],[data-online-ingredients],#langBtn,#overflowBtn'); if (!el) return;
   if (el.id === 'overflowBtn') { const menu = $('#overflowMenu'); const open = menu.hidden; menu.hidden = !open; el.setAttribute('aria-expanded', String(open)); return; }
   if (el.dataset.tab) { const menu = $('#overflowMenu'); if (menu) menu.hidden = true; $('#overflowBtn')?.setAttribute('aria-expanded','false'); }
   if (el.hasAttribute('data-ack')) { state.ack = true; render(); return savePrefs(); }
@@ -1095,7 +1095,6 @@ document.addEventListener('click', async e => {
   if (el.dataset.pantry) { const i = state.pantry.indexOf(el.dataset.pantry); i < 0 ? state.pantry.push(el.dataset.pantry) : state.pantry.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.saveArticle) { const i = state.savedArticles.indexOf(el.dataset.saveArticle); i < 0 ? state.savedArticles.push(el.dataset.saveArticle) : state.savedArticles.splice(i, 1); render(); return savePrefs(); }
   if (el.dataset.newsFilter) { state.newsFilter = el.dataset.newsFilter; return renderView(); }
-  if (el.hasAttribute('data-community-optin')) { state.communityOptIn = !!el.checked; savePrefs(); return; }
   if (el.hasAttribute('data-online-products')) return runOnlineSearch('product', state.query || '');
   if (el.hasAttribute('data-online-barcode')) return runOnlineSearch('barcode', state.scan?.code || '');
   if (el.hasAttribute('data-online-ingredients')) return runOnlineSearch('ingredients', $('#ocrText')?.value || state.ocrText || '');
@@ -1113,6 +1112,8 @@ document.addEventListener('click', async e => {
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; if (state.communityOptIn && state.ocrText.trim()) submitCommunityRecord(state.cfg, {kind:'ingredients',query:state.ocrText.slice(0,4000),barcode:null,results:[],source:'on_device_ocr_glossary'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
 });
+document.addEventListener('change', e => { if (e.target.matches('[data-community-optin]')) { state.communityOptIn = !!e.target.checked; savePrefs(); } });
+
 // Product cards use role=button for their full-card click target; preserve keyboard activation too.
 document.addEventListener('keydown', e => {
   if (e.target?.id === 'q') {
