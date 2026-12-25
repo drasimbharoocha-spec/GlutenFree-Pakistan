@@ -57,6 +57,15 @@ class Security(unittest.TestCase):
         self.assertIn("PermissionRequest.RESOURCE_VIDEO_CAPTURE", JAVA)
         self.assertIn("pending.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE})", JAVA)
         self.assertIn("pending.deny()", JAVA)
+    def test_on_device_mlkit_ocr_bridge_is_origin_locked_and_bundled(self):
+        self.assertIn("WebViewCompat.addWebMessageListener", JAVA)
+        self.assertIn('Collections.singleton("https://" + HOST)', JAVA)
+        self.assertIn("isMainFrame", JAVA)
+        self.assertIn("TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)", JAVA)
+        self.assertIn("InputImage.fromBitmap", JAVA)
+        self.assertNotIn("addJavascriptInterface", JAVA)
+        self.assertIn("com.google.mlkit:text-recognition:16.0.1", GRADLE)
+
     def test_webview_can_select_an_ingredient_label_photo(self):
         self.assertIn("setWebChromeClient", JAVA)
         self.assertIn("onShowFileChooser", JAVA)
