@@ -293,9 +293,9 @@ function aboutView() {
 }
 
 function resultsList(r) {
-  if (r.barcode) return `<h2>${esc(t('barcode'))}</h2>${card(r.barcode.item)}`;
+  if (r.barcode) return `<section class="page-intro"><p class="eyebrow">${esc(t('sectionScan'))}</p><h2>${esc(t('barcode'))}</h2></section><div class="product-grid">${card(r.barcode.item)}</div>`;
   const parts = [...r.ingredients.map(ingredientCard), ...r.items.map(x => card(x.item))];
-  return parts.length ? `<p class="muted">${parts.length} ${esc(t('itemsFound'))}</p>${parts.join('')}` : `<div class="empty">${esc(t('noResults'))}</div>`;
+  return parts.length ? `<section class="page-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p class="muted">${parts.length} ${esc(t('itemsFound'))}</p></section><div class="product-grid">${parts.join('')}</div>` : `<div class="empty">${esc(t('noResults'))}</div>`;
 }
 
 
@@ -700,7 +700,7 @@ function renderView() {
   if (['food','meds'].includes(state.tab)) {
     const labels = {food:'sectionFood',meds:'sectionMeds'};
     const items = sectionItems(state.tab);
-    v.innerHTML = `<h2>${esc(t(labels[state.tab]))}</h2>${categoryChips(state.tab)}${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}`;
+    v.innerHTML = `<section class="page-intro"><p class="eyebrow">${esc(state.tab === 'food' ? t('navProducts') : t('moreMedsTitle'))}</p><h2>${esc(t(labels[state.tab]))}</h2><p>${esc(state.tab === 'food' ? t('homeDesc') : t('medNote'))}</p></section>${categoryChips(state.tab)}<div class="product-grid">${items.length ? items.map(card).join('') : `<div class="empty">${esc(t('noResults'))}</div>`}</div>`;
     return;
   }
   v.innerHTML = homeView();
@@ -725,7 +725,7 @@ function renderChrome() {
   if (splashTagline) splashTagline.textContent = t('splashTagline');
   document.querySelector('.splash-mazaar')?.setAttribute('aria-label', t('splashImageAria'));
   const overflow = $('#overflowMenu');
-  if (overflow) overflow.innerHTML = [['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
+  if (overflow) overflow.innerHTML = [['street','moreStreetTitle'],['meds','moreMedsTitle'],['learn','moreLearnTitle'],['ing','ingredientGuide'],['calculator','calculatorTitle'],['health','healthDirectoryTitle'],['news','moreNewsTitle'],['life','moreLifeTitle'],['about','moreAboutTitle']].map(([tab,key]) => '<button type="button" data-tab="'+tab+'">'+esc(t(key))+'</button>').join('');
   $('#q').placeholder = t('search'); $('#q').value = state.query;
   $('#citySel').textContent = state.city ? nm(db.cities[state.city] || {name_en:state.city}) : t('allPk');
   const primaryTab = state.tab === 'food' ? 'food' : state.tab === 'outlets' ? 'outlets' : ['home','scan'].includes(state.tab) ? state.tab : 'more';
