@@ -23,8 +23,13 @@ export async function searchOpenFoodFacts(kind,value){
   const code=q.replace(/\D/g,'');
   if(!/^\d{8,14}$/.test(code))throw new Error('Enter a valid 8–14 digit barcode');
   const url=`${HOSTS[0]}/api/v2/product/${encodeURIComponent(code)}.json?fields=${FIELDS}`;
-  const j=await requestJson(url);
-  return j.status===1&&j.product?[{...j.product,code,url:j.product.url||`${HOSTS[0]}/product/${code}`}]:[];
+  try {
+   const j=await requestJson(url.replace('.json?fields=', '.json?product_type=all&fields='));
+   return j.status===1&&j.product?[{...j.product,code,url:j.product.url||`${HOSTS[0]}/product/${code}`}]:[];
+  } catch(error) {
+   if(String(error?.message||'').includes('HTTP 404')) return [];
+   throw error;
+  }
  }
  // Open Food Facts v2 search does NOT support full-text search_terms. Use its legacy
  // keyword endpoint for ingredient and free-text product discovery.
