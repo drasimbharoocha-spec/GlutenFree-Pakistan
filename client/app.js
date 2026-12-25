@@ -340,30 +340,18 @@ function homeVerifiedCarousel() {
     const targets = allAssessed(item).filter(row => !row.variant || row.variant.is_active !== false);
     return targets.length > 0 && targets.every(row => displayStatus(item, row.variant).status === 'verified_gf');
   });
-  const groups = new Map();
-  verified.forEach(item => {
-    const id = item.category || 'other';
-    if (!groups.has(id)) groups.set(id, []);
-    groups.get(id).push(item);
-  });
-  const slides = [...groups.entries()].sort((a,b) => {
-    const an = state.db.categories[a[0]] ? nm(state.db.categories[a[0]]) : a[0];
-    const bn = state.db.categories[b[0]] ? nm(state.db.categories[b[0]]) : b[0];
-    return an.localeCompare(bn);
-  });
-  if (!slides.length) return '';
+  // Shuffle once per render so users do not always see the same first product.
+  for (let i = verified.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [verified[i], verified[j]] = [verified[j], verified[i]];
+  }
+  if (!verified.length) return '';
   return `<section class="home-featured-product home-verified-carousel" id="home-verified-carousel" aria-label="${esc(t('verifiedByCategory'))}">
     <div class="home-featured-heading"><div><p class="eyebrow">${esc(t('verifiedByCategory'))}</p><h2>${esc(t('verifiedCategorySlide'))}</h2></div><span class="home-featured-mark">GF</span></div>
     <div class="verified-carousel-track">
-      ${slides.map(([id,items],index) => {
-        const cat = state.db.categories[id];
-        return `<section class="verified-category-slide${index === 0 ? ' is-active' : ''}" data-verified-slide="${index}" aria-hidden="${index !== 0}">
-          <div class="verified-category-heading"><h3>${esc(cat ? nm(cat) : id)}</h3><span>${items.length} ${esc(t('verifiedProducts'))}</span></div>
-          <div class="verified-category-products">${items.map(card).join('')}</div>
-        </section>`;
-      }).join('')}
+      ${verified.map((item,index) => `<section class="verified-product-slide${index === 0 ? ' is-active' : ''}" data-verified-slide="${index}" aria-hidden="${index !== 0}">${card(item)}</section>`).join('')}
     </div>
-    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${slides.length}</span><div class="verified-slide-dots">${slides.map((_,i)=>`<button type="button" data-verified-go="${i}" aria-label="${esc(t('goToCategorySlide'))} ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('')}</div></div>
+    <div class="verified-carousel-footer"><span class="verified-slide-count" aria-live="polite">1 / ${verified.length}</span><span class="verified-auto-note">${esc(t('changesEveryFiveSeconds'))}</span></div>
   </section>`;
 }
 
@@ -374,23 +362,19 @@ function startHomeVerifiedRotation() {
   const root = $('#home-verified-carousel');
   if (!root) return;
   const slides = [...root.querySelectorAll('[data-verified-slide]')];
-  const dots = [...root.querySelectorAll('[data-verified-go]')];
   if (slides.length < 2) return;
   let active = 0;
   const show = next => {
     active = (next + slides.length) % slides.length;
     slides.forEach((slide,i) => { slide.classList.toggle('is-active', i === active); slide.setAttribute('aria-hidden', String(i !== active)); });
-    dots.forEach((dot,i) => dot.setAttribute('aria-current', String(i === active)));
     const count = root.querySelector('.verified-slide-count');
     if (count) count.textContent = (active + 1) + ' / ' + slides.length;
   };
-  root.addEventListener('click', event => {
-    const dot = event.target.closest('[data-verified-go]');
-    if (!dot) return;
-    show(Number(dot.dataset.verifiedGo));
-  });
   homeVerifiedTimer = setInterval(() => {
-    if (!document.hidden && root.isConnected) show(active + 1);
+    if (document.hidden || !root.isConnected) return;
+    let next = Math.floor(Math.random() * (slides.length - 1));
+    if (next >= active) next += 1;
+    show(next);
   }, 5000);
 }
 

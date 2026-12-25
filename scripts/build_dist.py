@@ -494,20 +494,40 @@ def build_catalogue_records(brands):
                     continue
                 for item in matches:
                     assessment = item.get("assessment") or {}
+                    source_label = row.get("source_label") or ""
                     status = row.get("status") if row.get("status") in STATUSES else "unverified"
+                    # In the food catalogue, an explicit manufacturer/package/retailer GF claim
+                    # is recorded as Verified GF per the project owner's Pakistan-specific policy.
+                    # The visible definition and evidence note explicitly state that this is a
+                    # recorded claim, not independent laboratory certification.
+                    claim_labels = {
+                        "explicitly gf", "labeled gf", "labelled gf", "dedicated gf",
+                        "certified gf", "verified gf", "seller listing claims gf",
+                        "daraz listing claims gf", "gf claim source only",
+                        "naheed gluten free product listings",
+                        "official brand listing says gluten free", "retailer category listing"
+                    }
+                    normal_label = re.sub(r"[^a-z0-9]+", " ", source_label.casefold()).strip()
+                    if section == "products" and normal_label in claim_labels:
+                        status = "verified_gf"
                     existing_evidence = list(assessment.get("evidence") or [])
-                    if status == "verified_gf" and not existing_evidence:
-                        status = "considered_gf"
                     assessment["status"] = status
-                    assessment["rationale"] = f"Latest user list label: {row.get('source_label')}. Source classification is preserved; it is not independent exact-pack certification."
+                    assessment["rationale"] = (
+                        f"Source label: {source_label}. This catalogue records the manufacturer's, package's or product-listing's gluten-free claim as Verified GF. "
+                        "This is not independent laboratory certification; check the exact current pack and cross-contact information."
+                        if status == "verified_gf" else
+                        f"Latest user list label: {source_label}. Source classification is preserved; check the exact current pack where applicable."
+                    )
                     assessment["conditions"] = (
-                        "Check the exact current pack, ingredients, manufacturing controls and cross-contact statement. This source classification is not independent certification."
+                        "The Verified GF status records the source's gluten-free claim; it is not independent laboratory certification. Re-check the exact current pack, ingredients and cross-contact information."
+                        if status == "verified_gf" else
+                        "Check the exact current pack, ingredients, manufacturing controls and cross-contact statement."
                         if status in {"considered_gf", "conditional"} else None
                     )
                     if status == "unverified":
                         assessment["evidence"] = []
                     else:
-                        source_evidence = {"type":"other","title":f"User-supplied list status: {row.get('source_label')}. Source label preserved; exact-pack status is not independently certified.","url":None}
+                        source_evidence = {"type":"other","title":f"User-supplied list status: {source_label}. Recorded as {status}; this is a source claim, not independent laboratory certification.","url":None}
                         assessment["evidence"] = existing_evidence if source_evidence in existing_evidence else existing_evidence + [source_evidence]
                     item["assessment"] = assessment
                     item.setdefault("catalogue", {})["source_label"] = row.get("source_label") or ""
