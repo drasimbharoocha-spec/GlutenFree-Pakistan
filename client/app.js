@@ -137,8 +137,8 @@ function findLabelIngredients(text) {
       if (!candidate) continue;
       if (haystack.includes(` ${candidate} `)) { exact.push(term); continue; }
       const parts = candidate.split(' ');
-      if (parts.length !== 1 || candidate.length < 6) continue;
-      const near = tokens.find(token => token.length >= 5 && token[0] === candidate[0] && editDistance(token, candidate) <= (candidate.length >= 9 ? 2 : 1));
+      if (parts.length !== 1 || candidate.length < 4) continue;
+      const near = tokens.find(token => token.length >= 4 && token[0] === candidate[0] && editDistance(token, candidate) <= (candidate.length >= 9 ? 2 : 1));
       if (near) possible.push(`${term} (OCR read "${near}")`);
     }
     if (exact.length || possible.length) found.push({ ingredient, matches: [...new Set(exact)], possibleMatches: [...new Set(possible)] });
@@ -1107,7 +1107,7 @@ document.addEventListener('click', async e => {
   if (el.dataset.tab) { stopBarcodeScan(false); state.tab = el.dataset.tab; state.category = ''; state.query = ''; location.hash = ''; return render(); }
   if (el.dataset.categoryHome) { state.tab = 'food'; state.category = el.dataset.categoryHome; state.query = ''; state.queryDraft = ''; return render(); }
   if (el.hasAttribute('data-cat')) { state.category = el.dataset.cat; return renderView(); }
-  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; if (state.communityOptIn && /^\\d{8,14}$/.test(code)) submitCommunityRecord(state.cfg, {kind:'barcode',query:code,barcode:code,results:[],source:'local_catalogue'}).catch(()=>{}); return renderView(); }
+  if (el.hasAttribute('data-scan')) { stopBarcodeScan(false); const code = $('#bc').value; state.scan = { code, hit: lookupBarcode(state.db, code) }; state.onlineResults = []; state.onlineError = ''; if (state.communityOptIn && /^\d{8,14}$/.test(code)) submitCommunityRecord(state.cfg, {kind:'barcode',query:code,barcode:code,results:[],source:'local_catalogue'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-ocr')) return readLabelPhoto();
   if (el.hasAttribute('data-check-ocr')) { state.ocrText = $('#ocrText')?.value || ''; state.ocrHits = findLabelIngredients(state.ocrText); state.ocrQualityWarning = ''; if (state.communityOptIn && state.ocrText.trim()) submitCommunityRecord(state.cfg, {kind:'ingredients',query:state.ocrText.slice(0,4000),barcode:null,results:[],source:'on_device_ocr_glossary'}).catch(()=>{}); return renderView(); }
   if (el.hasAttribute('data-sync')) return sync();
