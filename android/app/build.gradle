@@ -13,6 +13,8 @@ android {
         applicationId 'pk.glutencheck.app'
         minSdk 24
         targetSdk 35
+        // Android phones use ARM; omit emulator-only x86 OCR libraries to keep downloads smaller.
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
         versionCode gcVersionCode
         versionName gcVersionName
         manifestPlaceholders = [appLabel: 'Gluten Free Pakistan']
