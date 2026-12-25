@@ -292,10 +292,44 @@ function aboutView() {
     <p class="muted">${esc(t('dataVersion'))}: ${esc(state.db.version ?? '')} · ${esc(state.db.generated_at?.slice(0,10))}</p>`;
 }
 
+function globalSearch(query) {
+  const base = search(state.db, query, { cityId: state.city || null });
+  if (base.barcode) return { ...base, other: [] };
+  const q = String(query || '').trim();
+  const norm = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[^\\p{L}\\p{N}]+/gu, ' ').replace(/\\s+/g, ' ').trim();
+  const needle = norm(q);
+  const has = values => values.some(value => norm(value).includes(needle));
+  const other = [];
+  const add = (type, title, subtitle, description, url, tab) => other.push({ type, title, subtitle, description, url, tab });
+  for (const n of state.db.news || []) {
+    if (has([n.title_en,n.title_ur,n.title,n.summary_en,n.summary_ur,n.summary,n.source_name,n.source,n.region,n.category]))
+      add('news', state.lang === 'ur' ? (n.title_ur || n.title_en || n.title) : (n.title_en || n.title || n.title_ur), n.source_name || n.source || n.region || '', state.lang === 'ur' ? (n.summary_ur || n.summary_en || n.summary) : (n.summary_en || n.summary || n.summary_ur), n.url, 'news');
+  }
+  for (const recipe of state.db.recipes || []) {
+    if (has([recipe.title_en,recipe.title_ur,recipe.summary_en,recipe.summary_ur,recipe.chef,recipe.source]))
+      add('recipe', state.lang === 'ur' ? (recipe.title_ur || recipe.title_en) : recipe.title_en, recipe.chef || '', state.lang === 'ur' ? (recipe.summary_ur || recipe.summary_en) : recipe.summary_en, recipe.url || recipe.source_url, 'recipes');
+  }
+  const directory = state.db.health_directory || {};
+  for (const [type, rows] of [['doctor',directory.doctors],['hospital',directory.hospitals],['lab',directory.labs],['test',directory.tests]]) {
+    for (const x of rows || []) {
+      if (!has([x.name,x.city,x.cities,x.specialty,x.specialty_ur,x.affiliation,x.affiliation_ur,x.relevance,x.relevance_ur,x.services,x.services_ur,x.tests,x.note,x.note_ur,x.description,x.providers]))
+        continue;
+      add(type, x.name, [x.city || x.cities, x.specialty || x.services || (Array.isArray(x.tests) ? x.tests.join(', ') : '')].filter(Boolean).join(' · '),
+        x.relevance || x.services || x.note || x.description || (Array.isArray(x.tests) ? x.tests.join(', ') : ''), x.url || x.contact_url || x.additional_url, 'health');
+    }
+  }
+  for (const service of state.db.services || []) {
+    if (has([service.provider,service.name,service.pack,service.note,service.city]))
+      add('service', [service.provider,service.name].filter(Boolean).join(' · '), service.city || '', [service.pack,service.note].filter(Boolean).join(' — '), service.url, 'life');
+  }
+  return { ...base, other };
+}
 function resultsList(r) {
   if (r.barcode) return `<section class="page-intro"><p class="eyebrow">${esc(t('sectionScan'))}</p><h2>${esc(t('barcode'))}</h2></section><div class="product-grid">${card(r.barcode.item)}</div>`;
-  const parts = [...r.ingredients.map(ingredientCard), ...r.items.map(x => card(x.item))];
-  return parts.length ? `<section class="page-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p class="muted">${parts.length} ${esc(t('itemsFound'))}</p></section><div class="product-grid">${parts.join('')}</div>` : `<div class="empty">${esc(t('noResults'))}</div>`;
+  const products = [...r.ingredients.map(ingredientCard), ...r.items.map(x => card(x.item))];
+  const other = (r.other || []).map(x => `<article class="card static search-directory-result"><div class="row"><span class="badge s-unverified">${esc(x.type)}</span></div><h3>${esc(x.title || '')}</h3>${x.subtitle ? `<p class="muted">${esc(x.subtitle)}</p>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}<div class="row">${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(t('readMore'))} ↗</a>` : ''}<button class="linkbtn" type="button" data-tab="${esc(x.tab)}">${esc(t('openGuide'))}</button></div></article>`).join('');
+  const count = products.length + (r.other || []).length;
+  return count ? `<section class="page-intro"><p class="eyebrow">${esc(t('search'))}</p><h2>${esc(t('itemsFound'))}</h2><p class="muted">${count} ${esc(t('itemsFound'))}</p></section>${products.length ? `<div class="product-grid">${products.join('')}</div>` : ''}<div class="guide-grid">${other}</div>` : `<div class="empty">${esc(t('noResults'))}</div>`;
 }
 
 
@@ -763,7 +797,7 @@ function renderView() {
   const recipeId = location.hash.startsWith('#/recipe/') ? Number(location.hash.slice(9)) : null;
   if (Number.isInteger(recipeId) && db.recipes?.[recipeId]) { v.innerHTML = '<div class="product-modal-backdrop" data-recipe-close><section class="product-modal recipe-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-recipe-close aria-label="Close">×</button><div class="product-modal-content">' + recipeDetail(db.recipes[recipeId]) + '</div></section></div>'; return; }
   if (id && db.items[decodeURIComponent(id)]) { v.innerHTML = `<div class="product-modal-backdrop" data-modal-close><section class="product-modal" role="dialog" aria-modal="true"><button class="product-modal-close" type="button" data-modal-close aria-label="Close">×</button><div class="product-modal-content">${detailView(db.items[decodeURIComponent(id)])}</div></section></div>`; return; }
-  if (state.query.trim()) { v.innerHTML = resultsList(search(db, state.query, { cityId: state.city || null })); return; }
+  if (state.query.trim()) { v.innerHTML = resultsList(globalSearch(state.query)); return; }
   if (state.tab === 'home') { state.category = ''; v.innerHTML = homeView(); startHomeVerifiedRotation(); startHomeNewsRotation(); return; }
   if (state.tab === 'more') { v.innerHTML = moreView(); return; }
   if (state.tab === 'health') { v.innerHTML = healthView(); return; }
