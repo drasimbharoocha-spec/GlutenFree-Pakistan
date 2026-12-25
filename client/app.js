@@ -6,7 +6,7 @@ const tr = (en, ur) => state.lang === 'ur' ? ur : en;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const ICON = { verified_gf:'✔', considered_gf:'◐', conditional:'⚠', contains_gluten:'✖', unverified:'?' };
 
-const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', msg: null, syncing: false, storageOk: true };
+const state = { native: /GlutenFreePakistanAndroid/.test(navigator.userAgent), db: null, lang: 'en', city: '', tab: 'home', query: '', queryDraft: '', category: '', saved: [], shopping: [], pantry: [], savedArticles: [], newsFilter: 'all', ack: false, cfg: {}, scan: null, barcodeScanning: false, barcodeError: '', barcodeBusy: false, ocrBusy: false, ocrProgress: 0, ocrText: '', ocrHits: [], ocrError: '', ocrFileName: '', msg: null, syncing: false, storageOk: true };
 const SECTION_TABS = [['home','navHome'],['food','navProducts'],['outlets','navEat'],['scan','navScan']];
 const t = k => STR[state.lang][k] ?? STR.en[k] ?? k;
 const wReason = w => w.reason_key ? t('wr_' + w.reason_key) : ((state.lang === 'ur' && w.reason_ur) || w.reason || '');
@@ -136,8 +136,9 @@ async function readLabelPhoto() {
     state.ocrText = String(result?.data?.text || '').trim();
     state.ocrHits = findLabelIngredients(state.ocrText);
     if (!state.ocrText) state.ocrError = t('scanOcrError');
-  } catch {
-    state.ocrError = t('scanOcrError');
+  } catch (error) {
+    const detail = String(error?.message || error || '').trim();
+    state.ocrError = `${t('scanOcrError')}${detail ? ` (${detail.slice(0,220)})` : ''}`;
   } finally {
     if (worker) { try { await worker.terminate(); } catch {} }
     state.ocrBusy = false; renderView();
@@ -778,6 +779,7 @@ function scanView() {
     <section class="card static scan-panel">
       <h3>${esc(t('scanLabelTitle'))}</h3><p class="muted">${esc(t('scanLabelHelp'))}</p>
       <label class="scan-photo"><span>${esc(t('scanPhoto'))}</span><input id="labelPhoto" type="file" accept="image/*" capture="environment"></label>
+      ${state.ocrFileName ? `<p class="muted" role="status">${esc(state.ocrFileName)}</p>` : ''}
       <button class="btn" data-ocr ${state.ocrBusy ? 'disabled' : ''}>${esc(state.ocrBusy ? t('scanReading') : t('scanRead'))}</button>
       ${state.ocrBusy ? `<p id="ocrProgress" class="muted">${esc(t('scanProgress'))}: ${state.ocrProgress}%</p>` : ''}
       ${state.ocrError ? `<div class="banner danger">${esc(state.ocrError)}</div>` : ''}
@@ -965,6 +967,12 @@ document.addEventListener('keydown', e => {
 });
 // Keep typing separate from the submitted query. Search runs only on Enter.
 $('#q').addEventListener('input', e => { state.queryDraft = e.target.value; });
+$('#view').addEventListener('change', e => {
+  if (e.target?.id === 'labelPhoto') {
+    state.ocrFileName = e.target.files?.[0]?.name || '';
+    state.ocrError = '';
+  }
+});
 function openCityPicker() {
   const existing = $('#cityPicker');
   if (existing) existing.remove();
