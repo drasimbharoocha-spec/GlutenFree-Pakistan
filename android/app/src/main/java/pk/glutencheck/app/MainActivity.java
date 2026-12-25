@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
                     picker.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivityForResult(Intent.createChooser(picker, "Choose label photo"), FILE_CHOOSER_REQUEST_CODE);
                     return true;
-                } catch (ActivityNotFoundException | RuntimeException ignored) {
+                } catch (RuntimeException ignored) {
                     fileChooserCallback = null;
                     pendingFileChooserParams = null;
                     callback.onReceiveValue(null);
