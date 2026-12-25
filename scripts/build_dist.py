@@ -4,7 +4,7 @@ No clinician/language sign-off is required to build. Source workbook claims are
 kept distinguishable from exact-package evidence; missing or uncertain data defaults
 to unverified. This tool does not turn a source label into a verified GF claim.
 """
-import argparse, datetime, gzip, json, re, shutil, sys, unicodedata
+import argparse, datetime, gzip, json, re, shutil, sys, unicodedata, os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gc_build
@@ -622,6 +622,9 @@ def main(argv=None):
     if a.channel == "dev":
         shutil.copy(ROOT / "client/data/changes.json", out / "data/changes.json")
     cfg = {k:site.get(k, "") for k in ("contact_email", "site_url", "organisation")}
+    # Inject only the public Supabase URL and anon key; never embed a service-role key.
+    cfg["supabase_url"] = os.environ.get("GC_SUPABASE_URL", "").strip().rstrip("/")
+    cfg["supabase_anon_key"] = os.environ.get("GC_SUPABASE_ANON_KEY", "").strip()
     # Native APKs use this same hosted site as the remote update endpoint.
     cfg["remote_base"] = cfg["site_url"]
     cfg["channel"] = a.channel
