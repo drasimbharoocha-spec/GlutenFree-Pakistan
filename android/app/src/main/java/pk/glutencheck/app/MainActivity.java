@@ -52,16 +52,24 @@ public class MainActivity extends Activity {
         web.setFocusableInTouchMode(true);
         web.requestFocus();
         web.setOnTouchListener((view, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_UP) {
-                // WebView occasionally misses the IME request after a tap on an HTML input.
+            // Give WebView touch-originated focus before Chromium processes the tap.
+            // Returning false is essential: WebView must still receive the original event.
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                view.requestFocus();
+                view.requestFocusFromTouch();
+            } else if (event.getAction() == MotionEvent.ACTION_UP) {
+                // Some Android WebView builds do not request the IME reliably on the first tap.
                 web.postDelayed(() -> web.evaluateJavascript(
                         "(() => { const e = document.activeElement; return !!e && (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA') && !e.readOnly && !e.disabled; })()",
                         value -> {
                             if ("true".equals(value)) {
                                 InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-                                if (imm != null) imm.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
+                                if (imm != null) {
+                                    web.requestFocus();
+                                    imm.showSoftInput(web, InputMethodManager.SHOW_IMPLICIT);
+                                }
                             }
-                        }), 90);
+                        }), 120);
             }
             return false;
         });
