@@ -578,3 +578,7 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
   [dir="rtl"] .home-hero-copy h2{font-size:clamp(1.2rem,5.5vw,1.5rem)}
   [dir="rtl"] .home-pill{gap:6px;padding-inline:8px}
 }
+
+/* Compact the Urdu home transition below search; keep Nastaliq size intact. */
+[dir=rtl] .home-section-title{margin:10px 3px 8px;align-items:flex-start}
+[dir=rtl] .home-section-title h2{line-height:1.45}
