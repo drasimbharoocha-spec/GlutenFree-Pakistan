@@ -441,6 +441,7 @@ body{padding-bottom:28px}
   font-style:normal;
   font-weight:400 700;
   font-display:swap;
+  size-adjust:90%;
 }
 :root{--app-text:#234B38}
 body,body *{
@@ -456,8 +457,8 @@ body :where(input,textarea,select)::placeholder{color:var(--app-text)!important;
   box-shadow:none!important;
 }
 .btn:disabled{opacity:.58}
-[lang="ur"] body{line-height:1.9}
-[lang="ur"] body :where(button,input,select,textarea){line-height:1.8}
+[lang="ur"] body{line-height:1.72}
+[lang="ur"] body :where(button,input,select,textarea){line-height:1.62}
 [lang="ur"] body :where(.pill,.city-picker-trigger,.overflow-btn,.btn,.tab){min-height:44px}
 [lang="ur"] body :where(.searchrow input,#q,#bc){min-height:54px;padding-block:12px}
 
