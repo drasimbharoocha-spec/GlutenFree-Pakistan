@@ -106,7 +106,7 @@ async function runOnlineSearch(kind, value) {
     const results = await searchOpenFoodFacts(kind, query); state.onlineResults = results;
     if (state.communityOptIn) { const submitted = await submitCommunityRecord(state.cfg, { kind, query:query.slice(0,4000), barcode:kind === 'barcode' ? query : null, results:results.slice(0,8).map(x => ({code:x.code,product_name:x.product_name,brands:x.brands,ingredients_text:x.ingredients_text,allergens:x.allergens,traces:x.traces,url:x.url})), source:'open_food_facts' }); if (!submitted.ok && submitted.reason !== 'not_configured') state.onlineError = t('contributePending'); }
     if (!results.length) state.onlineError = t('onlineNoResults');
-  } catch { state.onlineError = t('onlineFailed'); }
+  } catch (error) { state.onlineError = `${t('onlineFailed')} ${String(error?.message || '').slice(0,120)}`; }
   state.onlineBusy = false; renderView();
 }
 function normaliseOcrText(value) {
