@@ -26,3 +26,5 @@ test('network failure reports a useful error rather than returning an empty matc
  try{await assert.rejects(()=>searchOpenFoodFacts('barcode','12345678'),/Failed to fetch/);}
  finally{globalThis.fetch=original;}
 });
+
+test('barcode 404 is a normal not-found result, not a service failure',async()=>{ const original=globalThis.fetch; globalThis.fetch=async()=>({ok:false,status:404}); try{const result=await searchOpenFoodFacts('barcode','8964000572733'); assert.deepEqual(result,[]);} finally{globalThis.fetch=original;} });
