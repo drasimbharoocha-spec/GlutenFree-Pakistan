@@ -513,3 +513,56 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
   line-height:1.85;
   padding-block:2px 6px;
 }
+
+/* RTL mobile containment: keep greeting, quick actions and every top-nav tab
+   inside the viewport; avoid Nastaliq glyphs being clipped at either edge. */
+[dir="rtl"] .home-hero,
+[dir="rtl"] .home-hero-copy,
+[dir="rtl"] .home-section-title,
+[dir="rtl"] .home-pill,
+[dir="rtl"] .home-pill-text{min-width:0;max-width:100%}
+[dir="rtl"] .home-hero{width:100%;overflow:hidden}
+[dir="rtl"] .home-hero-copy h2,
+[dir="rtl"] .home-section-title h2,
+[dir="rtl"] .home-pill-text strong,
+[dir="rtl"] .home-pill-text small{
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+[dir="rtl"] .tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  justify-content:stretch;
+  gap:4px;
+  width:100%;
+  margin-inline:0;
+  padding-inline:0;
+  overflow:visible;
+}
+[dir="rtl"] .tab{
+  display:flex;
+  flex:initial;
+  min-width:0;
+  max-width:100%;
+  justify-content:center;
+  gap:4px;
+  padding-inline:3px;
+  white-space:normal;
+}
+[dir="rtl"] .tab-label{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.55;
+  text-align:center;
+}
+@media(max-width:420px){
+  [dir="rtl"] .home-hero{grid-template-columns:minmax(0,1fr) minmax(92px,.72fr)}
+  [dir="rtl"] .home-hero-copy h2{font-size:clamp(1.2rem,5.5vw,1.5rem)}
+  [dir="rtl"] .home-pill{gap:6px;padding-inline:8px}
+}
