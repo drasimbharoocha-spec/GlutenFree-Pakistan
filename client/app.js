@@ -307,7 +307,9 @@ function homeView() {
     ['scan','quickScan','⌗','scan'],
     ['food','quickFood','▣','food'],
     ['outlets','quickEat','♨','eat'],
-    ['learn','quickLearn','✳','learn']
+    ['learn','quickLearn','✳','learn'],
+    ['ing','ingredientGuide','🌾','learn'],
+    ['calculator','calculatorTitle','🥣','food']
   ];
   const categoryCounts = allItems.reduce((counts, item) => {
     counts[item.category] = (counts[item.category] || 0) + 1;
@@ -325,12 +327,7 @@ function homeView() {
     if (/frozen|snack|savory/.test(key)) return '🥟';
     return '🛒';
   };
-  const extras = [
-    ['meds','moreMedsTitle','💊'],
-    ['learn','moreLearnTitle','📘'],
-    ['news','moreNewsTitle','🔔'],
-    ['life','moreLifeTitle','♡']
-  ];
+
   return `<section class="welcome-panel">
       <div class="welcome-copy">
         <p class="eyebrow">${esc(t('heroEyebrow'))}</p>
@@ -366,7 +363,6 @@ function homeView() {
     <div id="home-search-slot"></div>
     <div class="section-heading home-section-heading"><h2>${esc(t('startWith'))}</h2><span class="muted">${esc(t('chooseNeed'))}</span></div>
     <div class="quick-grid">${quick.map(([tab,key,icon,tone]) => `<button class="quick-card quick-${tone}" data-tab="${tab}"><span class="quick-icon" aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong><span class="quick-description">${esc(t(key + 'Desc'))}</span><span class="quick-arrow" aria-hidden="true">↗</span></button>`).join('')}</div>
-    <div class="home-shortcuts">${extras.map(([tab,key,icon]) => `<button class="shortcut" data-tab="${tab}"><span aria-hidden="true">${icon}</span><strong>${esc(t(key))}</strong></button>`).join('')}</div>
     ${lals ? `<section class="featured-product compact-featured">
         <div class="section-heading"><div><p class="eyebrow">${esc(t('featuredVerified'))}</p><h2>${esc(t('featuredLals'))}</h2></div></div>
         <div class="featured-product-card">${card(lals)}</div>
