@@ -324,7 +324,7 @@ function homeView() {
     </section>
     <div id="home-search-slot"></div>
     <div class="home-section-title"><div><p class="eyebrow">${esc(t('startWith'))}</p><h2>${esc(t('chooseNeed'))}</h2></div></div>
-    <div class="home-pill-grid" aria-label="${esc(t('startWith'))}">
+    <div class="home-pill-grid quick-grid" aria-label="${esc(t('startWith'))}">
       ${quick.map(([tab,key,icon,tone],index) => `<button class="home-pill home-pill-${tone}" data-tab="${tab}" type="button">
         <span class="home-pill-icon" aria-hidden="true">${icon}</span>
         <span class="home-pill-text"><strong>${esc(t(key))}</strong><small>${esc(t(key + 'Desc'))}</small></span>
