@@ -87,8 +87,18 @@ class CatalogueBuildTests(unittest.TestCase):
             self.assertGreaterEqual(len(bundle["news_sources"]), 10)
             config = json.loads((out / "config.json").read_text(encoding="utf-8"))
             self.assertEqual(config["remote_base"], "https://example.org/gf/")
+            self.assertIn("supabase_url", config)
+            self.assertIn("supabase_anon_key", config)
             self.assertFalse(bundle["review"]["medical"])
             self.assertTrue((out / "index.html").exists())
+
+    def test_online_actions_are_delegated_and_scanner_has_no_brand_sponsorship(self):
+        app = (ROOT / "client/app.js").read_text(encoding="utf-8")
+        self.assertIn("[data-online-products],[data-online-barcode],[data-online-ingredients]", app)
+        self.assertIn("data-community-optin", app)
+        self.assertNotIn("Lal’s", app)
+        self.assertIn("scanPackLabel", app)
+        self.assertIn("home-pill-grid .home-pill{flex:0 0 min(78%,290px)", (ROOT / "client/styles.css").read_text(encoding="utf-8"))
 
     def test_scanner_camera_is_explicit_and_exact_variant_only(self):
         app = (ROOT / "client/app.js").read_text(encoding="utf-8")
