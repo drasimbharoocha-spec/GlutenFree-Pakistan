@@ -583,4 +583,9 @@ body{width:100%;max-width:900px;min-width:0;overflow-x:hidden}
 [dir=rtl] .home-section-title{margin:10px 3px 8px;align-items:flex-start}
 [dir=rtl] .home-section-title h2{line-height:1.45}
 
-
+/* Urdu glyph rendering: force Nastaliq only on the affected text elements.
+   Do not apply this to every descendant; icons and controls keep their own fonts. */
+body[dir="rtl"] .home-hero-copy h2,
+body[dir="rtl"] .tab-label {
+  font-family:"Noto Nastaliq Urdu",serif!important;
+}
