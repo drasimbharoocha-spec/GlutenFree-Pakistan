@@ -60,3 +60,12 @@ python scripts/build_apk_assets.py --dist dist
 ```
 
 The Pages workflow deploys the website once GitHub Pages is enabled with **Source: GitHub Actions**. The APK workflow produces a TEST APK on pushes to `main`; a signed release requires a private keystore and GitHub Actions secrets. Do not publish a TEST APK.
+
+## Retailer catalogue additions
+
+The Naheed and Springs research files are imported into the generated catalogue by `scripts/build_dist.py`:
+
+- `data/naheed_gluten_free_additions.json` contains Naheed retailer-listed candidate SKUs, including Reload, Nature's Hug, EGF, The Earth's, Syed Flour Mills, Nutri Gluten and Reana Foods.
+- `data/springs_gluten_free_additions.json` contains exact gluten-free products identified in accessible Springs Karachi Foodpanda storefront listings.
+
+These retailer claims map to `considered_gf` (Evidence-based / Labeled GF), not `verified_gf`. A retailer category or title is not a substitute for checking the current pack, full ingredients, allergen statement, manufacturing controls and cross-contact risk. Product photos are exact pack images only where a reliable source exists; otherwise the app explicitly uses a brand-mark fallback rather than pretending it is a pack photo. Retailer links are provided as discovery links and stock/availability may change.

@@ -309,7 +309,7 @@ function homeView() {
     ['outlets','quickEat','♨','eat'],
     ['learn','quickLearn','✳','learn'],
     ['ing','ingredientGuide','🌾','learn'],
-    ['calculator','calculatorTitle','🥣','food']
+    ['calculator','quickKitchen','🥣','food']
   ];
   const categoryCounts = allItems.reduce((counts, item) => {
     counts[item.category] = (counts[item.category] || 0) + 1;
